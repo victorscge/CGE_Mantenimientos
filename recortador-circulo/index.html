@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recortador Circular</title>
+<style>
+  :root{
+    --bg:#16181d; --panel:#1f232b; --line:#2f3541; --txt:#e6e9ef; --mut:#8b93a3; --acc:#4da3ff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--txt);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+  header{padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header span{color:var(--mut);font-size:12px}
+  main{flex:1;display:flex;min-height:0}
+  #stage{flex:1;position:relative;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px;
+    background:
+      conic-gradient(#2a2e37 25%,#232730 0 50%,#2a2e37 0 75%,#232730 0) 0 0/20px 20px;}
+  canvas#view{max-width:100%;max-height:100%;touch-action:none;cursor:move;box-shadow:0 4px 24px #0008}
+  #drop{position:absolute;inset:12px;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;color:var(--mut);text-align:center;background:#16181dcc;cursor:pointer}
+  #drop.hover{border-color:var(--acc);color:var(--txt)}
+  #drop b{font-size:18px;color:var(--txt)}
+  aside{width:300px;background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+  label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+  .row{display:flex;gap:8px;align-items:center}
+  input[type=range]{width:100%}
+  input[type=number],input[type=color]{background:#14171c;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;width:100%}
+  input[type=color]{padding:2px;height:32px;width:56px}
+  button{background:#2a303b;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
+  button:hover{border-color:var(--acc)}
+  button.pri{background:var(--acc);color:#04121f;border-color:var(--acc);font-weight:600}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .grp{display:flex;flex-direction:column;gap:6px}
+  hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+  .info{font-size:12px;color:var(--mut)}
+  #prev{width:100%;aspect-ratio:1;border-radius:8px;border:1px solid var(--line);
+    background:conic-gradient(#3a3f4a 25%,#2b2f38 0 50%,#3a3f4a 0 75%,#2b2f38 0) 0 0/16px 16px;object-fit:contain}
+  .tip{font-size:12px;color:var(--mut);background:#14171c;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  .tip b{color:var(--txt)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Recortador Circular</h1>
+  <span>Recorta un círculo y exporta PNG con fondo transparente, listo para Revit</span>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="view" width="10" height="10"></canvas>
+    <div id="drop">
+      <b>Arrastra una imagen aquí</b>
+      <div>o haz clic para elegirla<br>o pega una captura con <b>Ctrl + V</b></div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+  <aside>
+    <div class="grp">
+      <button id="btnOpen">Abrir imagen…</button>
+    </div>
+    <hr>
+    <div class="grp">
+      <label>Tamaño del círculo (radio: <span id="rv">0</span> px)</label>
+      <input type="range" id="rad" min="10" max="1000" value="100" disabled>
+      <div class="info">También con la rueda del ratón. Arrastra para mover el círculo.</div>
+    </div>
+    <div class="grp">
+      <label>Borde del círculo (px de salida, 0 = sin borde)</label>
+      <div class="row">
+        <input type="number" id="bw" min="0" value="0">
+        <input type="color" id="bc" value="#000000">
+      </div>
+    </div>
+    <div class="grp">
+      <label>Tamaño de salida (px de diámetro)</label>
+      <div class="row">
+        <input type="number" id="outSize" min="16" max="8000" value="512">
+        <button id="btnOrig" title="Usar la resolución original de la imagen">Original</button>
+      </div>
+      <div class="info" id="outInfo"></div>
+    </div>
+    <hr>
+    <div class="grp">
+      <label>Vista previa del PNG</label>
+      <img id="prev" alt="">
+    </div>
+    <div class="grp">
+      <button class="pri" id="btnSave" disabled>Descargar PNG</button>
+      <button id="btnCopy" disabled>Copiar al portapapeles</button>
+    </div>
+    <div class="tip">
+      <b>En Revit:</b> Insert &gt; Image &gt; elige el PNG. La zona transparente queda sin fondo.
+    </div>
+  </aside>
+</main>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const view = $('view'), vctx = view.getContext('2d');
+  const drop = $('drop'), file = $('file');
+  const rad = $('rad'), rv = $('rv');
+  const bw = $('bw'), bc = $('bc'), outSize = $('outSize'), outInfo = $('outInfo');
+  const prev = $('prev'), btnSave = $('btnSave'), btnCopy = $('btnCopy');
+
+  let img = null, name = 'recorte';
+  let cx = 0, cy = 0, r = 100;      // círculo en coordenadas de la imagen
+  let scale = 1;                    // imagen -> pantalla
+  let drag = null;
+
+  /* ---------- carga ---------- */
+  function loadFile(f){
+    if(!f || !f.type.startsWith('image/')) return;
+    name = (f.name || 'recorte').replace(/\.[^.]+$/, '');
+    const url = URL.createObjectURL(f);
+    const im = new Image();
+    im.onload = () => { setImage(im); URL.revokeObjectURL(url); };
+    im.src = url;
+  }
+  function setImage(im){
+    img = im;
+    drop.style.display = 'none';
+    const m = Math.min(im.width, im.height);
+    r = Math.round(m * 0.4);
+    cx = im.width / 2; cy = im.height / 2;
+    rad.min = 10; rad.max = Math.round(Math.max(im.width, im.height) / 2);
+    rad.disabled = false; btnSave.disabled = false; btnCopy.disabled = false;
+    outSize.value = Math.round(r * 2);
+    fit(); draw(); updatePreview();
+  }
+  function fit(){
+    if(!img) return;
+    const st = $('stage');
+    const aw = st.clientWidth - 24, ah = st.clientHeight - 24;
+    scale = Math.min(aw / img.width, ah / img.height, 1.5);
+    view.width = Math.max(1, Math.round(img.width * scale));
+    view.height = Math.max(1, Math.round(img.height * scale));
+  }
+
+  /* ---------- dibujo ---------- */
+  function draw(){
+    if(!img) return;
+    const W = view.width, H = view.height;
+    vctx.clearRect(0, 0, W, H);
+    vctx.drawImage(img, 0, 0, W, H);
+    const X = cx * scale, Y = cy * scale, R = r * scale;
+    // oscurecer fuera del círculo
+    vctx.save();
+    vctx.fillStyle = 'rgba(0,0,0,.55)';
+    vctx.beginPath();
+    vctx.rect(0, 0, W, H);
+    vctx.arc(X, Y, R, 0, Math.PI * 2, true);
+    vctx.fill('evenodd');
+    vctx.restore();
+    // contorno
+    vctx.lineWidth = 2;
+    vctx.strokeStyle = '#4da3ff';
+    vctx.beginPath(); vctx.arc(X, Y, R, 0, Math.PI * 2); vctx.stroke();
+    // mango derecho
+    vctx.fillStyle = '#4da3ff';
+    vctx.beginPath(); vctx.arc(X + R, Y, 6, 0, Math.PI * 2); vctx.fill();
+    // cruz central
+    vctx.strokeStyle = 'rgba(77,163,255,.6)'; vctx.lineWidth = 1;
+    vctx.beginPath();
+    vctx.moveTo(X - 8, Y); vctx.lineTo(X + 8, Y);
+    vctx.moveTo(X, Y - 8); vctx.lineTo(X, Y + 8);
+    vctx.stroke();
+    rv.textContent = Math.round(r);
+    rad.value = Math.round(r);
+  }
+
+  /* ---------- exportar ---------- */
+  function renderOut(){
+    const D = Math.max(16, Math.min(8000, Math.round(+outSize.value) || 512));
+    const k = D / (2 * r);
+    const c = document.createElement('canvas');
+    c.width = c.height = D;
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.save();
+    g.beginPath(); g.arc(D/2, D/2, D/2, 0, Math.PI * 2); g.closePath(); g.clip();
+    g.drawImage(img, (D/2) - cx * k, (D/2) - cy * k, img.width * k, img.height * k);
+    g.restore();
+    const b = Math.max(0, +bw.value || 0);
+    if(b > 0){
+      g.strokeStyle = bc.value; g.lineWidth = b;
+      g.beginPath(); g.arc(D/2, D/2, D/2 - b/2, 0, Math.PI * 2); g.stroke();
+    }
+    return c;
+  }
+  function updatePreview(){
+    if(!img) return;
+    const c = renderOut();
+    prev.src = c.toDataURL('image/png');
+    const orig = Math.round(r * 2);
+    outInfo.textContent = 'Resolución original del recorte: ' + orig + ' px';
+  }
+  function save(){
+    renderOut().toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = name + '_circulo.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }, 'image/png');
+  }
+  async function copy(){
+    try{
+      const b = await new Promise(res => renderOut().toBlob(res, 'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({'image/png': b})]);
+      btnCopy.textContent = 'Copiado ✓';
+    }catch(e){
+      btnCopy.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => btnCopy.textContent = 'Copiar al portapapeles', 1500);
+  }
+
+  /* ---------- interacción ---------- */
+  function pt(e){
+    const b = view.getBoundingClientRect();
+    return { x: (e.clientX - b.left) * (view.width / b.width) / scale,
+             y: (e.clientY - b.top) * (view.height / b.height) / scale };
+  }
+  view.addEventListener('pointerdown', e => {
+    if(!img) return;
+    const p = pt(e);
+    const dh = Math.hypot(p.x - (cx + r), p.y - cy) * scale;
+    if(dh < 14) drag = {mode:'size'};
+    else {
+      drag = {mode:'move', dx: p.x - cx, dy: p.y - cy};
+      if(Math.hypot(p.x - cx, p.y - cy) > r){ cx = clampX(p.x); cy = clampY(p.y); drag.dx = 0; drag.dy = 0; }
+    }
+    view.setPointerCapture(e.pointerId);
+    draw(); updatePreview();
+  });
+  view.addEventListener('pointermove', e => {
+    if(!img) return;
+    const p = pt(e);
+    if(!drag){
+      const dh = Math.hypot(p.x - (cx + r), p.y - cy) * scale;
+      view.style.cursor = dh < 14 ? 'ew-resize' : 'move';
+      return;
+    }
+    if(drag.mode === 'size'){
+      r = Math.max(10, Math.hypot(p.x - cx, p.y - cy));
+    } else {
+      cx = clampX(p.x - drag.dx); cy = clampY(p.y - drag.dy);
+    }
+    draw(); updatePreview();
+  });
+  const end = () => { drag = null; };
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+  view.addEventListener('wheel', e => {
+    if(!img) return;
+    e.preventDefault();
+    r = Math.max(10, r * (e.deltaY < 0 ? 1.04 : 0.96));
+    draw(); updatePreview();
+  }, {passive:false});
+  const clampX = v => Math.max(0, Math.min(img.width, v));
+  const clampY = v => Math.max(0, Math.min(img.height, v));
+
+  rad.addEventListener('input', () => { r = +rad.value; draw(); updatePreview(); });
+  [bw, bc, outSize].forEach(el => el.addEventListener('input', updatePreview));
+  $('btnOrig').addEventListener('click', () => { if(img){ outSize.value = Math.round(r * 2); updatePreview(); } });
+  btnSave.addEventListener('click', save);
+  btnCopy.addEventListener('click', copy);
+
+  /* abrir / arrastrar / pegar */
+  $('btnOpen').addEventListener('click', () => file.click());
+  drop.addEventListener('click', () => file.click());
+  file.addEventListener('change', () => { loadFile(file.files[0]); file.value = ''; });
+  ['dragenter','dragover'].forEach(t => $('stage').addEventListener(t, e => { e.preventDefault(); drop.classList.add('hover'); }));
+  ['dragleave','drop'].forEach(t => $('stage').addEventListener(t, e => { e.preventDefault(); drop.classList.remove('hover'); }));
+  $('stage').addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+  window.addEventListener('paste', e => {
+    const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
+    if(it){ name = 'captura'; const f = it.getAsFile(); const url = URL.createObjectURL(f);
+      const im = new Image(); im.onload = () => { setImage(im); URL.revokeObjectURL(url); }; im.src = url; }
+  });
+  window.addEventListener('resize', () => { fit(); draw(); });
+})();
+</script>
+</body>
+</html>
