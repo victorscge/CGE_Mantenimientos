@@ -6,7 +6,7 @@
 <title>Firmas de correo – Grupo CGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1115;--panel:#181b21;--line:#2a2f38;--text:#e8eaee;--muted:#9aa3b2;--accent:#c9ccd2;--btn:#2b313b;--ok:#22a55a}
 *{box-sizing:border-box}
@@ -61,6 +61,10 @@ canvas{max-width:100%;height:auto;display:block}
       <h2>Datos de la firma</h2>
       <label>Marca / logo</label>
       <div class="brands" id="brands"></div>
+      <label>Diseño</label>
+      <div class="brands" id="temas" style="grid-template-columns:1fr 1fr"><button type="button" data-t="normal">Normal</button><button type="button" data-t="navidad">🎄 Navideño</button></div>
+      <div id="navBox"><label for="mensaje">Mensaje navideño</label>
+      <input id="mensaje" value="¡Felices Fiestas!" autocomplete="off"></div>
       <label for="nombre">Nombre completo</label>
       <input id="nombre" placeholder="JESUS MANUEL OCAMPO GOMEZ" autocomplete="off">
       <label for="puesto">Puesto</label>
@@ -116,7 +120,7 @@ const BRANDS=[
 const $=id=>document.getElementById(id);
 const IMG={};
 for(const k in LOGOS){const i=new Image();i.src=LOGOS[k];IMG[k]=i;i.onload=()=>draw()}
-let marca='cge';
+let marca='cge',tema=new Date().getMonth()===11?'navidad':'normal';
 const W=600,H=190;
 const PHONE=new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
 const MAIL=new Path2D('M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z');
@@ -125,7 +129,7 @@ function data(){
   const up=$('mayus').checked;
   let n=$('nombre').value.trim(),p=$('puesto').value.trim();
   if(up){n=n.toLocaleUpperCase('es-MX');p=p.toLocaleUpperCase('es-MX')}
-  return {marca,nombre:n,puesto:p,tel:$('tel').value.trim(),correo:$('correo').value.trim().toLowerCase()};
+  return {marca,tema,mensaje:$('mensaje').value.trim(),nombre:n,puesto:p,tel:$('tel').value.trim(),correo:$('correo').value.trim().toLowerCase()};
 }
 function fmtTel(v){
   const d=v.replace(/\D/g,'');
@@ -161,11 +165,14 @@ function paint(ctx,d,scale){
   // borde metálico (forma exterior)
   const top=7,bot=H-9,R=64;
   g=ctx.createLinearGradient(LX,0,W,H);
-  b.band.forEach((col,i)=>g.addColorStop(i/(b.band.length-1),col));
+  const nav=d.tema==='navidad';
+  const band=nav?['#2a2a2a','#7a0f14','#e9c46a','#b8860b','#f6e3a1']:b.band;
+  band.forEach((col,i)=>g.addColorStop(i/(band.length-1),col));
   rr(ctx,LX,top,W,bot,R);ctx.fillStyle=g;ctx.fill();
   // panel oscuro
-  g=ctx.createLinearGradient(LX,top,W,bot);g.addColorStop(0,'#0c0c0c');g.addColorStop(.55,'#232323');g.addColorStop(1,'#141414');
+  g=ctx.createLinearGradient(LX,top,W,bot);if(nav){g.addColorStop(0,'#04120a');g.addColorStop(.55,'#0f2e1d');g.addColorStop(1,'#07180e')}else{g.addColorStop(0,'#0c0c0c');g.addColorStop(.55,'#232323');g.addColorStop(1,'#141414')}
   rr(ctx,LX,top+6,W-6,bot,R-6);ctx.fillStyle=g;ctx.fill();
+  if(nav)navidad(ctx,LX,top,bot,d);
   // barra negra superior
   ctx.fillStyle='#0b0b0b';ctx.fillRect(0,0,W*0.72,top);
   g=ctx.createLinearGradient(W*0.62,0,W,0);g.addColorStop(0,'#0b0b0b');g.addColorStop(1,'rgba(11,11,11,0)');
@@ -201,7 +208,54 @@ function paint(ctx,d,scale){
     ctx.fillStyle='#e2e2e2';ctx.fillText(t,X+21,y);
     y+=24;
   });
+  if(nav&&d.mensaje){
+    ctx.textAlign='right';ctx.font='400 26px "Great Vibes", "Brush Script MT", cursive';setLS(ctx,0);
+    let s=26;while(s>12&&ctx.measureText(d.mensaje).width>W-LX-60){s-=1;ctx.font='400 '+s+'px "Great Vibes", "Brush Script MT", cursive'}
+    ctx.fillStyle='#f1d27a';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=3;ctx.fillText(d.mensaje,W-26,bot-10);ctx.shadowBlur=0;ctx.textAlign='left';
+  }
   setLS(ctx,0);
+}
+// adornos navideños (dibujados, sin imágenes)
+function copo(ctx,x,y,r,a){
+  ctx.save();ctx.translate(x,y);ctx.strokeStyle='rgba(255,255,255,'+a+')';ctx.lineWidth=Math.max(.7,r/5);ctx.lineCap='round';
+  for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.moveTo(0,-r*.55);ctx.lineTo(r*.28,-r*.8);ctx.moveTo(0,-r*.55);ctx.lineTo(-r*.28,-r*.8);ctx.stroke()}
+  ctx.restore();
+}
+function hoja(ctx,x,y,ang,len){
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+  const w=len*.42;ctx.beginPath();ctx.moveTo(0,0);
+  ctx.bezierCurveTo(w*.2,-w*.9,len*.35,-w*.5,len*.45,-w*.75);ctx.bezierCurveTo(len*.55,-w*.3,len*.7,-w*.9,len,0);
+  ctx.bezierCurveTo(len*.7,w*.9,len*.55,w*.3,len*.45,w*.75);ctx.bezierCurveTo(len*.35,w*.5,w*.2,w*.9,0,0);ctx.closePath();
+  const g=ctx.createLinearGradient(0,-w,0,w);g.addColorStop(0,'#2f8a4a');g.addColorStop(1,'#145a2c');ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(2,0);ctx.lineTo(len-3,0);ctx.stroke();
+  ctx.restore();
+}
+function baya(ctx,x,y,r){
+  const g=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,'#ff6b6b');g.addColorStop(.5,'#d10f1f');g.addColorStop(1,'#7a0410');
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+}
+function acebo(ctx,x,y,s,flip){
+  ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.scale(s,s);
+  hoja(ctx,0,0,-0.35,34);hoja(ctx,0,0,0.75,30);hoja(ctx,0,0,-1.25,26);
+  baya(ctx,-1,-2,5);baya(ctx,6,3,4.6);baya(ctx,-6,5,4.4);
+  ctx.restore();
+}
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function navidad(ctx,LX,top,bot,d){
+  // copos sobre el panel oscuro
+  ctx.save();rr(ctx,LX,top+6,W-6,bot,58);ctx.clip();
+  const r=rnd(7);
+  for(let i=0;i<46;i++){const x=LX+10+r()*(W-LX-20),y=top+8+r()*(bot-top-10),big=r()<.22;
+    if(big)copo(ctx,x,y,3.5+r()*3.5,.18+r()*.22);else{ctx.beginPath();ctx.arc(x,y,.6+r()*1.3,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+(.25+r()*.45)+')';ctx.fill()}}
+  copo(ctx,W-46,40,11,.5);copo(ctx,W-74,64,6,.4);copo(ctx,W-30,82,5,.35);
+  ctx.restore();
+  // nieve sobre la franja inferior
+  ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(LX,bot+1);
+  const r2=rnd(3);for(let x=LX;x<=W;x+=14){ctx.quadraticCurveTo(x+7,bot-4-r2()*4,x+14,bot+1)}
+  ctx.lineTo(W,H);ctx.lineTo(LX,H);ctx.closePath();ctx.fill();
+  // acebo en las esquinas del panel del logo
+  acebo(ctx,22,26,.7,false);
+  acebo(ctx,LX-14,H-20,.62,true);
 }
 function draw(){
   const cv=$('cv'),sc=2;cv.width=W*sc;cv.height=H*sc;cv.style.width=(+$('ancho').value)+'px';
@@ -235,7 +289,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function renderList(){
   const L=$('list');
   if(!LIST.length){L.innerHTML='<p class="empty">Aún no hay firmas guardadas.</p>';return}
-  L.innerHTML=LIST.map((f,i)=>`<div class="it"><div class="t"><b>${esc(f.nombre||'(sin nombre)')}</b><span>${esc((BRANDS.find(b=>b.id===f.marca)||{}).n||'')} · ${esc(f.puesto||'')}</span></div><button data-a="load" data-i="${i}" title="Abrir">✎</button><button data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button><button data-a="del" data-i="${i}" title="Borrar">✕</button></div>`).join('');
+  L.innerHTML=LIST.map((f,i)=>`<div class="it"><div class="t"><b>${esc(f.nombre||'(sin nombre)')}</b><span>${f.tema==='navidad'?'🎄 ':''}${esc((BRANDS.find(b=>b.id===f.marca)||{}).n||'')} · ${esc(f.puesto||'')}</span></div><button data-a="load" data-i="${i}" title="Abrir">✎</button><button data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button><button data-a="del" data-i="${i}" title="Borrar">✕</button></div>`).join('');
 }
 $('list').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=LIST[i];
@@ -244,11 +298,11 @@ $('list').onclick=e=>{
   else if(b.dataset.a==='del'&&confirm('¿Borrar la firma de '+(f.nombre||'(sin nombre)')+'?')){LIST.splice(i,1);saveList();renderList()}
 };
 function load(f){
-  setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
+  setTema(f.tema||'normal');if(f.mensaje!=null)$('mensaje').value=f.mensaje;setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
 }
 $('bSave').onclick=()=>{
   const d=data();if(!d.nombre){toast('Escribe al menos el nombre',true);return}
-  const i=LIST.findIndex(f=>f.nombre===d.nombre&&f.marca===d.marca);
+  const i=LIST.findIndex(f=>f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema);
   if(i>=0)LIST[i]=d;else LIST.unshift(d);saveList();renderList();toast(i>=0?'Firma actualizada':'Firma guardada');
 };
 $('bNew').onclick=()=>{['nombre','puesto','tel','correo'].forEach(k=>$(k).value='');draw();$('nombre').focus()};
@@ -276,10 +330,12 @@ $('fImp').onchange=async e=>{
   e.target.value='';
 };
 // marcas
+function setTema(t){tema=t;[...$('temas').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('navBox').style.display=t==='navidad'?'':'none';draw()}
+$('temas').onclick=e=>{const b=e.target.closest('button');if(b)setTema(b.dataset.t)};
 function setBrand(id){marca=id;[...$('brands').children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));draw()}
 $('brands').innerHTML=BRANDS.map(b=>`<button type="button" data-id="${b.id}">${b.n}</button>`).join('');
 $('brands').onclick=e=>{const b=e.target.closest('button');if(b)setBrand(b.dataset.id)};
-['nombre','puesto','tel','correo','mayus','ancho'].forEach(k=>$(k).addEventListener('input',draw));
+['nombre','puesto','tel','correo','mayus','ancho','mensaje'].forEach(k=>$(k).addEventListener('input',draw));
 $('tel').addEventListener('blur',()=>{$('tel').value=fmtTel($('tel').value);draw()});
 $('correo').addEventListener('blur',()=>{const v=$('correo').value.trim();if(v&&!v.includes('@')){$('correo').value=v+'@grupocge.com.mx';draw()}});
 $('fondoOsc').onchange=e=>$('stage').classList.toggle('dk',e.target.checked);
@@ -287,8 +343,8 @@ $('bCopy').onclick=copy;
 $('bPng').onclick=()=>download(data());
 // ejemplo inicial
 $('nombre').value='JESUS MANUEL OCAMPO GOMEZ';$('puesto').value='DIRECTOR NACIONAL POSTVENTA';$('tel').value='55 3571 0704';$('correo').value='manuel.ocampo@grupocge.com.mx';
-setBrand('cge');renderList();
-if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat'))).then(draw).catch(()=>{});document.fonts.ready.then(draw)}
+setTema(tema);setBrand('cge');renderList();
+if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat')).concat(document.fonts.load('26px "Great Vibes"'))).then(draw).catch(()=>{});document.fonts.ready.then(draw)}
 </script>
 </body>
 </html>
