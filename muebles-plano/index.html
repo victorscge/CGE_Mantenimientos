@@ -17,7 +17,8 @@
 button,label.b{background:#374151;color:#fff;border:0;padding:7px 11px;border-radius:6px;cursor:pointer;font:inherit}
 button:hover,label.b:hover{background:#4b5563}button.on{background:#2563eb}
 button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#374151}
-#main{flex:1;display:flex;min-height:0}#wrap{flex:1;position:relative;min-width:0}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff;touch-action:none}
+#main{flex:1;display:flex;min-height:0}#wrap{flex:1;position:relative;min-width:0}#wrap[hidden]{display:none}
+#pv{flex:1;display:flex;flex-direction:column;min-width:0;background:#525659}#pv[hidden]{display:none}#pv .pvh{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#1f2937;color:#fff}#pv .pvh b{font-size:14px}#pv .pvh span{font-size:12.5px;color:#cbd5e1}#pv .pvh button{white-space:nowrap}#pv .pvc{display:flex;gap:5px;align-items:center;font-size:13px;color:#e5e7eb;cursor:pointer}#pv .pvtip{font-size:12px;background:#eef2ff;color:#3730a3;padding:5px 10px}#pv iframe{flex:1;border:0;width:100%;background:#525659}#pv .pvempty{margin:40px auto;color:#e5e7eb;font-size:14px;max-width:420px;text-align:center}#pv .pvempty[hidden]{display:none}#cv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff;touch-action:none}
 [hidden]{display:none!important}
 #bar input,#bar select{padding:7px 9px;border-radius:6px;border:0;font:inherit;background:#fff;color:#222}#bar #pname{width:280px;font-weight:700;font-size:15px}
 #bar .act{display:flex;align-items:center;gap:6px;background:#111827;border:1px solid #374151;border-radius:6px;padding:3px 9px;color:#e5e7eb;font-size:13px;max-width:330px}
@@ -151,7 +152,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <div id="bar">
 <div class="row">
 <a id="mn" class="mnl" href="../menu/" hidden title="Menú de apps de Grupo CGE">☰ Apps</a><input id="pname" placeholder="Nombre del proyecto" title="Nombre del proyecto (se usa en el PDF)"><button id="projbtn" style="background:#2563eb">Proyectos ▾</button><span id="sv"></span>
-<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar…</button></span>
+<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="pvbtn" title="Ver en vivo el PDF de la solicitud de cotización mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar…</button></span>
 </div>
 <div class="row">
 <span class="tg"><b>Muebles</b><button data-t="sel">Seleccionar</button><button data-t="place" title="Coloca el mueble elegido en el catálogo">+ Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble del catálogo</span></span><button id="del" title="Borrar el mueble o zona seleccionados (Supr)">Borrar</button></span>
@@ -163,7 +164,9 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 </div></span>
 </div>
 </div>
-<div id="main"><div id="wrap"><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label></div></div>
+<div id="main"><div id="pv" hidden><div class="pvh"><b id="pvt">Solicitud de cotización</b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
+<div class="pvtip">Clic en un mueble del catálogo (o en <b>+</b>) para agregarlo; se suma al PDF al momento. Cantidades y quitar: pestaña <b>Presupuesto y compras → Lista de compra</b>.</div>
+<div id="pvempty" class="pvempty">La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.</div><iframe id="pvf" title="Vista previa del PDF"></iframe></div><div id="wrap"><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label></div></div>
 <div id="side">
 <div class="tabs" id="tabs"><button data-tab="plano" class="on">Plano y muebles</button><button data-tab="docs">Presupuesto y compras <span id="tdocs"></span></button></div>
 <div class="pane" data-pane="plano">
@@ -254,6 +257,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <div class="q2"><label>Folio<input type="text" id="q_fsol" autocomplete="off"></label><label>Proveedor<input type="text" id="q_sprov" autocomplete="off" placeholder="Ej. Minor+Santana"></label></div>
 <div class="q1"><label>Dirección de la obra<input type="text" id="q_sdir" autocomplete="off" placeholder="Calle, número, colonia, ciudad"></label></div>
 <label class="ck"><input type="checkbox" id="q_sprec"> Incluir precios (cotización de referencia)</label>
+<button class="mini" id="solV" style="width:100%;margin-bottom:6px;background:#ede9fe;color:#5b21b6">📄 Vista previa en vivo</button>
 <div class="two"><button class="mini pri" id="solP">PDF</button><button class="mini" id="solX">Excel</button></div>
 </div></details>
 <button class="mini" id="mailbtn" style="padding:9px;margin-top:6px;background:#fff;color:#1e40af;border:1px solid #93c5fd;width:100%">✉ Redactar correo…</button>
@@ -436,7 +440,7 @@ if(!list.length)L.innerHTML='<div class="mute">'+(CATALOG.length?'Ningún mueble
 list.sort((a,b)=>ordK(a).localeCompare(ordK(b),'es'));let lastCat=null;list.forEach(c=>{if(!q&&cf!='__gen'&&!cf&&cats.length>1&&c.cat!==lastCat){lastCat=c.cat;const h=document.createElement('div');h.className='lh';h.textContent=c.cat||'Sin categoría';L.appendChild(h)}
 const d=document.createElement('div'),n=used.get(c.code)||0;d.className='it'+(c.code==active?' on':'');d.title='Clic para elegirlo y colocarlo en el plano';
 d.innerHTML=(c.img?'<img class="th" alt="">':'<i></i>')+'<span class="tx"><span class="nm"></span><span class="sb"></span></span>'+(n?'<span class="ct" title="Colocados en este proyecto">×'+n+'</span>':'');if(c.img){const im=d.querySelector('img');im.src=c.img;im.style.borderLeftColor=c.col}else d.querySelector('i').style.background=c.col;
-d.querySelector('.nm').textContent=c.code+' · '+c.name;d.querySelector('.sb').textContent=(isGen(c)?'★ Genérico · ':'')+(placeable(c)?fm(c.w)+' × '+fm(c.d)+' m'+(c.sh=='L'?' en L':''):'Solo requisición')+' · '+priceTxt(c)+(+c.price>0&&ageInfo(c).w?' · ⚠ '+ageInfo(c).t:'');const ab=document.createElement('button');ab.textContent='+';ab.title='Agregar a la requisición sin colocarlo en el plano';ab.style.cssText='color:#2563eb;font-size:18px';ab.onclick=e=>{e.stopPropagation();addExtra(c.code,1)};d.appendChild(ab);d.title=placeable(c)?'Clic para colocarlo en el plano; + para agregarlo a la requisición sin dibujarlo':'Sin medidas: clic para agregarlo a la requisición';d.onclick=()=>{if(placeable(c)){setActive(c.code);setTool('place')}else addExtra(c.code,1)};L.appendChild(d)})}
+d.querySelector('.nm').textContent=c.code+' · '+c.name;d.querySelector('.sb').textContent=(isGen(c)?'★ Genérico · ':'')+(placeable(c)?fm(c.w)+' × '+fm(c.d)+' m'+(c.sh=='L'?' en L':''):'Solo requisición')+' · '+priceTxt(c)+(+c.price>0&&ageInfo(c).w?' · ⚠ '+ageInfo(c).t:'');const ab=document.createElement('button');ab.textContent='+';ab.title='Agregar a la requisición sin colocarlo en el plano';ab.style.cssText='color:#2563eb;font-size:18px';ab.onclick=e=>{e.stopPropagation();addExtra(c.code,1)};d.appendChild(ab);d.title=placeable(c)?'Clic para colocarlo en el plano; + para agregarlo a la requisición sin dibujarlo':'Sin medidas: clic para agregarlo a la requisición';d.onclick=()=>{if(PVON||!placeable(c)){addExtra(c.code,1);if(PVON)toast('Agregado: '+c.code+' · '+c.name)}else{setActive(c.code);setTool('place')}};L.appendChild(d)})}
 $('cq').oninput=()=>catList();$('clib').onchange=()=>{lsSet('mp_lib',$('clib').value);$('ccatf').value='';catList()};$('ccatf').onchange=()=>catList();
 function quoteData(mode){stash();const cli=mode=='cli',kU=cli?1+(+Q.util||0)/100:1,m=new Map(),ex=new Map(),sup=new Map(),zon=new Map(),bycode=new Map();let m2=0;
 levels.forEach(L=>{const P2=+L.sc||20;L.zones.forEach(z=>{if(z.pts.length>2)m2+=polyArea(z.pts)/(P2*P2)});
@@ -1125,4 +1129,18 @@ async function solXls(){const R=solRows();if(!R.length)return alert('La lista de
 solGroups(R).forEach(g=>{aoa.push([g.cat.toUpperCase()],['Clave','Descripción','Detalle','Cantidad','PU (sin IVA)','Total']);g.rows.forEach(r=>aoa.push([r.code,r.name,r.det,r.qty,prec&&+r.cost?+r.cost:'',prec&&+r.cost?+(r.cost*r.qty).toFixed(2):'']));aoa.push([])});
 saveTable(aoa,safeName(name)+' - '+(prec?'Cotización ':'Solicitud de cotización ')+fol,'Solicitud',[12,40,60,10,14,14])}
 $('solP').onclick=()=>exportDocs({sol:true,one:true});$('solX').onclick=solXls;$('q_sprec').onchange=()=>{Q.sprec=$('q_sprec').checked;sched()};
+
+// ---------- vista previa en vivo ----------
+let PVON=false,pvSig='',pvUrl='',pvBusy=false;
+function pvSigNow(){const R=solRows();return JSON.stringify([R.map(r=>[r.code,r.qty,r.name,r.det,r.cost,r.cat]),Q.rsub,Q.sdir,Q.sprov,Q.sprec,Q.fsol,Q.brand,Q.iva,Q.fle,Q.resp,Q.avis,Q.avtx,$('pname').value,$('fmt').value])}
+async function pvRender(force){if(!PVON||pvBusy)return;const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0);
+$('pvn').textContent=R.length?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvt').textContent=Q.sprec?'Cotización de mobiliario':'Solicitud de cotización';$('pvprec').checked=!!Q.sprec;$('pvempty').hidden=!!R.length;$('pvf').hidden=!R.length;if(!R.length)return;
+pvBusy=true;try{const{jsPDF}=window.jspdf,[w,h]=pageDims().port,pdf=new jsPDF({unit:'mm',format:[w,h],orientation:'p'});buildSol(pdf,w,h,R,(Q.fsol||'').trim()||nextFol('sol'),!!Q.sprec);
+const url=URL.createObjectURL(new Blob([pdf.output('arraybuffer')],{type:'application/pdf'})),N=pdf.getNumberOfPages();$('pvf').src=url+'#page='+N+'&view=FitH&navpanes=0';if(pvUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(pvUrl),3000);pvUrl=url}
+catch(e){console.error(e)}finally{pvBusy=false}}
+function pvOpen(on){PVON=on;$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){document.querySelector('[data-tab=plano]').click();pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
+$('pvbtn').onclick=()=>pvOpen(!PVON);$('solV').onclick=()=>pvOpen(true);$('pvclose').onclick=()=>pvOpen(false);
+$('pvprec').onchange=()=>{Q.sprec=$('pvprec').checked;$('q_sprec').checked=Q.sprec;sched();pvRender()};
+$('pvexp').onclick=()=>exportDocs({sol:true,one:true});
+setInterval(()=>{if(PVON)pvRender()},700);
 </script></body></html>
