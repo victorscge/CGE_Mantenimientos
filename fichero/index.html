@@ -456,31 +456,17 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
   .search{max-width:none}
 }
 @media (prefers-reduced-motion:no-preference){.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(30px);opacity:.6}}}
+.ro #catPanel,.ro #markbar{display:none!important}
+.ro .cat{grid-template-columns:minmax(0,1fr)!important}
+.ro .rv .opts .st:disabled{opacity:1;cursor:default}
+.ro .rv .opts .st.none{display:none}
+.ro input:disabled,.ro select:disabled,.ro textarea:disabled{cursor:default;opacity:1;color:var(--ink)}
+.ro .dd:disabled{opacity:1}
+#accBtn small{font-weight:400}
+.ro [data-geofill]~.hint,.ro .imgacts:empty{display:none}
 </style>
 </head>
 <body>
-<!-- Candado de acceso: protege contra visitas casuales. El código de la página es público
-     en GitHub, así que no sustituye a una seguridad real; los datos siguen solo en tu navegador. -->
-<div id="lockScreen" style="position:fixed;inset:0;z-index:1000;background:#1D2624;display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.4 Archivo,system-ui,sans-serif">
-  <form id="lockForm" style="background:#fff;color:#1D2624;border-radius:14px;padding:26px 24px;width:min(340px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center">
-    <div style="width:44px;height:44px;border-radius:10px;background:#1B9E3A;margin:0 auto 12px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-    <h1 style="margin:0 0 4px;font-size:19px">Fichero</h1>
-    <p style="margin:0 0 16px;color:#5C6967;font-size:13.5px">Escribe la contraseña para entrar.</p>
-    <input id="lockPass" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Contraseña" style="width:100%;padding:10px 12px;border:1px solid #D8DEDC;border-radius:8px;font-size:18px;text-align:center;letter-spacing:4px">
-    <p id="lockErr" style="margin:8px 0 0;color:#C4473B;font-size:13px;min-height:18px"></p>
-    <button type="submit" style="margin-top:6px;width:100%;padding:10px;border:0;border-radius:8px;background:#1B9E3A;color:#fff;font-weight:600;font-size:15px;cursor:pointer">Entrar</button>
-  </form>
-</div>
-<script>
-(function(){var H='cb48db37ca36457289a9b22bf60353bab9fa53f59e4899c2e1ef2b99d6318789',K='fichero:lock',el=document.getElementById('lockScreen');
-  try{if(sessionStorage.getItem(K)===H){el.remove();return}}catch(e){}
-  setTimeout(function(){var i=document.getElementById('lockPass');if(i)i.focus()},50);
-  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
-  document.getElementById('lockForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('lockPass').value;
-    crypto.subtle.digest('SHA-256',new TextEncoder().encode('fichero:'+v)).then(function(b){
-      if(hex(b)===H){try{sessionStorage.setItem(K,H)}catch(e){}el.remove()}
-      else{document.getElementById('lockErr').textContent='Contraseña incorrecta';var i=document.getElementById('lockPass');i.value='';i.focus()}})})})();
-</script>
 <header class="top">
   <div class="brand">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
@@ -719,14 +705,14 @@ let undoStack=[],redoStack=[],lastSnap=null;const histMax=()=>Math.max(10,+(ST?.
 const snapNow=()=>JSON.stringify({S,R,ST,P});
 function commit(){const cur=snapNow();if(lastSnap!==null&&cur!==lastSnap){undoStack.push(lastSnap);while(undoStack.length>histMax())undoStack.shift();redoStack=[]}lastSnap=cur;updHist()}
 function resetHistory(){undoStack=[];redoStack=[];lastSnap=P?snapNow():null;updHist()}
-function save(){if(!P)return;clearTimeout(saveT);$('#saveState').textContent='Guardando…';saveT=setTimeout(flushSave,350);updHist()}
-async function flushSave(){clearTimeout(saveT);saveT=null;if(!P)return;commit();P.modificado=new Date().toISOString();
+function save(){if(!P)return;if(!ACC.edit){updHist();return}clearTimeout(saveT);$('#saveState').textContent='Guardando…';saveT=setTimeout(flushSave,350);updHist()}
+async function flushSave(){clearTimeout(saveT);saveT=null;if(!P||!ACC.edit)return;commit();P.modificado=new Date().toISOString();
   await DB.set('p:'+P.id,{P,S,R,ST});await upsertMeta();flagSave(DB.ok)}
 async function restoreSnap(js){const o=JSON.parse(js);P=o.P;S=o.S;R=o.R;ST=o.ST;reindex();lastSnap=js;
   await DB.set('p:'+P.id,{P,S,R,ST});await upsertMeta();flagSave(DB.ok);
   const was=openId;closeOverlay(true);applyUI();renderCurrent();if(was&&byId(was))openDrawer(was);updHist()}
-async function undo(){if(saveT)await flushSave();if(!undoStack.length)return;redoStack.push(lastSnap);await restoreSnap(undoStack.pop());toast(`Cambio deshecho${undoStack.length?` (quedan ${undoStack.length})`:''}`)}
-async function redo(){if(saveT)await flushSave();if(!redoStack.length)return;undoStack.push(lastSnap);await restoreSnap(redoStack.pop());toast('Cambio rehecho')}
+async function undo(){if(roBlock())return;if(saveT)await flushSave();if(!undoStack.length)return;redoStack.push(lastSnap);await restoreSnap(undoStack.pop());toast(`Cambio deshecho${undoStack.length?` (quedan ${undoStack.length})`:''}`)}
+async function redo(){if(roBlock())return;if(saveT)await flushSave();if(!redoStack.length)return;undoStack.push(lastSnap);await restoreSnap(redoStack.pop());toast('Cambio rehecho')}
 function updHist(){const u=$('#undoBtn'),r=$('#redoBtn');if(!u)return;u.disabled=!undoStack.length&&!saveT;r.disabled=!redoStack.length;
   u.title=`Deshacer (Ctrl+Z)${undoStack.length?`: ${undoStack.length} disponibles`:''}`;r.title=`Rehacer (Ctrl+Y)${redoStack.length?`: ${redoStack.length} disponibles`:''}`}
 
@@ -1136,7 +1122,7 @@ function initDrawerEvents(){const root=$('#drawerRoot');
 let upTarget=null;
 function setImgTarget(t,val){ // t={id:'_set'|recordId, field}
   if(t.id==='_set'){sk(ST.catalogo,t.field,val)}else{const r=byId(t.id);if(!r)return;r[t.field]=val;if(t.field!=='_fondo'&&FD(t.field)?.compartido)propagate(r)}}
-async function applyImage(t,f){if(!f||!/^image\//.test(f.type)){toast('Ese archivo no es una imagen');return}
+async function applyImage(t,f){if(roBlock())return;if(!f||!/^image\//.test(f.type)){toast('Ese archivo no es una imagen');return}
   const isLogo=/^(logos\.|portada\.logo2)/.test(t.field);
   const data=await readImage(f,isLogo?900:2000);const nid='u-'+uid();putImg(nid,data);setImgTarget(t,nid);save();refreshImgUI();toast('Imagen guardada')}
 function refreshImgUI(){
@@ -1760,7 +1746,7 @@ function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filt
       <div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,ctx)}</div>${m&&note?`<div class="mk-note">${esc(note)}</div>`:''}</div>
       <div class="lbl"><span>${m?`<span class="mk-tag"><i></i>${esc(m.nombre)}</span> `:''}${lbl}</span><span>${p.n}</span></div></div>`}).join('')||'<p class="empty">Ninguna hoja con esa marca.</p>';
   requestAnimationFrame(()=>fitTitles($('#pages')))}
-function setMark(id){if(!curPage)return;if(id)ST.marcas[curPage]=id;else{delete ST.marcas[curPage];delete ST.marcaNotas[curPage]}save();renderCatalog()}
+function setMark(id){if(!curPage||roBlock())return;if(id)ST.marcas[curPage]=id;else{delete ST.marcas[curPage];delete ST.marcaNotas[curPage]}save();renderCatalog()}
 let rpT=null;function refreshPagesOnly(){clearTimeout(rpT);rpT=setTimeout(()=>{if(curView==='cat')renderPages()},60)}
 
 // ---------- panel izquierdo ----------
@@ -1972,6 +1958,7 @@ function cSel(path,opts){const v=String(gk(ST,path));return `<select data-cf="${
 function cChk(path,label){return `<label class="chk" style="color:var(--ink)"><input type="checkbox" data-cf="${path}" ${gk(ST,path)!==false?'checked':''}> ${label}</label>`}
 function renderConf(){const el=$('#view-conf');if(!el)return;const u=ST.ui;
   el.innerHTML=`<div class="conf">
+  ${accesoHTML()}
   <section><h3>Apariencia</h3><p class="desc">Tema de la aplicación para este proyecto. No cambia las hojas del catálogo.</p>
     <div class="themes">${THEMES.map(([k,l,c])=>`<button class="theme" data-theme-pick="${k}" aria-pressed="${u.tema===k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>
     ${cRow('Color de acento',`<span style="display:flex;gap:8px;align-items:center"><input type="color" data-cf="ui.acento" value="${u.acento||'#1b9e3a'}" style="width:40px;height:30px;border:0;background:none;padding:0"><button class="btn sm ghost" data-acc-reset>Usar el del tema</button></span>`)}
@@ -2181,6 +2168,129 @@ function fromLegacyCGE(j){const o=TEMPLATES.find(t=>t.id==='sucursales').build('
 /* ============================================================
    APP: pestañas, menú, pantalla de proyectos y arranque
    ============================================================ */
+/* ============================================================
+   ACCESO: sin contraseña la app abre en MODO CONSULTA (ver, buscar,
+   filtrar y exportar). Con contraseña se habilita la edición completa.
+   - Contraseña maestra: la del dueño; administra todo. Por defecto 1234.
+   - Contraseñas temporales: las crea la maestra en Configuración, con
+     fecha y hora de vencimiento; viajan dentro del archivo del proyecto.
+   Las contraseñas se guardan cifradas (PBKDF2-SHA256), nunca en texto.
+   Ojo: es una app sin servidor; protege contra cambios accidentales o
+   casuales, no contra alguien que sepa programar.
+   ============================================================ */
+const ACC={edit:false,rol:'',vence:0,nombre:'',pid:''};
+const PBK_IT=120000;
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pwHash(pw,saltB64){if(!window.crypto||!crypto.subtle)throw new Error('ctx');
+  const salt=saltB64?ub64(saltB64):crypto.getRandomValues(new Uint8Array(16));
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(pw)),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:PBK_IT,hash:'SHA-256'},k,256);return {salt:b64(salt),hash:b64(bits)}}
+async function pwCheck(pw,rec){if(!rec||!rec.salt)return false;return (await pwHash(pw,rec.salt)).hash===rec.hash}
+const DEF_MASTER_SALT='RmljaGVyby1tYWVzdHJh';
+async function masterRec(){return (ST&&ST.acceso&&ST.acceso.maestra)||(await DB.get('meta:maestra'))||{salt:DEF_MASTER_SALT,hash:'',def:true}}
+async function checkMaster(pw){const m=await masterRec();if(m.def)return pw==='1234';return pwCheck(pw,m)}
+const fmtFecha=t=>new Date(t).toLocaleString('es-MX',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const tempList=()=>(ST&&ST.acceso&&Array.isArray(ST.acceso.temporales))?ST.acceso.temporales:[];
+const tempEstado=t=>t.revocada?'Revocada':(t.vence&&Date.now()>t.vence?'Vencida':'Activa');
+function accSave(){try{sessionStorage.setItem('fichero:acc',JSON.stringify(ACC))}catch(e){}}
+function accLoad(){try{const o=JSON.parse(sessionStorage.getItem('fichero:acc')||'null');if(o&&o.edit&&(!o.vence||Date.now()<o.vence))Object.assign(ACC,o)}catch(e){}}
+function lockEdit(msg){const was=ACC.edit;if(saveT)flushSave();Object.assign(ACC,{edit:false,rol:'',vence:0,nombre:'',pid:''});accSave();if(was){applyMode();if(msg)toast(msg)}}
+// una contraseña temporal solo vale en el proyecto donde se creó
+function accValidForProject(){if(ACC.rol==='temporal'&&(!P||ACC.pid!==P.id))lockEdit(P?'La contraseña temporal es de otro proyecto: modo consulta':'');}
+async function tryUnlock(pw){
+  if(await checkMaster(pw)){Object.assign(ACC,{edit:true,rol:'maestra',vence:0,nombre:'Maestra',pid:''});return {ok:true}}
+  for(const t of tempList()){if(await pwCheck(pw,t)){
+    const st=tempEstado(t);if(st==='Revocada')return {ok:false,msg:'Esa contraseña fue revocada.'};
+    if(st==='Vencida')return {ok:false,msg:`Esa contraseña venció el ${fmtFecha(t.vence)}`};
+    Object.assign(ACC,{edit:true,rol:'temporal',vence:t.vence||0,nombre:t.nombre||'Temporal',pid:P.id});return {ok:true}}}
+  return {ok:false,msg:'Contraseña incorrecta.'}}
+function openUnlock(){const root=$('#dlgRoot');
+  root.innerHTML=`<div class="scrim dlg-scrim" data-ux></div><div class="modal dlg" role="dialog" aria-modal="true" aria-labelledby="ulT">
+   <div class="dr-head"><div style="flex:1"><h2 id="ulT">Entrar para editar</h2><p>Sin contraseña puedes ver, buscar y exportar. Con la contraseña maestra o una temporal se habilita la edición completa.</p></div></div>
+   <form class="dr-body" id="ulForm" style="padding-top:14px"><input id="ulPass" type="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Contraseña" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:16px">
+    <p id="ulErr" style="color:var(--miss);font-size:13px;min-height:18px;margin:8px 0"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-ux>Cancelar</button><button type="submit" class="btn primary" id="ulGo">Entrar</button></div></form></div>`;
+  setTimeout(()=>$('#ulPass')?.focus(),0);
+  root.onclick=e=>{if(e.target.closest('[data-ux]'))root.innerHTML=''};
+  $('#ulForm').onsubmit=async e=>{e.preventDefault();const b=$('#ulGo');b.disabled=true;b.textContent='Revisando…';
+    try{const r=await tryUnlock($('#ulPass').value);if(r.ok){root.innerHTML='';accSave();applyMode();toast(ACC.rol==='maestra'?'Edición habilitada (maestra)':`Edición habilitada hasta ${ACC.vence?fmtFecha(ACC.vence):'sin vencimiento'}`)}
+      else{$('#ulErr').textContent=r.msg;$('#ulPass').select()}}
+    catch(err){$('#ulErr').textContent=err.message==='ctx'?'Este navegador no permite validar contraseñas aquí. Ábrela desde https o como archivo local.':'No se pudo validar: '+err.message}
+    b.disabled=false;b.textContent='Entrar'}}
+function renderAccBtn(){const el=$('#accBtn');if(!el)return;
+  el.innerHTML=ACC.edit?`✏️ ${esc(ACC.rol==='maestra'?'Edición':'Edición · '+ACC.nombre)}${ACC.vence?` <small style="opacity:.7">hasta ${esc(fmtFecha(ACC.vence))}</small>`:''} · Salir`:'🔒 Solo consulta · Editar';
+  el.title=ACC.edit?'Volver a modo consulta':'Escribe la contraseña para editar'}
+// en modo consulta: se desactivan los controles de edición y se ocultan los botones que cambian datos
+const RO_INPUT_OK='#q,[data-fv],#fPend,#fMark,#zoomSel,[data-mkfilter],[data-gf],#hideOn';
+const RO_BTN_OK='[data-close],#pdfBtn,#printBtn,#grpSeg button,[data-gtab],.tab,[data-open-p],[data-exp-p],[data-openrec],[data-unsel],#view-home [data-act="import-json"],[data-ok-ro]';
+function roLock(root){if(ACC.edit||!root||!root.querySelectorAll)return;
+  root.querySelectorAll('input,select,textarea').forEach(i=>{if(!i.matches(RO_INPUT_OK)&&!i.closest('#dlgRoot'))i.disabled=true});
+  root.querySelectorAll('button').forEach(b=>{if(b.matches(RO_BTN_OK)||b.closest('#dlgRoot'))return;if(b.matches('.st[data-set]'))b.disabled=true;else b.style.display='none'})}
+let roObs=null;
+function applyMode(){const ro=!ACC.edit;document.documentElement.classList.toggle('ro',ro);renderAccBtn();
+  $$('#tabs .tab').forEach(t=>{t.style.display=ro&&(t.dataset.tab==='campos'||t.dataset.tab==='conf')?'none':''});
+  $('#histGrp').classList.toggle('hidden',!P||ro);
+  if(ro&&(curView==='campos'||curView==='conf')){showView('base');return}
+  closeOverlay(true);renderMenu();renderCurrent();updHist();
+  if(!roObs){roObs=new MutationObserver(ms=>{if(ACC.edit)return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){roLock(n);roLock(n.parentNode)}}))});
+    ['#main','#drawerRoot'].forEach(s=>roObs.observe($(s),{childList:true,subtree:true}))}
+  if(ro){roLock($('#main'));roLock($('#drawerRoot'))}}
+const roBlock=()=>{if(ACC.edit)return false;toast('Modo consulta: entra con contraseña para editar');return true};
+
+// ---------- Configuración › Acceso y contraseñas ----------
+let lastTempCode='';
+function accesoHTML(){
+  if(ACC.rol!=='maestra')return `<section><h3>Acceso y contraseñas</h3><p class="desc">Entraste con la contraseña temporal de <b>${esc(ACC.nombre)}</b>${ACC.vence?`, válida hasta ${esc(fmtFecha(ACC.vence))}`:''}<br>Solo la contraseña maestra administra el acceso.</p></section>`;
+  const L=tempList().slice().sort((a,b)=>(b.creada||0)-(a.creada||0));
+  return `<section class="wide"><h3>Acceso y contraseñas</h3><p class="desc">Sin contraseña, la app abre en <b>modo consulta</b>: ver, buscar, filtrar y exportar (PDF, Excel y proyecto). Con la maestra o una temporal se edita todo. Las contraseñas temporales se guardan cifradas dentro del proyecto: después de crear una, descarga el proyecto (.json) y compártelo para que funcione en otra computadora.</p>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">
+    <div><h3 style="font-size:14px">Nueva contraseña temporal</h3>
+      <div class="row"><span>Para quién</span><input id="tpNom" placeholder="Ej. Javier, Proveedor X"></div>
+      <div class="row"><span>Contraseña</span><span style="display:flex;gap:6px"><input id="tpPass" value="${esc(String(Math.floor(100000+Math.random()*900000)))}" autocomplete="off"><button class="btn sm" data-tpgen>Otra</button></span></div>
+      <div class="row"><span>Vence en</span><select id="tpVig"><option value="3600000">1 hora</option><option value="28800000">8 horas</option><option value="86400000" selected>1 día</option><option value="259200000">3 días</option><option value="604800000">7 días</option><option value="2592000000">30 días</option><option value="fecha">Fecha y hora exacta…</option></select></div>
+      <div class="row hidden" id="tpFechaRow"><span>Fecha y hora</span><input id="tpFecha" type="datetime-local"></div>
+      <div class="imgacts"><button class="btn sm primary" data-tpadd>Crear contraseña</button></div>
+      ${lastTempCode?`<p class="shared-note" style="margin-top:10px">${lastTempCode}</p>`:''}</div>
+    <div><h3 style="font-size:14px">Contraseña maestra</h3><p class="desc" style="margin-bottom:6px">${(ST.acceso&&ST.acceso.maestra)?'Personalizada.':'Todavía es la de fábrica (1234). Cámbiala.'}</p>
+      <div class="row"><span>Actual</span><input id="mpOld" type="password" autocomplete="current-password"></div>
+      <div class="row"><span>Nueva</span><input id="mpNew" type="password" autocomplete="new-password"></div>
+      <div class="row"><span>Repetir nueva</span><input id="mpNew2" type="password" autocomplete="new-password"></div>
+      <div class="imgacts"><button class="btn sm" data-mpset>Cambiar contraseña maestra</button></div></div>
+   </div>
+   <h3 style="font-size:14px;margin-top:16px">Contraseñas temporales (${L.length})</h3>
+   ${L.length?`<div style="overflow:auto"><table class="maptable"><thead><tr><th>Para quién</th><th>Creada</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>
+     ${L.map(t=>{const st=tempEstado(t);return `<tr><td><b>${esc(t.nombre||'—')}</b></td><td>${esc(fmtFecha(t.creada))}</td><td>${t.vence?esc(fmtFecha(t.vence)):'Sin vencimiento'}</td>
+       <td><span class="st ${st==='Activa'?'ok':st==='Vencida'?'mid':'na'}" style="min-width:0">${st}</span></td>
+       <td style="white-space:nowrap">${st==='Activa'?`<button class="btn sm" data-tpext="${t.id}">+1 día</button> <button class="btn sm ghost danger" data-tprev="${t.id}">Revocar</button>`:''} <button class="icon-btn" data-tpdel="${t.id}" title="Borrar de la lista">✕</button></td></tr>`}).join('')}</tbody></table></div>`:'<p class="hint">Aún no hay contraseñas temporales.</p>'}
+  </section>`}
+function initAccesoEvents(){const v=$('#view-conf');
+  v.addEventListener('change',e=>{if(e.target.id==='tpVig')$('#tpFechaRow').classList.toggle('hidden',e.target.value!=='fecha')});
+  v.addEventListener('click',async e=>{const t=e.target;if(ACC.rol!=='maestra')return;ST.acceso=ST.acceso||{};ST.acceso.temporales=tempList();
+    if(t.closest('[data-tpgen]')){$('#tpPass').value=String(Math.floor(100000+Math.random()*900000));return}
+    if(t.closest('[data-tpadd]')){const pw=$('#tpPass').value.trim(),nom=$('#tpNom').value.trim();if(pw.length<4){say('La contraseña debe tener al menos 4 caracteres.');return}
+      if(await checkMaster(pw)){say('Esa es la contraseña maestra; elige otra.');return}
+      let vence;const vg=$('#tpVig').value;if(vg==='fecha'){const f=$('#tpFecha').value;if(!f){say('Elige la fecha y hora de vencimiento.');return}vence=new Date(f).getTime()}else vence=Date.now()+(+vg);
+      if(vence<=Date.now()){say('La fecha de vencimiento ya pasó.');return}
+      const h=await pwHash(pw);ST.acceso.temporales.push({id:'t-'+uid(),nombre:nom||'Sin nombre',...h,vence,creada:Date.now(),revocada:false});
+      lastTempCode=`Contraseña para <b>${esc(nom||'Sin nombre')}</b>: <b style="font-size:16px;letter-spacing:1px">${esc(pw)}</b> · vence ${esc(fmtFecha(vence))}<br>Cópiala ahora: no se vuelve a mostrar.`;
+      save();renderConf();return}
+    const ex=t.closest('[data-tpext]');if(ex){const x=tempList().find(y=>y.id===ex.dataset.tpext);x.vence=Math.max(x.vence||Date.now(),Date.now())+86400000;save();renderConf();toast('Vigencia extendida un día');return}
+    const rv=t.closest('[data-tprev]');if(rv){if(!await askYes('¿Revocar esta contraseña? Deja de funcionar de inmediato en este proyecto.','Revocar',true))return;tempList().find(y=>y.id===rv.dataset.tprev).revocada=true;save();renderConf();return}
+    const dl=t.closest('[data-tpdel]');if(dl){ST.acceso.temporales=tempList().filter(y=>y.id!==dl.dataset.tpdel);save();renderConf();return}
+    if(t.closest('[data-mpset]')){const o=$('#mpOld').value,n=$('#mpNew').value,n2=$('#mpNew2').value;
+      if(!await checkMaster(o)){say('La contraseña maestra actual no es correcta.');return}
+      if(n.length<4){say('La nueva contraseña debe tener al menos 4 caracteres.');return}if(n!==n2){say('Las dos contraseñas nuevas no coinciden.');return}
+      const h=await pwHash(n);ST.acceso.maestra=h;await DB.set('meta:maestra',h);save();lastTempCode='';renderConf();
+      say('Contraseña maestra cambiada. Guárdala bien: no hay forma de recuperarla. Vale para este proyecto y para los proyectos de este navegador que no tengan otra.')}})}
+function initAccess(){
+  const b=document.createElement('button');b.id='accBtn';b.className='btn dark sm';b.style.whiteSpace='nowrap';
+  $('#histGrp').parentNode.insertBefore(b,$('#histGrp'));
+  b.addEventListener('click',()=>{if(ACC.edit)lockEdit('Modo consulta');else openUnlock()});
+  accLoad();initAccesoEvents();
+  setInterval(()=>{if(ACC.edit&&ACC.vence&&Date.now()>ACC.vence)lockEdit('Tu contraseña temporal venció: modo consulta')},20000);
+  applyMode()}
+
 // Registro de pestañas. Para agregar una: VIEWS.push({id,label,render,init})
 const VIEWS=[
   {id:'base',label:'Base de datos',render:renderBase,init:initBaseEvents},
@@ -2191,15 +2301,17 @@ const VIEWS=[
 ];
 let curView='home';
 function renderCurrent(){if(!P||curView==='home'){renderHome();return}const v=VIEWS.find(x=>x.id===curView);if(v)v.render()}
-function showView(id){curView=id;try{localStorage.setItem('fichero:view',id)}catch(e){}
+function showView(id){if(!ACC.edit&&(id==='campos'||id==='conf'))id='base';curView=id;try{localStorage.setItem('fichero:view',id)}catch(e){}
   $$('#main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+id));
   $$('#tabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
-  const inP=!!P&&id!=='home';$('#tabs').classList.toggle('hidden',!P);$('#histGrp').classList.toggle('hidden',!P);
+  const inP=!!P&&id!=='home';$('#tabs').classList.toggle('hidden',!P);$('#histGrp').classList.toggle('hidden',!P||!ACC.edit);$$('#tabs .tab').forEach(t=>{t.style.display=!ACC.edit&&(t.dataset.tab==='campos'||t.dataset.tab==='conf')?'none':''});
   $('#projName').textContent=P?P.nombre:'Proyectos';renderMenu();renderCurrent();window.scrollTo(0,0)}
 function buildShell(){$('#main').innerHTML=`<section id="view-home"></section>`+VIEWS.map(v=>`<section id="view-${v.id}" class="hidden"></section>`).join('');
   $('#tabs').innerHTML=VIEWS.map(v=>`<button class="tab" role="tab" aria-selected="false" data-tab="${v.id}">${esc(v.label)}</button>`).join('');
   $('#appName').textContent=APP.nombre}
 function renderMenu(){const p=!!P;
+  if(!ACC.edit){$('#menuPop').innerHTML=`${p?`<button data-act="export-json">Descargar proyecto (.json)</button><button data-act="export-csv">Exportar a Excel (.csv)</button><hr>`:''}
+    <button data-act="import-json">Abrir archivo de proyecto (.json)…</button><button data-act="home">Ver todos los proyectos</button><hr><button data-act="unlock">🔒 Entrar para editar…</button>`;return}
   $('#menuPop').innerHTML=`${p?`<button data-act="export-json">Descargar proyecto (.json)</button>
     <button data-act="export-csv">Exportar a Excel (.csv)</button>
     <button data-act="import-csv">Importar CSV a este proyecto</button><hr>
@@ -2208,6 +2320,8 @@ function renderMenu(){const p=!!P;
     <button data-act="new">Proyecto nuevo…</button>
     <button data-act="home">Ver todos los proyectos</button>`}
 async function runAction(a){$('#menuPop').classList.add('hidden');
+  if(a==='unlock')return openUnlock();
+  if(!ACC.edit&&!['export-json','export-csv','import-json','home'].includes(a)){roBlock();return}
   if(a==='export-json')return exportProject(false);if(a==='export-tpl')return exportProject(true);
   if(a==='export-csv')return exportCSV();
   if(a==='import-csv'){csvMode='into';$('#csvInput').click();return}
@@ -2215,7 +2329,7 @@ async function runAction(a){$('#menuPop').classList.add('hidden');
   if(a==='sites')return openSites();
   if(a==='new')return openNewProject();
   if(a==='home')return goHome()}
-async function goHome(){if(saveT)await flushSave();P=null;S=null;R=[];ST=null;clearImgs();resetHistory();applyUI();closeOverlay(true);try{await DB.del('meta:last')}catch(e){}showView('home')}
+async function goHome(){if(saveT)await flushSave();P=null;S=null;R=[];ST=null;accValidForProject();clearImgs();resetHistory();applyUI();closeOverlay(true);try{await DB.del('meta:last')}catch(e){}showView('home')}
 
 // ---------- abrir proyecto ----------
 // Ajuste único para proyectos con la estructura del Directorio de sucursales/agencias:
@@ -2240,7 +2354,7 @@ async function openProject(pid){if(saveT)await flushSave();const d=await DB.get(
   const o=hydrate(d);P=o.P;S=o.S;R=o.R;ST=o.ST;reindex();normalizeRecords();clearImgs();
   for(const [k,v] of Object.entries(await projectImgs(pid)))putImg(k,v,false);
   gcImages();resetFilters();curPage=null;mkFilter='';editChart=null;Object.keys(GF).forEach(k=>delete GF[k]);
-  await DB.set('meta:last',pid);applyUI();resetHistory();flagSave(DB.ok);
+  await DB.set('meta:last',pid);accValidForProject();applyUI();resetHistory();flagSave(DB.ok);
   if(upgradeDirectorioLayout()){save();setTimeout(()=>toast('Ficha reorganizada: un solo nombre, Metros cuadrados y Revisión técnica al final'),300)}
   let v='base';try{const s=localStorage.getItem('fichero:view');if(s&&VIEWS.some(x=>x.id===s))v=s}catch(e){}
   showView(v)}
@@ -2286,7 +2400,7 @@ let pendingCSVName='';
 
 // ---------- arranque ----------
 async function boot(){buildShell();await DB.open();
-  VIEWS.forEach(v=>v.init&&v.init());initDrawerEvents();initOptionsEvents();initImageEvents();initIOEvents();initHomeEvents();initNewProjectEvents();initGeoEvents();
+  VIEWS.forEach(v=>v.init&&v.init());initDrawerEvents();initOptionsEvents();initImageEvents();initIOEvents();initHomeEvents();initNewProjectEvents();initGeoEvents();initAccess();
   $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showView(t.dataset.tab)});
   $('#projBtn').addEventListener('click',()=>goHome());
   $('#undoBtn').addEventListener('click',undo);$('#redoBtn').addEventListener('click',redo);
