@@ -463,11 +463,17 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .ro input:disabled,.ro select:disabled,.ro textarea:disabled{cursor:default;opacity:1;color:var(--ink)}
 .ro .dd:disabled{opacity:1}
 #accBtn small{font-weight:400}
+.ro .preview-bar .count,.ro #saveState,.ro .mk-tag,.ro .mk-note{display:none!important}
+.ro .pwrap[data-mk] .pbox{box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(20,30,28,.10)}
+.ro .pwrap.cur .pbox{outline:none}
+.ro .pwrap{cursor:default}
+.ro #view-home .home-head::after{content:"Modo consulta: para abrir o crear proyectos entra con contraseña (botón 🔒 de arriba).";flex-basis:100%;color:var(--muted);font-size:13px}
 .ro [data-geofill]~.hint,.ro .imgacts:empty{display:none}
 </style>
 </head>
 <body>
 <header class="top">
+  <a id="mnBtn" class="btn dark sm" href="../menu/" title="Menú de apps de Grupo CGE" style="text-decoration:none">☰ Apps</a>
   <div class="brand">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
     <button class="proj-btn" id="projBtn" title="Ver todos los proyectos"><small id="appName">Fichero</small><b id="projName">Proyectos</b></button>
@@ -720,7 +726,7 @@ function updHist(){const u=$('#undoBtn'),r=$('#redoBtn');if(!u)return;u.disabled
 const THEMES=[['claro','Claro',['#1D2624','#F1F4F3','#FFFFFF','#1B9E3A']],['oscuro','Oscuro',['#0E1213','#14191A','#1D2425','#7FD497']],['grafito','Grafito',['#2B3138','#E9EBEC','#FFFFFF','#1B9E3A']],
   ['azul','Azul corporativo',['#123B6D','#EEF2F7','#FFFFFF','#1B9E3A']],['negro','Negro y verde',['#1F1F1F','#F2F5F2','#FFFFFF','#1DB43C']],['contraste','Alto contraste',['#000','#FFF','#FFF','#0B7A2A']]];
 function applyUI(){const root=document.documentElement;const u=ST?.ui||defaultSettings().ui;
-  root.dataset.theme=u.tema||'claro';root.dataset.dens=u.densidad||'normal';
+  let ov='';try{ov=localStorage.getItem('fichero:tema')||''}catch(e){}root.dataset.theme=ov||u.tema||'claro';const tb=document.getElementById('themeBtn');if(tb){const dark=root.dataset.theme==='oscuro';tb.textContent=dark?'☀️ Claro':'🌙 Oscuro';tb.title=dark?'Cambiar a tema claro':'Cambiar a tema oscuro'}root.dataset.dens=u.densidad||'normal';
   if(u.acento){root.style.setProperty('--brand',u.acento);root.style.setProperty('--brand-ink',`color-mix(in srgb,${u.acento} 75%,#000)`);root.style.setProperty('--ok',u.acento)}
   else{root.style.removeProperty('--brand');root.style.removeProperty('--brand-ink');root.style.removeProperty('--ok')}
   document.body.style.zoom=(u.escala||100)/100;
@@ -2001,7 +2007,7 @@ function initConfEvents(){const v=$('#view-conf');
     if(t.dataset.cmk!==undefined){ST.marcadores[+t.dataset.cmk][t.dataset.k2]=t.value;save();return}});
   v.addEventListener('input',e=>{const t=e.target;if(t.type==='color'&&t.dataset.cf==='ui.acento'){ST.ui.acento=t.value;applyUI()}});
   v.addEventListener('click',async e=>{const t=e.target;
-    const th=t.closest('[data-theme-pick]');if(th){ST.ui.tema=th.dataset.themePick;applyUI();save();renderConf();return}
+    const th=t.closest('[data-theme-pick]');if(th){ST.ui.tema=th.dataset.themePick;try{localStorage.removeItem('fichero:tema')}catch(e){}applyUI();save();renderConf();return}
     if(t.closest('[data-acc-reset]')){ST.ui.acento='';applyUI();save();renderConf();return}
     if(t.closest('[data-cmkadd]')){ST.marcadores.push({id:'m'+uid(),nombre:'Nueva marca',color:'#7A5BD0'});save();renderConf();return}
     const md=t.closest('[data-cmkdel]');if(md){if(await delMarker(+md.dataset.cmkdel)){save();renderConf()}return}
@@ -2223,15 +2229,15 @@ function renderAccBtn(){const el=$('#accBtn');if(!el)return;
   el.title=ACC.edit?'Volver a modo consulta':'Escribe la contraseña para editar'}
 // en modo consulta: se desactivan los controles de edición y se ocultan los botones que cambian datos
 const RO_INPUT_OK='#q,[data-fv],#fPend,#fMark,#zoomSel,[data-mkfilter],[data-gf],#hideOn';
-const RO_BTN_OK='[data-close],#pdfBtn,#printBtn,#grpSeg button,[data-gtab],.tab,[data-open-p],[data-exp-p],[data-openrec],[data-unsel],#view-home [data-act="import-json"],[data-ok-ro]';
+const RO_BTN_OK='[data-close],#pdfBtn,#printBtn,#grpSeg button,[data-gtab],.tab,[data-open-p],[data-openrec],[data-unsel],[data-ok-ro]';
 function roLock(root){if(ACC.edit||!root||!root.querySelectorAll)return;
   root.querySelectorAll('input,select,textarea').forEach(i=>{if(!i.matches(RO_INPUT_OK)&&!i.closest('#dlgRoot'))i.disabled=true});
   root.querySelectorAll('button').forEach(b=>{if(b.matches(RO_BTN_OK)||b.closest('#dlgRoot'))return;if(b.matches('.st[data-set]'))b.disabled=true;else b.style.display='none'})}
 let roObs=null;
 function applyMode(){const ro=!ACC.edit;document.documentElement.classList.toggle('ro',ro);renderAccBtn();
-  $$('#tabs .tab').forEach(t=>{t.style.display=ro&&(t.dataset.tab==='campos'||t.dataset.tab==='conf')?'none':''});
+  $$('#tabs .tab').forEach(t=>{t.style.display=ro&&t.dataset.tab!=='cat'?'none':''});$('#menuWrap').style.display=ro?'none':'';
   $('#histGrp').classList.toggle('hidden',!P||ro);
-  if(ro&&(curView==='campos'||curView==='conf')){showView('base');return}
+  if(ro&&P&&curView!=='cat'){showView('cat');return}
   closeOverlay(true);renderMenu();renderCurrent();updHist();
   if(!roObs){roObs=new MutationObserver(ms=>{if(ACC.edit)return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){roLock(n);roLock(n.parentNode)}}))});
     ['#main','#drawerRoot'].forEach(s=>roObs.observe($(s),{childList:true,subtree:true}))}
@@ -2283,7 +2289,12 @@ function initAccesoEvents(){const v=$('#view-conf');
       if(n.length<4){say('La nueva contraseña debe tener al menos 4 caracteres.');return}if(n!==n2){say('Las dos contraseñas nuevas no coinciden.');return}
       const h=await pwHash(n);ST.acceso.maestra=h;await DB.set('meta:maestra',h);save();lastTempCode='';renderConf();
       say('Contraseña maestra cambiada. Guárdala bien: no hay forma de recuperarla. Vale para este proyecto y para los proyectos de este navegador que no tengan otra.')}})}
-function initAccess(){
+function initTopExtras(){const t=document.createElement('button');t.id='themeBtn';t.className='btn dark sm';t.style.whiteSpace='nowrap';
+  $('#histGrp').parentNode.insertBefore(t,$('#histGrp'));
+  t.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='oscuro';try{localStorage.setItem('fichero:tema',dark?'claro':'oscuro')}catch(e){}
+    if(ST&&ACC.edit&&$('#view-conf')&&curView==='conf'){applyUI();renderConf()}else applyUI()});
+  if(!/^https?:$/.test(location.protocol))$('#mnBtn').href='https://victorscge.github.io/CGE_Mantenimientos/menu/';applyUI()}
+function initAccess(){initTopExtras();
   const b=document.createElement('button');b.id='accBtn';b.className='btn dark sm';b.style.whiteSpace='nowrap';
   $('#histGrp').parentNode.insertBefore(b,$('#histGrp'));
   b.addEventListener('click',()=>{if(ACC.edit)lockEdit('Modo consulta');else openUnlock()});
@@ -2328,10 +2339,10 @@ const VIEWS=[
 ];
 let curView='home';
 function renderCurrent(){if(!P||curView==='home'){renderHome();return}const v=VIEWS.find(x=>x.id===curView);if(v)v.render()}
-function showView(id){if(!ACC.edit&&(id==='campos'||id==='conf'))id='base';curView=id;try{localStorage.setItem('fichero:view',id)}catch(e){}
+function showView(id){if(!ACC.edit&&P&&id!=='cat')id='cat';curView=id;try{localStorage.setItem('fichero:view',id)}catch(e){}
   $$('#main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+id));
   $$('#tabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
-  const inP=!!P&&id!=='home';$('#tabs').classList.toggle('hidden',!P);$('#histGrp').classList.toggle('hidden',!P||!ACC.edit);$$('#tabs .tab').forEach(t=>{t.style.display=!ACC.edit&&(t.dataset.tab==='campos'||t.dataset.tab==='conf')?'none':''});
+  const inP=!!P&&id!=='home';$('#tabs').classList.toggle('hidden',!P);$('#histGrp').classList.toggle('hidden',!P||!ACC.edit);$$('#tabs .tab').forEach(t=>{t.style.display=!ACC.edit&&t.dataset.tab!=='cat'?'none':''});$('#menuWrap').style.display=ACC.edit?'':'none';
   $('#projName').textContent=P?P.nombre:'Proyectos';pubLabel();renderMenu();renderCurrent();window.scrollTo(0,0)}
 function buildShell(){$('#main').innerHTML=`<section id="view-home"></section>`+VIEWS.map(v=>`<section id="view-${v.id}" class="hidden"></section>`).join('');
   $('#tabs').innerHTML=VIEWS.map(v=>`<button class="tab" role="tab" aria-selected="false" data-tab="${v.id}">${esc(v.label)}</button>`).join('');
@@ -2356,7 +2367,7 @@ async function runAction(a){$('#menuPop').classList.add('hidden');
   if(a==='sites')return openSites();
   if(a==='new')return openNewProject();
   if(a==='home')return goHome()}
-async function goHome(){if(saveT)await flushSave();P=null;S=null;R=[];ST=null;accValidForProject();clearImgs();resetHistory();applyUI();closeOverlay(true);try{await DB.del('meta:last')}catch(e){}showView('home')}
+async function goHome(){if(!ACC.edit&&P){toast('Modo consulta: entra con contraseña para ver o crear proyectos');return}if(saveT)await flushSave();P=null;S=null;R=[];ST=null;accValidForProject();clearImgs();resetHistory();applyUI();closeOverlay(true);try{await DB.del('meta:last')}catch(e){}showView('home')}
 
 // ---------- abrir proyecto ----------
 // Ajuste único para proyectos con la estructura del Directorio de sucursales/agencias:
