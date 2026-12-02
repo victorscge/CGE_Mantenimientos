@@ -2291,6 +2291,33 @@ function initAccess(){
   setInterval(()=>{if(ACC.edit&&ACC.vence&&Date.now()>ACC.vence)lockEdit('Tu contraseña temporal venció: modo consulta')},20000);
   applyMode()}
 
+/* ============================================================
+   PROYECTO PUBLICADO: en la versión web (GitHub Pages) la carpeta
+   ./publicado/ trae el proyecto oficial. Al abrir la app se descarga
+   y se muestra a todos en modo consulta. Si se publica una versión
+   nueva, se actualiza sola la próxima vez que alguien entre.
+   ============================================================ */
+let PUB=null;
+async function loadPublished(){if(!/^https?:$/.test(location.protocol))return null;
+  let man;try{const r=await fetch('publicado/manifiesto.json',{cache:'no-cache'});if(!r.ok)return null;man=await r.json()}catch(e){return null}
+  if(!man||!man.id||!Array.isArray(man.archivos))return null;PUB=man;
+  const meta=(await DB.get('pub:'+man.id))||{};const local=await DB.get('p:'+man.id);
+  if(local&&meta.fecha===man.fecha)return man.id;
+  if(local&&!meta.fecha&&local.P.modificado===man.modificado){await DB.set('pub:'+man.id,{fecha:man.fecha,sync:local.P.modificado});return man.id}
+  const editedLocally=local&&local.P.modificado!==(meta.sync||man.modificado)&&new Date(local.P.modificado)>new Date(meta.sync||0);
+  if(editedLocally){const c=await choose('Hay una versión publicada más nueva',`Publicada el ${fmtFecha(man.fecha)}. Tu copia en este navegador tiene cambios propios.`,[['pub','Usar la versión publicada'],['mine','Conservar la mía']]);
+    if(c!=='pub'){await DB.set('pub:'+man.id,{fecha:man.fecha,sync:local.P.modificado});return man.id}}
+  const box=document.createElement('div');box.className='toast';box.style.bottom='50%';document.body.appendChild(box);
+  try{let j=null;for(let i=0;i<man.archivos.length;i++){box.textContent=`Cargando el directorio publicado… ${i+1} de ${man.archivos.length}`;
+      const r=await fetch('publicado/'+man.archivos[i],{cache:'no-cache'});if(!r.ok)throw new Error(man.archivos[i]+' ('+r.status+')');const part=await r.json();
+      if(!j)j=part;else Object.assign(j.imgs=j.imgs||{},part.imgs||{})}
+    box.textContent='Guardando en este navegador…';const o=upgradeProject(j);o.P.id=man.id;
+    if(local)await deleteProject(man.id);await storeProject(o,o.imgs);await DB.set('pub:'+man.id,{fecha:man.fecha,sync:o.P.modificado});
+    return man.id}
+  catch(err){console.error(err);toast('No se pudo cargar el directorio publicado: '+err.message);return local?man.id:null}
+  finally{box.remove()}}
+function pubLabel(){const el=$('#appName');if(!el)return;el.textContent=PUB&&P&&P.id===PUB.id?`${APP.nombre} · publicado ${new Date(PUB.fecha).toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})}`:APP.nombre}
+
 // Registro de pestañas. Para agregar una: VIEWS.push({id,label,render,init})
 const VIEWS=[
   {id:'base',label:'Base de datos',render:renderBase,init:initBaseEvents},
@@ -2305,7 +2332,7 @@ function showView(id){if(!ACC.edit&&(id==='campos'||id==='conf'))id='base';curVi
   $$('#main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+id));
   $$('#tabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
   const inP=!!P&&id!=='home';$('#tabs').classList.toggle('hidden',!P);$('#histGrp').classList.toggle('hidden',!P||!ACC.edit);$$('#tabs .tab').forEach(t=>{t.style.display=!ACC.edit&&(t.dataset.tab==='campos'||t.dataset.tab==='conf')?'none':''});
-  $('#projName').textContent=P?P.nombre:'Proyectos';renderMenu();renderCurrent();window.scrollTo(0,0)}
+  $('#projName').textContent=P?P.nombre:'Proyectos';pubLabel();renderMenu();renderCurrent();window.scrollTo(0,0)}
 function buildShell(){$('#main').innerHTML=`<section id="view-home"></section>`+VIEWS.map(v=>`<section id="view-${v.id}" class="hidden"></section>`).join('');
   $('#tabs').innerHTML=VIEWS.map(v=>`<button class="tab" role="tab" aria-selected="false" data-tab="${v.id}">${esc(v.label)}</button>`).join('');
   $('#appName').textContent=APP.nombre}
@@ -2411,7 +2438,9 @@ async function boot(){buildShell();await DB.open();
     if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo()}});
   window.addEventListener('beforeunload',e=>{if(saveT){flushSave();e.preventDefault();e.returnValue=''}});
   if(!DB.ok)toast('Este navegador no deja guardar datos aquí. Trabaja y descarga el proyecto antes de cerrar.');
-  const last=await DB.get('meta:last');if(last&&await DB.get('p:'+last))await openProject(last);else showView('home')}
+  const pub=await loadPublished();const last=await DB.get('meta:last');
+  if(pub&&(!last||last===pub||!(await DB.get('p:'+last))))await openProject(pub);
+  else if(last&&await DB.get('p:'+last))await openProject(last);else if(pub)await openProject(pub);else showView('home')}
 boot();
 
 </script>
