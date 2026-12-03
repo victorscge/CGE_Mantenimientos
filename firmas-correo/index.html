@@ -52,6 +52,8 @@ canvas{max-width:100%;height:auto;display:block}
 .modebar.ed{background:var(--accbg);border:1px solid var(--acc);color:var(--text)}
 .modebar span{flex:1;min-width:0}
 .modebar button{padding:3px 8px;font-size:12px}
+.modebar.foco{background:var(--it);border:1px solid var(--ok);color:var(--text)}
+.modebar small{color:var(--muted);font-size:11px}
 .dirty{color:#d97706;font-weight:600}
 .badge{font-size:10.5px;text-transform:none;letter-spacing:0;padding:2px 9px;border-radius:9px;margin-left:10px;font-weight:600;background:var(--it);color:var(--muted);border:1px solid var(--line)}
 .badge.ed{background:var(--acc);color:#fff;border-color:var(--acc)}
@@ -748,7 +750,7 @@ function draw(){
 }
 function drawVars(){
   const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],box=$('vars');
-  if(!T.pals){box.innerHTML='';$('hintTema').textContent='Diseño de todo el año, con el borde del color de la marca.';return}
+  if(!T.pals){box.innerHTML='';box.dataset.t='';$('hintTema').textContent='Diseño de todo el año, con el borde del color de la marca.';return}
   const base=data();
   if(box.dataset.t!==tema){box.dataset.t=tema;box.innerHTML=T.msgs.map((m,i)=>`<button type="button" data-v="${i}" title="Variante ${i+1}"><canvas width="${W}" height="${H}"></canvas><span>${i+1}. ${esc(m)}</span></button>`).join('')}
   [...box.children].forEach((bt,i)=>{bt.classList.toggle('on',i===vari);
@@ -804,7 +806,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 LIST.forEach(f=>{if(!f.id)f.id=uid()});
 const saveList=()=>{try{localStorage.setItem(KEY,JSON.stringify(LIST))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let editId=null;const SEL=new Set();
+let editId=null,FOCO=null;const SEL=new Set();
 // candado por firma: se guarda solo el hash SHA-256 de la contraseña (con el id de la firma como sal)
 async function hashPass(f,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('firma-lock:'+f.id+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pedirPass(titulo,texto,doble){
@@ -832,11 +834,13 @@ function esDirty(){const f=LIST.find(x=>x.id===editId);if(!f)return false;const 
 function updDirty(){const el=$('dirty');if(el)el.hidden=!esDirty()}
 function setMode(){
   const f=LIST.find(x=>x.id===editId);if(!f)editId=null;
+  const fo=!f&&FOCO&&LIST.find(x=>x.id===FOCO);if(!f&&!fo)FOCO=null;
   document.body.classList.toggle('editing',!!f);
   $('modeBar').className='modebar'+(f?' ed':'');
-  $('modeBar').innerHTML=f?`<span>✎ <b>Editando una firma guardada:</b> ${esc(f.nombre||'(sin nombre)')} <span class="dirty" id="dirty" hidden>· ● cambios sin guardar</span></span><button type="button" id="bCancelEd">Cerrar edición</button>`
+  if(fo){$('modeBar').className='modebar foco';$('modeBar').innerHTML=`<span>🎨 <b>Diseños para:</b> ${esc(fo.nombre||'(sin nombre)')} <small>(del catálogo). Elige abajo los diseños que quieras sumar a la selección.</small></span><button type="button" id="bCancelEd">Quitar</button>`}
+  else $('modeBar').innerHTML=f?`<span>✎ <b>Editando una firma guardada:</b> ${esc(f.nombre||'(sin nombre)')} <span class="dirty" id="dirty" hidden>· ● cambios sin guardar</span></span><button type="button" id="bCancelEd">Cerrar edición</button>`
     :'<span>✚ <b>Firma nueva</b> · aún sin guardar en el catálogo</span>';
-  $('prevBadge').className='badge'+(f?' ed':'');$('prevBadge').textContent=f?'✎ Editando · '+(f.nombre||'(sin nombre)'):'Firma nueva';
+  $('prevBadge').className='badge'+(f?' ed':'');$('prevBadge').textContent=f?'✎ Editando · '+(f.nombre||'(sin nombre)'):fo?'🎨 Diseños para · '+(fo.nombre||'(sin nombre)'):'Firma nueva';
   $('bSave').textContent=f?'💾 Guardar cambios':'💾 Guardar en catálogo';
   updDirty();
 }
@@ -861,7 +865,10 @@ function renderList(){
   L.querySelectorAll('canvas').forEach(c=>thumb(c,LIST[+c.dataset.i]));
 }
 $('list').onchange=e=>{const k=e.target.closest('input[data-a=pick]');if(!k)return;const f=LIST[+k.dataset.i];if(!f)return;
-  k.checked?SEL.add(f.id):SEL.delete(f.id);k.closest('.fc').classList.toggle('sel',k.checked);updCat();renderSel()};
+  k.checked?SEL.add(f.id):SEL.delete(f.id);k.closest('.fc').classList.toggle('sel',k.checked);
+  if(k.checked){load(f);editId=null;FOCO=f.id;setMode();toast('Diseños de abajo para '+(f.nombre||'esta firma')+': elige los que quieras sumar')}
+  else if(FOCO===f.id){FOCO=null;setMode()}
+  updCat();renderSel()};
 $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=LIST[i];if(!f)return;
   const a=b.dataset.a;
@@ -893,7 +900,7 @@ $('bSel').onclick=async()=>{const it=await elegidas();it.forEach((f,i)=>setTimeo
 function load(f){
   setEstilo(f.estilo||'clasico');setTema(f.tema||'normal',f.vari|0,f.mensaje);setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
 }
-function startEdit(f){load(f);editId=f.id;setMode();catToggle(false);window.scrollTo({top:0,behavior:'smooth'})}
+function startEdit(f){load(f);editId=f.id;FOCO=null;setMode();catToggle(false);window.scrollTo({top:0,behavior:'smooth'})}
 function stopEdit(){editId=null;setMode();renderList()}
 $('bSave').onclick=()=>{
   const d=data();if(!d.nombre){toast('Escribe al menos el nombre',true);return}
@@ -903,8 +910,8 @@ $('bSave').onclick=()=>{
   const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
   if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));saveList();renderList();toast(i>=0?'Firma actualizada en el catálogo':'Firma guardada en el catálogo');
 };
-$('modeBar').onclick=e=>{if(e.target.closest('#bCancelEd')){stopEdit();toast('Edición cerrada: ahora es una firma nueva')}};
-$('bNew').onclick=()=>{editId=null;['nombre','puesto','tel','correo'].forEach(k=>$(k).value='');setEstilo('nuevo');setMode();renderList();$('nombre').focus()};
+$('modeBar').onclick=e=>{if(e.target.closest('#bCancelEd')){const fo=!editId&&FOCO;FOCO=null;stopEdit();toast(fo?'Listo: ya no se usan los datos del catálogo':'Edición cerrada: ahora es una firma nueva')}};
+$('bNew').onclick=()=>{editId=null;FOCO=null;['nombre','puesto','tel','correo'].forEach(k=>$(k).value='');setEstilo('nuevo');setMode();renderList();$('nombre').focus()};
 $('bExp').onclick=()=>{
   const bl=new Blob([JSON.stringify(LIST,null,2)],{type:'application/json'});saveBlob(bl,'firmas_grupo_cge.json');
 };
@@ -955,18 +962,20 @@ setAppTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
 // ===== selección de diseños: se acumulan en la vista previa para bajarlos todos juntos =====
 // Reúne los diseños del formulario (PICK) y las firmas del catálogo marcadas con «Elegir» (SEL).
 let PICK=[];const pk=(t,v)=>t+':'+v;
-const desDe=it=>Object.assign({},data(),{tema:it.tema,vari:it.vari,mensaje:it.mensaje||''});
+const desDe=it=>Object.assign({},it.d,{tema:it.tema,vari:it.vari,mensaje:it.mensaje||''});
 const itemsSel=()=>PICK.map((x,i)=>({k:'p',i,x})).concat(LIST.filter(f=>SEL.has(f.id)).map(f=>({k:'c',f})));
 const dis=it=>it.k==='p'?desDe(it.x):it.f;
-function addPick(){const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pals?$('mensaje').value.trim():'',i=PICK.findIndex(x=>pk(x.tema,x.vari)===pk(tema,vari));
-  if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m});renderSel()}
+const pkey=(t,v,d)=>[t,v,d.nombre,d.marca,d.estilo].join('|');
+function addPick(){const d=data(),T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pals?d.mensaje:'',k=pkey(tema,vari,d),
+    ps={estilo:d.estilo,marca:d.marca,nombre:d.nombre,puesto:d.puesto,tel:d.tel,correo:d.correo},i=PICK.findIndex(x=>pkey(x.tema,x.vari,x.d)===k);
+  if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m,d:ps});renderSel()}
 function renderSel(){
   const box=$('selBox'),its=itemsSel();$('selT').textContent='Selección de diseños ('+its.length+')';
   ['bSelZip','bSelPng','bSelClr'].forEach(k=>$(k).disabled=!its.length);$('bSelSave').disabled=!PICK.length;
   if(!its.length){box.innerHTML='<p class="empty">Elige diseños abajo, pulsa “Agregar este diseño” o marca “Elegir” en el catálogo: se acumulan aquí y los descargas todos juntos.</p>';return}
   box.innerHTML=its.map(it=>{
     if(it.k==='p'){const x=it.x,T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
-      return `<div class="sc${pk(x.tema,x.vari)===pk(tema,vari)?' on':''}" data-k="p" data-i="${it.i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${T.pals?T.ic+' '+esc(T.n)+' · '+(x.vari+1)+'. '+esc(x.mensaje):T.ic+' '+esc(T.n)}</span></div>`}
+      return `<div class="sc${pkey(x.tema,x.vari,x.d)===pkey(tema,vari,data())?' on':''}" data-k="p" data-i="${it.i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${esc(x.d.nombre||'(sin nombre)')} · ${T.pals?T.ic+' '+esc(T.n)+' '+(x.vari+1):T.ic+' Normal'}</span></div>`}
     const f=it.f,T=TEMAS.find(y=>y.id===f.tema)||TEMAS[0];
     return `<div class="sc sccat" data-k="c" data-id="${f.id}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>📚 ${esc(f.nombre||'(sin nombre)')} · ${T.pals?esc(T.n)+' '+((f.vari|0)+1):'Normal'}</span></div>`}).join('');
   drawSel();
@@ -976,7 +985,7 @@ function drawSel(){
     const d=el.dataset.k==='p'?(PICK[+el.dataset.i]&&desDe(PICK[+el.dataset.i])):LIST.find(f=>f.id===el.dataset.id);if(!d)return;
     const D=dims(d),c=el.querySelector('canvas');
     if(c.width!==D.w||c.height!==D.h){c.width=D.w;c.height=D.h}c.getContext('2d').clearRect(0,0,D.w,D.h);paint(c.getContext('2d'),d,1);
-    if(el.dataset.k==='p'){const x=PICK[+el.dataset.i];el.classList.toggle('on',pk(x.tema,x.vari)===pk(tema,vari))}});
+    if(el.dataset.k==='p'){const x=PICK[+el.dataset.i];el.classList.toggle('on',pkey(x.tema,x.vari,x.d)===pkey(tema,vari,data()))}});
 }
 $('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const b=e.target.closest('button'),a=b&&b.dataset.a;
   if(el.dataset.k==='c'){const f=LIST.find(x=>x.id===el.dataset.id);if(!f)return;
@@ -984,7 +993,7 @@ $('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const b=e
   const i=+el.dataset.i,x=PICK[i];if(!x)return;
   if(a==='rm'){PICK.splice(i,1);renderSel()}
   else if(a==='dl')download(desDe(x));
-  else{setTema(x.tema,x.vari,x.tema==='normal'?null:x.mensaje);drawSel()}};
+  else{const d=x.d;setEstilo(d.estilo);setBrand(d.marca);$('nombre').value=d.nombre;$('puesto').value=d.puesto;$('tel').value=d.tel;$('correo').value=d.correo;setTema(x.tema,x.vari,x.tema==='normal'?null:x.mensaje);drawSel()}};
 $('bAdd').onclick=()=>{addPick();toast('Diseño agregado a la selección')};
 $('bSelClr').onclick=()=>{PICK=[];SEL.clear();renderList();renderSel()};
 $('bSelZip').onclick=()=>zipDesigns(itemsSel().map(dis),'Firmas_Grupo_CGE_seleccion.zip');
@@ -993,7 +1002,7 @@ $('bSelSave').onclick=()=>{const d0=data();if(!d0.nombre){toast('Escribe al meno
   let n=0;PICK.forEach(x=>{const d=desDe(x);const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
     if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));n++});
   saveList();renderList();toast(n+' diseños guardados en el catálogo')};
-$('mensaje').addEventListener('input',()=>{const x=PICK.find(y=>pk(y.tema,y.vari)===pk(tema,vari));if(x){x.mensaje=$('mensaje').value.trim();renderSel()}});
+$('mensaje').addEventListener('input',()=>{const k=pkey(tema,vari,data()),x=PICK.find(y=>pkey(y.tema,y.vari,y.d)===k);if(x){x.mensaje=$('mensaje').value.trim();renderSel()}});
 $('bVer').onclick=()=>{catToggle(false);$('selBox').scrollIntoView({behavior:'smooth',block:'center'})};
 function onAssets(){drawSel();draw();renderList()}
 // ejemplo inicial (el estilo por defecto siempre es «Nuevo diseño»)
