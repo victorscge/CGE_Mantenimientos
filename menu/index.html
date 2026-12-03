@@ -54,6 +54,29 @@ a.app:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
 .rs:hover{color:var(--tx);border-color:var(--ac2)}
 .rs[hidden]{display:none}
 .empty{display:none;color:var(--mut);padding:24px 0}
+.dlg{position:fixed;inset:0;background:#0f172a99;display:grid;place-items:center;padding:16px;z-index:50}
+.dlg[hidden],.dlg [hidden]{display:none}
+.box{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 20px 50px #0006;padding:18px}
+.box h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.box h2 span{flex:1}
+.box .x{border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer;line-height:1;padding:2px 6px;border-radius:6px}
+.box .x:hover{color:var(--tx);background:var(--in)}
+.box p.m{margin:0 0 12px;color:var(--mut);font-size:12.5px}
+.box input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--in);color:var(--tx);font-size:18px;text-align:center;letter-spacing:4px}
+.box input[type=password]:focus{outline:2px solid var(--ac2);border-color:transparent}
+.pb{width:100%;margin-top:10px;padding:10px 12px;border:0;border-radius:9px;background:var(--ac2);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.pb small{display:block;font-weight:400;opacity:.85;font-size:11.5px}
+.pb.sec{background:var(--in);color:var(--tx);border:1px solid var(--bd)}
+.pb:hover{filter:brightness(1.07)}.pb:disabled,.lb:disabled{opacity:.55;cursor:wait}
+.pb .e{font-size:20px;flex:none}
+.rberr{color:#dc2626;min-height:1.2em;margin:8px 0 0;font-size:13px}
+.rbmsg{margin:12px 0 0;font-size:12.5px;color:var(--mut);min-height:1em}
+.rbmsg.ok{color:#059669}.rbmsg.err{color:#dc2626}
+.box h3{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+.rbl{list-style:none;margin:0;padding:0;border:1px solid var(--bd);border-radius:10px}
+.rbl li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--bd)}
+.rbl li:first-child{border-top:0}.rbl li span{flex:1;font-size:13px}
+.rbfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--mut);gap:8px}
 footer{color:var(--mut);font-size:11.5px;text-align:center;padding:0 16px 14px}
 @media (max-width:620px){.sub{display:none}.search{order:5;flex-basis:100%}.grid{grid-template-columns:1fr}}
 </style>
@@ -65,6 +88,7 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;padding:0 16px 14px}
     <div><h1>Apps Grupo CGE</h1><p class="sub">Herramientas de Desarrollo de Red</p></div>
     <div class="search"><span>🔍</span><input id="q" type="search" placeholder="Buscar app…" autocomplete="off"></div>
     <button class="hb" id="ed" type="button" title="Cambiar el nombre y la descripción de las apps">✏️ Editar</button>
+    <button class="hb" id="rb" type="button" title="Respaldar los datos de todas las apps o descargar sus HTML (pide contraseña)">🔒 Respaldo</button>
     <button class="hb" id="th" type="button" title="Cambiar entre tema claro y oscuro"></button>
   </div>
 </div></header>
@@ -73,6 +97,22 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;padding:0 16px 14px}
   <div class="grid" id="grid"></div>
   <p class="empty" id="none">No hay apps que coincidan con la búsqueda.</p>
 </main>
+<div class="dlg" id="rbDlg" hidden role="dialog" aria-modal="true" aria-labelledby="rbT"><div class="box">
+  <h2><span id="rbT">🔒 Respaldo de las apps</span><button class="x" id="rbX" type="button" aria-label="Cerrar">×</button></h2>
+  <form id="rbLock" autocomplete="off"><p class="m">Escribe la contraseña para respaldar o descargar las apps.</p>
+    <input id="rbPass" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Contraseña">
+    <button class="pb" type="submit" style="justify-content:center">Entrar</button><div class="rberr" id="rbErr" role="alert"></div></form>
+  <div id="rbPanel" hidden>
+    <p class="m">Los datos de cada app viven en este navegador. Guarda el ZIP en tu equipo o en la nube para no perderlos si se borra el navegador o cambias de computadora.</p>
+    <button class="pb" id="rbZip" type="button"><span class="e">🗂️</span><span>Respaldar datos de todas las apps (ZIP)<small>Proyectos, reportes, fotos, planos, firmas y configuración de todas las apps, en un solo archivo.</small></span></button>
+    <button class="pb sec" id="rbRest" type="button"><span class="e">♻️</span><span>Restaurar respaldo<small>Elige un ZIP de respaldo para regresar los datos a este navegador.</small></span></button>
+    <button class="pb sec" id="rbHtml" type="button"><span class="e">📦</span><span>Descargar HTML de todas las apps (ZIP)<small>Todas las apps publicadas con sus carpetas, logos y catálogos.</small></span></button>
+    <input type="file" id="rbFile" accept=".zip,application/zip" hidden>
+    <div class="rbmsg" id="rbMsg" role="status" aria-live="polite"></div>
+    <h3>Descargar el HTML de una sola app</h3><ul class="rbl" id="rbLista"></ul>
+    <div class="rbfoot"><span>La contraseña se vuelve a pedir al cerrar el navegador.</span><button class="lb" id="rbSalir" type="button">🔒 Bloquear</button></div>
+  </div>
+</div></div>
 <footer>Cada app guarda su información en este navegador, salvo Mantenimientos intermedios, que usa la base de datos del equipo.</footer>
 <script>
 // Lista de apps: para publicar una nueva, ponle un "id" único, su carpeta en "url" y "on:true".
@@ -129,6 +169,182 @@ const pintaTema=()=>{const d=actual()==='dark';$('th').textContent=d?'☀️ Cla
 $('th').onclick=()=>{const n=actual()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('cge_menu_tema',n)}catch(e){}pintaTema()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',pintaTema);
 pintaTema();draw();
+
+/* ---------- Respaldo: datos de todas las apps y sus HTML (con contraseña) ---------- */
+const RB_H='f2d91d23d09e6ac99679845c0fa16a0649ce65fef18e9e7dc3451f816ab95844',RB_K='cge_menu_respaldo';
+// Bases de datos conocidas (por si el navegador no permite listarlas)
+const RB_DBS=['CamarasPlano','fichero-app','MueblesPlano','rfcge','SolicitudesPagoCGE'];
+// A qué app pertenece cada dato guardado (para el LEEME y el resumen)
+const RB_DUENO=[[/^cge_mto_/,'Mantenimientos intermedios'],[/^(sp|spcfg|spn)$|^SolicitudesPago/,'Solicitudes de Pago'],[/^camaras|^CamarasPlano$/,'Cámaras y protección contra incendio'],[/^muebles|^MueblesPlano$/,'Muebles en Plano'],[/^rfcge/,'Reporte Fotográfico'],[/^vtcge/,'Viáticos'],[/^cge_firmas/,'Firmas de correo'],[/^fichero/,'Directorio de agencias (Fichero)'],[/^cge_menu_/,'Menú de apps'],[/^sa[-_]/,'Seguimiento de actividades']];
+const rbDueno=n=>{for(const [r,a] of RB_DUENO)if(r.test(n))return a;return 'Otros'};
+// Archivos extra que no son index.html
+const RB_EXTRA={'muebles-plano':['catalogo.json'],'recortador-circulo':[]};
+const RB_LOGOS=['audi','avis','budget','car4u','cge','dodge','fiat','jeep','peugeot','ram','renault','stellantis','suzuki'].map(n=>'logos/'+n+'.png');
+
+const rbOk=()=>{try{return sessionStorage.getItem(RB_K)===RB_H}catch(e){return false}};
+const rbHex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+const rbFecha=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())};
+const rbMB=n=>n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+function rbBajar(blob,nombre){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function rbMsg(t,tipo){const m=$('rbMsg');m.textContent=t||'';m.className='rbmsg'+(tipo?' '+tipo:'')}
+function rbOcupado(on){document.querySelectorAll('#rbPanel button').forEach(b=>b.disabled=on)}
+
+/* ZIP sin librerías: comprime con deflate cuando el navegador lo permite */
+const RB_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function rbCrc(u){let c=-1;for(let i=0;i<u.length;i++)c=RB_CRC[(c^u[i])&255]^(c>>>8);return (c^-1)>>>0}
+async function rbPipe(u,s){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(s)).arrayBuffer())}
+async function rbDeflate(u){if(typeof CompressionStream!=='function'||u.length<64)return null;try{return await rbPipe(u,new CompressionStream('deflate-raw'))}catch(e){return null}}
+async function rbZip(files,avance){
+ const te=new TextEncoder(),partes=[],cd=[],d=new Date();let off=0;
+ const hora=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dia=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+ for(let i=0;i<files.length;i++){const f=files[i],nm=te.encode(f.name),raw=f.data,crc=rbCrc(raw);
+  let comp=await rbDeflate(raw),m=8;if(!comp||comp.length>=raw.length){comp=raw;m=0}
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,m,true);h.setUint16(10,hora,true);h.setUint16(12,dia,true);h.setUint32(14,crc,true);h.setUint32(18,comp.length,true);h.setUint32(22,raw.length,true);h.setUint16(26,nm.length,true);
+  partes.push(h.buffer,nm,comp);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,m,true);c.setUint16(12,hora,true);c.setUint16(14,dia,true);c.setUint32(16,crc,true);c.setUint32(20,comp.length,true);c.setUint32(24,raw.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cd.push(c.buffer,nm);off+=30+nm.length+comp.length;if(avance)avance(i+1,files.length)}
+ const tam=cd.reduce((s,b)=>s+b.byteLength,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,tam,true);e.setUint32(16,off,true);
+ return new Blob([...partes,...cd,e.buffer],{type:'application/zip'})}
+function rbLeerZip(buf){
+ const u=new Uint8Array(buf),v=new DataView(buf),td=new TextDecoder();let e=-1;
+ for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('El archivo no es un ZIP válido.');
+ const n=v.getUint16(e+10,true),L={};let p=v.getUint32(e+16,true);
+ for(let k=0;k<n&&v.getUint32(p,true)===0x02014b50;k++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+  const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);L[td.decode(u.subarray(p+46,p+46+nl))]={m,data:u.subarray(ds,ds+cs)};p+=46+nl+xl+cl}
+ return async nm=>{const f=L[nm];if(!f)return null;if(f.m===0)return f.data;if(f.m===8){if(typeof DecompressionStream!=='function')throw new Error('Este navegador no puede descomprimir el ZIP; usa Chrome o Edge actualizados.');return rbPipe(f.data,new DecompressionStream('deflate-raw'))}throw new Error('Compresión de ZIP no soportada.')}}
+
+/* Convertir los datos de las apps a JSON (fotos y archivos van aparte dentro del ZIP) */
+async function rbCod(v,sacar){
+ if(v===undefined)return {$t:'u'};if(v===null||typeof v!=='object')return (typeof v==='number'&&!isFinite(v))?{$t:'n',v:String(v)}:v;
+ if(v instanceof Date)return {$t:'d',v:isNaN(v)?null:v.toISOString()};
+ if(typeof Blob!=='undefined'&&v instanceof Blob)return {$t:'b',type:v.type,name:v.name,lm:v.lastModified,f:await sacar(new Uint8Array(await v.arrayBuffer()),v.type,v.name)};
+ if(v instanceof ArrayBuffer)return {$t:'ab',f:await sacar(new Uint8Array(v))};
+ if(ArrayBuffer.isView(v))return {$t:'ta',c:v.constructor.name,f:await sacar(new Uint8Array(v.buffer,v.byteOffset,v.byteLength).slice())};
+ if(Array.isArray(v)){const a=[];for(const x of v)a.push(await rbCod(x,sacar));return a}
+ if(v instanceof Map){const a=[];for(const [k,x] of v)a.push([await rbCod(k,sacar),await rbCod(x,sacar)]);return {$t:'m',v:a}}
+ if(v instanceof Set){const a=[];for(const x of v)a.push(await rbCod(x,sacar));return {$t:'s',v:a}}
+ const o={};for(const k of Object.keys(v))o[k]=await rbCod(v[k],sacar);return ('$t' in v)?{$t:'o',v:o}:o}
+async function rbDec(v,leer){
+ if(v===null||typeof v!=='object')return v;if(Array.isArray(v)){const a=[];for(const x of v)a.push(await rbDec(x,leer));return a}
+ switch(v.$t){
+  case 'u':return undefined;case 'n':return Number(v.v);case 'd':return new Date(v.v);
+  case 'b':{const u=await leer(v.f);return v.name!=null&&typeof File==='function'?new File([u],v.name,{type:v.type,lastModified:v.lm}):new Blob([u],{type:v.type})}
+  case 'ab':return (await leer(v.f)).slice().buffer;
+  case 'ta':{const u=(await leer(v.f)).slice(),C=self[v.c]||Uint8Array;return v.c==='DataView'?new DataView(u.buffer):new C(u.buffer)}
+  case 'm':{const m=new Map();for(const [k,x] of v.v)m.set(await rbDec(k,leer),await rbDec(x,leer));return m}
+  case 's':{const s=new Set();for(const x of v.v)s.add(await rbDec(x,leer));return s}
+  case 'o':v=v.v}
+ const o={};for(const k of Object.keys(v))o[k]=await rbDec(v[k],leer);return o}
+
+const rbReq=r=>new Promise((ok,mal)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error)});
+function rbAbrirExistente(n){return new Promise(ok=>{let nueva=false;const r=indexedDB.open(n);
+ r.onupgradeneeded=()=>{nueva=true;try{r.transaction.abort()}catch(e){}};r.onsuccess=()=>{if(nueva){r.result.close();indexedDB.deleteDatabase(n);ok(null)}else ok(r.result)};r.onerror=()=>ok(null)})}
+async function rbNombresDB(){try{if(indexedDB.databases){const l=await indexedDB.databases();return l.map(d=>d.name).filter(Boolean)}}catch(e){}return RB_DBS.slice()}
+
+async function rbRespaldar(){
+ rbOcupado(true);rbMsg('Leyendo los datos de las apps…');
+ try{
+  const files=[],usados={};let nArch=0;
+  const ext=(t,n)=>{const m=/\.([a-z0-9]{1,5})$/i.exec(n||'');if(m)return m[1].toLowerCase();return ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','application/pdf':'pdf','image/svg+xml':'svg'})[t]||'bin'};
+  const sacarEn=dir=>async(u,t,n)=>{const nm='archivos/'+dir+'/'+String(++nArch).padStart(5,'0')+'.'+ext(t,n);files.push({name:nm,data:u});return nm};
+  const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!=null)ls[k]=localStorage.getItem(k)}
+  const dbs=[],resumen={};const suma=(a,n)=>{resumen[a]=(resumen[a]||0)+n};
+  Object.keys(ls).forEach(k=>suma(rbDueno(k),1));
+  for(const n of await rbNombresDB()){rbMsg('Leyendo '+n+'…');const db=await rbAbrirExistente(n);if(!db)continue;
+   const d={name:n,app:rbDueno(n),version:db.version,stores:[]},dir=n.replace(/[^\w.-]+/g,'_');usados[dir]=1;
+   for(const sn of Array.from(db.objectStoreNames)){const st=db.transaction(sn,'readonly').objectStore(sn);
+    const meta={name:sn,keyPath:st.keyPath,autoIncrement:st.autoIncrement,indexes:Array.from(st.indexNames).map(i=>{const x=st.index(i);return {name:i,keyPath:x.keyPath,unique:x.unique,multiEntry:x.multiEntry}}),records:[]};
+    const [ks,vs]=await Promise.all([rbReq(st.getAllKeys()),rbReq(st.getAll())]);
+    for(let i=0;i<ks.length;i++)meta.records.push([await rbCod(ks[i],sacarEn(dir)),await rbCod(vs[i],sacarEn(dir))]);
+    suma(d.app,ks.length);d.stores.push(meta)}
+   db.close();dbs.push(d)}
+  const te=new TextEncoder(),datos={tipo:'respaldo-apps-cge',formato:1,fecha:new Date().toISOString(),origen:location.origin+location.pathname.replace(/menu\/[^/]*$/,''),localStorage:ls,indexedDB:dbs};
+  const apps=Object.keys(resumen).sort();
+  const leeme='RESPALDO DE LAS APPS GRUPO CGE\r\nFecha: '+new Date().toLocaleString('es-MX')+'\r\nNavegador: '+navigator.userAgent+'\r\n\r\nContenido por app (registros guardados en este navegador):\r\n'+apps.map(a=>'  - '+a+': '+resumen[a]).join('\r\n')+
+   '\r\n\r\nPara restaurar: abre el Menú de apps > 🔒 Respaldo > Restaurar respaldo y elige este ZIP (sin descomprimirlo).\r\nrespaldo.json trae todos los datos; la carpeta archivos/ trae las fotos, planos y PDF que guardan las apps.\r\nMantenimientos intermedios usa además la base del equipo en línea: ese contenido no depende de este respaldo.\r\n';
+  files.unshift({name:'LEEME.txt',data:te.encode(leeme)},{name:'respaldo.json',data:te.encode(JSON.stringify(datos))});
+  rbMsg('Armando el ZIP…');
+  const zip=await rbZip(files,(i,n)=>{if(n>20&&i%10===0)rbMsg('Armando el ZIP… '+Math.round(i/n*100)+' %')});
+  rbBajar(zip,'Respaldo_Apps_CGE_'+rbFecha()+'.zip');
+  rbMsg('Listo: '+rbMB(zip.size)+'. Incluye '+(apps.length?apps.map(a=>a+' ('+resumen[a]+')').join(', '):'nada; este navegador no tiene datos guardados')+'.','ok');
+ }catch(e){console.error(e);rbMsg('No se pudo hacer el respaldo: '+(e&&e.message||e),'err')}
+ rbOcupado(false)}
+
+function rbCrearStores(db,d){for(const s of d.stores){if(db.objectStoreNames.contains(s.name))continue;
+ const o={autoIncrement:!!s.autoIncrement};if(s.keyPath!=null)o.keyPath=s.keyPath;const st=db.createObjectStore(s.name,o);
+ for(const i of s.indexes||[])try{st.createIndex(i.name,i.keyPath,{unique:i.unique,multiEntry:i.multiEntry})}catch(e){}}}
+function rbAbrirPara(d,ver){return new Promise((ok,mal)=>{const r=ver?indexedDB.open(d.name,ver):indexedDB.open(d.name);
+ r.onupgradeneeded=()=>rbCrearStores(r.result,d);r.onsuccess=()=>ok(r.result);r.onerror=()=>mal(r.error);
+ r.onblocked=()=>mal(new Error('Cierra las pestañas donde tengas abiertas las apps y vuelve a intentar.'))})}
+async function rbRestaurarDB(d,leer,avisos){
+ let db=await rbAbrirPara(d);
+ if(db.version<d.version){db.close();db=await rbAbrirPara(d,d.version)}
+ for(const s of d.stores){
+  if(!db.objectStoreNames.contains(s.name)){avisos.push(d.name+'/'+s.name);continue}
+  const recs=[];for(const [k,v] of s.records)recs.push([await rbDec(k,leer),await rbDec(v,leer)]);
+  await new Promise((ok,mal)=>{const tx=db.transaction(s.name,'readwrite'),st=tx.objectStore(s.name);st.clear();
+   for(const [k,v] of recs)(st.keyPath!=null)?st.put(v):st.put(v,k);tx.oncomplete=ok;tx.onerror=()=>mal(tx.error);tx.onabort=()=>mal(tx.error||new Error('Se canceló la escritura'))})}
+ db.close()}
+async function rbRestaurar(file){
+ rbOcupado(true);rbMsg('Leyendo el respaldo…');
+ try{
+  const leer=rbLeerZip(await file.arrayBuffer()),j=await leer('respaldo.json');
+  if(!j)throw new Error('El ZIP no trae respaldo.json; elige un ZIP hecho con este botón de respaldo.');
+  const d=JSON.parse(new TextDecoder().decode(j));if(d.tipo!=='respaldo-apps-cge')throw new Error('Ese archivo no es un respaldo de las apps CGE.');
+  const nLs=Object.keys(d.localStorage||{}).length,nDb=(d.indexedDB||[]).reduce((s,x)=>s+x.stores.reduce((a,b)=>a+b.records.length,0),0);
+  if(!confirm('Respaldo del '+new Date(d.fecha).toLocaleString('es-MX')+'\n\nSe restaurarán '+nLs+' datos de configuración y '+nDb+' registros (proyectos, reportes, fotos…).\nLo que hoy tengan esas apps en este navegador se reemplaza por lo del respaldo.\n\nCierra antes las otras pestañas de las apps. ¿Continuar?')){rbMsg('');rbOcupado(false);return}
+  const cache={},leerF=async nm=>{if(!cache[nm]){const u=await leer(nm);if(!u)throw new Error('Falta '+nm+' dentro del ZIP.');cache[nm]=u}return cache[nm]};
+  const avisos=[];
+  for(const x of d.indexedDB||[]){rbMsg('Restaurando '+(x.app||x.name)+'…');await rbRestaurarDB(x,leerF,avisos)}
+  for(const [k,v] of Object.entries(d.localStorage||{}))try{localStorage.setItem(k,v)}catch(e){avisos.push(k)}
+  rbMsg('Respaldo restaurado.'+(avisos.length?' No se pudo restaurar: '+avisos.join(', ')+'.':'')+' Abre cada app (o recárgala) para ver sus datos.',avisos.length?'err':'ok');
+  try{TX=JSON.parse(localStorage.getItem(TX_KEY)||'{}')||{}}catch(e){}draw();
+ }catch(e){console.error(e);rbMsg('No se pudo restaurar: '+(e&&e.message||e),'err')}
+ rbOcupado(false)}
+
+/* Descargar los HTML publicados de las apps */
+const rbBase=()=>new URL('../',location.href).href;
+function rbCarpetas(){const l=[{id:'mantenimientos',n:'Mantenimientos intermedios',dir:''},{id:'menu',n:'Menú de apps',dir:'menu/'}];
+ APPS.filter(a=>a.on&&a.url&&a.url!=='../').forEach(a=>l.push({id:a.id,n:nom(a),dir:a.url.replace(/^\.\.\//,'').replace(/\/?$/,'/')}));
+ if(!l.some(x=>x.dir==='recortador-circulo/'))l.push({id:'recortador-circulo',n:'Recortador Circular',dir:'recortador-circulo/'});return l}
+async function rbTraer(ruta){const r=await fetch(rbBase()+ruta,{cache:'no-store'});if(!r.ok)throw new Error(ruta+' ('+r.status+')');return new Uint8Array(await r.arrayBuffer())}
+async function rbArchivosDe(c){const l=[c.dir+'index.html'];(RB_EXTRA[c.dir.replace(/\/$/,'')]||[]).forEach(f=>l.push(c.dir+f));
+ if(c.dir==='fichero/'){l.push('fichero/publicado/manifiesto.json');try{const m=JSON.parse(new TextDecoder().decode(await rbTraer('fichero/publicado/manifiesto.json')));(m.archivos||[]).forEach(f=>l.push('fichero/publicado/'+f))}catch(e){}}
+ return l}
+function rbSinServidor(){if(location.protocol==='file:'){rbMsg('Para descargar los HTML abre el menú desde la página publicada en GitHub (no desde el archivo local).','err');return true}return false}
+async function rbHtmlTodos(){if(rbSinServidor())return;rbOcupado(true);rbMsg('Descargando los HTML de las apps…');
+ try{const files=[],fallas=[],rutas=[];for(const c of rbCarpetas())rutas.push(...await rbArchivosDe(c));rutas.push(...RB_LOGOS);
+  for(let i=0;i<rutas.length;i++){rbMsg('Descargando '+(i+1)+' de '+rutas.length+'…');try{files.push({name:rutas[i],data:await rbTraer(rutas[i])})}catch(e){fallas.push(rutas[i])}}
+  if(!files.length)throw new Error('No se pudo descargar ningún archivo.');
+  rbMsg('Armando el ZIP…');const zip=await rbZip(files);rbBajar(zip,'Apps_CGE_HTML_'+rbFecha()+'.zip');
+  rbMsg('Listo: '+files.length+' archivos, '+rbMB(zip.size)+'. Mantiene las carpetas del repositorio.'+(fallas.length?' No se encontraron: '+fallas.join(', ')+'.':''),fallas.length?'err':'ok');
+ }catch(e){console.error(e);rbMsg('No se pudieron descargar los HTML: '+(e&&e.message||e),'err')}rbOcupado(false)}
+async function rbHtmlUna(id){if(rbSinServidor())return;const c=rbCarpetas().find(x=>x.id===id);if(!c)return;rbOcupado(true);rbMsg('Descargando '+c.n+'…');
+ try{const rutas=await rbArchivosDe(c),nombre=(c.dir?c.dir.replace(/\/$/,''):'mantenimientos-intermedios');
+  if(rutas.length===1){rbBajar(new Blob([await rbTraer(rutas[0])],{type:'text/html'}),nombre+'.html');rbMsg('Listo: '+nombre+'.html','ok')}
+  else{const files=[];for(const r of rutas)files.push({name:r,data:await rbTraer(r)});rbBajar(await rbZip(files),nombre+'.zip');rbMsg('Listo: '+nombre+'.zip (trae el HTML y sus datos publicados).','ok')}
+ }catch(e){console.error(e);rbMsg('No se pudo descargar: '+(e&&e.message||e),'err')}rbOcupado(false)}
+
+/* Ventana de respaldo con contraseña */
+function rbPinta(){const ok=rbOk();$('rbLock').hidden=ok;$('rbPanel').hidden=!ok;
+ if(ok)$('rbLista').innerHTML=rbCarpetas().map(c=>`<li><span>${esc(c.n)}</span><button class="lb" type="button" data-rbh="${esc(c.id)}">⬇ HTML</button></li>`).join('');
+ else setTimeout(()=>$('rbPass').focus(),30)}
+function rbAbrir(){rbMsg('');$('rbErr').textContent='';$('rbPass').value='';$('rbDlg').hidden=false;document.body.style.overflow='hidden';rbPinta()}
+function rbCerrar(){$('rbDlg').hidden=true;document.body.style.overflow=''}
+$('rb').onclick=rbAbrir;$('rbX').onclick=rbCerrar;
+$('rbDlg').addEventListener('click',e=>{if(e.target===$('rbDlg'))rbCerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rbDlg').hidden)rbCerrar()});
+$('rbLock').addEventListener('submit',async e=>{e.preventDefault();const v=$('rbPass').value;
+ try{const h=rbHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cge-respaldo:'+v)));
+  if(h===RB_H){try{sessionStorage.setItem(RB_K,h)}catch(x){}rbPinta()}else{$('rbErr').textContent='Contraseña incorrecta';$('rbPass').value='';$('rbPass').focus()}
+ }catch(x){$('rbErr').textContent='Este navegador no permite verificar la contraseña aquí.'}});
+$('rbSalir').onclick=()=>{try{sessionStorage.removeItem(RB_K)}catch(x){}rbMsg('');rbPinta()};
+$('rbZip').onclick=rbRespaldar;$('rbHtml').onclick=rbHtmlTodos;
+$('rbRest').onclick=()=>$('rbFile').click();
+$('rbFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)rbRestaurar(f)};
+$('rbLista').addEventListener('click',e=>{const b=e.target.closest('[data-rbh]');if(b)rbHtmlUna(b.dataset.rbh)});
 </script>
 </body>
 </html>
