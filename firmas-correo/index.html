@@ -236,7 +236,6 @@ function paintNuevo(ctx,d,scale){
         P=T.pals?T.pals[v%T.pals.length]:null,alt=v>=5?1:0,seed=(T.id.length*977+v*131+7);
   const EX=nuevoExtra(d),NW=NW0+EX;
   ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,NW,NH);
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,NW,NH);
   const ox=4,oy=6;ctx.translate(ox,oy);
   const CW=600+EX,CH=188.4,BT=8.4,LX=215,IR=591.6+EX,BOT=184.2,TAB=521+EX,TABY=180.7,ORX=106,ORY=92,IRX=97,IRY=82;
   const exterior=()=>{ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(CW-ORX,0);ctx.ellipse(CW-ORX,ORY,ORX,ORY,0,-Math.PI/2,0);
