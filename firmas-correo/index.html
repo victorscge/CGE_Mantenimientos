@@ -8,66 +8,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1115;--panel:#181b21;--line:#2a2f38;--text:#e8eaee;--muted:#9aa3b2;--accent:#c9ccd2;--btn:#2b313b;--ok:#22a55a}
+:root{color-scheme:dark;--bg:#0f1115;--panel:#181b21;--line:#2a2f38;--text:#e8eaee;--muted:#9aa3b2;--btn:#2b313b;--ok:#22a55a;--inp:#0f1217;--it:#12151a;--pri:#e8eaee;--prifg:#111;--acc:#3b82f6;--accbg:#1d3a5f;--shadow:0 14px 40px rgba(0,0,0,.55)}
+:root[data-theme=light]{color-scheme:light;--bg:#eef0f3;--panel:#fff;--line:#d6dbe2;--text:#1b1f27;--muted:#5b6574;--btn:#eceff3;--inp:#fff;--it:#f5f6f8;--pri:#1b1f27;--prifg:#fff;--accbg:#e3eefc;--shadow:0 14px 40px rgba(20,30,50,.2)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Montserrat,system-ui,Segoe UI,Arial,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
-header h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.3px}
-header a.apps{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:6px;padding:5px 10px;font-size:13px;white-space:nowrap}
-header a.apps:hover{background:#ffffff14}
-.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
-.temas button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 9px;text-align:left}
-.temas button b{font-size:12.5px;font-weight:600}.temas button span{font-size:10.5px;color:var(--muted)}
-.temas button.on{background:#e8eaee;color:#111;border-color:#e8eaee}.temas button.on span{color:#444}
-.temas button.hoy{box-shadow:inset 0 0 0 1px #f1d27a}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 Montserrat,system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:9px 18px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:50}
+header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.3px}
+header .sp{flex:1}
+header button,header a.apps{padding:6px 11px;font-size:13px;white-space:nowrap}
+header a.apps{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:8px}
+header a.apps:hover{background:var(--btn)}
+.cnt{display:inline-block;background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:11px;margin-left:5px;font-weight:600}
+.cnt.cart{background:var(--ok)}
+.cnt[hidden]{display:none}
 .vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
 .vars button{padding:6px;background:#fff;border:2px solid transparent;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:stretch}
 .vars button.on{border-color:#3b82f6;box-shadow:0 0 0 2px #3b82f655}
 .vars button span{color:#333;font-size:11px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vars canvas{width:100%;height:auto;border-radius:4px}
-.wrap{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 22px;max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:330px 1fr;gap:16px;padding:16px 18px;max-width:1400px;margin:0 auto}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:0 0 12px;font-weight:600}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
-input,select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0f1217;color:var(--text);font:inherit}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:0 0 8px;font-weight:600;display:flex;align-items:center}
+label{display:block;font-size:11.5px;color:var(--muted);margin:7px 0 3px}
+input,select{width:100%;padding:6px 9px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--inp);color:var(--text);font-family:inherit}
 input:focus,select:focus{outline:none;border-color:#5b6576}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
-.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.brands button{padding:8px 4px;font-size:12px}
-.brands button.on{background:#e8eaee;color:#111;border-color:#e8eaee}
-button{cursor:pointer;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--text);font:inherit;font-weight:500}
-button:hover{filter:brightness(1.15)}
-button.pri{background:#e8eaee;color:#111;border-color:#e8eaee;font-weight:600}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.preview{display:flex;flex-direction:column;gap:14px}
-.stage{background:#fff;border-radius:12px;padding:28px;display:flex;justify-content:center;align-items:center;overflow:auto}
+.g2,.g3{display:grid;gap:8px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr auto}
+button{cursor:pointer;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--text);font:inherit;font-size:13px;font-weight:500}
+button:hover{filter:brightness(1.12)}
+:root[data-theme=light] button:hover{filter:brightness(.94)}
+button.pri{background:var(--pri);color:var(--prifg);border-color:var(--pri);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.preview{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stage{background:#fff;border-radius:12px;padding:24px;display:flex;justify-content:center;align-items:center;overflow:auto}
 .stage.dk{background:#1f1f1f}
 canvas{max-width:100%;height:auto;display:block}
-.hint{color:var(--muted);font-size:12px;margin:6px 0 0}
-.list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
-.it{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#12151a}
-.it .t{flex:1;min-width:0}
-.it .t b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .t span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.it button{padding:5px 8px;font-size:12px}
-.empty{color:var(--muted);font-size:12.5px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;font-weight:500}
+.hint{color:var(--muted);font-size:11.5px;margin:6px 0 0}
+.empty{color:var(--muted);font-size:12.5px;grid-column:1/-1}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;font-weight:500;z-index:2000}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.err{background:#c0392b}
-.editbar{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 10px;border-radius:8px;background:#1d3a5f;border:1px solid #3b82f6;font-size:12.5px}
-.editbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.editbar button{padding:5px 9px;font-size:12px}
-.it.ed{border-color:#3b82f6;background:#15233a}
+.modebar{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:6px 9px;border-radius:8px;background:var(--it);border:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.modebar.ed{background:var(--accbg);border:1px solid var(--acc);color:var(--text)}
+.modebar span{flex:1;min-width:0}
+.modebar button{padding:3px 8px;font-size:12px}
+.dirty{color:#d97706;font-weight:600}
+.badge{font-size:10.5px;text-transform:none;letter-spacing:0;padding:2px 9px;border-radius:9px;margin-left:10px;font-weight:600;background:var(--it);color:var(--muted);border:1px solid var(--line)}
+.badge.ed{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.chkc{display:flex;flex-direction:column;align-items:center}
+.chkc input{width:auto;margin:6px 0 0}
+.cat{position:fixed;top:54px;right:12px;width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:60}
+.cat[hidden]{display:none}
+.cat-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cat-h b{font-size:14px}.cat-h .sp{flex:1}.cat-h small{color:var(--muted)}
+.cat-t{display:flex;gap:6px;padding:8px 14px 4px}.cat-t input{flex:1}
+.cat-l{overflow:auto;padding:6px 14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-content:start;min-height:110px}
+.cat-f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
+.cat-f .sp{flex:1}
+.fc{border:1px solid var(--line);border-radius:10px;background:var(--it);overflow:hidden;display:flex;flex-direction:column}
+.fc.sel{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.fc.ed{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.th{position:relative;background:#fff;padding:6px}
+.th canvas{width:100%;height:auto}
+.th .tag{position:absolute;top:6px;left:6px;background:var(--acc);color:#fff;font-size:10.5px;padding:1px 8px;border-radius:9px;font-weight:600}
+.th .lk{position:absolute;top:5px;right:7px;font-size:12px}
+.fi{padding:6px 9px 0;min-width:0}
+.fi b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 7px 8px 9px}
+.fa button{padding:3px 7px;font-size:12px}
+.pick{display:flex;align-items:center;gap:5px;margin:0;font-size:12px;color:var(--text);cursor:pointer}
+.pick input{width:auto;margin:0}
 .pmodal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:900;padding:16px}
 .pmodal.on{display:flex}
 .pbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;width:min(380px,100%)}
 .pbox h3{margin:0 0 6px;font-size:16px}.pbox p{margin:0 0 10px;color:var(--muted);font-size:13px}
 .pbox input{margin-top:8px}.perr{color:#ff6b6b!important;min-height:16px;margin:8px 0 0!important}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .chk input{width:auto}
 </style>
+<script>try{var _t=localStorage.getItem('cge_firmas_tema_app')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=_t}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body>
 <!-- Candado de acceso: protege contra visitas casuales. El código de la página es público
@@ -95,66 +116,71 @@ canvas{max-width:100%;height:auto;display:block}
 <header>
   <a id="mn" class="apps" href="../menu/" hidden title="Regresar al menú de apps de Grupo CGE">☰ Apps</a>
   <h1>✉️ Firmas de correo · Grupo CGE</h1>
+  <span class="sp"></span>
+  <button type="button" id="bTheme" title="Cambiar entre tema claro y oscuro">☀️ Claro</button>
+  <button type="button" id="bCat" aria-expanded="false" title="Abrir el catálogo de firmas guardadas">📚 Catálogo<span class="cnt">0</span><span class="cnt cart" hidden></span></button>
 </header>
+<div class="cat" id="cat" hidden>
+  <div class="cat-h"><b>📚 Catálogo de firmas</b><small id="catSub"></small><span class="sp"></span><button type="button" id="catX" title="Cerrar (Esc)">✕</button></div>
+  <div class="cat-t"><input id="catQ" placeholder="Buscar por nombre, puesto o correo…" autocomplete="off"><button type="button" id="catAll">Todas</button><button type="button" id="catNone">Ninguna</button></div>
+  <div class="cat-l" id="list"></div>
+  <div class="cat-f">
+    <button type="button" class="pri" id="bZip">⬇ ZIP (0)</button>
+    <button type="button" id="bSel">⬇ Sueltas (0)</button>
+    <span class="sp"></span>
+    <button type="button" id="bExp">Exportar</button>
+    <button type="button" id="bImp">Importar</button>
+    <input type="file" id="fImp" accept=".json,.csv" hidden>
+  </div>
+  <p class="hint" style="padding:0 14px 10px;margin:0">Marca <b>Elegir</b> en las tarjetas para armar tu selección y bájala en ZIP o como PNG sueltos. ✎ edita · 🔒 candado con contraseña. Se guarda en este navegador.</p>
+</div>
 <div class="wrap">
-  <div style="display:flex;flex-direction:column;gap:20px">
-    <div class="card">
+  <div>
+    <div class="card" id="cardForm">
       <h2>Datos de la firma</h2>
-      <label>Estilo de firma</label>
-      <div class="brands" id="estilos" style="grid-template-columns:1fr 1fr"><button type="button" data-e="nuevo">Nuevo diseño</button><button type="button" data-e="clasico">Clásico</button></div>
-      <label>Marca / logo</label>
-      <div class="brands" id="brands"></div>
-      <div id="navBox"><label for="mensaje">Mensaje de temporada</label>
-      <input id="mensaje" value="" autocomplete="off"></div>
+      <div class="modebar" id="modeBar"></div>
+      <div class="g2">
+        <div><label for="estilo">Estilo</label><select id="estilo"><option value="nuevo">Nuevo diseño</option><option value="clasico">Clásico</option></select></div>
+        <div><label for="marcaSel">Marca / logo</label><select id="marcaSel"></select></div>
+      </div>
       <label for="nombre">Nombre completo</label>
       <input id="nombre" placeholder="JESUS MANUEL OCAMPO GOMEZ" autocomplete="off">
       <label for="puesto">Puesto</label>
       <input id="puesto" placeholder="DIRECTOR NACIONAL POSTVENTA" autocomplete="off">
-      <div class="row">
-        <div style="flex:1.4"><label for="tel">Teléfono</label>
-          <input id="tel" placeholder="449 123 4567" autocomplete="off"></div>
+      <div class="g2" style="grid-template-columns:1.25fr 1fr">
+        <div><label for="tel">Teléfono</label><input id="tel" placeholder="449 123 4567" autocomplete="off"></div>
         <div><label for="telFmt">Formato</label>
           <select id="telFmt"><option value="auto">Automático</option><option value="334">000 000 0000</option><option value="244">00 0000 0000</option></select></div>
       </div>
       <label for="correo">Correo</label>
       <input id="correo" placeholder="nombre.apellido@grupocge.com.mx" autocomplete="off">
-      <label class="chk"><input type="checkbox" id="mayus" checked> Nombre y puesto en MAYÚSCULAS</label>
-      <div class="row">
-        <div><label for="ancho">Ancho en el correo</label>
+      <div class="g3">
+        <div><label for="ancho">Ancho en correo</label>
           <select id="ancho"><option value="500">500 px</option><option value="600" selected>600 px</option><option value="700">700 px</option></select></div>
         <div><label for="calidad">Nitidez</label>
-          <select id="calidad"><option value="1">Normal (1x)</option><option value="2" selected>Alta (2x)</option><option value="3">Máxima (3x)</option></select></div>
+          <select id="calidad"><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+        <div class="chkc"><label for="mayus">MAYÚS.</label><input type="checkbox" id="mayus" checked title="Nombre y puesto en MAYÚSCULAS"></div>
       </div>
-      <div id="editBar" class="editbar" style="display:none">✎ Editando: <b id="editName"></b><button type="button" id="bCancelEd">Cerrar edición</button></div>
       <div class="acts">
-        <button class="pri" id="bCopy">📋 Copiar firma</button>
-        <button id="bPng">⬇️ Descargar PNG</button>
-        <button id="bSave">💾 Guardar en lista</button>
+        <button class="pri" id="bCopy" title="La pone en el portapapeles: pégala con Ctrl+V en la firma de Outlook o Gmail">📋 Copiar firma</button>
+        <button id="bPng">⬇️ PNG</button>
+        <button id="bSave">💾 Guardar en catálogo</button>
         <button id="bNew">✚ Nueva</button>
       </div>
-      <p class="hint">“Copiar firma” la pone en el portapapeles al tamaño elegido: pégala con Ctrl+V en la configuración de firma de Outlook o Gmail.</p>
-    </div>
-    <div class="card">
-      <h2>Firmas guardadas</h2>
-      <div class="list" id="list"></div>
-      <div class="acts">
-        <button id="bAll">⬇️ Descargar todas</button>
-        <button id="bExp">Exportar lista</button>
-        <button id="bImp">Importar lista</button>
-        <input type="file" id="fImp" accept=".json,.csv" hidden>
-      </div>
-      <p class="hint">✎ edita una firma guardada; 🔒 le pone candado con contraseña para que nadie la edite ni la borre sin ella. Se guardan en este navegador. Importar acepta el .json exportado o un .csv con columnas: marca, nombre, puesto, telefono, correo.</p>
     </div>
   </div>
   <div class="preview">
-    <div class="card">
-      <h2>Vista previa</h2>
+    <div class="card" id="cardPrev">
+      <h2>Vista previa<span class="badge" id="prevBadge">Firma nueva</span></h2>
       <div class="stage" id="stage"><canvas id="cv"></canvas></div>
       <label class="chk"><input type="checkbox" id="fondoOsc"> Ver sobre fondo oscuro (como en modo oscuro del correo)</label>
     </div>
     <div class="card">
       <h2>Diseños por temporada</h2>
-      <div class="temas" id="temas"></div>
+      <div class="g2" style="grid-template-columns:1.2fr 1fr">
+        <div><label for="temaSel">Festividad</label><select id="temaSel"></select></div>
+        <div id="navBox"><label for="mensaje">Mensaje de temporada</label><input id="mensaje" value="" autocomplete="off"></div>
+      </div>
       <div class="vars" id="vars"></div>
       <p class="hint" id="hintTema"></p>
     </div>
@@ -178,8 +204,8 @@ const BRANDS=[
 ];
 const $=id=>document.getElementById(id);
 const IMG={};
-for(const k in LOGOS){const i=new Image();i.src=LOGOS[k];IMG[k]=i;i.onload=()=>draw()}
-let marca='cge',tema='normal',vari=0,estilo='nuevo';try{estilo=localStorage.getItem('cge_firmas_estilo')||'nuevo'}catch(e){}
+for(const k in LOGOS){const i=new Image();i.src=LOGOS[k];IMG[k]=i;i.onload=()=>onAssets()}
+let marca='cge',tema='normal',vari=0,estilo='nuevo';
 const W=600,H=190;
 const PHONE=new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
 const MAIL=new Path2D('M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z');
@@ -701,7 +727,7 @@ const temaPorFecha=d=>{const m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd;
 function draw(){
   const cv=$('cv'),sc=2,dd=data(),D=dims(dd);cv.width=D.w*sc;cv.height=D.h*sc;cv.style.width=Math.round(+$('ancho').value*D.w/600)+'px';
   paint(cv.getContext('2d'),dd,sc);
-  clearTimeout(draw._t);draw._t=setTimeout(drawVars,250);
+  updDirty();clearTimeout(draw._t);draw._t=setTimeout(drawVars,250);
 }
 function drawVars(){
   const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],box=$('vars');
@@ -712,12 +738,14 @@ function drawVars(){
     const c=bt.querySelector('canvas'),D=dims(base);if(c.width!==D.w){c.width=D.w;c.height=D.h}paint(c.getContext('2d'),Object.assign({},base,{vari:i,mensaje:i===vari?base.mensaje:T.msgs[i]}),1)});
   $('hintTema').textContent=`${T.ic} ${T.n} · ${T.f}. Elige una de las 10 variantes; el mensaje lo puedes cambiar en “Mensaje de temporada” o dejarlo vacío.`;
 }
-function fileName(d){return 'Firma_'+(d.nombre||'sin_nombre').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'.png'}
-function toast(m,err){const t=$('toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2400)}
-function download(d){
-  const c=render(d,+$('calidad').value);
-  c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fileName(d);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png');
+function fileName(d){
+  const s=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  const T=TEMAS.find(x=>x.id===d.tema),B=BRANDS.find(b=>b.id===d.marca);
+  return 'Firma_'+(s(d.nombre)||'sin_nombre')+(B?'_'+s(B.n):'')+((T&&T.pals)?'_'+T.id+'_v'+((d.vari|0)+1):'')+(d.estilo==='clasico'?'_clasico':'')+'.png';
 }
+function toast(m,err){const t=$('toast');t.textContent=m;t.className='toast on'+(err?' err':'');clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',2600)}
+function saveBlob(bl,name){const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function download(d){render(d,+$('calidad').value).toBlob(bl=>saveBlob(bl,fileName(d)),'image/png')}
 async function copy(){
   const d=data(),c=render(d,+$('calidad').value),D=dims(d),w=Math.round(+$('ancho').value*D.w/600),h=Math.round(w*D.h/D.w);
   const url=c.toDataURL('image/png');
@@ -732,14 +760,34 @@ async function copy(){
     catch(e2){toast('El navegador no permitió copiar; usa Descargar PNG',true)}
   }
 }
-// lista guardada
+// ===== ZIP sin librerías (método "store": los PNG ya vienen comprimidos) =====
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0,cds=0;const n=new Date();
+  const tm=(n.getHours()<<11)|(n.getMinutes()<<5)|(n.getSeconds()>>1),dt=((n.getFullYear()-1980)<<9)|((n.getMonth()+1)<<5)|n.getDate();
+  for(const f of files){
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,tm,true);lh.setUint16(12,dt,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(lh.buffer,nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,tm,true);ch.setUint16(14,dt,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(ch.buffer,nm);cds+=46+nm.length;off+=30+nm.length+sz;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e.buffer],{type:'application/zip'});
+}
+// ===== catálogo (firmas guardadas) =====
 const KEY='cge_firmas_lista';
 let LIST=[];try{LIST=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){LIST=[]}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 LIST.forEach(f=>{if(!f.id)f.id=uid()});
 const saveList=()=>{try{localStorage.setItem(KEY,JSON.stringify(LIST))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let editId=null;
+let editId=null;const SEL=new Set();
 // candado por firma: se guarda solo el hash SHA-256 de la contraseña (con el id de la firma como sal)
 async function hashPass(f,p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('firma-lock:'+f.id+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pedirPass(titulo,texto,doble){
@@ -761,11 +809,42 @@ async function verificar(f,accion){
   if(await hashPass(f,p)===f.lock)return true;
   toast('Contraseña incorrecta',true);return false;
 }
-function renderList(){
-  const L=$('list');
-  if(!LIST.length){L.innerHTML='<p class="empty">Aún no hay firmas guardadas.</p>';return}
-  L.innerHTML=LIST.map((f,i)=>`<div class="it${f.id===editId?' ed':''}"><div class="t"><b>${f.lock?'🔒 ':''}${esc(f.nombre||'(sin nombre)')}</b><span>${f.tema&&f.tema!=='normal'?((TEMAS.find(x=>x.id===f.tema)||{}).ic||'')+' '+((f.vari|0)+1)+' · ':''}${f.estilo==='nuevo'?'Nuevo · ':'Clásico · '}${esc((BRANDS.find(b=>b.id===f.marca)||{}).n||'')} · ${esc(f.puesto||'')}</span></div><button data-a="load" data-i="${i}" title="Editar">✎</button><button data-a="lock" data-i="${i}" title="${f.lock?'Quitar candado':'Poner candado'}">${f.lock?'🔓':'🔒'}</button><button data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button><button data-a="del" data-i="${i}" title="Borrar">✕</button></div>`).join('');
+// ¿Estamos editando una firma guardada o creando una nueva?
+const CAMPOS=['estilo','marca','tema','vari','mensaje','nombre','puesto','tel','correo'];
+function esDirty(){const f=LIST.find(x=>x.id===editId);if(!f)return false;const d=data();return CAMPOS.some(k=>(d[k]??'')!==(f[k]??(k==='tema'?'normal':k==='vari'?0:'')))}
+function updDirty(){const el=$('dirty');if(el)el.hidden=!esDirty()}
+function setMode(){
+  const f=LIST.find(x=>x.id===editId);if(!f)editId=null;
+  document.body.classList.toggle('editing',!!f);
+  $('modeBar').className='modebar'+(f?' ed':'');
+  $('modeBar').innerHTML=f?`<span>✎ <b>Editando una firma guardada:</b> ${esc(f.nombre||'(sin nombre)')} <span class="dirty" id="dirty" hidden>· ● cambios sin guardar</span></span><button type="button" id="bCancelEd">Cerrar edición</button>`
+    :'<span>✚ <b>Firma nueva</b> · aún sin guardar en el catálogo</span>';
+  $('prevBadge').className='badge'+(f?' ed':'');$('prevBadge').textContent=f?'✎ Editando · '+(f.nombre||'(sin nombre)'):'Firma nueva';
+  $('bSave').textContent=f?'💾 Guardar cambios':'💾 Guardar en catálogo';
+  updDirty();
 }
+const visibles=()=>{const q=($('catQ').value||'').toLowerCase().trim();return LIST.map((f,i)=>({f,i})).filter(({f})=>!q||[f.nombre,f.puesto,f.correo].join(' ').toLowerCase().includes(q))};
+function updCat(){
+  const n=SEL.size;$('bZip').textContent='⬇ ZIP ('+n+')';$('bSel').textContent='⬇ Sueltas ('+n+')';
+  $('catSub').textContent=LIST.length+(LIST.length===1?' firma':' firmas')+(n?' · '+n+' elegidas':'');
+  const c=$('bCat'),a=c.querySelector('.cnt'),b=c.querySelector('.cart');a.textContent=LIST.length;b.hidden=!n;b.textContent='🛒 '+n;
+}
+function thumb(c,f){const t=render(f,.5);c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0)}
+function renderList(){
+  [...SEL].forEach(id=>{if(!LIST.some(f=>f.id===id))SEL.delete(id)});
+  updCat();if($('cat').hidden)return;
+  const L=$('list'),vis=visibles();
+  if(!LIST.length){L.innerHTML='<p class="empty">Aún no hay firmas en el catálogo. Diseña una y pulsa “Guardar en catálogo”.</p>';return}
+  if(!vis.length){L.innerHTML='<p class="empty">Sin resultados.</p>';return}
+  L.innerHTML=vis.map(({f,i})=>{const T=TEMAS.find(x=>x.id===f.tema),B=BRANDS.find(b=>b.id===f.marca);
+    return `<div class="fc${f.id===editId?' ed':''}${SEL.has(f.id)?' sel':''}"><div class="th"><canvas data-i="${i}"></canvas>${f.id===editId?'<span class="tag">✎ Editando</span>':''}${f.lock?'<span class="lk">🔒</span>':''}</div>
+      <div class="fi"><b>${esc(f.nombre||'(sin nombre)')}</b><span>${esc(f.puesto||'')}</span><span>${(T&&T.pals)?T.ic+' '+esc(T.n)+' '+((f.vari|0)+1)+' · ':''}${f.estilo==='nuevo'?'Nuevo':'Clásico'} · ${esc(B?B.n:'')}</span></div>
+      <div class="fa"><label class="pick"><input type="checkbox" data-a="pick" data-i="${i}"${SEL.has(f.id)?' checked':''}> Elegir</label><span>
+      <button type="button" data-a="load" data-i="${i}" title="Editar">✎</button> <button type="button" data-a="lock" data-i="${i}" title="${f.lock?'Quitar candado':'Poner candado'}">${f.lock?'🔓':'🔒'}</button> <button type="button" data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button> <button type="button" data-a="del" data-i="${i}" title="Borrar">✕</button></span></div></div>`}).join('');
+  L.querySelectorAll('canvas').forEach(c=>thumb(c,LIST[+c.dataset.i]));
+}
+$('list').onchange=e=>{const k=e.target.closest('input[data-a=pick]');if(!k)return;const f=LIST[+k.dataset.i];if(!f)return;
+  k.checked?SEL.add(f.id):SEL.delete(f.id);k.closest('.fc').classList.toggle('sel',k.checked);updCat()};
 $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=LIST[i];if(!f)return;
   const a=b.dataset.a;
@@ -776,27 +855,41 @@ $('list').onclick=async e=>{
     else{const p=await pedirPass('🔒 Poner candado','Crea una contraseña para '+(f.nombre||'esta firma')+'. Se pedirá para editarla, quitarle el candado o borrarla.',true);
       if(p!=null){f.lock=await hashPass(f,p);if(editId===f.id)stopEdit();saveList();renderList();toast('Firma protegida con candado')}}
   }
-  else if(a==='del'){if(await verificar(f,'borrar')&&confirm('¿Borrar la firma de '+(f.nombre||'(sin nombre)')+'?')){LIST.splice(i,1);if(editId===f.id)stopEdit();saveList();renderList()}}
+  else if(a==='del'){if(await verificar(f,'borrar')&&confirm('¿Borrar la firma de '+(f.nombre||'(sin nombre)')+'?')){LIST.splice(i,1);SEL.delete(f.id);if(editId===f.id)stopEdit();saveList();renderList()}}
 };
+function catToggle(on){const c=$('cat');on=on==null?c.hidden:on;c.hidden=!on;$('bCat').setAttribute('aria-expanded',on);if(on)renderList()}
+$('bCat').onclick=()=>catToggle();$('catX').onclick=()=>catToggle(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pmodal').classList.contains('on'))catToggle(false)});
+$('catQ').oninput=renderList;
+$('catAll').onclick=()=>{visibles().forEach(({f})=>SEL.add(f.id));renderList()};
+$('catNone').onclick=()=>{SEL.clear();renderList()};
+async function elegidas(){const it=LIST.filter(f=>SEL.has(f.id));if(!it.length)toast('Marca “Elegir” en una o más firmas del catálogo',true);return it}
+$('bZip').onclick=async()=>{
+  const it=await elegidas();if(!it.length)return;
+  const used=new Set(),files=[],sc=+$('calidad').value;
+  for(const f of it){const bl=await new Promise(r=>render(f,sc).toBlob(r,'image/png'));
+    let nm=fileName(f),k=2;while(used.has(nm))nm=fileName(f).replace(/\.png$/,'_'+(k++)+'.png');used.add(nm);
+    files.push({name:nm,data:new Uint8Array(await bl.arrayBuffer())})}
+  saveBlob(makeZip(files),'Firmas_Grupo_CGE.zip');toast(files.length+(files.length===1?' firma':' firmas')+' en el ZIP');
+};
+$('bSel').onclick=async()=>{const it=await elegidas();it.forEach((f,i)=>setTimeout(()=>download(f),i*400))};
 function load(f){
   setEstilo(f.estilo||'clasico');setTema(f.tema||'normal',f.vari|0,f.mensaje);setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
 }
-function startEdit(f){load(f);editId=f.id;$('editBar').style.display='';$('editName').textContent=f.nombre||'(sin nombre)';$('bSave').textContent='💾 Guardar cambios';renderList();window.scrollTo({top:0,behavior:'smooth'})}
-function stopEdit(){editId=null;$('editBar').style.display='none';$('bSave').textContent='💾 Guardar en lista';renderList()}
+function startEdit(f){load(f);editId=f.id;setMode();catToggle(false);window.scrollTo({top:0,behavior:'smooth'})}
+function stopEdit(){editId=null;setMode();renderList()}
 $('bSave').onclick=()=>{
   const d=data();if(!d.nombre){toast('Escribe al menos el nombre',true);return}
   if(editId){const i=LIST.findIndex(f=>f.id===editId);
-    if(i>=0){const lk=LIST[i].lock;LIST[i]=Object.assign({},d,{id:editId});if(lk)LIST[i].lock=lk;saveList();$('editName').textContent=d.nombre;renderList();toast('Cambios guardados');return}
+    if(i>=0){const lk=LIST[i].lock;LIST[i]=Object.assign({},d,{id:editId});if(lk)LIST[i].lock=lk;saveList();setMode();renderList();toast('Cambios guardados en el catálogo');return}
     stopEdit()}
-  const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari);
-  if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));saveList();renderList();toast(i>=0?'Firma actualizada':'Firma guardada');
+  const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
+  if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));saveList();renderList();toast(i>=0?'Firma actualizada en el catálogo':'Firma guardada en el catálogo');
 };
-$('bCancelEd').onclick=()=>{stopEdit();toast('Edición cerrada')};
-$('bNew').onclick=()=>{stopEdit();['nombre','puesto','tel','correo'].forEach(k=>$(k).value='');draw();$('nombre').focus()};
-$('bAll').onclick=()=>{if(!LIST.length){toast('No hay firmas guardadas',true);return}LIST.forEach((f,i)=>setTimeout(()=>download(f),i*350))};
+$('modeBar').onclick=e=>{if(e.target.closest('#bCancelEd')){stopEdit();toast('Edición cerrada: ahora es una firma nueva')}};
+$('bNew').onclick=()=>{editId=null;['nombre','puesto','tel','correo'].forEach(k=>$(k).value='');setEstilo('nuevo');setMode();renderList();$('nombre').focus()};
 $('bExp').onclick=()=>{
-  const bl=new Blob([JSON.stringify(LIST,null,2)],{type:'application/json'});const a=document.createElement('a');
-  a.href=URL.createObjectURL(bl);a.download='firmas_grupo_cge.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  const bl=new Blob([JSON.stringify(LIST,null,2)],{type:'application/json'});saveBlob(bl,'firmas_grupo_cge.json');
 };
 $('bImp').onclick=()=>$('fImp').click();
 $('fImp').onchange=async e=>{
@@ -808,7 +901,7 @@ $('fImp').onchange=async e=>{
       const hd=lines[0].split(sep).map(h=>h.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''));
       rows=lines.slice(1).map(l=>{const v=l.split(sep).map(x=>x.trim().replace(/^"|"$/g,''));const o={};hd.forEach((h,i)=>o[h]=v[i]||'');
         const m=(o.marca||'cge').toLowerCase().replace(/[^a-z0-9]/g,'');
-        return {marca:m.includes('car')?'car4u':m.includes('avis')?'avis':m.includes('budget')?'budget':'cge',nombre:(o.nombre||'').toUpperCase(),puesto:(o.puesto||'').toUpperCase(),tel:fmtTel(o.telefono||o.tel||''),correo:(o.correo||o.email||'').toLowerCase()}});
+        return {estilo:'nuevo',marca:m.includes('car')?'car4u':m.includes('avis')?'avis':m.includes('budget')?'budget':'cge',nombre:(o.nombre||'').toUpperCase(),puesto:(o.puesto||'').toUpperCase(),tel:fmtTel(o.telefono||o.tel||''),correo:(o.correo||o.email||'').toLowerCase()}});
     }
     rows=rows.filter(r=>r&&r.nombre);
     rows.forEach(r=>{const i=r.id?LIST.findIndex(f=>f.id===r.id):LIST.findIndex(f=>!f.lock&&f.nombre===r.nombre&&f.marca===r.marca&&(f.tema||'normal')===(r.tema||'normal')&&(f.vari|0)===(r.vari|0));
@@ -817,20 +910,19 @@ $('fImp').onchange=async e=>{
   }catch(err){toast('No se pudo leer el archivo',true)}
   e.target.value='';
 };
-// marcas
+// ===== controles del formulario =====
 const HOY=temaPorFecha(new Date());
-$('temas').innerHTML=TEMAS.map(x=>`<button type="button" data-t="${x.id}" class="${x.id===HOY&&x.id!=='normal'?'hoy':''}" title="${x.id===HOY&&x.id!=='normal'?'Temporada actual':''}"><b>${x.ic} ${x.n}</b><span>${x.f}</span></button>`).join('');
-function setTema(t,v,msg){const T=TEMAS.find(x=>x.id===t)||TEMAS[0];tema=T.id;vari=v|0;
-  [...$('temas').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tema));
-  $('navBox').style.display=T.pals?'':'none';$('mensaje').value=T.pals?(msg!=null?msg:T.msgs[vari]):'';draw()}
+$('temaSel').innerHTML=TEMAS.map(x=>`<option value="${x.id}">${x.ic} ${x.n} · ${x.f}${x.id===HOY&&x.id!=='normal'?'  ★ ahora':''}</option>`).join('');
+function setTema(t,v,msg){const T=TEMAS.find(x=>x.id===t)||TEMAS[0];tema=T.id;vari=v|0;$('temaSel').value=tema;
+  $('navBox').style.visibility=T.pals?'':'hidden';$('mensaje').value=T.pals?(msg!=null?msg:T.msgs[vari]):'';draw()}
 function setVari(v){const T=TEMAS.find(x=>x.id===tema);vari=v;if(T&&T.msgs)$('mensaje').value=T.msgs[v];draw()}
-$('temas').onclick=e=>{const b=e.target.closest('button');if(b)setTema(b.dataset.t,0)};
+$('temaSel').onchange=e=>setTema(e.target.value,0);
 $('vars').onclick=e=>{const b=e.target.closest('button');if(b)setVari(+b.dataset.v)};
-function setEstilo(e){estilo=e==='clasico'?'clasico':'nuevo';[...$('estilos').children].forEach(b=>b.classList.toggle('on',b.dataset.e===estilo));try{localStorage.setItem('cge_firmas_estilo',estilo)}catch(x){}draw()}
-$('estilos').onclick=e=>{const b=e.target.closest('button');if(b)setEstilo(b.dataset.e)};
-function setBrand(id){marca=id;[...$('brands').children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));draw()}
-$('brands').innerHTML=BRANDS.map(b=>`<button type="button" data-id="${b.id}">${b.n}</button>`).join('');
-$('brands').onclick=e=>{const b=e.target.closest('button');if(b)setBrand(b.dataset.id)};
+function setEstilo(e){estilo=e==='clasico'?'clasico':'nuevo';$('estilo').value=estilo;draw()}
+$('estilo').onchange=e=>setEstilo(e.target.value);
+function setBrand(id){marca=id;$('marcaSel').value=id;draw()}
+$('marcaSel').innerHTML=BRANDS.map(b=>`<option value="${b.id}">${b.n}</option>`).join('');
+$('marcaSel').onchange=e=>setBrand(e.target.value);
 ['nombre','puesto','tel','correo','mayus','ancho','mensaje'].forEach(k=>$(k).addEventListener('input',draw));
 $('tel').addEventListener('blur',()=>{$('tel').value=fmtTel($('tel').value);draw()});
 $('telFmt').addEventListener('change',()=>{$('tel').value=fmtTel($('tel').value);try{localStorage.setItem('cge_firmas_telfmt',$('telFmt').value)}catch(e){}draw()});
@@ -839,11 +931,16 @@ $('correo').addEventListener('blur',()=>{const v=$('correo').value.trim();if(v&&
 $('fondoOsc').onchange=e=>$('stage').classList.toggle('dk',e.target.checked);
 $('bCopy').onclick=copy;
 $('bPng').onclick=()=>download(data());
-// ejemplo inicial
+// tema claro / oscuro de la app
+function setAppTheme(t){document.documentElement.dataset.theme=t;$('bTheme').textContent=t==='light'?'🌙 Oscuro':'☀️ Claro';try{localStorage.setItem('cge_firmas_tema_app',t)}catch(e){}}
+$('bTheme').onclick=()=>setAppTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+setAppTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
+function onAssets(){draw();renderList()}
+// ejemplo inicial (el estilo por defecto siempre es «Nuevo diseño»)
 $('nombre').value='JESUS MANUEL OCAMPO GOMEZ';$('puesto').value='DIRECTOR NACIONAL POSTVENTA';$('tel').value='55 3571 0704';$('correo').value='manuel.ocampo@grupocge.com.mx';
 if(/^https?:/.test(location.protocol))$('mn').hidden=false;
-setEstilo(estilo);setTema(HOY,0);setBrand('cge');renderList();
-if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat')).concat(document.fonts.load('26px "Great Vibes"'))).then(draw).catch(()=>{});document.fonts.ready.then(draw)}
+setEstilo('nuevo');setTema(HOY,0);setBrand('cge');setMode();renderList();
+if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat')).concat(document.fonts.load('26px "Great Vibes"'))).then(onAssets).catch(()=>{});document.fonts.ready.then(onAssets)}
 </script>
 </body>
 </html>
