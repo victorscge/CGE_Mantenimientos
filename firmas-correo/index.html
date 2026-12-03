@@ -217,16 +217,28 @@ function render(d,scale){
 // ===== Estilo "Nuevo" (2026): calcado de la firma de referencia de Grupo CGE =====
 // Tarjeta de 600×188 con sombra suave; franja superior que va de negro a plateado y se
 // continúa en el borde redondeado de la derecha; pestaña plateada abajo a la derecha.
-const NW=622,NH=210; // lienzo con margen para la sombra
-function dims(d){return d.estilo==='nuevo'?{w:NW,h:NH}:{w:W,h:H}}
+const NW0=622,NH=210,NMR=36; // lienzo con margen para la sombra; NMR = margen derecho del texto
+// Ancho extra que necesita la tarjeta para que el texto más largo no quede pegado al borde
+let _mc=null;
+function nuevoExtra(d){
+  if(!_mc)_mc=document.createElement('canvas').getContext('2d');
+  const c=_mc,X=250,AV=591.6-X-NMR,F='Montserrat, Arial, sans-serif';
+  const m=(t,w,s,ls)=>{c.font=w+' '+s+'px '+F;setLS(c,ls);const r=c.measureText(t).width;setLS(c,0);return r};
+  let w=Math.max(m(d.nombre||'NOMBRE COMPLETO',700,18.6,.3),m(d.puesto||'PUESTO',300,16.2,.2));
+  if(d.tel||!d.correo)w=Math.max(w,19+m(d.tel||'000 000 0000',300,15.8,.3));
+  if(d.correo||!d.tel)w=Math.max(w,19+m(d.correo||'correo@grupocge.com.mx',300,15.8,.3));
+  return Math.max(0,Math.min(300,Math.ceil(w-AV)));
+}
+function dims(d){return d.estilo==='nuevo'?{w:NW0+nuevoExtra(d),h:NH}:{w:W,h:H}}
 function paint(ctx,d,scale){if(d.estilo==='nuevo')paintNuevo(ctx,d,scale);else paintClasico(ctx,d,scale)}
 function paintNuevo(ctx,d,scale){
   const T=TEMAS.find(x=>x.id===d.tema)||TEMAS[0],v=Math.max(0,Math.min(9,d.vari|0)),
         P=T.pals?T.pals[v%T.pals.length]:null,alt=v>=5?1:0,seed=(T.id.length*977+v*131+7);
+  const EX=nuevoExtra(d),NW=NW0+EX;
   ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,NW,NH);
   ctx.fillStyle='#fff';ctx.fillRect(0,0,NW,NH);
   const ox=4,oy=6;ctx.translate(ox,oy);
-  const CW=600,CH=188.4,BT=8.4,LX=215,IR=591.6,BOT=184.2,TAB=521,TABY=180.7,ORX=106,ORY=92,IRX=97,IRY=82;
+  const CW=600+EX,CH=188.4,BT=8.4,LX=215,IR=591.6+EX,BOT=184.2,TAB=521+EX,TABY=180.7,ORX=106,ORY=92,IRX=97,IRY=82;
   const exterior=()=>{ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(CW-ORX,0);ctx.ellipse(CW-ORX,ORY,ORX,ORY,0,-Math.PI/2,0);
     ctx.lineTo(CW,CH);ctx.lineTo(TAB,CH);ctx.lineTo(TAB,BOT);ctx.lineTo(0,BOT);ctx.closePath()};
   const interior=()=>{ctx.beginPath();ctx.moveTo(LX,BT);ctx.lineTo(IR-IRX,BT);ctx.ellipse(IR-IRX,BT+IRY,IRX,IRY,0,-Math.PI/2,0);
@@ -268,7 +280,7 @@ function paintNuevo(ctx,d,scale){
     const w=im.naturalWidth*k,h=im.naturalHeight*k;ctx.save();ctx.globalCompositeOperation='multiply';ctx.drawImage(im,(LX-w)/2,(BT+BOT-h)/2,w,h);ctx.restore();
   }
   // textos
-  const X=250,MAXW=IR-X-14;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  const X=250,MAXW=IR-X-NMR;ctx.textAlign='left';ctx.textBaseline='alphabetic';
   const nom=d.nombre||'NOMBRE COMPLETO';
   fitText(ctx,nom,'700 {s}px Montserrat, Arial, sans-serif',18.6,MAXW,.3);ctx.fillStyle='#ffffff';ctx.fillText(nom,X,54);
   const pu=d.puesto||'PUESTO';
