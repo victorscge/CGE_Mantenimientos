@@ -78,6 +78,9 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #side .it button{background:none;color:#9ca3af;padding:0 5px;font-size:16px;line-height:1}#side .it button:hover{color:#dc2626;background:none}
 .clist{max-height:260px;overflow-y:auto;margin:0 -4px}
 #doccard [hidden]{display:none!important}#side .dact{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}#side .dact button{padding:8px 6px}#side .q2 select{font:inherit;padding:5px;border:1px solid #d1d5db;border-radius:6px;color:#111}
+#pv .pvb{flex:1;display:flex;min-height:0}#pv .pvm{flex:1;display:flex;flex-direction:column;min-width:0}#pvside{width:360px;flex:none;background:#f8fafc;overflow:auto;padding:8px 10px;border-left:1px solid #cbd5e1}#pvside .pvsh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#475569;margin:2px 0 6px}#pvside #rlist{max-height:none!important}#pvside .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#side .reflist{display:flex;flex-direction:column;gap:6px;margin:6px 0}#side .rf{display:flex;gap:6px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:4px}#side .rf img{width:64px;height:44px;object-fit:cover;border-radius:4px;flex:none}#side .rf input{flex:1;min-width:0;font:inherit;font-size:12px;padding:4px;border:1px solid #d1d5db;border-radius:5px}#side .rf button{border:none;background:none;cursor:pointer;padding:2px 4px;color:#475569}
+#im .imf{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px;max-height:70vh;overflow:auto}#im label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#6b7280}#im label.w2{grid-column:span 2}#im input,#im textarea{font:inherit;font-size:13px;padding:6px;border:1px solid #d1d5db;border-radius:6px;color:#111}#im textarea{min-height:52px}#im .imgb{grid-column:span 2;display:flex;gap:10px;align-items:center}#im .imgb img{max-width:120px;max-height:90px;border:1px solid #e5e7eb;border-radius:6px}#im label.ckr{flex-direction:row;align-items:center;color:#1f2937;font-size:13px}
 #side .lh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:6px 8px 2px}
 #side .mute{color:#6b7280;font-size:12.5px;line-height:1.4;padding:4px}
 #side .mini{display:block;text-align:center;background:#eef1f5;color:#1f2937;font-size:12.5px;padding:6px 10px;width:100%}#side .mini:hover{background:#dfe5ee}
@@ -149,6 +152,9 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #busy{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;cursor:progress}#busy div{background:#1f2937;color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;box-shadow:0 6px 24px #0004}
 #bar a.mnl{color:#fff;text-decoration:none;border:1px solid #ffffff40;border-radius:6px;padding:6px 10px;font-size:13px;white-space:nowrap}#bar a.mnl:hover{background:#ffffff14}
 #tip{position:fixed;z-index:45;pointer-events:none;background:#111827;color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 8px #0004}
+
+#pvside .it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:13px}#pvside .it:hover{background:#f1f4f8}#pvside .it.on{background:#e3ecff;box-shadow:inset 3px 0 0 #2563eb}#pvside .it img.th{width:44px;height:34px;object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-left-width:3px;border-radius:5px;flex:none}#pvside .it i{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}#pvside .it .tx{flex:1;display:flex;flex-direction:column;overflow:hidden}#pvside .it .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#pvside .it .sb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6b7280;font-size:11.5px}#pvside .it .ct{flex:none;background:#2563eb;color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}#pvside .it button{background:none;color:#9ca3af;padding:0 5px;font-size:16px;line-height:1}#pvside .it button:hover{color:#dc2626;background:none}#pvside .mute{color:#6b7280;font-size:12.5px;line-height:1.4;padding:4px}#pvside .mini{display:block;text-align:center;background:#eef1f5;color:#1f2937;font-size:12.5px;padding:6px 10px;width:100%}#pvside .mini:hover{background:#dfe5ee}#pvside .mini.pri{background:#2563eb;color:#fff}#pvside .mini.pri:hover{background:#1d4ed8}#pvside .note{font-size:11.5px;color:#6b7280;line-height:1.35;margin-top:4px}#pvside .it input.qn{width:46px;padding:3px 5px;border:1px solid #c5cbd3;border-radius:5px;text-align:right;font:inherit;font-size:12.5px;flex:none}#pvside .stsum{display:flex;flex-wrap:wrap;gap:4px}#pvside .it .sr{display:flex;align-items:center;gap:6px;margin-top:3px}
+#pvside select.stsel{width:auto;font-size:11.5px;padding:2px 4px;border-radius:5px;border:1px solid #c5cbd3;border-left:4px solid var(--c,#9ca3af);font-weight:600;color:#1f2937}#pvside .pa{flex:1;min-width:0;font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pvside .pa.w{color:#b45309;font-weight:600}
 </style></head><body>
 <div id="bar">
 <div class="row">
@@ -166,8 +172,8 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 </div>
 </div>
 <div id="main"><div id="pv" hidden><div class="pvh"><select id="pvdoc" style="font:inherit;font-weight:600;padding:4px 6px"><option value="pre">Presupuesto interno</option><option value="cot">Cotización a cliente</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización por secciones</option><option value="lis">Lista de compra con links</option><option value="plan">Plano de mobiliario</option><option value="rep">Reporte por zona</option></select><b id="pvt" hidden></b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
-<div class="pvtip">Clic en un mueble del catálogo (o en <b>+</b>) para agregarlo; se suma al PDF al momento. Cantidades y quitar: pestaña <b>Presupuesto y compras → Lista de compra</b>.</div>
-<div id="pvempty" class="pvempty">La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.</div><iframe id="pvf" title="Vista previa del PDF"></iframe></div><div id="wrap"><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label></div></div>
+<div class="pvtip">Clic en un mueble del catálogo (o en <b>+</b>) para agregarlo; se suma al PDF al momento. Cantidades, quitar y editar: en la lista de la derecha.</div>
+<div class="pvb"><div class="pvm"><div id="pvempty" class="pvempty">La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.</div><iframe id="pvf" title="Vista previa del PDF"></iframe></div><aside id="pvside"><div class="pvsh">Artículos del documento</div></aside></div></div><div id="wrap"><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label></div></div>
 <div id="side">
 <div class="tabs" id="tabs"><button data-tab="plano" class="on">Plano y muebles</button><button data-tab="docs">Presupuesto y compras <span id="tdocs"></span></button></div>
 <div class="pane" data-pane="plano">
@@ -241,6 +247,12 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <label>Notas del presupuesto<textarea id="q_nota" placeholder="Ej. considerar retiro de mobiliario actual"></textarea></label></div>
 <div class="q1" data-d="cot"><label>Condiciones<textarea id="q_cond"></textarea></label></div>
 <div class="q2"><label>Hoja<select id="fmt"><option value="carta">Carta</option><option value="tabloide">Tabloide</option></select></label><label data-d="plan rep">Orientación del plano<select id="ori"><option value="h">Horizontal</option><option value="v">Vertical</option></select></label></div>
+<div class="fld" style="margin-top:6px;border-top:1px solid #e5e7eb;padding-top:8px"><div class="lb"><span>Anexos del documento</span><small>plano y/o renders</small></div>
+<label class="ck" id="anxplanl"><input type="checkbox" id="anx_plan"> Incluir plano(s) de mobiliario</label>
+<label class="ck"><input type="checkbox" id="anx_refs"> Incluir imágenes de referencia <span id="nrefs"></span></label>
+<div class="q2"><label>Posición<select id="anx_pos"><option value="end">Al final del documento</option><option value="start">Al inicio</option></select></label><span></span></div>
+<div id="reflist" class="reflist"></div>
+<label class="b mini" style="width:100%;text-align:center">＋ Agregar imágenes de referencia (renders)<input type="file" id="refup" accept="image/*" multiple hidden></label></div>
 <div class="qsum" id="qsum_int" data-d="pre"></div><div class="qsum" id="qsum_cli" data-d="cot"></div><div class="note" id="rqinfo" data-d="req"></div>
 <button class="mini" id="mailbtn" style="padding:8px;margin-top:8px;background:#fff;color:#1e40af;border:1px solid #93c5fd;width:100%">✉ Redactar correo…</button>
 <button class="mini" id="docmulti" style="margin-top:6px;width:100%;background:none;border:none;color:#2563eb;text-decoration:underline">Varios documentos juntos en un PDF…</button>
@@ -248,9 +260,9 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 </div></section>
 <details class="card" open id="reqcard"><summary>Lista de compra y estatus <span id="creq"></span></summary><div class="grp">
 <div class="note" style="margin-top:0">Todo lo que hay que comprar (todas las plantas + lo agregado sin plano). Aquí llevas el estatus de cada artículo; de esta lista salen todos los documentos.</div>
-<div class="stsum" id="stsum"></div>
+<div id="rbox"><div class="stsum" id="stsum"></div>
 <div id="rlist" class="clist" style="max-height:340px"></div>
-<button class="mini" id="addcat" style="width:100%">＋ Agregar artículos desde el catálogo</button><div class="note">Los muebles se agregan <b>solo desde el catálogo</b> (pestaña Plano y muebles): clic en el mueble = colocarlo en el plano · botón <b>+</b> = a la lista sin dibujarlo.</div><div hidden><select id="xcode"></select><input type="number" id="xqty" value="1"><button id="xadd"></button></div>
+<div class="two" style="margin-top:6px"><button class="mini" id="addcat">＋ Del catálogo</button><button class="mini pri" id="addnew">＋ Artículo nuevo</button></div><div class="note">Cambia la cantidad, quita (×) o edita (✎) cada artículo aquí; lo que edites se guarda en el catálogo. Desde el catálogo: clic = colocar en el plano · <b>+</b> = a la lista sin dibujarlo.</div></div><div hidden><select id="xcode"></select><input type="number" id="xqty" value="1"><button id="xadd"></button></div>
 </div></details>
 </div>
 </div></div>
@@ -270,6 +282,18 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <label><input type="radio" name="xm" value="sep"> Un PDF por documento</label>
 <div class="warn" id="xwarn" hidden></div>
 </div><footer><span id="xdnote"></span><button id="xdgo" style="background:#16a34a">Exportar</button></footer></div></div>
+<div id="im" hidden><div class="pmb" style="width:min(600px,96vw)"><header><b id="imt">Artículo</b><button id="imclose">Cerrar</button></header>
+<div class="imf">
+<label>Código<input id="im_code" autocomplete="off" placeholder="Automático"></label><label>Cantidad en este proyecto<input id="im_qty" type="number" min="0" step="1" value="1"></label>
+<label class="w2">Descripción<input id="im_name" autocomplete="off"></label>
+<label>Referencia / modelo<input id="im_ref" autocomplete="off" placeholder="Marca · modelo"></label><label>Categoría<input id="im_cat" list="catdl" autocomplete="off"></label>
+<label class="w2">Ficha / características<textarea id="im_det"></textarea></label>
+<label>Precio unitario<input id="im_price" type="number" min="0" step="0.01"></label><label class="ckr"><input type="checkbox" id="im_pi"> El precio ya incluye IVA</label>
+<label>Proveedor / tienda<input id="im_sup" autocomplete="off"></label><label>Catálogo<input id="im_lib" autocomplete="off" placeholder="General" list="libdl"></label>
+<label class="w2">Link<input id="im_link" autocomplete="off" placeholder="https://"></label>
+<label>Ancho (m)<input id="im_w" type="number" min="0" step="0.01" placeholder="—"></label><label>Fondo (m)<input id="im_d" type="number" min="0" step="0.01" placeholder="—"></label>
+<div class="imgb"><img id="im_img" alt="" hidden><label class="b mini" style="display:inline-block">Elegir imagen<input type="file" id="im_file" accept="image/*" hidden></label><button class="mini" id="im_imgdel">Quitar imagen</button><small style="color:#6b7280">También puedes pegarla (Ctrl+V)</small></div>
+</div><footer><span id="imnote" style="font-size:12px;color:#6b7280">Los cambios se guardan en el catálogo.</span><button id="imsave" style="background:#16a34a">Guardar</button></footer></div></div>
 <div id="md" hidden><div class="pmb" style="width:min(760px,96vw)"><header><b>Redactar correo</b><select id="mtype" style="margin-left:auto;font:inherit;padding:5px"><option value="cot">Solicitud de cotización a proveedor</option><option value="req">Requisición a Compras</option><option value="pre">Presupuesto para autorización</option><option value="cli">Cotización al cliente</option></select><button id="mclose">Cerrar</button></header>
 <div class="xdb">
 <div class="row" id="mfil"><label class="f">Proveedor<select id="msup"></select></label><label class="ck" style="align-self:end;flex-direction:row;font-size:13px"><input type="checkbox" id="mpend" checked> Solo artículos "Por cotizar"</label></div>
@@ -296,7 +320,7 @@ let bg=null,items=[],zones=[],sel=null,tool='sel',view={x:20,y:20,z:1},drag=null
 const PAL=['#2563eb','#16a34a','#f97316','#9333ea','#e11d48','#0891b2','#ca8a04','#475569'];
 const SHOWD={zon:true,lab:true};let SHOW={...SHOWD};
 const AVTX='Presupuesto aproximado. Los precios son de referencia y pueden variar según el proveedor, la disponibilidad y la fecha de compra. Se tomaron de tiendas en internet y de cotizaciones anteriores; confirmar con cotización formal antes de comprar.';
-const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
+let REFS=[];const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
 function loadQ(q){const o={...newQ(),...(q||{})};if(!o.st||typeof o.st!='object')o.st={};if(!o.xsel)o.xsel=newQ().xsel;if(o.fol&&!o.fpre&&!o.fcot)o[o.mode=='cli'?'fcot':'fpre']=o.fol;delete o.fol;delete o.mode;return o}
 const STS=['Por cotizar','Cotizado','Solicitado','Comprado','Entregado'],STC={'Por cotizar':'#9ca3af','Cotizado':'#2563eb','Solicitado':'#ca8a04','Comprado':'#16a34a','Entregado':'#0f766e'};
 const stOf=r=>(Q.st&&Q.st[r.code])||(r.cost>0?'Cotizado':'Por cotizar');
@@ -435,7 +459,7 @@ function quoteData(mode){stash();const cli=mode=='cli',kU=cli?1+(+Q.util||0)/100
 levels.forEach(L=>{const P2=+L.sc||20;L.zones.forEach(z=>{if(z.pts.length>2)m2+=polyArea(z.pts)/(P2*P2)});
 L.items.forEach(it=>{const f=inf(it),c=CAT.get(it.code)||{},a=bycode.get(it.code)||{code:it.code,name:f.name,cat:f.cat||'',w:f.w,d:f.d,col:f.col,nw:0,ex:0};it.ex?a.ex++:a.nw++;bycode.set(it.code,a);
 const gk=it.code+cusSig(it);if(it.ex){const r=ex.get(gk)||{code:it.code,name:f.name,cat:f.cat||'',w:f.w,d:f.d,qty:0};r.qty++;ex.set(gk,r);return}
-const cost=+net(f).toFixed(2);let r=m.get(gk);if(!r){r={code:it.code,name:f.name,cat:f.cat||'',ref:f.ref||'',det:f.det||'',w:f.w,d:f.d,cost,price:+(cost*kU).toFixed(2),sup:c.sup||'',link:c.link||'',qty:0};m.set(gk,r)}r.qty++;
+const cost=+net(f).toFixed(2);let r=m.get(gk);if(!r){r={gk,code:it.code,name:f.name,cat:f.cat||'',ref:f.ref||'',det:f.det||'',w:f.w,d:f.d,cost,price:+(cost*kU).toFixed(2),sup:c.sup||'',link:c.link||'',qty:0};m.set(gk,r)}r.qty++;
 const sk=c.sup||'Sin proveedor',s=sup.get(sk)||{sup:sk,qty:0,sub:0};s.qty++;s.sub+=cost;sup.set(sk,s);
 const z=zoneOf(it,L.zones),zk=L.nm+'|'+(z?L.zones.indexOf(z):'-'),zz=zon.get(zk)||{lv:L.nm,name:z?z.name:'Fuera de zonas',m2:z?polyArea(z.pts)/(P2*P2):0,qty:0,sub:0};zz.qty++;zz.sub+=cost;zon.set(zk,zz)})});
 (Q.extra||[]).forEach(x=>{const f=CAT.get(x.code)||x.snap,q=Math.max(0,Math.round(+x.qty||0));if(!f||!q)return;const c=CAT.get(x.code)||{},cost=+net(f).toFixed(2);let r=m.get(x.code);if(!r){r={code:x.code,name:f.name,cat:f.cat||'',ref:f.ref||'',det:f.det||'',w:f.w,d:f.d,cost,price:+(cost*kU).toFixed(2),sup:c.sup||'',link:c.link||'',qty:0};m.set(x.code,r)}r.qty+=q;const sk=c.sup||'Sin proveedor',s=sup.get(sk)||{sup:sk,qty:0,sub:0};s.qty+=q;s.sub+=cost*q;sup.set(sk,s);const zz=zon.get('x')||{lv:'',name:'Sin ubicar en plano',m2:0,qty:0,sub:0};zz.qty+=q;zz.sub+=cost*q;zon.set('x',zz)});
@@ -629,7 +653,7 @@ function setSv(t){const e=$('sv');if(e&&e.textContent!=t)e.textContent=t}
 function mkLevel(nm,sc){return{nm,bg:null,items:[],zones:[],sc:sc||20,blob:null,blobOf:null,src:null}}
 function stash(){const L=levels[lv];if(!L)return;L.bg=bg;L.items=items;L.zones=zones;L.sc=$('sc').value}
 function unstash(i){lv=i;hi=null;const L=levels[i];bg=L.bg;items=L.items;zones=L.zones;setV('sc',L.sc||20);cropStack=[];sel=null;zonePts=[];crop=null;scalePts=[];showCB();view={x:20,y:20,z:1};if(bg)fit();renderLv();lsig='';if(!hist().st.length)checkpoint();undoUI()}
-function sig(){stash();return JSON.stringify([levels.map(L=>[L.nm,L.items,L.zones,L.sc,L.src&&[L.src.th,L.src.win,L.src.S,L.src.page]]),SHOW,Q,lv,$('pname').value.trim(),$('fmt').value,$('ori').value])}
+function sig(){stash();return JSON.stringify([levels.map(L=>[L.nm,L.items,L.zones,L.sc,L.src&&[L.src.th,L.src.win,L.src.S,L.src.page]]),SHOW,Q,lv,$('pname').value.trim(),$('fmt').value,$('ori').value,REFS.map(x=>x.id+x.cap).join('|')])}
 const bgDirty=()=>levels.some(L=>L.bg!==L.blobOf);
 function sched(){if(!idb||!restored)return;clearTimeout(tm);if(sig()!==lastSig||bgDirty())setSv('Guardando…');tm=setTimeout(()=>persist(),700)}
 function persist(force){chain=chain.then(()=>doPersist(force)).catch(()=>{});return chain}
@@ -638,16 +662,16 @@ async function doPersist(force){if(!idb||!curId||(!restored&&!force))return;cons
 for(const L of levels)if(L.bg!==L.blobOf){const B=L.bg;L.blob=B?await new Promise(r=>B.toBlob(r,'image/png')):null;L.blobOf=B;lastSig=null}
 if(id!==curId)return;const sg=sig();if(sg===lastSig){setSv('Guardado ✓');return}
 const cl=x=>JSON.parse(JSON.stringify(x)),qd=quoteData();
-const rec={id,levels:levels.map(L=>({nm:L.nm,bg:L.blob,items:cl(L.items),zones:cl(L.zones),sc:L.sc,src:L.src?{...L.src,win:{...L.src.win}}:null})),lv,nm:$('pname').value.trim(),fmt:$('fmt').value,ori:$('ori').value,t:Date.now(),n:qd.pcs,tot:qd.tot,q:{...Q},vis:{...SHOW},np:levels.length,thumb:mkThumb()};
+const rec={id,levels:levels.map(L=>({nm:L.nm,bg:L.blob,items:cl(L.items),zones:cl(L.zones),sc:L.sc,src:L.src?{...L.src,win:{...L.src.win}}:null})),lv,nm:$('pname').value.trim(),fmt:$('fmt').value,ori:$('ori').value,t:Date.now(),n:qd.pcs,tot:qd.tot,q:{...Q},vis:{...SHOW},np:levels.length,thumb:mkThumb(),refs:REFS};
 await idbPut('proj:'+id,rec);await idbPut('meta',{cur:id});lastSig=sg;setSv('Guardado ✓')}
 async function blobToCanvas(b){const img=new Image(),u=URL.createObjectURL(b);img.src=u;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(u);return c}
 async function applyRec(r){const out=[];for(const L of(r.levels||[])){const c=L.bg?await blobToCanvas(L.bg):null;out.push({nm:L.nm||'Planta',bg:c,items:L.items||[],zones:L.zones||[],sc:L.sc||20,blob:L.bg||null,blobOf:c,src:L.src||null})}
-if(!out.length)out.push(mkLevel('Planta baja'));levels=out;Q=loadQ(r.q);qUI();SHOW={...SHOWD,...(r.vis||{})};layUI();$('pname').value=r.nm||'';$('fmt').value=r.fmt||'carta';$('ori').value=r.ori||'h';upTitle();
+if(!out.length)out.push(mkLevel('Planta baja'));levels=out;Q=loadQ(r.q);qUI();SHOW={...SHOWD,...(r.vis||{})};layUI();$('pname').value=r.nm||'';$('fmt').value=r.fmt||'carta';$('ori').value=r.ori||'h';upTitle();REFS=Array.isArray(r.refs)?r.refs:[];refsUI();
 unstash(Math.max(0,Math.min(r.lv||0,levels.length-1)));lastSig=sig()}
 async function openProj(id){if(id==curId){closePM();return}restored=false;clearTimeout(tm);await persist(true);
 try{const r=await idbGet('proj:'+id);if(r){curId=id;await applyRec(r);await idbPut('meta',{cur:id})}}catch(e){}restored=true;draw();closePM()}
 async function newProj(){restored=false;clearTimeout(tm);await persist(true);const all=await idbProjects(),names=new Set(all.map(x=>x.nm));let n=all.length+1;while(names.has('Proyecto '+n))n++;
-curId=uid();Q=newQ();qUI();SHOW={...SHOWD};layUI();levels=[mkLevel('Planta baja')];unstash(0);lastSig=null;$('pname').value='Proyecto '+n;upTitle();restored=true;await persist(true);draw();closePM()}
+curId=uid();Q=newQ();REFS=[];refsUI();qUI();SHOW={...SHOWD};layUI();levels=[mkLevel('Planta baja')];unstash(0);lastSig=null;$('pname').value='Proyecto '+n;upTitle();restored=true;await persist(true);draw();closePM()}
 async function dupProj(id){await persist(true);const r=await idbGet('proj:'+id);if(!r)return;const n=uid();await idbPut('proj:'+n,{...r,id:n,nm:(r.nm||'Proyecto')+' (copia)',t:Date.now()});renderPM()}
 async function delProj(id){const all=await idbProjects(),p=all.find(x=>x.id==id);if(!confirm('¿Eliminar el proyecto "'+((p&&p.nm)||'sin nombre')+'"? No se puede deshacer.'))return;
 if(id==curId){restored=false;clearTimeout(tm);await idbDel('proj:'+id);const rest=all.filter(x=>x.id!=id).sort((a,b)=>b.t-a.t);
@@ -779,15 +803,15 @@ let rsig='';
 function listUI(){const d=quoteData('int'),sg=JSON.stringify([d.rows.map(r=>[r.code,r.qty,r.cost]),Q.extra,Q.st,Q.rpend,CATALOG.map(c=>c.code+c.name+(c.sup||'')+(c.pdate||'')+(c.psrc||'')+(c.img?c.img.length:0)).join()]);if(sg===rsig)return;rsig=sg;
 $('creq').textContent=d.rows.length?'('+d.rows.length+' · '+d.pcs+' pz)':'';$('tdocs').textContent='';
 const cnt={};d.rows.forEach(r=>{const t=stOf(r);cnt[t]=(cnt[t]||0)+1});$('stsum').innerHTML=STS.filter(t=>cnt[t]).map(t=>'<span class="stp" style="--c:'+STC[t]+'">'+t+' · '+cnt[t]+'</span>').join('');
-const L=$('rlist');L.innerHTML='';if(!d.rows.length)L.innerHTML='<div class="mute">Vacía. Coloca muebles nuevos en el plano o agrega equipo abajo (o con el <b>+</b> del catálogo).</div>';
+const L=$('rlist');L.innerHTML='';if(!d.rows.length)L.innerHTML='<div class="mute">Vacía. Agrega desde el catálogo (clic = en el plano, <b>+</b> = sin plano) o crea un artículo nuevo.</div>';
 const ex=new Map((Q.extra||[]).map(x=>[x.code,x]));
 d.rows.forEach((r,i)=>{const c=CAT.get(r.code)||{},x=ex.get(r.code),onPlan=r.qty-(x?+x.qty||0:0),e=document.createElement('div'),st=stOf(r),ai=ageInfo(CAT.get(r.code)||(r.cost?{price:r.cost}:null));e.className='it';
-e.innerHTML=(c.img?'<img class="th" alt="">':'<i></i>')+'<span class="tx"><span class="nm"></span><span class="sb"></span><span class="sr"><select class="stsel"></select><span class="pa"></span>'+(x?'<input class="qn" type="number" min="0" step="1" title="Piezas agregadas sin plano"><button data-a="x" title="Quitar lo agregado sin plano">×</button>':'')+'</span></span>';
+e.innerHTML=(c.img?'<img class="th" alt="">':'<i></i>')+'<span class="tx"><span class="nm"></span><span class="sb"></span><span class="sr"><select class="stsel"></select><span class="pa"></span><input class="qn" type="number" min="0" step="1" title="Cantidad total"><button data-a="e" title="Editar (se guarda en el catálogo)">✎</button><button data-a="x" title="Quitar del documento">×</button></span></span>';
 if(c.img){const im=e.querySelector('img');im.src=c.img;im.style.borderLeftColor=c.col}else e.querySelector('i').style.background=c.col||'#9ca3af';
 e.querySelector('.nm').textContent=(i+1)+'. '+r.name;e.querySelector('.sb').textContent=r.code+' · '+r.qty+' pz'+(onPlan>0&&x?' ('+onPlan+' en plano + '+x.qty+' sin plano)':onPlan>0?' en plano':' sin plano')+(c.sup?' · '+c.sup:'');
 const ss=e.querySelector('.stsel');STS.forEach(t=>ss.add(new Option(t,t)));ss.value=st;ss.style.setProperty('--c',STC[st]);ss.onchange=()=>{if(!Q.st)Q.st={};Q.st[r.code]=ss.value;rsig='';sched();listUI()};
 const pa=e.querySelector('.pa');pa.textContent=(ai.w?'⚠ ':'')+ai.t;pa.title=c.pdate?'Precio capturado el '+c.pdate+(c.psrc?' ('+c.psrc+')':''):'';if(ai.w)pa.classList.add('w');
-if(x){const qn=e.querySelector('.qn');qn.value=x.qty;qn.onchange=()=>{x.qty=Math.max(0,Math.round(+qn.value||0));if(!x.qty)Q.extra=Q.extra.filter(y=>y!==x);rsig='';draw()};e.querySelector('[data-a=x]').onclick=()=>{Q.extra=Q.extra.filter(y=>y!==x);rsig='';draw()}}
+{const qn=e.querySelector('.qn');qn.value=r.qty;qn.onchange=()=>setQty(r,Math.max(0,Math.round(+qn.value||0)));e.querySelector('[data-a=x]').onclick=()=>setQty(r,0);e.querySelector('[data-a=e]').onclick=()=>openIM(r.code,r)}
 L.appendChild(e)});
 const R2=reqRows();$('rqinfo').textContent=d.rows.length?(R2.length+' de '+d.rows.length+' conceptos entran en la requisición'+(Q.rpend&&R2.length<d.rows.length?' (el resto ya está solicitado o comprado)':'')+'.'):'';
 const xs=$('xcode'),cur=xs.value;xs.innerHTML='';CATALOG.forEach(c=>c.code&&xs.add(new Option(c.code+' — '+c.name,c.code)));if(cur&&CAT.has(cur))xs.value=cur}
@@ -829,7 +853,7 @@ if(X.rep&&!X.plan&&!(qd.pcs+qd.exPcs)&&jobs.length==1)return alert('No hay muebl
 if((X.sol||X.lis)&&!solRows().length)return alert('La lista de compra está vacía: agrega artículos con + o colócalos en el plano.');
 if(X.req&&!reqRows().length)return alert('La requisición está vacía'+(Q.rpend?' (todo ya está solicitado)':'')+'.');
 setBusy(true,'Generando PDF…');RASTER=false;let reqR=null;
-try{const out=[];for(const j of jobs){const r=await makeDoc(j,name,X);if(r.R2)reqR=r.R2;out.push(r)}
+try{const out=[];for(const j of jobs){const r=jobs.length==1?await makeDocFull(j,name,X,j=='planrep'?(X.plan&&levels.some(L=>L.bg)?'plan':'rep'):j):await makeDoc(j,name,X);if(r.R2)reqR=r.R2;out.push(r)}
 if(out.length>1&&X.one!==false&&window.PDFLib){const D=await PDFLib.PDFDocument.create();for(const o of out){const S=await PDFLib.PDFDocument.load(o.bytes);(await D.copyPages(S,S.getPageIndices())).forEach(pg=>D.addPage(pg))}
 dlBlob(new Blob([await D.save()],{type:'application/pdf'}),safeName(name)+' - '+out.map(o=>o.label).join(', ')+'.pdf')}
 else out.forEach((o,i)=>setTimeout(()=>dlBlob(new Blob([o.bytes],{type:'application/pdf'}),safeName(name)+' - '+o.label+'.pdf'),i*500));
@@ -877,14 +901,14 @@ const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);pdf.setFont(
 // ---------- respaldo ----------
 const b2u=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 $('save').onclick=async()=>{stash();const lv2=[];for(const L of levels)lv2.push({nm:L.nm,bg:L.bg&&L.bg.toDataURL('image/png'),items:L.items,zones:L.zones,sc:L.sc,src:L.src?{...L.src,blob:await b2u(L.src.blob)}:null});
-const d=JSON.stringify({app:'muebles',nm:$('pname').value,fmt:$('fmt').value,ori:$('ori').value,notas:NT.value,q:Q,vis:SHOW,lv,levels:lv2,catalog:CATALOG});dlBlob(new Blob([d],{type:'application/json'}),safeName($('pname').value||'Proyecto')+' - respaldo muebles.json')};
+const d=JSON.stringify({app:'muebles',nm:$('pname').value,fmt:$('fmt').value,ori:$('ori').value,notas:NT.value,q:Q,vis:SHOW,lv,levels:lv2,catalog:CATALOG,refs:REFS});dlBlob(new Blob([d],{type:'application/json'}),safeName($('pname').value||'Proyecto')+' - respaldo muebles.json')};
 $('load').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
 try{const d=JSON.parse(await f.text());if(!d.levels)throw new Error('El archivo no es un respaldo de esta app.');restored=false;clearTimeout(tm);await persist(true);
 const nm=(d.nm&&d.nm.trim())||f.name.replace(/\.json$/i,''),lvls=[];
 for(const L of d.levels)lvls.push({nm:L.nm||'Planta',bg:L.bg?await(await fetch(L.bg)).blob():null,items:L.items||[],zones:L.zones||[],sc:L.sc,src:L.src?{...L.src,blob:await(await fetch(L.src.blob)).blob()}:null});
 if(Array.isArray(d.catalog)&&d.catalog.length){const nw=d.catalog.filter(c=>!CAT.has(c.code)).length,df=d.catalog.filter(c=>CAT.has(c.code)&&JSON.stringify(CAT.get(c.code))!==JSON.stringify(c)).length;
 if((nw||df)&&confirm('El respaldo trae un catálogo de '+d.catalog.length+' muebles ('+nw+' que no tienes'+(df?', '+df+' con datos distintos':'')+').\n¿Agregarlos a tu catálogo'+(df?' y actualizar los distintos':'')+'?')){if(CATSAMPLE)CATALOG=[];d.catalog.forEach(c=>{const o=CATALOG.find(x=>x.code==c.code);if(o)Object.assign(o,c);else CATALOG.push(c)});CATSAMPLE=false;rebuildCAT();saveCat();csig=''}}
-curId=uid();await applyRec({levels:lvls,lv:d.lv||0,nm,fmt:d.fmt,ori:d.ori,exp:d.exp,q:d.q,vis:d.vis});lastSig=null;restored=true;if(d.notas&&!NT.value){NT.value=d.notas;saveNotes()}await persist(true);draw();closePM()}
+curId=uid();await applyRec({levels:lvls,lv:d.lv||0,nm,fmt:d.fmt,ori:d.ori,exp:d.exp,q:d.q,vis:d.vis,refs:d.refs});lastSig=null;restored=true;if(d.notas&&!NT.value){NT.value=d.notas;saveNotes()}await persist(true);draw();closePM()}
 catch(err){restored=true;alert('No se pudo abrir el respaldo: '+err.message)}};
 
 // ---------- PDF ----------
@@ -1120,6 +1144,60 @@ solGroups(R).forEach(g=>{aoa.push([g.cat.toUpperCase()],['Clave','Descripción',
 saveTable(aoa,safeName(name)+' - '+(prec?'Cotización ':'Solicitud de cotización ')+fol,'Solicitud',[12,40,60,10,14,14])}
 $('q_sprec').onchange=()=>{Q.sprec=$('q_sprec').checked;sched()};
 
+
+// ---------- anexos: plano e imágenes de referencia ----------
+async function bigImg(file){const b=await createImageBitmap(file),k=Math.min(1,2400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(b,0,0,c.width,c.height);return{img:c.toDataURL('image/jpeg',.88),w:c.width,h:c.height}}
+function refsUI(){$('nrefs').textContent='('+REFS.length+')';const L=$('reflist');L.innerHTML='';REFS.forEach((r,i)=>{const e=document.createElement('div');e.className='rf';e.innerHTML='<img alt=""><input placeholder="Título (ej. Render sala de niños)"><button data-a="u" title="Subir">↑</button><button data-a="d" title="Bajar">↓</button><button data-a="x" title="Quitar">×</button>';
+e.querySelector('img').src=r.img;const ip=e.querySelector('input');ip.value=r.cap||'';ip.oninput=()=>{r.cap=ip.value;sched()};
+e.querySelector('[data-a=u]').onclick=()=>{if(i){REFS.splice(i-1,0,REFS.splice(i,1)[0]);refsUI();sched()}};e.querySelector('[data-a=d]').onclick=()=>{if(i<REFS.length-1){REFS.splice(i+1,0,REFS.splice(i,1)[0]);refsUI();sched()}};
+e.querySelector('[data-a=x]').onclick=()=>{if(confirm('¿Quitar esta imagen de referencia?')){REFS.splice(i,1);refsUI();sched()}};L.appendChild(e)})}
+function anxUI(){const d=curDoc(),A=(Q.anx||{})[d]||{};$('anx_plan').checked=!!A.plan;$('anx_refs').checked=!!A.refs;$('anx_pos').value=A.pos||'end';$('anxplanl').hidden=d=='plan'}
+function anxSet(){const d=curDoc();Q.anx=Q.anx||{};Q.anx[d]={plan:$('anx_plan').checked,refs:$('anx_refs').checked,pos:$('anx_pos').value};sched();if(PVON)pvRender(true)}
+['anx_plan','anx_refs','anx_pos'].forEach(id=>$(id).onchange=anxSet);
+$('refup').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){try{REFS.push({id:uid(),cap:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),...await bigImg(f)})}catch(err){alert('No se pudo leer '+f.name+': '+err.message)}}
+refsUI();if(fs.length&&!$('anx_refs').checked){$('anx_refs').checked=true;anxSet()}sched()};
+function refsPdf(name){const{jsPDF}=window.jspdf,[a,b]=pageDims().port,sub=(Q.rsub||'').trim()||name;let pdf=null;
+REFS.forEach((r,i)=>{const land=r.w>=r.h,w=land?b:a,h=land?a:b;if(!pdf)pdf=new jsPDF({unit:'mm',format:[w,h],orientation:land?'l':'p'});else pdf.addPage([w,h],land?'l':'p');
+const k=Math.min(w,h)/215.9,M=10*k,lw=drawLogo(pdf,M,6*k,11*k,36*k);pdf.setFont('helvetica','bold');pdf.setFontSize(13*k);pdf.setTextColor(20);pdf.text((r.cap||'').trim()||'Imagen de referencia',M+lw+5*k,11.5*k);
+pdf.setFont('helvetica','normal');pdf.setFontSize(8*k);pdf.setTextColor(110);pdf.text(sub+'  ·  Imagen de referencia '+(i+1)+' de '+REFS.length,M+lw+5*k,16.5*k);
+const top=21*k,bw=w-2*M,bh=h-top-M,sc=Math.min(bw/r.w,bh/r.h),iw=r.w*sc,ih=r.h*sc;pdf.addImage(r.img,'JPEG',M+(bw-iw)/2,top+(bh-ih)/2,iw,ih)});return pdf?pdf.output('arraybuffer'):null}
+async function makeDocFull(kind,name,X,doc){const r=await makeDoc(kind,name,X),A=(Q.anx||{})[doc];if(!A||!window.PDFLib)return r;const parts=[];
+if(A.plan&&doc!='plan'&&levels.some(L=>L.bg)){const p=await makeDoc('planrep',name,{plan:true,pre:true});parts.push(p.bytes)}
+if(A.refs&&REFS.length){const b=refsPdf(name);if(b)parts.push(b)}if(!parts.length)return r;
+const D=await PDFLib.PDFDocument.create(),add=async b=>{const S=await PDFLib.PDFDocument.load(b);(await D.copyPages(S,S.getPageIndices())).forEach(p=>D.addPage(p));return S.getPageCount()};let before=0,main;
+if(A.pos=='start'){for(const b of parts)before+=await add(b);main=await add(r.bytes)}else{main=await add(r.bytes);for(const b of parts)await add(b)}
+return{...r,bytes:await D.save(),before,main}}
+
+// ---------- editar la lista: cantidades, quitar, editar y artículos nuevos ----------
+function placedOf(gk){const o=[];levels.forEach(L=>L.items.forEach(it=>{if(!it.ex&&it.code+cusSig(it)==gk)o.push([L,it])}));return o}
+function setQty(r,T){stash();const gk=r.gk||r.code,plain=gk==r.code,P=placedOf(gk),x=(Q.extra||[]).find(x=>x.code==r.code);
+if(T>=P.length){if(!plain){if(T>P.length)alert('Este genérico tiene ajustes propios: para más piezas, duplícalo en el plano.');rsig='';listUI();return}
+const n=T-P.length;if(n){if(x)x.qty=n;else(Q.extra=Q.extra||[]).push({code:r.code,qty:n,snap:snapOf(CAT.get(r.code)||r)})}else if(x)Q.extra=Q.extra.filter(y=>y!==x)}
+else{const k=P.length-T;if(!confirm((T?'Dejar '+T+' pz de ':'Quitar ')+r.name+':\nse quitarán '+k+' pieza(s) colocadas en el plano. ¿Continuar?')){rsig='';listUI();return}
+P.slice(-k).forEach(([L,it])=>{const i=L.items.indexOf(it);if(i>=0)L.items.splice(i,1)});if(x&&plain)Q.extra=Q.extra.filter(y=>y!==x);sel=null}
+if(!T&&Q.st)delete Q.st[r.code];rsig='';lsig='';draw();sched()}
+let IMC=null,IMT=null,IMDEL=false,IMR=null;
+function openIM(code,r){blurAll();const c=code?CAT.get(code)||(r?{code,...r,price:r.cost}:null):null;IMC=code||null;IMT=null;IMDEL=false;IMR=r||null;
+$('imt').textContent=c?'Editar artículo · '+c.code:'Artículo nuevo';$('im_code').value=c?c.code:'';$('im_code').readOnly=!!c;$('im_code').placeholder=c?'':'Automático: '+nextCode();
+const V={name:'',ref:'',det:'',cat:'',lib:c?'':libSel(),price:'',sup:'',link:'',w:'',d:'',...(c||{})};['name','ref','det','cat','lib','price','sup','link','w','d'].forEach(k=>$('im_'+k).value=(k=='w'||k=='d'||k=='price')?(+V[k]>0?V[k]:''):(V[k]??''));$('im_pi').checked=!!(c&&c.pi);
+$('im_qty').value=r?r.qty:1;$('im_qty').parentNode.hidden=!!(r&&r.gk&&r.gk!=r.code);const im=$('im_img');im.hidden=!(c&&c.img);if(c&&c.img)im.src=c.img;
+let dl=$('catdl');if(!dl){dl=document.createElement('datalist');dl.id='catdl';document.body.appendChild(dl)}dl.innerHTML=[...new Set(CATALOG.map(c=>c.cat).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join('');
+let ll=$('libdl');if(!ll){ll=document.createElement('datalist');ll.id='libdl';document.body.appendChild(ll)}ll.innerHTML=[...new Set(CATALOG.map(libOf).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join('');
+$('im').hidden=false;setTimeout(()=>$('im_name').focus(),30)}
+async function imSetFile(f){try{IMT=await makeThumb(f);IMDEL=false;$('im_img').src=IMT.img;$('im_img').hidden=false}catch(e){alert('No se pudo leer la imagen: '+e.message)}}
+$('im_file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)imSetFile(f)};$('im_imgdel').onclick=()=>{IMT=null;IMDEL=true;$('im_img').hidden=true};
+$('im').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].find(f=>/^image\//.test(f.type));if(f){e.preventDefault();imSetFile(f)}});
+$('imclose').onclick=()=>$('im').hidden=true;$('im').onclick=e=>{if(e.target==$('im'))$('im').hidden=true};
+$('imsave').onclick=()=>{const v=id=>$(id).value.trim(),name=v('im_name');if(!name)return alert('Escribe la descripción.');let c=IMC&&CAT.get(IMC);const isNew=!c;
+if(isNew){const code=IMC||v('im_code')||nextCode();if(!IMC&&CAT.has(code))return alert('Ya existe un artículo con el código '+code+'.');c={code,sh:'r',arm:0};delete CATDEL[code];CATALOG.push(c)}
+const price=Math.max(0,+$('im_price').value||0);if(price>0&&price!==(+c.price||0))c.pdate=today();
+Object.assign(c,{name,ref:v('im_ref'),det:v('im_det'),cat:v('im_cat'),lib:v('im_lib'),price,pi:$('im_pi').checked,sup:v('im_sup'),link:v('im_link'),w:+$('im_w').value>0?+$('im_w').value:0,d:+$('im_d').value>0?+$('im_d').value:0,upd:Date.now()});
+if(isNew&&!c.lib&&c.cat){const o=CATALOG.find(o=>o!==c&&o.cat==c.cat&&libOf(o));if(o)c.lib=libOf(o)}if(!c.lib||c.lib=='General')delete c.lib;if(IMT)Object.assign(c,IMT);if(IMDEL){delete c.img;delete c.iw;delete c.ih}if(!c.colSet)c.col=catColor(c.cat);
+CATSAMPLE=false;rebuildCAT();refreshSnaps();(Q.extra||[]).forEach(x=>{const k=CAT.get(x.code);if(k)x.snap=snapOf(k)});saveCat();csig='';rsig='';lsig='';$('im').hidden=true;
+const qn=Math.max(0,Math.round(+$('im_qty').value||0));if(!$('im_qty').parentNode.hidden){const rr=IMR||{code:c.code,gk:c.code,name:c.name,qty:0};if(qn!==rr.qty)setQty({...rr,name:c.name},qn)}
+toast((isNew?'Agregado al catálogo: ':'Catálogo actualizado: ')+c.code+' · '+c.name);draw();sched()};
+$('addnew').onclick=()=>openIM(null,null);
+
 // ---------- vista previa en vivo ----------
 let PVON=false,pvSig='',pvUrl='',pvBusy=false,PREVIEW=false;
 const DOCS={pre:{n:'Presupuesto interno',s:'Presupuesto',d:'Lo que le cuesta a la empresa: precio de proveedor + imprevistos + flete + IVA.',x:()=>quoteXls('int'),m:'pre'},
@@ -1130,7 +1208,7 @@ lis:{n:'Lista de compra con links',s:'Lista',d:'Para compras en línea (Amazon, 
 plan:{n:'Plano de mobiliario',s:'Plano',d:'El plano con los muebles colocados y su lista.'},
 rep:{n:'Reporte por zona / lista de muebles',s:'Reporte',d:'Muebles agrupados por zona, con m² de cada zona.'}};
 const curDoc=()=>DOCS[Q.doc]?Q.doc:'pre';
-function docUI(){const d=curDoc(),D=DOCS[d];$('q_doc').value=d;$('pvdoc').value=d;$('docdesc').textContent=D.d;$('docX').hidden=!D.x;
+function docUI(){const d=curDoc(),D=DOCS[d];$('q_doc').value=d;$('pvdoc').value=d;$('docdesc').textContent=D.d;anxUI();$('docX').hidden=!D.x;
 document.querySelectorAll('#doccard [data-d]').forEach(e=>e.hidden=!e.dataset.d.split(' ').includes(d));$('expbtn').textContent='Exportar PDF · '+D.s;$('expbtn').title='Exporta: '+D.n+' (cámbialo en Presupuesto y compras)'}
 function setDoc(d){Q.doc=d;sched();docUI();if(PVON)pvRender(true)}
 $('q_doc').onchange=()=>setDoc($('q_doc').value);$('pvdoc').onchange=()=>setDoc($('pvdoc').value);
@@ -1139,15 +1217,15 @@ $('addcat').onclick=()=>{document.querySelector('[data-tab=plano]').click();setT
 $('mailbtn').addEventListener('click',()=>{const m=DOCS[curDoc()].m;if(m){$('mtype').value=m;mGen()}});
 const PVEMPTY={plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
 function pvEmpty(d){if(d=='sol'||d=='lis')return!solRows().length;if(d=='req')return!reqRows().length;if(d=='plan')return!levels.some(L=>L.bg);const qd=quoteData('int');if(d=='rep')return!(qd.pcs+qd.exPcs);return!qd.rows.length&&!qd.exRows.length}
-function pvSigNow(){stash();return JSON.stringify([curDoc(),Q,$('pname').value,$('fmt').value,$('ori').value,levels.map(L=>[L.items,L.zones,L.sc,!!L.bg]),CATALOG.length])}
+function pvSigNow(){stash();return JSON.stringify([curDoc(),REFS.map(x=>x.id+x.cap).join('|'),Q,$('pname').value,$('fmt').value,$('ori').value,levels.map(L=>[L.items,L.zones,L.sc,!!L.bg]),CATALOG.length])}
 async function pvRender(force){if(!PVON||pvBusy)return;const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
 $('pvn').textContent=R.length&&d!='plan'?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvprec').checked=!!Q.sprec;$('pvprec').parentNode.style.display=d=='sol'?'':'none';
 $('pvempty').textContent=PVEMPTY[d]||'La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.';$('pvempty').hidden=!emp;$('pvf').hidden=emp;if(emp)return;
-pvBusy=true;PREVIEW=true;try{const name=($('pname').value||'').trim()||'Proyecto sin nombre',r=await makeDoc(d=='plan'||d=='rep'?'planrep':d,name,{[d]:true});
-const url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));let N=1;if(d=='sol'||d=='lis'){try{N=(await PDFLib.PDFDocument.load(r.bytes)).getPageCount()}catch(e){}}
+pvBusy=true;PREVIEW=true;try{const name=($('pname').value||'').trim()||'Proyecto sin nombre',r=await makeDocFull(d=='plan'||d=='rep'?'planrep':d,name,{[d]:true},d);
+const url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));let N=(r.before||0)+1;if(d=='sol'||d=='lis'){try{N=(r.before||0)+(r.main||(await PDFLib.PDFDocument.load(r.bytes)).getPageCount())}catch(e){}}
 $('pvf').src=url+'#page='+N+'&view=FitH&navpanes=0';if(pvUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(pvUrl),3000);pvUrl=url}
 catch(e){console.error(e)}finally{PREVIEW=false;pvBusy=false}}
-function pvOpen(on){PVON=on;$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
+function pvOpen(on){PVON=on;(on?$('pvside'):$('reqcard').querySelector('.grp')).insertBefore($('rbox'),on?null:$('reqcard').querySelector('.grp [hidden]'));$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
 $('pvbtn').onclick=()=>pvOpen(!PVON);$('pvclose').onclick=()=>pvOpen(false);
 $('pvprec').onchange=()=>{Q.sprec=$('pvprec').checked;$('q_sprec').checked=Q.sprec;sched();pvRender()};
 $('pvexp').onclick=()=>exportDocs({[curDoc()]:true,one:true});window.__docok=1;docUI();
