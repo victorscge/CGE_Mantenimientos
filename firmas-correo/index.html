@@ -6,7 +6,7 @@
 <title>Firmas de correo – Grupo CGE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0f1115;--panel:#181b21;--line:#2a2f38;--text:#e8eaee;--muted:#9aa3b2;--accent:#c9ccd2;--btn:#2b313b;--ok:#22a55a}
 *{box-sizing:border-box}
@@ -100,6 +100,8 @@ canvas{max-width:100%;height:auto;display:block}
   <div style="display:flex;flex-direction:column;gap:20px">
     <div class="card">
       <h2>Datos de la firma</h2>
+      <label>Estilo de firma</label>
+      <div class="brands" id="estilos" style="grid-template-columns:1fr 1fr"><button type="button" data-e="nuevo">Nuevo diseño</button><button type="button" data-e="clasico">Clásico</button></div>
       <label>Marca / logo</label>
       <div class="brands" id="brands"></div>
       <div id="navBox"><label for="mensaje">Mensaje de temporada</label>
@@ -177,7 +179,7 @@ const BRANDS=[
 const $=id=>document.getElementById(id);
 const IMG={};
 for(const k in LOGOS){const i=new Image();i.src=LOGOS[k];IMG[k]=i;i.onload=()=>draw()}
-let marca='cge',tema='normal',vari=0;
+let marca='cge',tema='normal',vari=0,estilo='nuevo';try{estilo=localStorage.getItem('cge_firmas_estilo')||'nuevo'}catch(e){}
 const W=600,H=190;
 const PHONE=new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z');
 const MAIL=new Path2D('M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z');
@@ -186,7 +188,7 @@ function data(){
   const up=$('mayus').checked;
   let n=$('nombre').value.trim(),p=$('puesto').value.trim();
   if(up){n=n.toLocaleUpperCase('es-MX');p=p.toLocaleUpperCase('es-MX')}
-  return {marca,tema,vari,mensaje:$('mensaje').value.trim(),nombre:n,puesto:p,tel:$('tel').value.trim(),correo:$('correo').value.trim().toLowerCase()};
+  return {estilo,marca,tema,vari,mensaje:$('mensaje').value.trim(),nombre:n,puesto:p,tel:$('tel').value.trim(),correo:$('correo').value.trim().toLowerCase()};
 }
 // Formato de teléfono: "auto" usa 2-4-4 para ladas de 2 dígitos (CDMX 55/56, GDL 33, MTY 81) y 3-3-4 para las demás.
 function fmt10(d){
@@ -209,10 +211,86 @@ function fitText(ctx,txt,font,size,maxW,ls){
 function setLS(ctx,v){if('letterSpacing' in ctx)ctx.letterSpacing=v+'px'}
 
 function render(d,scale){
-  const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
+  const D=dims(d),c=document.createElement('canvas');c.width=D.w*scale;c.height=D.h*scale;
   paint(c.getContext('2d'),d,scale);return c;
 }
-function paint(ctx,d,scale){
+// ===== Estilo "Nuevo" (2026): calcado de la firma de referencia de Grupo CGE =====
+// Tarjeta de 600×188 con sombra suave; franja superior que va de negro a plateado y se
+// continúa en el borde redondeado de la derecha; pestaña plateada abajo a la derecha.
+const NW=622,NH=210; // lienzo con margen para la sombra
+function dims(d){return d.estilo==='nuevo'?{w:NW,h:NH}:{w:W,h:H}}
+function paint(ctx,d,scale){if(d.estilo==='nuevo')paintNuevo(ctx,d,scale);else paintClasico(ctx,d,scale)}
+function paintNuevo(ctx,d,scale){
+  const T=TEMAS.find(x=>x.id===d.tema)||TEMAS[0],v=Math.max(0,Math.min(9,d.vari|0)),
+        P=T.pals?T.pals[v%T.pals.length]:null,alt=v>=5?1:0,seed=(T.id.length*977+v*131+7);
+  ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,NW,NH);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,NW,NH);
+  const ox=4,oy=6;ctx.translate(ox,oy);
+  const CW=600,CH=188.4,BT=8.4,LX=215,IR=591.6,BOT=184.2,TAB=521,TABY=180.7,ORX=106,ORY=92,IRX=97,IRY=82;
+  const exterior=()=>{ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(CW-ORX,0);ctx.ellipse(CW-ORX,ORY,ORX,ORY,0,-Math.PI/2,0);
+    ctx.lineTo(CW,CH);ctx.lineTo(TAB,CH);ctx.lineTo(TAB,BOT);ctx.lineTo(0,BOT);ctx.closePath()};
+  const interior=()=>{ctx.beginPath();ctx.moveTo(LX,BT);ctx.lineTo(IR-IRX,BT);ctx.ellipse(IR-IRX,BT+IRY,IRX,IRY,0,-Math.PI/2,0);
+    ctx.lineTo(IR,BOT);ctx.lineTo(LX,BOT);ctx.closePath()};
+  // sombra
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=14*scale;ctx.shadowOffsetX=4*scale;ctx.shadowOffsetY=6*scale;
+  exterior();ctx.fillStyle='#888';ctx.fill();ctx.restore();
+  // franja/borde: negro → plateado (o colores de la temporada)
+  let g=ctx.createLinearGradient(0,0,CW,0);
+  if(P){const b=P.b;g.addColorStop(0,'#000');g.addColorStop(.3,b[1]);g.addColorStop(.62,b[3]);g.addColorStop(.85,b[2]);g.addColorStop(1,b[4])}
+  else{g.addColorStop(0,'#000');g.addColorStop(.33,'#353535');g.addColorStop(.56,'#6c6c6c');g.addColorStop(.7,'#929292');g.addColorStop(.8,'#b4b4b4');g.addColorStop(.88,'#c8c8c8');g.addColorStop(1,'#e8e8e8')}
+  exterior();ctx.fillStyle=g;ctx.fill();
+  // brillo del borde derecho
+  if(!P){g=ctx.createLinearGradient(IR,0,CW,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.4,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,.1)');
+    ctx.save();exterior();ctx.clip();ctx.fillStyle=g;ctx.fillRect(IR-20,BT,CW-IR+20,CH);ctx.restore()}
+  // panel claro del logo
+  ctx.fillStyle='#f1f1f1';ctx.fillRect(0,BT,LX,BOT-BT);ctx.fillStyle='#ffffff';ctx.fillRect(0,BT,LX,.8);
+  // panel oscuro
+  const pc=P?P.p:['#1a1a1a','#1a1a1a','#1a1a1a'];
+  g=ctx.createLinearGradient(LX,BT,IR,BOT);g.addColorStop(0,pc[0]);g.addColorStop(.55,pc[1]);g.addColorStop(1,pc[2]);
+  interior();ctx.fillStyle=g;ctx.fill();
+  const G={LX,top:BT-6,bot:BOT,W:IR+6,H:CH,pp:15};
+  if(P&&T.bg){ctx.save();interior();ctx.clip();T.bg(ctx,G,rnd(seed),P,alt);ctx.restore()}
+  // pestaña plateada abajo a la derecha
+  g=ctx.createLinearGradient(TAB,0,CW,0);
+  if(P){g.addColorStop(0,P.b[3]);g.addColorStop(1,P.b[4])}else{g.addColorStop(0,'#c6c6c6');g.addColorStop(.5,'#d8d8d8');g.addColorStop(1,'#ececec')}
+  ctx.fillStyle=g;ctx.fillRect(TAB+1,TABY,CW-TAB-1,CH-TABY);
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(TAB,TABY,1.2,CH-TABY);
+  if(P&&T.fg){ctx.save();ctx.beginPath();ctx.rect(0,0,LX,BOT);ctx.clip();T.fg(ctx,Object.assign({},G,{H:BOT+4}),rnd(seed+3),P,alt);ctx.restore()}
+  // logo
+  const im=IMG[d.marca];
+  if(d.marca==='cge'){
+    if(im&&im.complete&&im.naturalWidth){const h=90,w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,(LX-w)/2-2.5,35,w*1.02,h*1.02)}
+    ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.font='600 18.5px Montserrat, Arial, sans-serif';setLS(ctx,7.6);
+    ctx.fillText('GRUPO',LX/2+4.5,155);setLS(ctx,0);
+  }else if(im&&im.complete&&im.naturalWidth){
+    const bw=170,bh=d.marca==='car4u'?100:72;const k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);
+    const w=im.naturalWidth*k,h=im.naturalHeight*k;ctx.save();ctx.globalCompositeOperation='multiply';ctx.drawImage(im,(LX-w)/2,(BT+BOT-h)/2,w,h);ctx.restore();
+  }
+  // textos
+  const X=250,MAXW=IR-X-14;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  const nom=d.nombre||'NOMBRE COMPLETO';
+  fitText(ctx,nom,'700 {s}px Montserrat, Arial, sans-serif',18.6,MAXW,.3);ctx.fillStyle='#ffffff';ctx.fillText(nom,X,54);
+  const pu=d.puesto||'PUESTO';
+  fitText(ctx,pu,'300 {s}px Montserrat, Arial, sans-serif',16.2,MAXW,.2);ctx.fillStyle='#c4c4c4';ctx.fillText(pu,X,75.5);
+  const rows=[];
+  if(d.tel||!d.correo)rows.push([PHONE,d.tel||'000 000 0000']);
+  if(d.correo||!d.tel)rows.push([MAIL,d.correo||'correo@grupocge.com.mx']);
+  let y=rows.length>1?124:137.5;
+  rows.forEach(([ic,t])=>{
+    ctx.save();ctx.translate(X,y-12);ctx.scale(13/24,13/24);ctx.fillStyle='#d6d6d6';ctx.fill(ic);ctx.restore();
+    fitText(ctx,t,'300 {s}px Montserrat, Arial, sans-serif',15.8,MAXW-19,.3);ctx.fillStyle='#cfcfcf';ctx.fillText(t,X+19,y);
+    y+=24;
+  });
+  if(P&&d.mensaje){
+    const scr=T.font==='script',F=s=>scr?'400 '+s+'px "Great Vibes", "Brush Script MT", cursive':'700 '+s+'px Montserrat, Arial, sans-serif';
+    let s=scr?24:14;ctx.textAlign='right';setLS(ctx,scr?0:.8);ctx.font=F(s);
+    while(s>10&&ctx.measureText(d.mensaje).width>(rows.length>1?150:250)){s-=.5;ctx.font=F(s)}
+    ctx.fillStyle=P.m;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=3*scale;ctx.fillText(d.mensaje,IR-14,TABY-(scr?7:9));ctx.shadowBlur=0;ctx.textAlign='left';
+  }
+  setLS(ctx,0);ctx.setTransform(1,0,0,1,0,0);
+}
+function paintClasico(ctx,d,scale){
   const b=BRANDS.find(x=>x.id===d.marca)||BRANDS[0];
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.clearRect(0,0,W,H);
@@ -571,7 +649,7 @@ const TEMAS=[
         {p:['#030a1f','#0c1d45','#050d24'],b:['#006847','#006847','#ffffff','#ce1126','#ce1126'],m:'#ffffff',a:['#00a86b','#ffffff','#ef233c']},
         {p:['#0d0b06','#2b2516','#12100a'],b:['#7a5a1e','#c9a227','#fff3c4','#c9a227','#7a5a1e'],m:'#f3d98a',a:['#00a86b','#ffffff','#ef233c']}],
   msgs:['¡Viva México!','Felices Fiestas Patrias','¡Viva la Independencia!','Feliz 15 de septiembre','Orgullosamente mexicanos','¡Que viva México!','Mes de la Patria','Feliz Día de la Independencia','¡Celebremos a México!','¡Arriba México!'],
-  bg(ctx,G,R,P,alt){if(!alt)papelPicado(ctx,G.LX+6,G.W-40,G.top+7,P.a,P.p[1],R,22);else{confeti(ctx,R,46,G.LX+6,G.top+6,G.W-8,G.bot-4,P.a,.4);fuego(ctx,G.W-44,40,18,P.a[0],14,R);fuego(ctx,G.W-80,26,11,P.a[2],12,R)}},
+  bg(ctx,G,R,P,alt){if(!alt)papelPicado(ctx,G.LX+6,G.W-40,G.top+7,P.a,P.p[1],R,G.pp||22);else{confeti(ctx,R,46,G.LX+6,G.top+6,G.W-8,G.bot-4,P.a,.4);fuego(ctx,G.W-44,40,18,P.a[0],14,R);fuego(ctx,G.W-80,26,11,P.a[2],12,R)}},
   fg(ctx,G,R,P,alt){lazo(ctx,26,26,22,['#006847','#ffffff','#ce1126']);if(!alt)banderaMX(ctx,G.LX-36,G.H-30,26,16,2);else lazo(ctx,G.LX-22,G.H-30,15,['#006847','#ffffff','#ce1126']);
     [['#006847',0],['#ffffff',1],['#ce1126',2]].forEach(([c,i])=>{ctx.fillStyle=c;ctx.fillRect(G.LX+i*(G.W-G.LX)/3,G.H-9,(G.W-G.LX)/3,9)})}},
  {id:'muertos',n:'Día de Muertos',ic:'💀',f:'1 y 2 de noviembre',w:[[10,25],[11,3]],font:'script',
@@ -581,7 +659,7 @@ const TEMAS=[
         {p:['#030a1f','#0c1d45','#050d24'],b:['#2a2a2a','#ff6d00','#ffab40','#e65100','#ffe0b2'],m:'#ffab40',a:['#ff6d00','#ff4081','#ffd740','#69f0ae','#b388ff']},
         {p:['#0e0a0d','#2a2228','#120d11'],b:['#2a2a2a','#f06292','#f8bbd0','#d81b60','#fce4ec'],m:'#f8bbd0',a:['#f06292','#ffa726','#ba68c8','#4dd0e1','#fff176']}],
   msgs:['¡Feliz Día de Muertos!','Recordar es volver a vivir','Que florezca el recuerdo','Día de Muertos','Honrando a quienes amamos','Con cempasúchil y cariño','Tradición que nos une','Celebrando la vida y la memoria','Feliz 2 de noviembre','¡Viva la tradición!'],
-  bg(ctx,G,R,P,alt){if(!alt)papelPicado(ctx,G.LX+6,G.W-40,G.top+7,P.a,P.p[1],R,22);
+  bg(ctx,G,R,P,alt){if(!alt)papelPicado(ctx,G.LX+6,G.W-40,G.top+7,P.a,P.p[1],R,G.pp||22);
     else{puntos(ctx,R,26,G.LX,G.top,G.W,G.bot,'#ffffff',.1,.35,.5,1.2);calavera(ctx,G.W-44,40,30,P.a[0]);vela(ctx,G.W-80,44,12);vela(ctx,G.W-18,96,10)}
     if(!alt)cempasuchil(ctx,G.W-24,G.bot-60,9,R)},
   fg(ctx,G,R,P,alt){cempasuchil(ctx,22,24,13,R);cempasuchil(ctx,44,16,8,R);hojaSimple(ctx,30,34,.6,14,'#4caf50');
@@ -610,8 +688,8 @@ const temaPorFecha=d=>{const m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd;
     if(a<=b?(k>=a&&k<=b):(k>=a||k<=b))return t.id}return 'normal'};
 
 function draw(){
-  const cv=$('cv'),sc=2;cv.width=W*sc;cv.height=H*sc;cv.style.width=(+$('ancho').value)+'px';
-  paint(cv.getContext('2d'),data(),sc);
+  const cv=$('cv'),sc=2,dd=data(),D=dims(dd);cv.width=D.w*sc;cv.height=D.h*sc;cv.style.width=Math.round(+$('ancho').value*D.w/600)+'px';
+  paint(cv.getContext('2d'),dd,sc);
   clearTimeout(draw._t);draw._t=setTimeout(drawVars,250);
 }
 function drawVars(){
@@ -620,7 +698,7 @@ function drawVars(){
   const base=data();
   if(box.dataset.t!==tema){box.dataset.t=tema;box.innerHTML=T.msgs.map((m,i)=>`<button type="button" data-v="${i}" title="Variante ${i+1}"><canvas width="${W}" height="${H}"></canvas><span>${i+1}. ${esc(m)}</span></button>`).join('')}
   [...box.children].forEach((bt,i)=>{bt.classList.toggle('on',i===vari);
-    const c=bt.querySelector('canvas');paint(c.getContext('2d'),Object.assign({},base,{vari:i,mensaje:i===vari?base.mensaje:T.msgs[i]}),1)});
+    const c=bt.querySelector('canvas'),D=dims(base);if(c.width!==D.w){c.width=D.w;c.height=D.h}paint(c.getContext('2d'),Object.assign({},base,{vari:i,mensaje:i===vari?base.mensaje:T.msgs[i]}),1)});
   $('hintTema').textContent=`${T.ic} ${T.n} · ${T.f}. Elige una de las 10 variantes; el mensaje lo puedes cambiar en “Mensaje de temporada” o dejarlo vacío.`;
 }
 function fileName(d){return 'Firma_'+(d.nombre||'sin_nombre').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'.png'}
@@ -630,7 +708,7 @@ function download(d){
   c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fileName(d);document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png');
 }
 async function copy(){
-  const d=data(),c=render(d,+$('calidad').value),w=+$('ancho').value,h=Math.round(w*H/W);
+  const d=data(),c=render(d,+$('calidad').value),D=dims(d),w=Math.round(+$('ancho').value*D.w/600),h=Math.round(w*D.h/D.w);
   const url=c.toDataURL('image/png');
   const alt=[d.nombre,d.puesto,d.tel,d.correo].filter(Boolean).join(' · ').replace(/"/g,'&quot;');
   const html=`<img src="${url}" width="${w}" height="${h}" alt="${alt}" style="display:block;width:${w}px;height:${h}px;border:0">`;
@@ -675,7 +753,7 @@ async function verificar(f,accion){
 function renderList(){
   const L=$('list');
   if(!LIST.length){L.innerHTML='<p class="empty">Aún no hay firmas guardadas.</p>';return}
-  L.innerHTML=LIST.map((f,i)=>`<div class="it${f.id===editId?' ed':''}"><div class="t"><b>${f.lock?'🔒 ':''}${esc(f.nombre||'(sin nombre)')}</b><span>${f.tema&&f.tema!=='normal'?((TEMAS.find(x=>x.id===f.tema)||{}).ic||'')+' '+((f.vari|0)+1)+' · ':''}${esc((BRANDS.find(b=>b.id===f.marca)||{}).n||'')} · ${esc(f.puesto||'')}</span></div><button data-a="load" data-i="${i}" title="Editar">✎</button><button data-a="lock" data-i="${i}" title="${f.lock?'Quitar candado':'Poner candado'}">${f.lock?'🔓':'🔒'}</button><button data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button><button data-a="del" data-i="${i}" title="Borrar">✕</button></div>`).join('');
+  L.innerHTML=LIST.map((f,i)=>`<div class="it${f.id===editId?' ed':''}"><div class="t"><b>${f.lock?'🔒 ':''}${esc(f.nombre||'(sin nombre)')}</b><span>${f.tema&&f.tema!=='normal'?((TEMAS.find(x=>x.id===f.tema)||{}).ic||'')+' '+((f.vari|0)+1)+' · ':''}${f.estilo==='nuevo'?'Nuevo · ':'Clásico · '}${esc((BRANDS.find(b=>b.id===f.marca)||{}).n||'')} · ${esc(f.puesto||'')}</span></div><button data-a="load" data-i="${i}" title="Editar">✎</button><button data-a="lock" data-i="${i}" title="${f.lock?'Quitar candado':'Poner candado'}">${f.lock?'🔓':'🔒'}</button><button data-a="dl" data-i="${i}" title="Descargar PNG">⬇</button><button data-a="del" data-i="${i}" title="Borrar">✕</button></div>`).join('');
 }
 $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=LIST[i];if(!f)return;
@@ -690,7 +768,7 @@ $('list').onclick=async e=>{
   else if(a==='del'){if(await verificar(f,'borrar')&&confirm('¿Borrar la firma de '+(f.nombre||'(sin nombre)')+'?')){LIST.splice(i,1);if(editId===f.id)stopEdit();saveList();renderList()}}
 };
 function load(f){
-  setTema(f.tema||'normal',f.vari|0,f.mensaje);setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
+  setEstilo(f.estilo||'clasico');setTema(f.tema||'normal',f.vari|0,f.mensaje);setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
 }
 function startEdit(f){load(f);editId=f.id;$('editBar').style.display='';$('editName').textContent=f.nombre||'(sin nombre)';$('bSave').textContent='💾 Guardar cambios';renderList();window.scrollTo({top:0,behavior:'smooth'})}
 function stopEdit(){editId=null;$('editBar').style.display='none';$('bSave').textContent='💾 Guardar en lista';renderList()}
@@ -737,6 +815,8 @@ function setTema(t,v,msg){const T=TEMAS.find(x=>x.id===t)||TEMAS[0];tema=T.id;va
 function setVari(v){const T=TEMAS.find(x=>x.id===tema);vari=v;if(T&&T.msgs)$('mensaje').value=T.msgs[v];draw()}
 $('temas').onclick=e=>{const b=e.target.closest('button');if(b)setTema(b.dataset.t,0)};
 $('vars').onclick=e=>{const b=e.target.closest('button');if(b)setVari(+b.dataset.v)};
+function setEstilo(e){estilo=e==='clasico'?'clasico':'nuevo';[...$('estilos').children].forEach(b=>b.classList.toggle('on',b.dataset.e===estilo));try{localStorage.setItem('cge_firmas_estilo',estilo)}catch(x){}draw()}
+$('estilos').onclick=e=>{const b=e.target.closest('button');if(b)setEstilo(b.dataset.e)};
 function setBrand(id){marca=id;[...$('brands').children].forEach(b=>b.classList.toggle('on',b.dataset.id===id));draw()}
 $('brands').innerHTML=BRANDS.map(b=>`<button type="button" data-id="${b.id}">${b.n}</button>`).join('');
 $('brands').onclick=e=>{const b=e.target.closest('button');if(b)setBrand(b.dataset.id)};
@@ -751,7 +831,7 @@ $('bPng').onclick=()=>download(data());
 // ejemplo inicial
 $('nombre').value='JESUS MANUEL OCAMPO GOMEZ';$('puesto').value='DIRECTOR NACIONAL POSTVENTA';$('tel').value='55 3571 0704';$('correo').value='manuel.ocampo@grupocge.com.mx';
 if(/^https?:/.test(location.protocol))$('mn').hidden=false;
-setTema(HOY,0);setBrand('cge');renderList();
+setEstilo(estilo);setTema(HOY,0);setBrand('cge');renderList();
 if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat')).concat(document.fonts.load('26px "Great Vibes"'))).then(draw).catch(()=>{});document.fonts.ready.then(draw)}
 </script>
 </body>
