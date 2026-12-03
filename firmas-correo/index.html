@@ -56,6 +56,16 @@ canvas{max-width:100%;height:auto;display:block}
 .badge{font-size:10.5px;text-transform:none;letter-spacing:0;padding:2px 9px;border-radius:9px;margin-left:10px;font-weight:600;background:var(--it);color:var(--muted);border:1px solid var(--line)}
 .badge.ed{background:var(--acc);color:#fff;border-color:var(--acc)}
 body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.selh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.selh b{font-size:12.5px}.selh .sp{flex:1}
+.selh button{padding:5px 9px;font-size:12px}
+.selg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sc{position:relative;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px;cursor:pointer}
+.sc.on{border-color:var(--acc);box-shadow:0 0 0 2px #3b82f655}
+.sc canvas{width:100%;height:auto}
+.sc .x{position:absolute;top:5px;right:5px;padding:1px 7px;font-size:12px;background:#000a;color:#fff;border-color:transparent}
+.sc .dl{position:absolute;top:5px;right:32px;padding:1px 7px;font-size:12px;background:#000a;color:#fff;border-color:transparent}
+.sc span{display:block;color:#333;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:3px}
 .chkc{display:flex;flex-direction:column;align-items:center}
 .chkc input{width:auto;margin:6px 0 0}
 .cat{position:fixed;top:54px;right:12px;width:min(500px,calc(100vw - 24px));max-height:calc(100vh - 70px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:60}
@@ -174,6 +184,11 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
       <h2>Vista previa<span class="badge" id="prevBadge">Firma nueva</span></h2>
       <div class="stage" id="stage"><canvas id="cv"></canvas></div>
       <label class="chk"><input type="checkbox" id="fondoOsc"> Ver sobre fondo oscuro (como en modo oscuro del correo)</label>
+      <div class="selh"><b id="selT">Selección de diseños (0)</b><span class="sp"></span>
+        <button type="button" id="bAdd" title="Agrega el diseño que ves arriba a la selección">➕ Agregar este diseño</button>
+        <button type="button" class="pri" id="bSelZip">⬇ ZIP</button><button type="button" id="bSelPng">⬇ Sueltas</button>
+        <button type="button" id="bSelSave" title="Guarda todos los diseños elegidos en el catálogo">💾 Al catálogo</button><button type="button" id="bSelClr">Vaciar</button></div>
+      <div class="selg" id="selBox"></div>
     </div>
     <div class="card">
       <h2>Diseños por temporada</h2>
@@ -727,7 +742,7 @@ const temaPorFecha=d=>{const m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd;
 function draw(){
   const cv=$('cv'),sc=2,dd=data(),D=dims(dd);cv.width=D.w*sc;cv.height=D.h*sc;cv.style.width=Math.round(+$('ancho').value*D.w/600)+'px';
   paint(cv.getContext('2d'),dd,sc);
-  updDirty();clearTimeout(draw._t);draw._t=setTimeout(drawVars,250);
+  updDirty();clearTimeout(draw._t);draw._t=setTimeout(()=>{drawVars();drawSel()},250);
 }
 function drawVars(){
   const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],box=$('vars');
@@ -864,14 +879,14 @@ $('catQ').oninput=renderList;
 $('catAll').onclick=()=>{visibles().forEach(({f})=>SEL.add(f.id));renderList()};
 $('catNone').onclick=()=>{SEL.clear();renderList()};
 async function elegidas(){const it=LIST.filter(f=>SEL.has(f.id));if(!it.length)toast('Marca “Elegir” en una o más firmas del catálogo',true);return it}
-$('bZip').onclick=async()=>{
-  const it=await elegidas();if(!it.length)return;
+async function zipDesigns(it,nombre){
   const used=new Set(),files=[],sc=+$('calidad').value;
   for(const f of it){const bl=await new Promise(r=>render(f,sc).toBlob(r,'image/png'));
     let nm=fileName(f),k=2;while(used.has(nm))nm=fileName(f).replace(/\.png$/,'_'+(k++)+'.png');used.add(nm);
     files.push({name:nm,data:new Uint8Array(await bl.arrayBuffer())})}
-  saveBlob(makeZip(files),'Firmas_Grupo_CGE.zip');toast(files.length+(files.length===1?' firma':' firmas')+' en el ZIP');
-};
+  saveBlob(makeZip(files),nombre);toast(files.length+(files.length===1?' firma':' firmas')+' en el ZIP');
+}
+$('bZip').onclick=async()=>{const it=await elegidas();if(it.length)zipDesigns(it,'Firmas_Grupo_CGE.zip')};
 $('bSel').onclick=async()=>{const it=await elegidas();it.forEach((f,i)=>setTimeout(()=>download(f),i*400))};
 function load(f){
   setEstilo(f.estilo||'clasico');setTema(f.tema||'normal',f.vari|0,f.mensaje);setBrand(f.marca||'cge');$('nombre').value=f.nombre||'';$('puesto').value=f.puesto||'';$('tel').value=f.tel||'';$('correo').value=f.correo||'';draw();
@@ -917,7 +932,7 @@ function setTema(t,v,msg){const T=TEMAS.find(x=>x.id===t)||TEMAS[0];tema=T.id;va
   $('navBox').style.visibility=T.pals?'':'hidden';$('mensaje').value=T.pals?(msg!=null?msg:T.msgs[vari]):'';draw()}
 function setVari(v){const T=TEMAS.find(x=>x.id===tema);vari=v;if(T&&T.msgs)$('mensaje').value=T.msgs[v];draw()}
 $('temaSel').onchange=e=>setTema(e.target.value,0);
-$('vars').onclick=e=>{const b=e.target.closest('button');if(b)setVari(+b.dataset.v)};
+$('vars').onclick=e=>{const b=e.target.closest('button');if(b){setVari(+b.dataset.v);addPick()}};
 function setEstilo(e){estilo=e==='clasico'?'clasico':'nuevo';$('estilo').value=estilo;draw()}
 $('estilo').onchange=e=>setEstilo(e.target.value);
 function setBrand(id){marca=id;$('marcaSel').value=id;draw()}
@@ -935,11 +950,42 @@ $('bPng').onclick=()=>download(data());
 function setAppTheme(t){document.documentElement.dataset.theme=t;$('bTheme').textContent=t==='light'?'🌙 Oscuro':'☀️ Claro';try{localStorage.setItem('cge_firmas_tema_app',t)}catch(e){}}
 $('bTheme').onclick=()=>setAppTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
 setAppTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
-function onAssets(){draw();renderList()}
+// ===== selección de diseños: se acumulan en la vista previa para bajarlos todos juntos =====
+let PICK=[];const pk=(t,v)=>t+':'+v;
+const desDe=it=>Object.assign({},data(),{tema:it.tema,vari:it.vari,mensaje:it.mensaje||''});
+function addPick(){const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pals?$('mensaje').value.trim():'',i=PICK.findIndex(x=>pk(x.tema,x.vari)===pk(tema,vari));
+  if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m});renderSel()}
+function renderSel(){
+  const box=$('selBox');$('selT').textContent='Selección de diseños ('+PICK.length+')';
+  ['bSelZip','bSelPng','bSelSave','bSelClr'].forEach(k=>$(k).disabled=!PICK.length);
+  if(!PICK.length){box.innerHTML='<p class="empty">Elige diseños abajo (o pulsa “Agregar este diseño”): se acumulan aquí y los descargas todos juntos.</p>';return}
+  box.innerHTML=PICK.map((x,i)=>{const T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
+    return `<div class="sc${pk(x.tema,x.vari)===pk(tema,vari)?' on':''}" data-i="${i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${T.pals?T.ic+' '+esc(T.n)+' · '+(x.vari+1)+'. '+esc(x.mensaje):T.ic+' '+esc(T.n)}</span></div>`}).join('');
+  drawSel();
+}
+function drawSel(){
+  [...$('selBox').querySelectorAll('.sc')].forEach(el=>{const x=PICK[+el.dataset.i];if(!x)return;const d=desDe(x),D=dims(d),c=el.querySelector('canvas');
+    if(c.width!==D.w||c.height!==D.h){c.width=D.w;c.height=D.h}c.getContext('2d').clearRect(0,0,D.w,D.h);paint(c.getContext('2d'),d,1);
+    el.classList.toggle('on',pk(x.tema,x.vari)===pk(tema,vari))});
+}
+$('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const i=+el.dataset.i,x=PICK[i],b=e.target.closest('button');if(!x)return;
+  if(b&&b.dataset.a==='rm'){PICK.splice(i,1);renderSel()}
+  else if(b&&b.dataset.a==='dl')download(desDe(x));
+  else{setTema(x.tema,x.vari,x.tema==='normal'?null:x.mensaje);drawSel()}};
+$('bAdd').onclick=()=>{addPick();toast('Diseño agregado a la selección')};
+$('bSelClr').onclick=()=>{PICK=[];renderSel()};
+$('bSelZip').onclick=()=>zipDesigns(PICK.map(desDe),'Firmas_Grupo_CGE_diseños.zip');
+$('bSelPng').onclick=()=>PICK.forEach((x,i)=>setTimeout(()=>download(desDe(x)),i*400));
+$('bSelSave').onclick=()=>{const d0=data();if(!d0.nombre){toast('Escribe al menos el nombre',true);return}
+  let n=0;PICK.forEach(x=>{const d=desDe(x);const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
+    if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));n++});
+  saveList();renderList();toast(n+' diseños guardados en el catálogo')};
+$('mensaje').addEventListener('input',()=>{const x=PICK.find(y=>pk(y.tema,y.vari)===pk(tema,vari));if(x){x.mensaje=$('mensaje').value.trim();renderSel()}});
+function onAssets(){drawSel();draw();renderList()}
 // ejemplo inicial (el estilo por defecto siempre es «Nuevo diseño»)
 $('nombre').value='JESUS MANUEL OCAMPO GOMEZ';$('puesto').value='DIRECTOR NACIONAL POSTVENTA';$('tel').value='55 3571 0704';$('correo').value='manuel.ocampo@grupocge.com.mx';
 if(/^https?:/.test(location.protocol))$('mn').hidden=false;
-setEstilo('nuevo');setTema(HOY,0);setBrand('cge');setMode();renderList();
+setEstilo('nuevo');setTema(HOY,0);setBrand('cge');setMode();renderList();renderSel();
 if(document.fonts){Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Montserrat')).concat(document.fonts.load('26px "Great Vibes"'))).then(onAssets).catch(()=>{});document.fonts.ready.then(onAssets)}
 </script>
 </body>
