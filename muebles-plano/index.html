@@ -77,6 +77,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #side .it .ct{flex:none;background:#2563eb;color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
 #side .it button{background:none;color:#9ca3af;padding:0 5px;font-size:16px;line-height:1}#side .it button:hover{color:#dc2626;background:none}
 .clist{max-height:260px;overflow-y:auto;margin:0 -4px}
+#doccard [hidden]{display:none!important}#side .dact{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}#side .dact button{padding:8px 6px}#side .q2 select{font:inherit;padding:5px;border:1px solid #d1d5db;border-radius:6px;color:#111}
 #side .lh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:6px 8px 2px}
 #side .mute{color:#6b7280;font-size:12.5px;line-height:1.4;padding:4px}
 #side .mini{display:block;text-align:center;background:#eef1f5;color:#1f2937;font-size:12.5px;padding:6px 10px;width:100%}#side .mini:hover{background:#dfe5ee}
@@ -152,7 +153,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <div id="bar">
 <div class="row">
 <a id="mn" class="mnl" href="../menu/" hidden title="Menú de apps de Grupo CGE">☰ Apps</a><input id="pname" placeholder="Nombre del proyecto" title="Nombre del proyecto (se usa en el PDF)"><button id="projbtn" style="background:#2563eb">Proyectos ▾</button><span id="sv"></span>
-<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="pvbtn" title="Ver en vivo el PDF de la solicitud de cotización mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar…</button></span>
+<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="pvbtn" title="Ver en vivo el PDF del documento elegido mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar PDF</button></span>
 </div>
 <div class="row">
 <span class="tg"><b>Muebles</b><button data-t="sel">Seleccionar</button><button data-t="place" title="Coloca el mueble elegido en el catálogo">+ Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble del catálogo</span></span><button id="del" title="Borrar el mueble o zona seleccionados (Supr)">Borrar</button></span>
@@ -164,7 +165,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 </div></span>
 </div>
 </div>
-<div id="main"><div id="pv" hidden><div class="pvh"><select id="pvdoc" style="font:inherit;font-weight:600;padding:4px 6px"><option value="sol">Solicitud de cotización por secciones</option><option value="lis">Lista de compra con links</option></select><b id="pvt" hidden></b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
+<div id="main"><div id="pv" hidden><div class="pvh"><select id="pvdoc" style="font:inherit;font-weight:600;padding:4px 6px"><option value="pre">Presupuesto interno</option><option value="cot">Cotización a cliente</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización por secciones</option><option value="lis">Lista de compra con links</option><option value="plan">Plano de mobiliario</option><option value="rep">Reporte por zona</option></select><b id="pvt" hidden></b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
 <div class="pvtip">Clic en un mueble del catálogo (o en <b>+</b>) para agregarlo; se suma al PDF al momento. Cantidades y quitar: pestaña <b>Presupuesto y compras → Lista de compra</b>.</div>
 <div id="pvempty" class="pvempty">La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.</div><iframe id="pvf" title="Vista previa del PDF"></iframe></div><div id="wrap"><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label></div></div>
 <div id="side">
@@ -214,61 +215,43 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <details class="card"><summary>Ayuda</summary><ul class="help"><li>Elige un mueble del catálogo y da clic en el plano para colocarlo; puedes poner varios seguidos. <b>R</b> gira 90° antes o después de colocar.</li><li>Arrastra un mueble para moverlo; el punto azul lo gira (en pasos de 15°; con Shift, libre). Flechas = mover 1 cm (Shift = 10 cm). Ctrl+D duplica al lado.</li><li>Las zonas se seleccionan dando clic en su borde; arrastra sus vértices para ajustarlas.</li><li>Arrastra el fondo para mover el plano; rueda = zoom. Supr borra. Ctrl+Z / Ctrl+Y deshacer / rehacer.</li><li>Clic derecho sobre el plano, un mueble o una zona abre más opciones.</li><li>El catálogo es el mismo para todos tus proyectos; cada proyecto guarda su cotización.</li></ul></details>
 </div>
 <div class="pane" data-pane="docs" hidden>
-<section class="card"><header>Datos de los documentos</header><div class="grp" style="margin-top:8px">
+<section class="card" id="doccard"><header>Documento</header><div class="grp" style="margin-top:8px">
+<div class="fld"><div class="lb"><span>¿Qué documento vas a hacer?</span><small>la vista previa y Exportar usan este</small></div><select id="q_doc" style="font-weight:600">
+<option value="pre">Presupuesto interno</option><option value="cot">Cotización a cliente</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización por secciones</option><option value="lis">Lista de compra con links</option><option value="plan">Plano de mobiliario</option><option value="rep">Reporte por zona / lista de muebles</option></select>
+<div class="note" id="docdesc" style="margin:6px 0 0"></div></div>
+<div class="dact"><button class="mini" id="docV">📄 Vista previa</button><button class="mini pri" id="docP">Exportar PDF</button><button class="mini" id="docX">Excel</button></div>
+<div class="lh" style="padding-left:0;margin-top:6px">Datos del documento</div>
 <div class="fld"><div class="lb"><span>Marca del formato</span><small>logo y pie de página</small></div><select id="q_brand"><option value="cge">Grupo CGE</option><option value="car4u">CAR4U</option><option value="avis">AVIS</option><option value="budget">Budget</option></select>
 <div class="blogo" id="blogo"></div><div class="two"><label class="b mini">Subir logo<input type="file" id="blup" accept="image/*" hidden></label><button class="mini" id="bldel">Quitar logo propio</button></div></div>
 <div class="q1"><label>Obra / lugar<input type="text" id="q_rsub" autocomplete="off" placeholder="Ej. Taller FOTON Sur Aguascalientes"></label></div>
-<div class="q2"><label>IVA<span class="num w"><input type="number" id="q_iva" min="0" step="0.5"><em>%</em></span></label><label>Flete e instalación<span class="num w"><em>$</em><input type="number" id="q_fle" min="0" step="50"></span></label></div>
+<div class="q2" data-d="pre"><label>Folio<input type="text" id="q_fpre" autocomplete="off"></label><label title="Colchón para variaciones de precio o piezas olvidadas">Imprevistos<span class="num w"><input type="number" id="q_cont" min="0" step="1"><em>%</em></span></label></div>
+<div class="q2" data-d="cot"><label>Folio<input type="text" id="q_fcot" autocomplete="off"></label><label>Vigencia<span class="num w"><input type="number" id="q_vig" min="0" step="1"><em>días</em></span></label>
+<label title="Se suma al costo de catálogo de cada mueble; el cliente no la ve desglosada">Utilidad<span class="num w"><input type="number" id="q_util" min="0" step="1"><em>%</em></span></label><label>Descuento<span class="num w"><input type="number" id="q_desc" min="0" max="100" step="0.5"><em>%</em></span></label></div>
+<div class="q2" data-d="req"><label>Folio<input type="text" id="q_freq" autocomplete="off"></label><span></span></div>
+<div class="q2" data-d="sol"><label>Folio<input type="text" id="q_fsol" autocomplete="off"></label><label>Proveedor<input type="text" id="q_sprov" autocomplete="off" placeholder="Ej. Minor+Santana"></label></div>
+<div class="q1" data-d="sol"><label>Dirección de la obra<input type="text" id="q_sdir" autocomplete="off" placeholder="Calle, número, colonia, ciudad"></label></div>
+<div class="q1" data-d="cot"><label>Cliente<input type="text" id="q_cli" autocomplete="off"></label><label>Atención a<input type="text" id="q_att" autocomplete="off"></label></div>
+<div class="q1" data-d="pre sol"><label>Responsable / solicita<input type="text" id="q_resp" autocomplete="off" placeholder="Ej. Desarrollo de Red"></label></div>
+<div class="q1" data-d="lis"><label>Título<input type="text" id="q_ltit" autocomplete="off" placeholder="Lista de compra"></label></div>
+<div class="q2" data-d="lis"><label>Presupuesto (opcional)<input type="text" id="q_lpres" autocomplete="off" inputmode="decimal" placeholder="Ej. 8000"></label><span></span></div>
+<div class="q2" data-d="pre cot sol lis"><label>IVA<span class="num w"><input type="number" id="q_iva" min="0" step="0.5"><em>%</em></span></label><label data-d="pre cot">Flete e instalación<span class="num w"><em>$</em><input type="number" id="q_fle" min="0" step="50"></span></label></div>
+<label class="ck" data-d="sol"><input type="checkbox" id="q_sprec"> Incluir precios (cotización de referencia)</label>
+<label class="ck" data-d="req"><input type="checkbox" id="q_rpend"> Solo lo que aún no se ha solicitado</label>
+<div class="q1" data-d="pre"><label class="ck" style="color:#1f2937;font-size:13px;flex-direction:row"><input type="checkbox" id="q_avis"> Aviso de presupuesto aproximado</label><textarea id="q_avtx" title="Texto del aviso (puedes editarlo)"></textarea>
+<label>Notas del presupuesto<textarea id="q_nota" placeholder="Ej. considerar retiro de mobiliario actual"></textarea></label></div>
+<div class="q1" data-d="cot"><label>Condiciones<textarea id="q_cond"></textarea></label></div>
+<div class="q2"><label>Hoja<select id="fmt"><option value="carta">Carta</option><option value="tabloide">Tabloide</option></select></label><label data-d="plan rep">Orientación del plano<select id="ori"><option value="h">Horizontal</option><option value="v">Vertical</option></select></label></div>
+<div class="qsum" id="qsum_int" data-d="pre"></div><div class="qsum" id="qsum_cli" data-d="cot"></div><div class="note" id="rqinfo" data-d="req"></div>
+<button class="mini" id="mailbtn" style="padding:8px;margin-top:8px;background:#fff;color:#1e40af;border:1px solid #93c5fd;width:100%">✉ Redactar correo…</button>
+<button class="mini" id="docmulti" style="margin-top:6px;width:100%;background:none;border:none;color:#2563eb;text-decoration:underline">Varios documentos juntos en un PDF…</button>
+<div class="note">Los folios se asignan solos al exportar por primera vez (consecutivos en este navegador); para un folio nuevo, borra el campo.</div>
 </div></section>
 <details class="card" open id="reqcard"><summary>Lista de compra y estatus <span id="creq"></span></summary><div class="grp">
-<div class="note" style="margin-top:0">Todo lo que hay que comprar, sumando todas las plantas, más lo que agregues sin plano. Aquí llevas el estatus de cada artículo; de esta lista salen los tres documentos.</div>
+<div class="note" style="margin-top:0">Todo lo que hay que comprar (todas las plantas + lo agregado sin plano). Aquí llevas el estatus de cada artículo; de esta lista salen todos los documentos.</div>
 <div class="stsum" id="stsum"></div>
 <div id="rlist" class="clist" style="max-height:340px"></div>
-<div class="lh" style="padding-left:0">Agregar sin colocar en el plano</div>
-<div class="r"><select id="xcode"></select><span class="num" style="width:74px"><input type="number" id="xqty" value="1" min="1" step="1"><em>pz</em></span></div>
-<button class="mini" id="xadd">+ Agregar a la lista</button>
+<button class="mini" id="addcat" style="width:100%">＋ Agregar artículos desde el catálogo</button><div class="note">Los muebles se agregan <b>solo desde el catálogo</b> (pestaña Plano y muebles): clic en el mueble = colocarlo en el plano · botón <b>+</b> = a la lista sin dibujarlo.</div><div hidden><select id="xcode"></select><input type="number" id="xqty" value="1"><button id="xadd"></button></div>
 </div></details>
-<details class="card" open><summary><span class="dk" style="background:#1e293b"></span>Presupuesto interno</summary><div class="grp">
-<div class="note" style="margin-top:0">Lo que le cuesta a la empresa: precio de proveedor + imprevistos + flete + IVA.</div>
-<div class="q2"><label>Folio<input type="text" id="q_fpre" autocomplete="off"></label><label title="Colchón para variaciones de precio o piezas olvidadas">Imprevistos<span class="num w"><input type="number" id="q_cont" min="0" step="1"><em>%</em></span></label></div>
-<div class="q1"><label>Responsable / solicita<input type="text" id="q_resp" autocomplete="off" placeholder="Ej. Desarrollo de Red"></label>
-<label class="ck" style="color:#1f2937;font-size:13px;flex-direction:row"><input type="checkbox" id="q_avis"> Aviso de presupuesto aproximado</label><textarea id="q_avtx" title="Texto del aviso (puedes editarlo)"></textarea>
-<label>Notas del presupuesto<textarea id="q_nota" placeholder="Ej. considerar retiro de mobiliario actual"></textarea></label></div>
-<div class="qsum" id="qsum_int"></div>
-<div class="two"><button class="mini pri" id="preP">PDF</button><button class="mini" id="preX">Excel</button></div>
-</div></details>
-<details class="card"><summary><span class="dk" style="background:#16a34a"></span>Cotización a cliente</summary><div class="grp">
-<div class="note" style="margin-top:0">Precio al cliente = costo del catálogo + utilidad. Los muebles existentes no se cobran.</div>
-<div class="q2"><label>Folio<input type="text" id="q_fcot" autocomplete="off"></label><label>Vigencia<span class="num w"><input type="number" id="q_vig" min="0" step="1"><em>días</em></span></label>
-<label title="Se suma al costo de catálogo de cada mueble; el cliente no la ve desglosada">Utilidad<span class="num w"><input type="number" id="q_util" min="0" step="1"><em>%</em></span></label><label>Descuento<span class="num w"><input type="number" id="q_desc" min="0" max="100" step="0.5"><em>%</em></span></label></div>
-<div class="q1"><label>Cliente<input type="text" id="q_cli" autocomplete="off"></label><label>Atención a<input type="text" id="q_att" autocomplete="off"></label><label>Condiciones<textarea id="q_cond"></textarea></label></div>
-<div class="qsum" id="qsum_cli"></div>
-<div class="two"><button class="mini pri" id="cotP">PDF</button><button class="mini" id="cotX">Excel</button></div>
-</div></details>
-<details class="card" open><summary><span class="dk" style="background:#ca8a04"></span>Requisición de compras</summary><div class="grp">
-<div class="note" style="margin-top:0">Formato de listado + fichas de referencia, sin precios, para Compras.</div>
-<div class="q2"><label>Folio<input type="text" id="q_freq" autocomplete="off"></label><span></span></div>
-<label class="ck"><input type="checkbox" id="q_rpend"> Solo lo que aún no se ha solicitado</label>
-<div class="note" id="rqinfo"></div>
-<div class="two"><button class="mini pri" id="reqP">PDF</button><button class="mini" id="reqX">Excel</button></div>
-</div></details>
-<details class="card" open><summary><span class="dk" style="background:#7c3aed"></span>Solicitud de cotización por secciones</summary><div class="grp">
-<div class="note" style="margin-top:0">Formato por secciones (tipo Minor+Santana): clave, imagen, descripción y cantidad, agrupado por categoría (Jeep, Fiat, RAM, Postventa…). Sin precios se manda al proveedor con PU y total en blanco para que cotice.</div>
-<div class="q2"><label>Folio<input type="text" id="q_fsol" autocomplete="off"></label><label>Proveedor<input type="text" id="q_sprov" autocomplete="off" placeholder="Ej. Minor+Santana"></label></div>
-<div class="q1"><label>Dirección de la obra<input type="text" id="q_sdir" autocomplete="off" placeholder="Calle, número, colonia, ciudad"></label></div>
-<label class="ck"><input type="checkbox" id="q_sprec"> Incluir precios (cotización de referencia)</label>
-<button class="mini" id="solV" style="width:100%;margin-bottom:6px;background:#ede9fe;color:#5b21b6">📄 Vista previa en vivo</button>
-<div class="two"><button class="mini pri" id="solP">PDF</button><button class="mini" id="solX">Excel</button></div>
-</div></details>
-<details class="card" open><summary><span class="dk" style="background:#0891b2"></span>Lista de compra con links</summary><div class="grp">
-<div class="note" style="margin-top:0">Para compras en tienda en línea (Amazon, IKEA, etc.): imagen, producto, precio con IVA y link de compra, con total y presupuesto.</div>
-<div class="q1"><label>Título<input type="text" id="q_ltit" autocomplete="off" placeholder="Lista de compra"></label></div>
-<div class="q2"><label>Presupuesto (opcional)<input type="text" id="q_lpres" autocomplete="off" inputmode="decimal" placeholder="Ej. 8000"></label><span></span></div>
-<button class="mini" id="lisV" style="width:100%;margin-bottom:6px;background:#cffafe;color:#155e75">📄 Vista previa en vivo</button>
-<div class="two"><button class="mini pri" id="lisP">PDF</button><button class="mini" id="lisX">Excel</button></div>
-</div></details>
-<button class="mini" id="mailbtn" style="padding:9px;margin-top:6px;background:#fff;color:#1e40af;border:1px solid #93c5fd;width:100%">✉ Redactar correo…</button>
-<div class="note">Varios documentos juntos: botón <b>Exportar…</b> arriba. Los folios se asignan solos al exportar por primera vez (consecutivos en este navegador); para un folio nuevo, borra el campo.</div>
 </div>
 </div></div>
 <div id="xd" hidden><div class="pmb" style="width:min(520px,94vw)"><header><b>Exportar documentos</b><button id="xdclose">Cerrar</button></header>
@@ -281,9 +264,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <label><input type="checkbox" data-x="req"> Requisición de compras <small id="xrf"></small></label>
 <label><input type="checkbox" data-x="sol"> Solicitud de cotización por secciones <small id="xsf"></small></label>
 <label><input type="checkbox" data-x="lis"> Lista de compra con links</label>
-<div class="xh">Hoja</div>
-<div class="xr"><select id="fmt" title="Tamaño de hoja"><option value="carta">Carta</option><option value="tabloide">Tabloide</option></select><select id="ori" title="Orientación de los planos"><option value="h">Planos horizontales</option><option value="v">Planos verticales</option></select></div>
-<div class="xn">Presupuesto, cotización y requisición salen en hoja vertical.</div>
+<div class="xn">Hoja y orientación: las del formulario del documento.</div>
 <div class="xh">Archivos</div>
 <label><input type="radio" name="xm" value="one"> Todo en un solo PDF</label>
 <label><input type="radio" name="xm" value="sep"> Un PDF por documento</label>
@@ -315,7 +296,7 @@ let bg=null,items=[],zones=[],sel=null,tool='sel',view={x:20,y:20,z:1},drag=null
 const PAL=['#2563eb','#16a34a','#f97316','#9333ea','#e11d48','#0891b2','#ca8a04','#475569'];
 const SHOWD={zon:true,lab:true};let SHOW={...SHOWD};
 const AVTX='Presupuesto aproximado. Los precios son de referencia y pueden variar según el proveedor, la disponibilidad y la fecha de compra. Se tomaron de tiendas en internet y de cotizaciones anteriores; confirmar con cotización formal antes de comprar.';
-const QD={brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
+const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
 function loadQ(q){const o={...newQ(),...(q||{})};if(!o.st||typeof o.st!='object')o.st={};if(!o.xsel)o.xsel=newQ().xsel;if(o.fol&&!o.fpre&&!o.fcot)o[o.mode=='cli'?'fcot':'fpre']=o.fol;delete o.fol;delete o.mode;return o}
 const STS=['Por cotizar','Cotizado','Solicitado','Comprado','Entregado'],STC={'Por cotizar':'#9ca3af','Cotizado':'#2563eb','Solicitado':'#ca8a04','Comprado':'#16a34a','Entregado':'#0f766e'};
 const stOf=r=>(Q.st&&Q.st[r.code])||(r.cost>0?'Cotizado':'Por cotizar');
@@ -468,7 +449,7 @@ if(d.cli)h+=L('Tu costo de muebles (sin IVA)',money(d.costSub),'sub')+L('Utilida
 if(d.noPrice)h+='<div style="color:#b45309;font-size:12px">'+d.noPrice+' código(s) sin precio en el catálogo</div>';return h}
 function quoteUI(){$('qsum_int').innerHTML=sumHTML(quoteData('int'));$('qsum_cli').innerHTML=sumHTML(quoteData('cli'))}
 const QSTR=['cli','att','cond','resp','nota','avtx','rsub','fpre','fcot','freq','fsol','sdir','sprov','ltit','lpres'],QNUM=['desc','fle','iva','vig','cont','util'];
-function qUI(){[...QSTR,...QNUM].forEach(k=>$('q_'+k).value=Q[k]??'');$('q_avis').checked=Q.avis!==false;$('q_avtx').disabled=Q.avis===false;$('q_rpend').checked=!!Q.rpend;$('q_sprec').checked=!!Q.sprec;$('q_brand').value=BRANDS[Q.brand]?Q.brand:'cge';brandUI();folioPh();rsig=''}
+function qUI(){[...QSTR,...QNUM].forEach(k=>$('q_'+k).value=Q[k]??'');$('q_avis').checked=Q.avis!==false;$('q_avtx').disabled=Q.avis===false;$('q_rpend').checked=!!Q.rpend;$('q_sprec').checked=!!Q.sprec;$('q_brand').value=BRANDS[Q.brand]?Q.brand:'cge';brandUI();folioPh();rsig='';if(window.__docok)docUI()}
 $('q_avis').onchange=()=>{Q.avis=$('q_avis').checked;$('q_avtx').disabled=!Q.avis;sched()};
 QSTR.forEach(k=>$('q_'+k).oninput=()=>{Q[k]=$('q_'+k).value;if(k[0]=='f'&&k.length==4)bumpFolio(k.slice(1),Q[k]);sched()});
 QNUM.forEach(k=>$('q_'+k).oninput=()=>{Q[k]=+$('q_'+k).value||0;quoteUI();rsig='';sched()});
@@ -790,7 +771,7 @@ const FPRE={pre:'PRE',cot:'COT',req:'REQ',sol:'SOL'};let FOL={pre:0,cot:0,req:0}
 const nextFol=t=>FPRE[t]+'-'+String((FOL[t]||0)+1).padStart(3,'0');
 function folioPh(){for(const t in FPRE)$('q_f'+t).placeholder='Automático: '+nextFol(t)}
 function bumpFolio(t,v){const m=String(v||'').trim().toUpperCase().match(new RegExp('^'+FPRE[t]+'-0*(\\d+)$'));if(m&&+m[1]>(FOL[t]||0)){FOL[t]=+m[1];if(idb)idbPut('folios',FOL).catch(()=>{});folioPh()}}
-async function takeFolio(t){const k='f'+t;if((Q[k]||'').trim())return Q[k].trim();FOL[t]=(FOL[t]||0)+1;if(idb)await idbPut('folios',FOL);Q[k]=FPRE[t]+'-'+String(FOL[t]).padStart(3,'0');$('q_'+k).value=Q[k];folioPh();sched();return Q[k]}
+async function takeFolio(t){const k='f'+t;if(PREVIEW)return (Q[k]||'').trim()||nextFol(t);if((Q[k]||'').trim())return Q[k].trim();FOL[t]=(FOL[t]||0)+1;if(idb)await idbPut('folios',FOL);Q[k]=FPRE[t]+'-'+String(FOL[t]).padStart(3,'0');$('q_'+k).value=Q[k];folioPh();sched();return Q[k]}
 // ---------- lista de compra ----------
 function addExtra(code,q){const c=CAT.get(code);if(!c)return;if(!Q.extra)Q.extra=[];let x=Q.extra.find(x=>x.code==code);if(x)x.qty=(+x.qty||0)+(q||1);else{x={code,qty:q||1,snap:snapOf(c)};Q.extra.push(x)}
 rsig='';draw();toast('Agregado a la lista de compra: '+c.code+' · '+c.name+' ('+x.qty+' sin plano)')}
@@ -817,8 +798,8 @@ function markRequested(R2){const n=R2.filter(r=>PEND.includes(r.st)).length;if(!
 async function reqXls(){const R2=reqRows();if(!R2.length)return alert('La requisición está vacía'+(Q.rpend?' (todo ya está solicitado)':'')+'.');const name=$('pname').value.trim()||'Proyecto',fol=await takeFolio('req');
 saveTable([['Requisición de compras',fol],[brandOf().n,Q.rsub||name],['Fecha',new Date().toLocaleDateString('es-MX')],[],['#','Equipo','Cant.','Referencia / modelo','Proveedor','Link','Ficha','Código','Estatus','Precio unitario (sin IVA)','Importe (sin IVA)'],
 ...R2.map((r,i)=>[i+1,r.name,r.qty,r.ref||'Por cotizar',r.sup||'Por definir',r.link,r.det,r.code,r.st,r.cost||'',r.cost?+(r.cost*r.qty).toFixed(2):''])],safeName(name)+' - Requisición '+fol,'Requisición',[5,34,7,44,18,40,50,10,12,14,14]);markRequested(R2)}
-$('reqX').onclick=reqXls;$('preX').onclick=()=>quoteXls('int');$('cotX').onclick=()=>quoteXls('cli');
-$('preP').onclick=()=>exportDocs({pre:true,one:true});$('cotP').onclick=()=>exportDocs({cot:true,one:true});$('reqP').onclick=()=>exportDocs({req:true,one:true});
+
+
 // ---------- exportar ----------
 const XD=$('xd'),XK=['plan','rep','pre','cot','req','sol','lis'];
 function openXD(){const X=Q.xsel||newQ().xsel;XK.forEach(k=>XD.querySelector('[data-x='+k+']').checked=!!X[k]);XD.querySelectorAll('[name=xm]').forEach(r=>r.checked=(r.value=='one')==(X.one!==false));
@@ -827,7 +808,7 @@ function readXD(){const X={};XK.forEach(k=>X[k]=XD.querySelector('[data-x='+k+']
 function xdChk(){const X=readXD(),w=[];if(X.pre&&X.cot&&X.one)w.push('El presupuesto interno muestra tus costos: no mandes al cliente un PDF que lo incluya junto con la cotización.');
 if(X.plan&&!levels.some(L=>L.bg))w.push('Este proyecto no tiene plano importado; los planos no saldrán.');$('xwarn').hidden=!w.length;$('xwarn').textContent=w.join(' ');$('xdgo').disabled=!XK.some(k=>X[k])}
 XD.querySelectorAll('input').forEach(i=>i.onchange=xdChk);$('xdclose').onclick=()=>XD.hidden=true;XD.onclick=e=>{if(e.target==XD)XD.hidden=true};
-$('expbtn').onclick=openXD;
+$('expbtn').onclick=()=>exportDocs({[curDoc()]:true,one:true});$('docmulti').onclick=openXD;
 $('xdgo').onclick=async()=>{const X=readXD();Q.xsel=X;sched();XD.hidden=true;await exportDocs(X)};
 function pageDims(){const d=$('fmt').value=='tabloide'?[279.4,431.8]:[215.9,279.4];return{port:d,plan:$('ori').value=='v'?d:[d[1],d[0]]}}
 let RASTER=false;
@@ -836,7 +817,7 @@ if(kind=='lis'){const R=solRows(),[w,h]=P.port,pdf=mk(w,h);buildLis(pdf,w,h,R);r
 if(kind=='sol'){const R=solRows(),fol=await takeFolio('sol'),[w,h]=P.port,pdf=mk(w,h);buildSol(pdf,w,h,R,fol,!!Q.sprec);return{bytes:pdf.output('arraybuffer'),label:(Q.sprec?'Cotización ':'Solicitud de cotización ')+fol}}
 if(kind=='req'){const R2=reqRows(),fol=await takeFolio('req'),[w,h]=P.port,pdf=mk(w,h);buildReq(pdf,w,h,R2,fol);return{bytes:pdf.output('arraybuffer'),label:'Requisición '+fol,R2}}
 const byZ=levels.length>1||levels.some(L=>L.items.length&&L.zones.length),o=kind=='planrep'?{plan:X.plan&&levels.some(L=>L.bg),rep:X.rep,sum:!(X.pre||X.cot)||!byZ}:{quote:kind=='pre'?'int':'cli'};
-const fol=o.quote?await takeFolio(kind):'',[w,h]=o.quote?P.port:P.plan;let pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,!!window.PDFLib,o);
+const fol=o.quote?await takeFolio(kind):'',[w,h]=o.quote?P.port:P.plan;let pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,!!window.PDFLib&&!PREVIEW,o);
 const label=o.quote?(kind=='pre'?'Presupuesto ':'Cotización ')+fol:o.plan?'Plano de mobiliario':'Reporte de mobiliario';
 if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),label}}catch(err){console.warn(err);RASTER=true;pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,false,o)}}
 return{bytes:pdf.output('arraybuffer'),label}}
@@ -1137,20 +1118,39 @@ const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);pdf.setFont(
 async function solXls(){const R=solRows();if(!R.length)return alert('La lista de compra está vacía.');const name=$('pname').value.trim()||'Proyecto',fol=await takeFolio('sol'),prec=!!Q.sprec,aoa=[[brandOf().n],[prec?'Cotización de mobiliario':'Solicitud de cotización',fol],['Proyecto',Q.rsub||name],['Dirección',Q.sdir||''],['Proveedor',Q.sprov||''],['Fecha',new Date().toLocaleDateString('es-MX')],[]];
 solGroups(R).forEach(g=>{aoa.push([g.cat.toUpperCase()],['Clave','Descripción','Detalle','Cantidad','PU (sin IVA)','Total']);g.rows.forEach(r=>aoa.push([r.code,r.name,r.det,r.qty,prec&&+r.cost?+r.cost:'',prec&&+r.cost?+(r.cost*r.qty).toFixed(2):'']));aoa.push([])});
 saveTable(aoa,safeName(name)+' - '+(prec?'Cotización ':'Solicitud de cotización ')+fol,'Solicitud',[12,40,60,10,14,14])}
-$('solP').onclick=()=>exportDocs({sol:true,one:true});$('solX').onclick=solXls;$('q_sprec').onchange=()=>{Q.sprec=$('q_sprec').checked;sched()};
+$('q_sprec').onchange=()=>{Q.sprec=$('q_sprec').checked;sched()};
 
 // ---------- vista previa en vivo ----------
-let PVON=false,pvSig='',pvUrl='',pvBusy=false;
-function pvSigNow(){const R=solRows();return JSON.stringify([PVDOC,Q.ltit,Q.lpres,R.map(r=>r.link),R.map(r=>[r.code,r.qty,r.name,r.det,r.cost,r.cat]),Q.rsub,Q.sdir,Q.sprov,Q.sprec,Q.fsol,Q.brand,Q.iva,Q.fle,Q.resp,Q.avis,Q.avtx,$('pname').value,$('fmt').value])}
-async function pvRender(force){if(!PVON||pvBusy)return;const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0);
-$('pvn').textContent=R.length?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvprec').checked=!!Q.sprec;$('pvprec').parentNode.style.display=PVDOC=='sol'?'':'none';$('pvempty').hidden=!!R.length;$('pvf').hidden=!R.length;if(!R.length)return;
-pvBusy=true;try{const{jsPDF}=window.jspdf,[w,h]=pageDims().port,pdf=new jsPDF({unit:'mm',format:[w,h],orientation:'p'});if(PVDOC=='lis')buildLis(pdf,w,h,R);else buildSol(pdf,w,h,R,(Q.fsol||'').trim()||nextFol('sol'),!!Q.sprec);
-const url=URL.createObjectURL(new Blob([pdf.output('arraybuffer')],{type:'application/pdf'})),N=pdf.getNumberOfPages();$('pvf').src=url+'#page='+N+'&view=FitH&navpanes=0';if(pvUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(pvUrl),3000);pvUrl=url}
-catch(e){console.error(e)}finally{pvBusy=false}}
-function pvOpen(on){PVON=on;$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){document.querySelector('[data-tab=plano]').click();pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
-$('pvbtn').onclick=()=>pvOpen(!PVON);$('solV').onclick=()=>{PVDOC='sol';$('pvdoc').value='sol';pvOpen(true)};$('pvclose').onclick=()=>pvOpen(false);
+let PVON=false,pvSig='',pvUrl='',pvBusy=false,PREVIEW=false;
+const DOCS={pre:{n:'Presupuesto interno',s:'Presupuesto',d:'Lo que le cuesta a la empresa: precio de proveedor + imprevistos + flete + IVA.',x:()=>quoteXls('int'),m:'pre'},
+cot:{n:'Cotización a cliente',s:'Cotización',d:'Precio al cliente = costo del catálogo + utilidad. Los muebles existentes no se cobran.',x:()=>quoteXls('cli'),m:'cli'},
+req:{n:'Requisición de compras',s:'Requisición',d:'Listado + fichas de referencia, sin precios, para Compras.',x:()=>reqXls(),m:'req'},
+sol:{n:'Solicitud de cotización por secciones',s:'Solicitud',d:'Formato por secciones (tipo Minor+Santana): clave, imagen, descripción y cantidad por categoría. Sin precios va al proveedor para que cotice.',x:()=>solXls(),m:'cot'},
+lis:{n:'Lista de compra con links',s:'Lista',d:'Para compras en línea (Amazon, IKEA…): imagen, producto, precio con IVA y link, con total y presupuesto.',x:()=>lisXls()},
+plan:{n:'Plano de mobiliario',s:'Plano',d:'El plano con los muebles colocados y su lista.'},
+rep:{n:'Reporte por zona / lista de muebles',s:'Reporte',d:'Muebles agrupados por zona, con m² de cada zona.'}};
+const curDoc=()=>DOCS[Q.doc]?Q.doc:'pre';
+function docUI(){const d=curDoc(),D=DOCS[d];$('q_doc').value=d;$('pvdoc').value=d;$('docdesc').textContent=D.d;$('docX').hidden=!D.x;
+document.querySelectorAll('#doccard [data-d]').forEach(e=>e.hidden=!e.dataset.d.split(' ').includes(d));$('expbtn').textContent='Exportar PDF · '+D.s;$('expbtn').title='Exporta: '+D.n+' (cámbialo en Presupuesto y compras)'}
+function setDoc(d){Q.doc=d;sched();docUI();if(PVON)pvRender(true)}
+$('q_doc').onchange=()=>setDoc($('q_doc').value);$('pvdoc').onchange=()=>setDoc($('pvdoc').value);
+$('docP').onclick=()=>exportDocs({[curDoc()]:true,one:true});$('docX').onclick=()=>{const D=DOCS[curDoc()];if(D.x)D.x()};$('docV').onclick=()=>pvOpen(true);
+$('addcat').onclick=()=>{document.querySelector('[data-tab=plano]').click();setTimeout(()=>$('cq').focus(),50)};
+$('mailbtn').addEventListener('click',()=>{const m=DOCS[curDoc()].m;if(m){$('mtype').value=m;mGen()}});
+const PVEMPTY={plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
+function pvEmpty(d){if(d=='sol'||d=='lis')return!solRows().length;if(d=='req')return!reqRows().length;if(d=='plan')return!levels.some(L=>L.bg);const qd=quoteData('int');if(d=='rep')return!(qd.pcs+qd.exPcs);return!qd.rows.length&&!qd.exRows.length}
+function pvSigNow(){stash();return JSON.stringify([curDoc(),Q,$('pname').value,$('fmt').value,$('ori').value,levels.map(L=>[L.items,L.zones,L.sc,!!L.bg]),CATALOG.length])}
+async function pvRender(force){if(!PVON||pvBusy)return;const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
+$('pvn').textContent=R.length&&d!='plan'?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvprec').checked=!!Q.sprec;$('pvprec').parentNode.style.display=d=='sol'?'':'none';
+$('pvempty').textContent=PVEMPTY[d]||'La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.';$('pvempty').hidden=!emp;$('pvf').hidden=emp;if(emp)return;
+pvBusy=true;PREVIEW=true;try{const name=($('pname').value||'').trim()||'Proyecto sin nombre',r=await makeDoc(d=='plan'||d=='rep'?'planrep':d,name,{[d]:true});
+const url=URL.createObjectURL(new Blob([r.bytes],{type:'application/pdf'}));let N=1;if(d=='sol'||d=='lis'){try{N=(await PDFLib.PDFDocument.load(r.bytes)).getPageCount()}catch(e){}}
+$('pvf').src=url+'#page='+N+'&view=FitH&navpanes=0';if(pvUrl)setTimeout((u=>()=>URL.revokeObjectURL(u))(pvUrl),3000);pvUrl=url}
+catch(e){console.error(e)}finally{PREVIEW=false;pvBusy=false}}
+function pvOpen(on){PVON=on;$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
+$('pvbtn').onclick=()=>pvOpen(!PVON);$('pvclose').onclick=()=>pvOpen(false);
 $('pvprec').onchange=()=>{Q.sprec=$('pvprec').checked;$('q_sprec').checked=Q.sprec;sched();pvRender()};
-$('pvexp').onclick=()=>exportDocs({[PVDOC]:true,one:true});let PVDOC='sol';$('pvdoc').onchange=()=>{PVDOC=$('pvdoc').value;pvRender(true)};
+$('pvexp').onclick=()=>exportDocs({[curDoc()]:true,one:true});window.__docok=1;docUI();
 setInterval(()=>{if(PVON)pvRender()},700);
 
 // ---------- lista de compra con links ----------
@@ -1177,5 +1177,5 @@ const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);pdf.setFont(
 function lisXls(){const R=solRows();if(!R.length)return alert('La lista de compra está vacía.');const name=$('pname').value.trim()||'Proyecto',title=(Q.ltit||'').trim()||'Lista de compra',aoa=[[title],[brandOf().n+(Q.rsub?' · '+Q.rsub:'')],['Precios con IVA al '+new Date().toLocaleDateString('es-MX')],[],['Producto','Detalle','Cantidad','Precio unitario','Total','Tienda','Link']];let tot=0;
 R.forEach(r=>{const u=grossU(r);tot+=u*r.qty;aoa.push([r.name,r.det,r.qty,u?+u.toFixed(2):'',u?+(u*r.qty).toFixed(2):'',shopName(r.link),r.link||''])});aoa.push([],['TOTAL','','','',+tot.toFixed(2)]);
 const pres=parseFloat(String(Q.lpres||'').replace(/[^\d.]/g,''))||0;if(pres)aoa.push(['Presupuesto','','','',pres],[pres>=tot?'Sobran':'Faltan','','','',+Math.abs(pres-tot).toFixed(2)]);saveTable(aoa,safeName(name)+' - '+title,'Lista',[42,50,10,14,14,16,60])}
-$('lisP').onclick=()=>exportDocs({lis:true,one:true});$('lisX').onclick=lisXls;$('lisV').onclick=()=>{PVDOC='lis';$('pvdoc').value='lis';pvOpen(true)};
+
 </script></body></html>
