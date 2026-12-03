@@ -61,6 +61,7 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
 .selh button{padding:5px 9px;font-size:12px}
 .selg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .sc{position:relative;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px;cursor:pointer}
+.sc.sccat{border-style:dashed}
 .sc.on{border-color:var(--acc);box-shadow:0 0 0 2px #3b82f655}
 .sc canvas{width:100%;height:auto}
 .sc .x{position:absolute;top:5px;right:5px;padding:1px 7px;font-size:12px;background:#000a;color:#fff;border-color:transparent}
@@ -73,10 +74,10 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
 .cat-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .cat-h b{font-size:14px}.cat-h .sp{flex:1}.cat-h small{color:var(--muted)}
 .cat-t{display:flex;gap:6px;padding:8px 14px 4px}.cat-t input{flex:1}
-.cat-l{overflow:auto;padding:6px 14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-content:start;min-height:110px}
+.cat-l{grid-auto-rows:max-content;overflow:auto;padding:6px 14px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;align-content:start;min-height:110px}
 .cat-f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
 .cat-f .sp{flex:1}
-.fc{border:1px solid var(--line);border-radius:10px;background:var(--it);overflow:hidden;display:flex;flex-direction:column}
+.fc{flex-shrink:0;border:1px solid var(--line);border-radius:10px;background:var(--it);overflow:hidden;display:flex;flex-direction:column}
 .fc.sel{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
 .fc.ed{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .th{position:relative;background:#fff;padding:6px}
@@ -135,7 +136,8 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
   <div class="cat-t"><input id="catQ" placeholder="Buscar por nombre, puesto o correo…" autocomplete="off"><button type="button" id="catAll">Todas</button><button type="button" id="catNone">Ninguna</button></div>
   <div class="cat-l" id="list"></div>
   <div class="cat-f">
-    <button type="button" class="pri" id="bZip">⬇ ZIP (0)</button>
+    <button type="button" class="pri" id="bVer" title="Cierra el catálogo y muestra la selección en la vista previa">👁 Ver selección</button>
+    <button type="button" id="bZip">⬇ ZIP (0)</button>
     <button type="button" id="bSel">⬇ Sueltas (0)</button>
     <span class="sp"></span>
     <button type="button" id="bExp">Exportar</button>
@@ -847,7 +849,7 @@ function updCat(){
 function thumb(c,f){const t=render(f,.5);c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0)}
 function renderList(){
   [...SEL].forEach(id=>{if(!LIST.some(f=>f.id===id))SEL.delete(id)});
-  updCat();if($('cat').hidden)return;
+  updCat();renderSel();if($('cat').hidden)return;
   const L=$('list'),vis=visibles();
   if(!LIST.length){L.innerHTML='<p class="empty">Aún no hay firmas en el catálogo. Diseña una y pulsa “Guardar en catálogo”.</p>';return}
   if(!vis.length){L.innerHTML='<p class="empty">Sin resultados.</p>';return}
@@ -859,7 +861,7 @@ function renderList(){
   L.querySelectorAll('canvas').forEach(c=>thumb(c,LIST[+c.dataset.i]));
 }
 $('list').onchange=e=>{const k=e.target.closest('input[data-a=pick]');if(!k)return;const f=LIST[+k.dataset.i];if(!f)return;
-  k.checked?SEL.add(f.id):SEL.delete(f.id);k.closest('.fc').classList.toggle('sel',k.checked);updCat()};
+  k.checked?SEL.add(f.id):SEL.delete(f.id);k.closest('.fc').classList.toggle('sel',k.checked);updCat();renderSel()};
 $('list').onclick=async e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=LIST[i];if(!f)return;
   const a=b.dataset.a;
@@ -951,36 +953,48 @@ function setAppTheme(t){document.documentElement.dataset.theme=t;$('bTheme').tex
 $('bTheme').onclick=()=>setAppTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
 setAppTheme(document.documentElement.dataset.theme==='light'?'light':'dark');
 // ===== selección de diseños: se acumulan en la vista previa para bajarlos todos juntos =====
+// Reúne los diseños del formulario (PICK) y las firmas del catálogo marcadas con «Elegir» (SEL).
 let PICK=[];const pk=(t,v)=>t+':'+v;
 const desDe=it=>Object.assign({},data(),{tema:it.tema,vari:it.vari,mensaje:it.mensaje||''});
+const itemsSel=()=>PICK.map((x,i)=>({k:'p',i,x})).concat(LIST.filter(f=>SEL.has(f.id)).map(f=>({k:'c',f})));
+const dis=it=>it.k==='p'?desDe(it.x):it.f;
 function addPick(){const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pals?$('mensaje').value.trim():'',i=PICK.findIndex(x=>pk(x.tema,x.vari)===pk(tema,vari));
   if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m});renderSel()}
 function renderSel(){
-  const box=$('selBox');$('selT').textContent='Selección de diseños ('+PICK.length+')';
-  ['bSelZip','bSelPng','bSelSave','bSelClr'].forEach(k=>$(k).disabled=!PICK.length);
-  if(!PICK.length){box.innerHTML='<p class="empty">Elige diseños abajo (o pulsa “Agregar este diseño”): se acumulan aquí y los descargas todos juntos.</p>';return}
-  box.innerHTML=PICK.map((x,i)=>{const T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
-    return `<div class="sc${pk(x.tema,x.vari)===pk(tema,vari)?' on':''}" data-i="${i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${T.pals?T.ic+' '+esc(T.n)+' · '+(x.vari+1)+'. '+esc(x.mensaje):T.ic+' '+esc(T.n)}</span></div>`}).join('');
+  const box=$('selBox'),its=itemsSel();$('selT').textContent='Selección de diseños ('+its.length+')';
+  ['bSelZip','bSelPng','bSelClr'].forEach(k=>$(k).disabled=!its.length);$('bSelSave').disabled=!PICK.length;
+  if(!its.length){box.innerHTML='<p class="empty">Elige diseños abajo, pulsa “Agregar este diseño” o marca “Elegir” en el catálogo: se acumulan aquí y los descargas todos juntos.</p>';return}
+  box.innerHTML=its.map(it=>{
+    if(it.k==='p'){const x=it.x,T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
+      return `<div class="sc${pk(x.tema,x.vari)===pk(tema,vari)?' on':''}" data-k="p" data-i="${it.i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${T.pals?T.ic+' '+esc(T.n)+' · '+(x.vari+1)+'. '+esc(x.mensaje):T.ic+' '+esc(T.n)}</span></div>`}
+    const f=it.f,T=TEMAS.find(y=>y.id===f.tema)||TEMAS[0];
+    return `<div class="sc sccat" data-k="c" data-id="${f.id}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>📚 ${esc(f.nombre||'(sin nombre)')} · ${T.pals?esc(T.n)+' '+((f.vari|0)+1):'Normal'}</span></div>`}).join('');
   drawSel();
 }
 function drawSel(){
-  [...$('selBox').querySelectorAll('.sc')].forEach(el=>{const x=PICK[+el.dataset.i];if(!x)return;const d=desDe(x),D=dims(d),c=el.querySelector('canvas');
+  [...$('selBox').querySelectorAll('.sc')].forEach(el=>{
+    const d=el.dataset.k==='p'?(PICK[+el.dataset.i]&&desDe(PICK[+el.dataset.i])):LIST.find(f=>f.id===el.dataset.id);if(!d)return;
+    const D=dims(d),c=el.querySelector('canvas');
     if(c.width!==D.w||c.height!==D.h){c.width=D.w;c.height=D.h}c.getContext('2d').clearRect(0,0,D.w,D.h);paint(c.getContext('2d'),d,1);
-    el.classList.toggle('on',pk(x.tema,x.vari)===pk(tema,vari))});
+    if(el.dataset.k==='p'){const x=PICK[+el.dataset.i];el.classList.toggle('on',pk(x.tema,x.vari)===pk(tema,vari))}});
 }
-$('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const i=+el.dataset.i,x=PICK[i],b=e.target.closest('button');if(!x)return;
-  if(b&&b.dataset.a==='rm'){PICK.splice(i,1);renderSel()}
-  else if(b&&b.dataset.a==='dl')download(desDe(x));
+$('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const b=e.target.closest('button'),a=b&&b.dataset.a;
+  if(el.dataset.k==='c'){const f=LIST.find(x=>x.id===el.dataset.id);if(!f)return;
+    if(a==='rm'){SEL.delete(f.id);renderList();renderSel()}else if(a==='dl')download(f);return}
+  const i=+el.dataset.i,x=PICK[i];if(!x)return;
+  if(a==='rm'){PICK.splice(i,1);renderSel()}
+  else if(a==='dl')download(desDe(x));
   else{setTema(x.tema,x.vari,x.tema==='normal'?null:x.mensaje);drawSel()}};
 $('bAdd').onclick=()=>{addPick();toast('Diseño agregado a la selección')};
-$('bSelClr').onclick=()=>{PICK=[];renderSel()};
-$('bSelZip').onclick=()=>zipDesigns(PICK.map(desDe),'Firmas_Grupo_CGE_diseños.zip');
-$('bSelPng').onclick=()=>PICK.forEach((x,i)=>setTimeout(()=>download(desDe(x)),i*400));
+$('bSelClr').onclick=()=>{PICK=[];SEL.clear();renderList();renderSel()};
+$('bSelZip').onclick=()=>zipDesigns(itemsSel().map(dis),'Firmas_Grupo_CGE_seleccion.zip');
+$('bSelPng').onclick=()=>itemsSel().forEach((it,i)=>setTimeout(()=>download(dis(it)),i*400));
 $('bSelSave').onclick=()=>{const d0=data();if(!d0.nombre){toast('Escribe al menos el nombre',true);return}
   let n=0;PICK.forEach(x=>{const d=desDe(x);const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
     if(i>=0)LIST[i]=Object.assign({},d,{id:LIST[i].id});else LIST.unshift(Object.assign({},d,{id:uid()}));n++});
   saveList();renderList();toast(n+' diseños guardados en el catálogo')};
 $('mensaje').addEventListener('input',()=>{const x=PICK.find(y=>pk(y.tema,y.vari)===pk(tema,vari));if(x){x.mensaje=$('mensaje').value.trim();renderSel()}});
+$('bVer').onclick=()=>{catToggle(false);$('selBox').scrollIntoView({behavior:'smooth',block:'center'})};
 function onAssets(){drawSel();draw();renderList()}
 // ejemplo inicial (el estilo por defecto siempre es «Nuevo diseño»)
 $('nombre').value='JESUS MANUEL OCAMPO GOMEZ';$('puesto').value='DIRECTOR NACIONAL POSTVENTA';$('tel').value='55 3571 0704';$('correo').value='manuel.ocampo@grupocge.com.mx';
