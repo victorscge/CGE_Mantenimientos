@@ -99,8 +99,12 @@ canvas{max-width:100%;height:auto;display:block}
       <input id="nombre" placeholder="JESUS MANUEL OCAMPO GOMEZ" autocomplete="off">
       <label for="puesto">Puesto</label>
       <input id="puesto" placeholder="DIRECTOR NACIONAL POSTVENTA" autocomplete="off">
-      <label for="tel">Teléfono</label>
-      <input id="tel" placeholder="55 3571 0704" autocomplete="off">
+      <div class="row">
+        <div style="flex:1.4"><label for="tel">Teléfono</label>
+          <input id="tel" placeholder="449 123 4567" autocomplete="off"></div>
+        <div><label for="telFmt">Formato</label>
+          <select id="telFmt"><option value="auto">Automático</option><option value="334">000 000 0000</option><option value="244">00 0000 0000</option></select></div>
+      </div>
       <label for="correo">Correo</label>
       <input id="correo" placeholder="nombre.apellido@grupocge.com.mx" autocomplete="off">
       <label class="chk"><input type="checkbox" id="mayus" checked> Nombre y puesto en MAYÚSCULAS</label>
@@ -167,10 +171,16 @@ function data(){
   if(up){n=n.toLocaleUpperCase('es-MX');p=p.toLocaleUpperCase('es-MX')}
   return {marca,tema,vari,mensaje:$('mensaje').value.trim(),nombre:n,puesto:p,tel:$('tel').value.trim(),correo:$('correo').value.trim().toLowerCase()};
 }
+// Formato de teléfono: "auto" usa 2-4-4 para ladas de 2 dígitos (CDMX 55/56, GDL 33, MTY 81) y 3-3-4 para las demás.
+function fmt10(d){
+  const m=($('telFmt')&&$('telFmt').value)||'auto';
+  const dos=m==='244'||(m==='auto'&&/^(55|56|33|81)/.test(d));
+  return dos?d.replace(/(\d{2})(\d{4})(\d{4})/,'$1 $2 $3'):d.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+}
 function fmtTel(v){
   const d=v.replace(/\D/g,'');
-  if(d.length===10)return d.replace(/(\d{2})(\d{4})(\d{4})/,'$1 $2 $3');
-  if(d.length===12&&d.startsWith('52'))return '+52 '+d.slice(2).replace(/(\d{2})(\d{4})(\d{4})/,'$1 $2 $3');
+  if(d.length===10)return fmt10(d);
+  if(d.length===12&&d.startsWith('52'))return '+52 '+fmt10(d.slice(2));
   return v.trim();
 }
 function rr(ctx,x0,y0,x1,y1,r){ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-r,y0);ctx.arcTo(x1,y0,x1,y0+r,r);ctx.lineTo(x1,y1);ctx.lineTo(x0,y1);ctx.closePath()}
@@ -678,6 +688,8 @@ $('brands').innerHTML=BRANDS.map(b=>`<button type="button" data-id="${b.id}">${b
 $('brands').onclick=e=>{const b=e.target.closest('button');if(b)setBrand(b.dataset.id)};
 ['nombre','puesto','tel','correo','mayus','ancho','mensaje'].forEach(k=>$(k).addEventListener('input',draw));
 $('tel').addEventListener('blur',()=>{$('tel').value=fmtTel($('tel').value);draw()});
+$('telFmt').addEventListener('change',()=>{$('tel').value=fmtTel($('tel').value);try{localStorage.setItem('cge_firmas_telfmt',$('telFmt').value)}catch(e){}draw()});
+try{const f=localStorage.getItem('cge_firmas_telfmt');if(f)$('telFmt').value=f}catch(e){}
 $('correo').addEventListener('blur',()=>{const v=$('correo').value.trim();if(v&&!v.includes('@')){$('correo').value=v+'@grupocge.com.mx';draw()}});
 $('fondoOsc').onchange=e=>$('stage').classList.toggle('dk',e.target.checked);
 $('bCopy').onclick=copy;
