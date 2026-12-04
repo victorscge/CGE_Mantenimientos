@@ -2012,6 +2012,7 @@ function plCard(){const p=PL();
    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 10px">
     <label class="f" style="min-width:180px"><span class="muted" style="font-size:13px">Solicitudes</span><select id="plF">${[['abiertas','Solo en proceso (sin concluidas ni canceladas)'],['todas','Todas'],['activos','Activos'],['archivados','Archivados'],['proceso','En proceso'],['concluida','Concluidas'],['cancelada','Canceladas']].map(([v,t])=>`<option value="${v}"${p.filtro===v?' selected':''}>${t}</option>`).join('')}</select></label>
     <button class="btn primary" id="plX">Exportar CSV de plantilla</button><button class="btn" id="plV">Vista previa</button></div>
+   ${(()=>{try{const S=plSplit();return `<p class="note" style="margin:-2px 0 10px">Con este filtro: <b style="color:#1a7f37">${S.ok.length} listas para importar</b>${S.bad.length?` · <b class="badcell">${S.bad.length} incompletas</b> ${p.todas?'(se exportan igual y el sistema las rechazará)':'(no se exportan; ver Vista previa)'}`:''}</p>`}catch(e){return ''}})()}
    ${plCorrHTML()}
    <details class="pl-cfg"><summary>Configurar columnas y formato</summary>
     <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0">
@@ -2038,7 +2039,7 @@ function plCorrHTML(){const p=PL(),cols=p.cols.map(c=>c.col);
      <td><input data-cd="${i}" list="plDl${i}" value="${esc(r.de??'')}" placeholder="(vacío) — * = cualquier valor"><datalist id="plDl${i}">${vals(r.col).map(v=>`<option value="${esc(v)}">`).join('')}</datalist></td>
      <td><input data-ca="${i}" list="plDa${i}" value="${esc(r.a??'')}"><datalist id="plDa${i}">${(PL_OK[r.col]||[]).map(v=>`<option value="${esc(v)}">`).join('')}</datalist></td>
      <td><button class="icon-btn" data-cx="${i}" title="Quitar">✕</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin:0">Sin correcciones.</p>'}
-   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn small" id="plCA">+ Agregar corrección</button>${(p.corr||[]).some(r=>r.col==='estado'&&r.de==='Resuelto')?'':`<button class="btn small" id="plCR" title="El sistema no deja importar «Resuelto» sin aceptación y evidencia">Atajo: estado «Resuelto» → «En proceso»</button>`}</div></div>`}
+   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn small" id="plCA">+ Agregar corrección</button></div></div>`}
 function plBind(){
   if(!$('#plX'))return;const p=PL();
   const corrSave=()=>{if(!CLOUD.readonly)save();const o=$('.pl-cfg')&&$('.pl-cfg').open;renderIO();if(o){const d=$('.pl-cfg');if(d)d.open=true}};
@@ -2048,12 +2049,12 @@ function plBind(){
   $$('[data-ca]').forEach(x=>x.onchange=()=>{p.corr[+x.dataset.ca].a=x.value.trim();corrSave()});
   $$('[data-cx]').forEach(b=>b.onclick=()=>{p.corr.splice(+b.dataset.cx,1);corrSave()});
   $('#plCA').onclick=()=>{p.corr.push({on:true,col:'estado',de:'',a:''});corrSave()};
-  const cr=$('#plCR');if(cr)cr.onclick=()=>{p.corr.push({on:true,col:'estado',de:'Resuelto',a:'En proceso'});corrSave();toast('Corrección agregada')};
+  
   const collect=()=>{$$('[data-pc]').forEach(x=>p.cols[+x.dataset.pc].col=x.value.trim());$$('[data-ps]').forEach(x=>p.cols[+x.dataset.ps].src=x.value);
     $$('[data-pf]').forEach(x=>p.cols[+x.dataset.pf].fijo=x.value);p.nombre=($('#plN').value.trim()||'plantilla');p.fecha=$('#plD').value;p.sinBom=$('#plB').checked;delete p.bom;
     p.todas=$('#plT').checked;const ags=cat('agencias');$$('[data-ai]').forEach(x=>{const a=ags[+x.dataset.ai];const v=x.value;if(v===(a.inmueble_id||''))return;const i=INMS().find(y=>y.id===v);if(i)inmApply(a,i);else{delete a.inmueble_id;delete a.inmueble_codigo;delete a.inmueble_nombre;a.inmSinMapa=true}})};
   const keepOpen=()=>{renderIO();const d=$('.pl-cfg');if(d)d.open=true};
-  $('#plF').onchange=e=>{p.filtro=e.target.value;if(!CLOUD.readonly)save()};
+  $('#plF').onchange=e=>{p.filtro=e.target.value;if(!CLOUD.readonly)save();renderIO()};
   $('#plX').onclick=()=>{if($('.pl-cfg').open)collect();exportPlantilla()};
   $('#plV').onclick=()=>{if($('.pl-cfg').open)collect();const S=plSplit(),rows=S.rows;
     const ti=p.cols.findIndex(c=>c.col==='titulo'),agById={};cat('agencias').forEach(a=>{if(a.inmueble_id)agById[a.inmueble_id]=a.nombre});
@@ -2066,7 +2067,7 @@ function plBind(){
   $$('[data-pd]').forEach(b=>b.onclick=()=>{collect();p.cols.splice(+b.dataset.pd,1);keepOpen()});
   $('#plA').onclick=()=>{collect();p.cols.push({col:'nueva_columna',src:'vacio'});keepOpen()};
   $('#plS').onclick=()=>{if(CLOUD.readonly){toast('Solo lectura: no puedes cambiar la configuración');return}collect();save();toast('Configuración guardada');keepOpen()};
-  $('#plR').onclick=async()=>{if(!await confirmBox('Restablecer plantilla','Las columnas vuelven a las 15 de la plantilla original con los datos sugeridos. Los ID de inmueble capturados se conservan.','Restablecer',true))return;
+  $('#plR').onclick=async()=>{if(!await confirmBox('Restablecer plantilla','Las columnas vuelven a las 22 de la plantilla del sistema con los datos sugeridos. Los ID de inmueble capturados se conservan.','Restablecer',true))return;
     DB.cfg.plantilla=JSON.parse(JSON.stringify(PL_DEF));if(!CLOUD.readonly)save();keepOpen();toast('Plantilla restablecida')};
 }
 
