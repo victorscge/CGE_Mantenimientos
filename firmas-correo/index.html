@@ -191,6 +191,7 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
       <div class="selh"><b id="selT">Selección de diseños (0)</b><span class="sp"></span>
         <button type="button" id="bAdd" title="Agrega el diseño que ves arriba a la selección">➕ Agregar este diseño</button>
         <button type="button" class="pri" id="bSelZip">⬇ ZIP</button><button type="button" id="bSelPng">⬇ Sueltas</button>
+        <button type="button" id="bSelOl" title="ZIP con las firmas listas para copiar a la carpeta de firmas de Outlook (Windows)">✉️ ZIP para Outlook</button>
         <button type="button" id="bSelSave" title="Guarda todos los diseños elegidos en el catálogo">💾 Al catálogo</button><button type="button" id="bSelClr">Vaciar</button></div>
       <div class="selg" id="selBox"></div>
     </div>
@@ -971,7 +972,7 @@ function addPick(){const d=data(),T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pal
   if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m,d:ps});renderSel()}
 function renderSel(){
   const box=$('selBox'),its=itemsSel();$('selT').textContent='Selección de diseños ('+its.length+')';
-  ['bSelZip','bSelPng','bSelClr'].forEach(k=>$(k).disabled=!its.length);$('bSelSave').disabled=!PICK.length;
+  ['bSelZip','bSelPng','bSelOl','bSelClr'].forEach(k=>$(k).disabled=!its.length);$('bSelSave').disabled=!PICK.length;
   if(!its.length){box.innerHTML='<p class="empty">Elige diseños abajo, pulsa “Agregar este diseño” o marca “Elegir” en el catálogo: se acumulan aquí y los descargas todos juntos.</p>';return}
   box.innerHTML=its.map(it=>{
     if(it.k==='p'){const x=it.x,T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
@@ -997,6 +998,23 @@ $('selBox').onclick=e=>{const el=e.target.closest('.sc');if(!el)return;const b=e
 $('bAdd').onclick=()=>{addPick();toast('Diseño agregado a la selección')};
 $('bSelClr').onclick=()=>{PICK=[];SEL.clear();renderList();renderSel()};
 $('bSelZip').onclick=()=>zipDesigns(itemsSel().map(dis),'Firmas_Grupo_CGE_seleccion.zip');
+async function zipOutlook(items){
+  const used=new Set(),files=[],enc=new TextEncoder(),sc=Math.max(2,+$('calidad').value),ancho=+$('ancho').value;
+  const asc=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 \-]+/g,' ').replace(/\s+/g,' ').trim();
+  for(const d of items){
+    const T=TEMAS.find(x=>x.id===d.tema),B=BRANDS.find(b=>b.id===d.marca);
+    let base=asc([B?B.n:'Grupo CGE',(T&&T.pals)?T.n+' '+((d.vari|0)+1):'',d.nombre].filter(Boolean).join(' - ')).slice(0,70),nm=base,k=2;
+    while(used.has(nm.toLowerCase()))nm=base+' '+(k++);used.add(nm.toLowerCase());
+    const c=render(d,sc),D=dims(d),w=Math.round(ancho*D.w/600),h=Math.round(w*D.h/D.w);
+    const png=new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/png'))).arrayBuffer());
+    const alt=[d.nombre,d.puesto,d.tel,d.correo].filter(Boolean).join(' · ').replace(/"/g,'&quot;');
+    const htm='<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head><body><p style="margin:0"><img src="'+encodeURI(nm)+'_files/image001.png" width="'+w+'" height="'+h+'" alt="'+alt+'" style="display:block;border:0"></p></body></html>';
+    files.push({name:nm+'.htm',data:enc.encode('\ufeff'+htm)},{name:nm+'.txt',data:enc.encode('\ufeff'+[d.nombre,d.puesto,d.tel,d.correo].filter(Boolean).join('\r\n')+'\r\n')},{name:nm+'_files/image001.png',data:png});
+  }
+  files.push({name:'LEEME.txt',data:enc.encode('\ufeff'+'FIRMAS PARA OUTLOOK (Windows, Outlook clásico)\r\n\r\n1. Cierra Outlook.\r\n2. Extrae TODO este ZIP (sin carpeta intermedia) en la carpeta de firmas:\r\n   presiona Win + R, escribe  %appdata%\\Microsoft\\Signatures  y Enter.\r\n3. Abre Outlook > Archivo > Opciones > Correo > Firmas: aparecerán todas.\r\n4. Elige cuál será la predeterminada para mensajes nuevos y respuestas.\r\n')});
+  saveBlob(makeZip(files),'Firmas_Outlook.zip');toast(items.length+(items.length===1?' firma':' firmas')+' en el ZIP para Outlook');
+}
+$('bSelOl').onclick=()=>zipOutlook(itemsSel().map(dis));
 $('bSelPng').onclick=()=>itemsSel().forEach((it,i)=>setTimeout(()=>download(dis(it)),i*400));
 $('bSelSave').onclick=()=>{const d0=data();if(!d0.nombre){toast('Escribe al menos el nombre',true);return}
   let n=0;PICK.forEach(x=>{const d=desDe(x);const i=LIST.findIndex(f=>!f.lock&&f.nombre===d.nombre&&f.marca===d.marca&&(f.tema||'normal')===d.tema&&(f.vari|0)===d.vari&&f.estilo===d.estilo);
