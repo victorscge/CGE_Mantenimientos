@@ -290,7 +290,7 @@ const archOf=s=>s.archivado!=null?!!s.archivado:estGroup(s.estado)==='cancelada'
 function estSis(s){return s.estado||''}
 function negSis(a){a=a||{};const n=strip(a.nombre||'');if(a.tipo==='Corporativo')return 'Corporativo';if(/\ba-b-c?\b|\babc\b/.test(n))return 'Mixto';if(a.tipo==='CAR4U')return 'CAR4U';if(a.tipo==='Avis y Budget')return 'Renta diaria';return ''}
 function resolOf(s){if(s.resolucion)return s.resolucion;const g=estGroup(s.estado);if(g==='cancelada')return `${s.estado}${s.motivo?': '+s.motivo:''}`;if(g==='concluida')return s.fechaReal?`Concluida el ${s.fechaReal}`:'Concluida';return ''}
-function sisFaltan(s){if(estGroup(s.estado)!=='concluida')return [];const m=[];if(!resolOf(s))m.push('resolución');if(!s.aceptada)m.push('marcar la resolución como aceptada');return m}
+function sisFaltan(s){if(estGroup(s.estado)!=='concluida')return [];const m=[];if(!resolOf(s))m.push('resolución');return m}
 const EST_COLORS={'Recibida':'#9AA5B1','En análisis':'#7FA7D9','Elaboración de propuesta':'#B39DDB','En autorización':'#CE93D8','En cotización o contratación':'#64B5F6','Anticipo o liquidación':'#FFB74D','En espera de material o proveedor':'#E0A060','En ejecución de trabajos':'#F0D040','Concluida':'#66C99A','Cancelada':'#E57373','No procede':'#C08080'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1966,17 +1966,20 @@ const PL_SRC={
   aceptada:{t:'Resolución aceptada (Sí/No)',f:s=>s.aceptada?'Sí':'No'},
   aceptada_tf:{t:'Resolución aceptada (true/false)',f:s=>s.aceptada?'true':'false'},
   archivado:{t:'Archivado (Sí/No)',f:s=>archOf(s)?'Sí':'No'},
+  aceptada_sis:{t:'Resolución aceptada (las concluidas van aceptadas)',f:s=>(s.aceptada||estGroup(s.estado)==='concluida')?'true':'false'},
+  motivo_cierre:{t:'Motivo de cierre (canceladas y no procede)',f:s=>{if(estGroup(s.estado)!=='cancelada')return '';const o=(s.obs||[]).slice(-1)[0];return s.motivo||s.resolucion||(o&&o.texto)||s.estado}},
 };
-const PL_DEF={v:4,nombre:'plantilla-mantenimiento',filtro:'todas',fecha:'iso',sinBom:false,cols:[
+const PL_DEF={v:5,nombre:'plantilla-mantenimiento',filtro:'todas',fecha:'iso',sinBom:false,cols:[
   {col:'folio',src:'folio'},{col:'fecha_solicitud',src:'fechaSol'},{col:'titulo',src:'descripcion'},{col:'solicitante',src:'solicitante'},{col:'cargo_solicitante',src:'cargo'},
   {col:'negocio',src:'neg_sis'},{col:'inmueble_id',src:'inmueble_id'},{col:'equipo_id',src:'equipo'},{col:'categorias',src:'acts'},
   {col:'tipo',src:'tipoMant'},{col:'prioridad',src:'prioridad'},{col:'estado',src:'estado_sis'},{col:'fecha_limite',src:'fechaLim'},
-  {col:'fecha_inicio',src:'inicio'},{col:'fecha_conclusion',src:'fechaReal'},{col:'responsable',src:'responsable'},{col:'proveedor',src:'contratista'},
-  {col:'moneda',src:'moneda'},{col:'costo_estimado',src:'estimado'},{col:'costo_real',src:'contratado'},{col:'resolucion',src:'resolucion'},{col:'aceptacion',src:'aceptada'}]};
+  {col:'fecha_inicio',src:'inicio'},{col:'fecha_conclusion',src:'fechaReal'},{col:'motivo_cierre',src:'motivo_cierre'},{col:'responsable',src:'responsable'},{col:'proveedor',src:'contratista'},
+  {col:'moneda',src:'moneda'},{col:'costo_estimado',src:'estimado'},{col:'costo_real',src:'contratado'},{col:'resolucion',src:'resolucion'},{col:'aceptacion',src:'aceptada_sis'}]};
 const PL_UP={equipo_id:['vacio','equipo'],tipo:['act1','tipoMant'],prioridad:['fijo','prioridad'],moneda:['fijo','moneda'],estado:['estado','estado_sis'],aceptacion:['fechaReal','aceptada'],fecha_limite:['fechaEst','fechaLim']};
 function PL(){if(!DB.cfg.plantilla)DB.cfg.plantilla=JSON.parse(JSON.stringify(PL_DEF));const p=DB.cfg.plantilla;
   if(!p.v||p.v<3){p.cols.forEach(c=>{const u=PL_UP[c.col];if(u&&c.src===u[0]){c.src=u[1];delete c.fijo}});p.v=3}
   if(p.v<4){const d=JSON.parse(JSON.stringify(PL_DEF));p.cols=d.cols;p.filtro='todas';p.v=4;if(Array.isArray(p.corr))p.corr=p.corr.filter(r=>!(r.col==='estado'&&/resuelto|en proceso|abierto/i.test((r.de||'')+(r.a||''))))}
+  if(p.v<5){if(!p.cols.some(c=>c.col==='motivo_cierre')){const i=p.cols.findIndex(c=>c.col==='fecha_conclusion');p.cols.splice(i>=0?i+1:p.cols.length,0,{col:'motivo_cierre',src:'motivo_cierre'})}p.cols.forEach(c=>{if(c.col==='aceptacion'&&c.src==='aceptada')c.src='aceptada_sis'});p.v=5}
   if(!Array.isArray(p.corr)){p.corr=[];if(p.resComoProceso)p.corr.push({on:true,col:'estado',de:'Resuelto',a:'En proceso'})}if('resComoProceso' in p)delete p.resComoProceso;return p}
 /* Correcciones al exportar: cambian un valor por otro en toda una columna (solo en el archivo, no en la app). de='' → celdas vacías; de='*' → cualquier valor */
 function plFix(col,v){const p=PL();(p.corr||[]).forEach(r=>{if(!r.on||r.col!==col)return;const d=r.de??'';if(d==='*'||(d===''?v==='':strip(v)===strip(d)))v=r.a??''});return v}
@@ -1995,7 +1998,7 @@ function sisIssues(s){const p=PL(),r=plRow(s,true),m=[],cerr=estGroup(s.estado)!
 const PL_REQ={titulo:'Descripción',inmueble_id:'Inmueble',tipo:'Tipo',prioridad:'Prioridad',fecha_limite:'Fecha límite',moneda:'Moneda',estado:'Estado'};
 const PL_OK={negocio:NEG_SIS,tipo:MANT_TIPOS,prioridad:PRIORIDADES,moneda:MONEDAS,estado:['Recibida','En análisis','Elaboración de propuesta','En autorización','En cotización o contratación','Anticipo o liquidación','En espera de material o proveedor','En ejecución de trabajos','Concluida','Cancelada','No procede'],aceptacion:['Sí','No','true','false']};
 const PL_CERR=['Concluida','Cancelada','No procede'];
-function plIssues(r){const p=PL(),m=[],ie=p.cols.findIndex(c=>c.col==='estado'),cerr=ie>=0&&PL_CERR.includes(r[ie]);p.cols.forEach((c,i)=>{const v=r[i];if(PL_REQ[c.col]&&!v&&!(c.col==='fecha_limite'&&cerr))m.push(`${PL_REQ[c.col]} vacío`);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${c.col}: «${v}» no válido`)});return m}
+function plIssues(r){const p=PL(),m=[],ie=p.cols.findIndex(c=>c.col==='estado'),cerr=ie>=0&&PL_CERR.includes(r[ie]);p.cols.forEach((c,i)=>{const v=r[i];if(PL_REQ[c.col]&&!v&&!(c.col==='fecha_limite'&&cerr))m.push(`${PL_REQ[c.col]} vacío`);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${c.col}: «${v}» no válido`)});const est=ie>=0?r[ie]:'',col=k=>{const i=p.cols.findIndex(c=>c.col===k);return i<0?null:r[i]};if((est==='Cancelada'||est==='No procede')&&col('motivo_cierre')==='')m.push('Motivo de cierre vacío');if(est==='Concluida'&&col('aceptacion')!==null&&!/^(true|sí|si)$/i.test(col('aceptacion')))m.push('Concluida sin aceptación');return m}
 function plSplit(){const rows=plRows();const ok=[],bad=[];rows.forEach(r=>(plIssues(r).length?bad:ok).push(r));return {rows,ok,bad}}
 function plCSV(){const p=PL(),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const S=plSplit(),rows=p.todas?S.rows:S.ok;
@@ -2067,7 +2070,7 @@ function plBind(){
   $$('[data-pd]').forEach(b=>b.onclick=()=>{collect();p.cols.splice(+b.dataset.pd,1);keepOpen()});
   $('#plA').onclick=()=>{collect();p.cols.push({col:'nueva_columna',src:'vacio'});keepOpen()};
   $('#plS').onclick=()=>{if(CLOUD.readonly){toast('Solo lectura: no puedes cambiar la configuración');return}collect();save();toast('Configuración guardada');keepOpen()};
-  $('#plR').onclick=async()=>{if(!await confirmBox('Restablecer plantilla','Las columnas vuelven a las 22 de la plantilla del sistema con los datos sugeridos. Los ID de inmueble capturados se conservan.','Restablecer',true))return;
+  $('#plR').onclick=async()=>{if(!await confirmBox('Restablecer plantilla','Las columnas vuelven a las 23 de la plantilla del sistema con los datos sugeridos. Los ID de inmueble capturados se conservan.','Restablecer',true))return;
     DB.cfg.plantilla=JSON.parse(JSON.stringify(PL_DEF));if(!CLOUD.readonly)save();keepOpen();toast('Plantilla restablecida')};
 }
 
