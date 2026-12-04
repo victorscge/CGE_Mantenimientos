@@ -269,7 +269,7 @@ function marcasDe(a){if(!a)return [];if(a.marcas&&String(a.marcas).trim())return
 function logosHTML(a){const M=marcasAll();return marcasDe(a).map(k=>{const m=M[k]||{n:k},src=m.img||m.f;return src?`<img class="mlogo" src="${esc(src)}" alt="${esc(m.n)}" title="${esc(m.n)}" loading="lazy">`:`<span class="mlogo mtext" title="${esc(m.n)} (sin logo: súbelo en Configuración)">${esc(m.n)}</span>`}).join('')}
 /* ===== Catálogos del sistema de mantenimiento (empate) ===== */
 const CIUDADES=["San Francisco de Campeche", "Acapulco de Juárez", "Aguascalientes", "Campeche", "Cancún", "Ciudad de México", "Ensenada", "Fresnillo", "Guadalajara", "Guadalupe", "La Paz", "Lagos de Moreno", "León de los Aldama", "Los Cabos", "Mexicali", "Playa del Carmen", "Puebla", "San José del Cabo", "Santiago de Querétaro", "Tijuana", "Tulum", "Tuxtla Gutiérrez", "Zacatecas", "Zapopan", "Chihuahua", "Cozumel", "Cuauhtémoc", "Culiacán", "Huixquilucan", "Mazatlán", "Monterrey", "Mérida", "Puerto Vallarta", "Tampico", "Torreón", "Zihuatanejo"];
-const MANT_TIPOS=['Preventivo','Correctivo'],PRIORIDADES=['Alta','Media','Baja'],MONEDAS=['MXN','USD'],EST_SIS=['Abierto','En proceso','Resuelto'];
+const MANT_TIPOS=['Preventivo','Correctivo','Mejora','Adecuación'],NEG_SIS=['Corporativo','Mixto','CAR4U','Renta diaria'],PRIORIDADES=['Alta','Media','Baja'],MONEDAS=['MXN','USD'],EST_SIS=['Abierto','En proceso','Resuelto'];
 const NEG_OLD={'nuevos':'Agencias','seminuevos':'CAR4U','corporativo':'Corporativo','patio / bodega':'Agencias','renta (budget)':'Avis y Budget','renta (avis)':'Avis y Budget','renta diaria':'Avis y Budget'};
 const CIU_OLD={'acapulco':'Acapulco de Juárez','queretaro':'Santiago de Querétaro','leon':'León de los Aldama'};
 function migrateV2(){
@@ -287,9 +287,10 @@ const INMS=()=>(DB.cfg&&Array.isArray(DB.cfg.inmuebles)&&DB.cfg.inmuebles.length
 function inmApply(a,i){a.inmueble_id=i.id;a.inmueble_codigo=i.codigo;a.inmueble_nombre=i.nombre;if(i.ciudad)a.ciudad=i.ciudad;if(TIPOS.includes(i.negocio))a.tipo=i.negocio}
 const tipoMantOf=s=>s.tipoMant||'Correctivo',prioOf=s=>s.prioridad||'',monedaOf=s=>s.moneda||'MXN';
 const archOf=s=>s.archivado!=null?!!s.archivado:estGroup(s.estado)==='cancelada';
-function estSis(s){const g=estGroup(s.estado);if(g!=='proceso')return 'Resuelto';return s.estado==='Recibida'?'Abierto':'En proceso'}
+function estSis(s){return s.estado||''}
+function negSis(a){a=a||{};const n=strip(a.nombre||'');if(a.tipo==='Corporativo')return 'Corporativo';if(/\ba-b-c?\b|\babc\b/.test(n))return 'Mixto';if(a.tipo==='CAR4U')return 'CAR4U';if(a.tipo==='Avis y Budget')return 'Renta diaria';return ''}
 function resolOf(s){if(s.resolucion)return s.resolucion;const g=estGroup(s.estado);if(g==='cancelada')return `${s.estado}${s.motivo?': '+s.motivo:''}`;if(g==='concluida')return s.fechaReal?`Concluida el ${s.fechaReal}`:'Concluida';return ''}
-function sisFaltan(s){if(estSis(s)!=='Resuelto')return [];const m=[];if(!resolOf(s))m.push('resolución');if(!s.aceptada)m.push('marcar la resolución como aceptada');return m}
+function sisFaltan(s){if(estGroup(s.estado)!=='concluida')return [];const m=[];if(!resolOf(s))m.push('resolución');if(!s.aceptada)m.push('marcar la resolución como aceptada');return m}
 const EST_COLORS={'Recibida':'#9AA5B1','En análisis':'#7FA7D9','Elaboración de propuesta':'#B39DDB','En autorización':'#CE93D8','En cotización o contratación':'#64B5F6','Anticipo o liquidación':'#FFB74D','En espera de material o proveedor':'#E0A060','En ejecución de trabajos':'#F0D040','Concluida':'#66C99A','Cancelada':'#E57373','No procede':'#C08080'};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1157,7 +1158,7 @@ function formHTML(s,isNew){
     <div class="f" data-k="moneda"><label>Moneda <span class="req">*</span></label><select name="moneda">${opts(MONEDAS,monedaOf(s))}</select><span class="msg"></span></div>
     <div class="f" data-k="equipo"><label>Equipo <span class="muted">(opcional)</span></label><input name="equipo" value="${esc(s.equipo||'')}" placeholder="Ej. minisplit recepción, hidroneumático"><span class="msg"></span></div>
     ${(()=>{if(isNew)return '';const fx=sisIssues(s);return fx.length?`<div class="f wide"><div class="fs-falta">Para exportar al sistema de mantenimiento falta: ${esc(fx.join(', '))}.${fx.some(x=>x.startsWith('Inmueble'))?' <span style="font-weight:400">El inmueble se asigna por agencia en Importar / exportar → Plantilla → «Inmueble del sistema por agencia»; si no existe, hay que pedir que lo den de alta.</span>':''}</div></div>`:''})()}
-    <div class="f wide"><div class="derived"><span>Estado en el sistema: <b>${esc(estSis(s))}</b></span><span>Negocio: <b>${esc(a.tipo||'—')}</b></span><span>Ciudad: <b>${esc(a.ciudad||'—')}</b></span>${sisFaltan(s).length?`<span class="badcell">Para «Resuelto» el sistema pide ${sisFaltan(s).join(' y ')}</span>`:''}</div></div>
+    <div class="f wide"><div class="derived"><span>Negocio en el sistema: <b>${esc(negSis(a)||'— (sin opción)')}</b></span><span>Ciudad: <b>${esc(a.ciudad||'—')}</b></span>${sisFaltan(s).length?`<span class="badcell">Para «Concluida» el sistema pide ${sisFaltan(s).join(' y ')}</span>`:''}</div></div>
     ${estSis(s)==='Resuelto'?`<div class="f wide" data-k="resolucion"><label>Resolución</label><textarea name="resolucion" placeholder="${esc(resolOf({...s,resolucion:''})||'Qué se hizo para resolverlo')}">${esc(s.resolucion||'')}</textarea><span class="sub">Si la dejas vacía, se exporta: «${esc(resolOf({...s,resolucion:''}))}»</span><span class="msg"></span></div>
     <div class="f"><label class="row" style="gap:6px"><input type="checkbox" name="aceptada" ${s.aceptada?'checked':''}> Resolución aceptada</label></div>`:''}
     ${isNew?'':`<div class="f"><label class="row" style="gap:6px"><input type="checkbox" name="archivado" ${archOf(s)?'checked':''}> Archivado <span class="muted">(no aparece en «Activos»)</span></label></div>`}
@@ -1465,7 +1466,7 @@ function repAlertas(box){
 }
 
 /* ================= IMPORTAR / EXPORTAR ================= */
-const FLAT=[['Folio','folio'],['Fecha solicitud','fechaSol'],['Hora solicitud','horaSol'],['Solicitante','solicitante'],['Cargo','cargo'],['Agencia','agencia'],['Negocio',s=>(agencia(s.agencia)||{}).tipo],['Ciudad',s=>(agencia(s.agencia)||{}).ciudad],['Entidad',s=>(agencia(s.agencia)||{}).entidad],['Razón social agencia',s=>(agencia(s.agencia)||{}).razon],['Descripción','descripcion'],['Actividades',s=>(s.actividades||[]).map(a=>a.nombre).join('; ')],['Responsable','responsable'],['Forma de atención','forma'],['Contratista','contratista'],['Teléfono contratista',s=>(proveedor(s.contratista)||{}).telefono],['Folio OT','ot'],['Estado','estado'],['Estado en reporte',s=>repLabel(s.estado)],['Motivo','motivo'],['Estimado','estimado'],['Contratado','contratado'],['Diferencia',s=>(s.contratado!=null&&s.estimado!=null)?s.contratado-s.estimado:null],['Fecha inicio','inicio'],['Plazo (semanas)','plazo'],['Fecha estimada',s=>fechaEstCalc(s)],['Fecha real','fechaReal'],['Avance',s=>timer(s).txt],['En reportes desde','alta'],['Procedimiento',s=>{const I=polInfo(s);return I.proc?PROC[I.proc]:''}],['Formalización',s=>{const I=polInfo(s);return I.formal?FORMAL[I.formal]:''}],['Cotizaciones registradas',s=>pol(s).cots.length],['Expediente %',s=>expedientePct(s)??''],['Garantía vence',s=>polInfo(s).garVence||''],['Tipo de mantenimiento',s=>tipoMantOf(s)],['Prioridad',s=>prioOf(s)],['Moneda',s=>monedaOf(s)],['Equipo','equipo'],['Estado en el sistema',s=>estSis(s)],['Resolución',s=>resolOf(s)],['Resolución aceptada',s=>s.aceptada?'Sí':'No'],['Archivado',s=>archOf(s)?'Sí':'No'],['Alertas',s=>alertsOf(s).map(a=>a.msg).join(' | ')],['Observaciones',s=>(s.obs||[]).map(o=>fmtD(o.fecha)+': '+o.texto).join(' | ')]];
+const FLAT=[['Folio','folio'],['Fecha solicitud','fechaSol'],['Hora solicitud','horaSol'],['Solicitante','solicitante'],['Cargo','cargo'],['Agencia','agencia'],['Negocio',s=>(agencia(s.agencia)||{}).tipo],['Ciudad',s=>(agencia(s.agencia)||{}).ciudad],['Entidad',s=>(agencia(s.agencia)||{}).entidad],['Razón social agencia',s=>(agencia(s.agencia)||{}).razon],['Descripción','descripcion'],['Actividades',s=>(s.actividades||[]).map(a=>a.nombre).join('; ')],['Responsable','responsable'],['Forma de atención','forma'],['Contratista','contratista'],['Teléfono contratista',s=>(proveedor(s.contratista)||{}).telefono],['Folio OT','ot'],['Estado','estado'],['Estado en reporte',s=>repLabel(s.estado)],['Motivo','motivo'],['Estimado','estimado'],['Contratado','contratado'],['Diferencia',s=>(s.contratado!=null&&s.estimado!=null)?s.contratado-s.estimado:null],['Fecha inicio','inicio'],['Plazo (semanas)','plazo'],['Fecha estimada',s=>fechaEstCalc(s)],['Fecha real','fechaReal'],['Avance',s=>timer(s).txt],['En reportes desde','alta'],['Procedimiento',s=>{const I=polInfo(s);return I.proc?PROC[I.proc]:''}],['Formalización',s=>{const I=polInfo(s);return I.formal?FORMAL[I.formal]:''}],['Cotizaciones registradas',s=>pol(s).cots.length],['Expediente %',s=>expedientePct(s)??''],['Garantía vence',s=>polInfo(s).garVence||''],['Tipo de mantenimiento',s=>tipoMantOf(s)],['Prioridad',s=>prioOf(s)],['Moneda',s=>monedaOf(s)],['Equipo','equipo'],['Negocio en el sistema',s=>negSis(cat('agencias').find(a=>a.nombre===s.agencia))],['Resolución',s=>resolOf(s)],['Resolución aceptada',s=>s.aceptada?'Sí':'No'],['Archivado',s=>archOf(s)?'Sí':'No'],['Alertas',s=>alertsOf(s).map(a=>a.msg).join(' | ')],['Observaciones',s=>(s.obs||[]).map(o=>fmtD(o.fecha)+': '+o.texto).join(' | ')]];
 const flat=s=>Object.fromEntries(FLAT.map(([l,k])=>[l,typeof k==='function'?k(s)??'':s[k]??'']));
 const SYN={folio:['folio','n°','no','no.','num','numero'],fechaSol:['fecha solicitud','fecha'],horaSol:['hora solicitud'],solicitante:['solicitante','nombre'],cargo:['cargo'],agencia:['agencia'],descripcion:['descripcion','descripción','actividad'],actividades:['actividades'],responsable:['responsable','encargado','asignado'],forma:['forma de atencion'],contratista:['contratista','nombre contratista'],ot:['folio ot','num de orden'],estado:['estado de avance','estado'],motivo:['motivo'],estimado:['estimado','presupuesto estimado'],contratado:['contratado'],inicio:['fecha inicio','fecha de inicio','fecha de inicio:'],fechaEst:['fecha estimada','estimada'],fechaReal:['fecha real','real'],obs:['observaciones'],alta:['en reportes desde']};
 function toISO(v){if(v==null||v==='')return null;if(v instanceof Date)return ds(v);if(typeof v==='number'){const d=XLSX.SSF.parse_date_code(v);return d?`${d.y}-${pad(d.m)}-${pad(d.d)}`:null}const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);if(m)return `${m[3].length===2?'20'+m[3]:m[3]}-${pad(m[2])}-${pad(m[1])}`;return null}
@@ -1954,24 +1955,28 @@ const PL_SRC={
   motivo:{t:'Motivo (cancelación)',f:s=>s.motivo||''},
   ultObs:{t:'Última observación',f:s=>{const o=(s.obs||[]).slice(-1)[0];return o?o.texto:''}},
   resolucion_old:{t:'Motivo o fecha de conclusión (antiguo)',f:s=>s.motivo?s.motivo:(s.fechaReal?'Concluida el '+plDate(s.fechaReal):'')},
-  tipoMant:{t:'Tipo de mantenimiento (Preventivo/Correctivo)',f:s=>tipoMantOf(s)},
+  tipoMant:{t:'Tipo de mantenimiento (Preventivo/Correctivo/Mejora/Adecuación)',f:s=>tipoMantOf(s)},
   prioridad:{t:'Prioridad (Alta/Media/Baja)',f:s=>prioOf(s)},
   moneda:{t:'Moneda (MXN/USD)',f:s=>monedaOf(s)},
   equipo:{t:'Equipo',f:s=>s.equipo||''},
-  estado_sis:{t:'Estado en el sistema (Abierto/En proceso/Resuelto)',f:s=>estSis(s)},
+  estado_sis:{t:'Estado (nuestros 11 estados)',f:s=>estSis(s)},
+  neg_sis:{t:'Negocio en el sistema (Corporativo, Mixto, CAR4U, Renta diaria)',f:s=>negSis(plAg(s))},
+  inicio:{t:'Fecha de inicio',f:s=>plDate(s.inicio)},
   resolucion:{t:'Resolución (si está vacía: motivo o fecha de conclusión)',f:s=>{const r=resolOf(s);return s.resolucion?r:r.replace(/\d{4}-\d{2}-\d{2}/,m=>plDate(m))}},
   aceptada:{t:'Resolución aceptada (Sí/No)',f:s=>s.aceptada?'Sí':'No'},
   aceptada_tf:{t:'Resolución aceptada (true/false)',f:s=>s.aceptada?'true':'false'},
   archivado:{t:'Archivado (Sí/No)',f:s=>archOf(s)?'Sí':'No'},
 };
-const PL_DEF={v:3,nombre:'plantilla-mantenimiento',filtro:'abiertas',fecha:'iso',sinBom:false,cols:[
-  {col:'titulo',src:'descripcion'},{col:'inmueble_id',src:'inmueble_id'},{col:'equipo_id',src:'equipo'},{col:'negocio',src:'ag_tipo'},
-  {col:'tipo',src:'tipoMant'},{col:'prioridad',src:'prioridad'},{col:'fecha_limite',src:'fechaLim'},{col:'responsable',src:'responsable'},
-  {col:'proveedor',src:'contratista'},{col:'moneda',src:'moneda'},{col:'costo_estimado',src:'estimado'},{col:'costo_real',src:'contratado'},
-  {col:'estado',src:'estado_sis'},{col:'resolucion',src:'resolucion'},{col:'aceptacion',src:'aceptada'}]};
+const PL_DEF={v:4,nombre:'plantilla-mantenimiento',filtro:'todas',fecha:'iso',sinBom:false,cols:[
+  {col:'folio',src:'folio'},{col:'fecha_solicitud',src:'fechaSol'},{col:'titulo',src:'descripcion'},{col:'solicitante',src:'solicitante'},{col:'cargo_solicitante',src:'cargo'},
+  {col:'negocio',src:'neg_sis'},{col:'inmueble_id',src:'inmueble_id'},{col:'equipo_id',src:'equipo'},{col:'categorias',src:'acts'},
+  {col:'tipo',src:'tipoMant'},{col:'prioridad',src:'prioridad'},{col:'estado',src:'estado_sis'},{col:'fecha_limite',src:'fechaLim'},
+  {col:'fecha_inicio',src:'inicio'},{col:'fecha_conclusion',src:'fechaReal'},{col:'responsable',src:'responsable'},{col:'proveedor',src:'contratista'},
+  {col:'moneda',src:'moneda'},{col:'costo_estimado',src:'estimado'},{col:'costo_real',src:'contratado'},{col:'resolucion',src:'resolucion'},{col:'aceptacion',src:'aceptada'}]};
 const PL_UP={equipo_id:['vacio','equipo'],tipo:['act1','tipoMant'],prioridad:['fijo','prioridad'],moneda:['fijo','moneda'],estado:['estado','estado_sis'],aceptacion:['fechaReal','aceptada'],fecha_limite:['fechaEst','fechaLim']};
 function PL(){if(!DB.cfg.plantilla)DB.cfg.plantilla=JSON.parse(JSON.stringify(PL_DEF));const p=DB.cfg.plantilla;
   if(!p.v||p.v<3){p.cols.forEach(c=>{const u=PL_UP[c.col];if(u&&c.src===u[0]){c.src=u[1];delete c.fijo}});p.v=3}
+  if(p.v<4){const d=JSON.parse(JSON.stringify(PL_DEF));p.cols=d.cols;p.filtro='todas';p.v=4;if(Array.isArray(p.corr))p.corr=p.corr.filter(r=>!(r.col==='estado'&&/resuelto|en proceso|abierto/i.test((r.de||'')+(r.a||''))))}
   if(!Array.isArray(p.corr)){p.corr=[];if(p.resComoProceso)p.corr.push({on:true,col:'estado',de:'Resuelto',a:'En proceso'})}if('resComoProceso' in p)delete p.resComoProceso;return p}
 /* Correcciones al exportar: cambian un valor por otro en toda una columna (solo en el archivo, no en la app). de='' → celdas vacías; de='*' → cualquier valor */
 function plFix(col,v){const p=PL();(p.corr||[]).forEach(r=>{if(!r.on||r.col!==col)return;const d=r.de??'';if(d==='*'||(d===''?v==='':strip(v)===strip(d)))v=r.a??''});return v}
@@ -1980,16 +1985,17 @@ function plDate(d){if(!d)return '';const f=PL().fecha;const [y,m,dd]=String(d).s
 function plNum(n){return (n===null||n===undefined||n==='')?'':String(Math.round(+n*100)/100)}
 function plRows(){
   const p=PL(),g=s=>{const e=cat('estados').find(x=>x.nombre===s.estado);return (e||{}).grupo||'proceso'};
-  const list=DB.solicitudes.filter(s=>p.filtro==='cancelada'||p.inclCanc||g(s)!=='cancelada').filter(s=>p.filtro==='todas'||(p.filtro==='abiertas'?estSis(s)!=='Resuelto':p.filtro==='activos'?!archOf(s):p.filtro==='archivados'?archOf(s):g(s)===p.filtro)).slice().sort((a,b)=>String(a.folio).localeCompare(String(b.folio),'es',{numeric:true}));
+  const list=DB.solicitudes.filter(s=>p.filtro==='todas'||(p.filtro==='abiertas'?g(s)==='proceso':p.filtro==='activos'?!archOf(s):p.filtro==='archivados'?archOf(s):g(s)===p.filtro)).slice().sort((a,b)=>String(a.folio).localeCompare(String(b.folio),'es',{numeric:true}));
   return list.map(s=>plRow(s));
 }
 function plRow(s,raw){const p=PL();return p.cols.map(c=>{const src=PL_SRC[c.src]||PL_SRC.vacio;let v;try{v=String(src.f(s,c)??'')}catch(e){v=''}return raw?v:plFix(c.col,v)})}
 /* Datos que faltan para exportar al sistema de mantenimiento (se marcan en rojo) */
 const SIS_LAB={inmueble_id:'Inmueble del sistema',titulo:'Descripción',tipo:'Tipo',prioridad:'Prioridad',fecha_limite:'Fecha límite (fecha estimada)',moneda:'Moneda',estado:'Estado',negocio:'Negocio'};
-function sisIssues(s){if(estGroup(s.estado)==='cancelada')return [];const p=PL(),r=plRow(s,true),m=[];p.cols.forEach((c,i)=>{const v=r[i],l=SIS_LAB[c.col]||c.col;if(PL_REQ[c.col]&&!v)m.push(l);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${l} no válido («${v}»)`)});return m}
+function sisIssues(s){const p=PL(),r=plRow(s,true),m=[],cerr=estGroup(s.estado)!=='proceso';p.cols.forEach((c,i)=>{const v=r[i],l=SIS_LAB[c.col]||c.col;if(PL_REQ[c.col]&&!v&&!(c.col==='fecha_limite'&&cerr))m.push(l);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${l} no válido («${v}»)`)});return m}
 const PL_REQ={titulo:'Descripción',inmueble_id:'Inmueble',tipo:'Tipo',prioridad:'Prioridad',fecha_limite:'Fecha límite',moneda:'Moneda',estado:'Estado'};
-const PL_OK={negocio:TIPOS,tipo:MANT_TIPOS,prioridad:PRIORIDADES,moneda:MONEDAS,estado:EST_SIS,aceptacion:['Sí','No','true','false']};
-function plIssues(r){const p=PL(),m=[];p.cols.forEach((c,i)=>{const v=r[i];if(PL_REQ[c.col]&&!v)m.push(`${PL_REQ[c.col]} vacío`);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${c.col}: «${v}» no válido`);if(c.col==='estado'&&v==='Resuelto')m.push('«Resuelto» exige aceptación y evidencia adjunta en el sistema: agrega la corrección estado «Resuelto» → «En proceso»')});return m}
+const PL_OK={negocio:NEG_SIS,tipo:MANT_TIPOS,prioridad:PRIORIDADES,moneda:MONEDAS,estado:['Recibida','En análisis','Elaboración de propuesta','En autorización','En cotización o contratación','Anticipo o liquidación','En espera de material o proveedor','En ejecución de trabajos','Concluida','Cancelada','No procede'],aceptacion:['Sí','No','true','false']};
+const PL_CERR=['Concluida','Cancelada','No procede'];
+function plIssues(r){const p=PL(),m=[],ie=p.cols.findIndex(c=>c.col==='estado'),cerr=ie>=0&&PL_CERR.includes(r[ie]);p.cols.forEach((c,i)=>{const v=r[i];if(PL_REQ[c.col]&&!v&&!(c.col==='fecha_limite'&&cerr))m.push(`${PL_REQ[c.col]} vacío`);else if(v&&PL_OK[c.col]&&!PL_OK[c.col].includes(v))m.push(`${c.col}: «${v}» no válido`)});return m}
 function plSplit(){const rows=plRows();const ok=[],bad=[];rows.forEach(r=>(plIssues(r).length?bad:ok).push(r));return {rows,ok,bad}}
 function plCSV(){const p=PL(),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const S=plSplit(),rows=p.todas?S.rows:S.ok;
@@ -2004,7 +2010,7 @@ function plCard(){const p=PL();
   return `<div class="fs pl-card"><h3><span class="io-num">3</span>Exportar según plantilla</h3>
    <p class="note io-desc">Genera el CSV con las columnas exactas de la plantilla <b>${esc(p.nombre)}</b> (${p.cols.length} columnas), tomando cada dato de la app según la configuración. No cambia nada de tus datos.</p>
    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 10px">
-    <label class="f" style="min-width:180px"><span class="muted" style="font-size:13px">Solicitudes</span><select id="plF">${[['abiertas','Solo no resueltas (Abierto / En proceso)'],['todas','Todas'],['activos','Activos'],['archivados','Archivados'],['proceso','En proceso'],['concluida','Concluidas'],['cancelada','Canceladas']].map(([v,t])=>`<option value="${v}"${p.filtro===v?' selected':''}>${t}</option>`).join('')}</select></label>
+    <label class="f" style="min-width:180px"><span class="muted" style="font-size:13px">Solicitudes</span><select id="plF">${[['abiertas','Solo en proceso (sin concluidas ni canceladas)'],['todas','Todas'],['activos','Activos'],['archivados','Archivados'],['proceso','En proceso'],['concluida','Concluidas'],['cancelada','Canceladas']].map(([v,t])=>`<option value="${v}"${p.filtro===v?' selected':''}>${t}</option>`).join('')}</select></label>
     <button class="btn primary" id="plX">Exportar CSV de plantilla</button><button class="btn" id="plV">Vista previa</button></div>
    ${plCorrHTML()}
    <details class="pl-cfg"><summary>Configurar columnas y formato</summary>
@@ -2016,7 +2022,6 @@ function plCard(){const p=PL();
      ${p.cols.map((c,i)=>`<tr><td><input data-pc="${i}" value="${esc(c.col)}"></td><td><select data-ps="${i}">${opts(c.src)}</select></td><td><input data-pf="${i}" value="${esc(c.fijo||'')}" ${c.src==='fijo'?'':'disabled'} placeholder="—"></td><td><button class="icon-btn" data-pu="${i}" title="Subir">↑</button> <button class="icon-btn" data-pd="${i}" title="Quitar">✕</button></td></tr>`).join('')}
     </tbody></table></div>
     <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="plA">+ Agregar columna</button><button class="btn" id="plS">Guardar configuración</button><button class="btn" id="plR">Restablecer plantilla original</button></div>
-    <label class="f" style="flex-direction:row;align-items:center;gap:6px;margin:12px 0 0" title="Canceladas y «No procede» no se exportan, salvo que lo marques aquí o elijas «Canceladas» en Solicitudes."><input type="checkbox" id="plC"${p.inclCanc?' checked':''}> Incluir canceladas / no procede (salen como «Resuelto» con su motivo)</label>
     <label class="f" style="flex-direction:row;align-items:center;gap:6px;margin:6px 0 0"><input type="checkbox" id="plT"${p.todas?' checked':''}> Exportar también las filas incompletas (el sistema las rechazará)</label>
     <h4 style="margin:16px 0 6px">Inmueble del sistema por agencia <small class="muted">(${sinId} sin inmueble)</small></h4>
     <p class="note" style="margin:0 0 8px">Elige a qué inmueble del sistema corresponde cada agencia. Se exporta su ID en «inmueble_id» y se usan su ciudad y negocio. Si un inmueble no existe en el sistema, hay que darlo de alta allá primero.</p>
@@ -2046,7 +2051,7 @@ function plBind(){
   const cr=$('#plCR');if(cr)cr.onclick=()=>{p.corr.push({on:true,col:'estado',de:'Resuelto',a:'En proceso'});corrSave();toast('Corrección agregada')};
   const collect=()=>{$$('[data-pc]').forEach(x=>p.cols[+x.dataset.pc].col=x.value.trim());$$('[data-ps]').forEach(x=>p.cols[+x.dataset.ps].src=x.value);
     $$('[data-pf]').forEach(x=>p.cols[+x.dataset.pf].fijo=x.value);p.nombre=($('#plN').value.trim()||'plantilla');p.fecha=$('#plD').value;p.sinBom=$('#plB').checked;delete p.bom;
-    p.todas=$('#plT').checked;p.inclCanc=$('#plC').checked;const ags=cat('agencias');$$('[data-ai]').forEach(x=>{const a=ags[+x.dataset.ai];const v=x.value;if(v===(a.inmueble_id||''))return;const i=INMS().find(y=>y.id===v);if(i)inmApply(a,i);else{delete a.inmueble_id;delete a.inmueble_codigo;delete a.inmueble_nombre;a.inmSinMapa=true}})};
+    p.todas=$('#plT').checked;const ags=cat('agencias');$$('[data-ai]').forEach(x=>{const a=ags[+x.dataset.ai];const v=x.value;if(v===(a.inmueble_id||''))return;const i=INMS().find(y=>y.id===v);if(i)inmApply(a,i);else{delete a.inmueble_id;delete a.inmueble_codigo;delete a.inmueble_nombre;a.inmSinMapa=true}})};
   const keepOpen=()=>{renderIO();const d=$('.pl-cfg');if(d)d.open=true};
   $('#plF').onchange=e=>{p.filtro=e.target.value;if(!CLOUD.readonly)save()};
   $('#plX').onclick=()=>{if($('.pl-cfg').open)collect();exportPlantilla()};
