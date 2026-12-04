@@ -1226,7 +1226,7 @@ $('mailbtn').addEventListener('click',()=>{const m=DOCS[curDoc()].m;if(m){$('mty
 const PVEMPTY={plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
 function pvEmpty(d){if(d=='sol')return!solDocRows().length;if(d=='req')return!reqRows().length;if(d=='plan')return!levels.some(L=>L.bg);const qd=quoteData('int');if(d=='rep')return!(qd.pcs+qd.exPcs);return!qd.rows.length&&!qd.exRows.length}
 function pvSigNow(){stash();return JSON.stringify([curDoc(),REFS.map(x=>x.id+x.cap).join('|'),Q,$('pname').value,$('fmt').value,$('ori').value,levels.map(L=>[L.items,L.zones,L.sc,!!L.bg]),CATALOG.length])}
-async function pvRender(force){if(!PVON||pvBusy)return;const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
+let pvT0=0;async function pvRender(force){if(!PVON)return;if(pvBusy){if(Date.now()-pvT0<20000)return;pvBusy=false}pvT0=Date.now();const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
 $('pvn').textContent=R.length&&d!='plan'?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvprec').checked=!!Q.sprec;$('pvprec').parentNode.style.display=d=='sol'?'':'none';$('pvprec').checked=!!Q.sprec;
 $('pvempty').textContent=(d=='sol'&&Q.rpend&&solRows().length?'Todo ya está solicitado (está activo «Solo lo que aún no se ha solicitado»).':PVEMPTY[d])||'La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.';$('pvempty').hidden=!emp;$('pvc').hidden=emp;if(emp){$('pvf').hidden=true;return}
 pvBusy=true;PREVIEW=true;HOT=[];try{const name=($('pname').value||'').trim()||'Proyecto sin nombre',r=await makeDocFull(d=='plan'||d=='rep'?'planrep':d,name,{[d]:true},d);
@@ -1246,7 +1246,9 @@ const ed=()=>{const R=r();if(R){PVFOCUS=o.gk;openIM(R.code,R)}};hb.querySelector
 if(PVFOCUS&&(PVFOCUS==o.gk||PVFOCUS==o.code)&&!focusEl)focusEl=e}pg.appendChild(e)});frag.appendChild(pg)}
 C.innerHTML='';[...frag.children].forEach(x=>C.appendChild(x));C.scrollTop=st;
 if(focusEl){const ch=focusEl.getBoundingClientRect(),cr=C.getBoundingClientRect();if(ch.top<cr.top||ch.bottom>cr.bottom)C.scrollTop+=ch.top-cr.top-cr.height/3;focusEl.classList.add('flash');setTimeout(()=>focusEl.classList.remove('flash'),1700)}PVFOCUS=null}
-function pvOpen(on){PVON=on;(on?$('pvside'):$('reqcard').querySelector('.grp')).insertBefore($('rbox'),on?null:$('reqcard').querySelector('.grp [hidden]'));$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
+function rboxTo(on){try{const rb=$('rbox');if(on){if(rb.parentNode!==$('pvside'))$('pvside').appendChild(rb)}else{const g=$('reqcard').querySelector('.grp'),h=$('xcode').closest('[hidden]');if(rb.parentNode!==g){if(h&&h.parentNode===g)g.insertBefore(rb,h);else g.appendChild(rb)}}}catch(e){console.error(e)}}
+window.addEventListener('error',e=>{try{toast('⚠ Error: '+(e.message||e.error||'desconocido'))}catch(_){}});window.addEventListener('unhandledrejection',e=>{try{toast('⚠ Error: '+((e.reason&&e.reason.message)||e.reason||'desconocido'))}catch(_){}});
+function pvOpen(on){PVON=on;rboxTo(on);$('im').hidden=true;$('pv').hidden=!on;$('wrap').hidden=on;$('pvbtn').classList.toggle('on',on);csig='';catList();if(on){pvSig='';pvRender(true)}else{setTimeout(()=>{try{resize()}catch(e){}draw()},30)}}
 $('pvbtn').onclick=()=>pvOpen(!PVON);$('pvclose').onclick=()=>pvOpen(false);
 $('pvprec').onchange=()=>{Q.sprec=$('pvprec').checked;$('q_sprec').checked=Q.sprec;sched();pvRender()};
 $('pvexp').onclick=()=>exportDocs({[curDoc()]:true,one:true});window.__docok=1;docUI();
