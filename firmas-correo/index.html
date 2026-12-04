@@ -61,7 +61,11 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
 .selh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
 .selh b{font-size:12.5px}.selh .sp{flex:1}
 .selh button{padding:5px 9px;font-size:12px}
-.selg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{padding:4px 10px;font-size:12px;border-radius:14px}
+.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip.all{border-style:dashed}
+.selg{max-height:620px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 .sc{position:relative;border:2px solid var(--line);border-radius:10px;background:#fff;padding:6px;cursor:pointer}
 .sc.sccat{border-style:dashed}
 .sc.on{border-color:var(--acc);box-shadow:0 0 0 2px #3b82f655}
@@ -201,6 +205,8 @@ body.editing #cardForm,body.editing #cardPrev{border-color:var(--acc);box-shadow
         <div><label for="temaSel">Festividad</label><select id="temaSel"></select></div>
         <div id="navBox"><label for="mensaje">Mensaje de temporada</label><input id="mensaje" value="" autocomplete="off"></div>
       </div>
+      <label style="margin-top:12px">Lotes completos: agrega las 10 variantes de una festividad (con los datos de la persona actual); vuelve a pulsar para quitarlas</label>
+      <div class="chips" id="lotes"></div>
       <div class="vars" id="vars"></div>
       <p class="hint" id="hintTema"></p>
     </div>
@@ -747,7 +753,7 @@ const temaPorFecha=d=>{const m=d.getMonth()+1,dd=d.getDate(),k=m*100+dd;
 function draw(){
   const cv=$('cv'),sc=2,dd=data(),D=dims(dd);cv.width=D.w*sc;cv.height=D.h*sc;cv.style.width=Math.round(+$('ancho').value*D.w/600)+'px';
   paint(cv.getContext('2d'),dd,sc);
-  updDirty();clearTimeout(draw._t);draw._t=setTimeout(()=>{drawVars();drawSel()},250);
+  updDirty();clearTimeout(draw._t);draw._t=setTimeout(()=>{drawVars();drawSel();renderLotes()},250);
 }
 function drawVars(){
   const T=TEMAS.find(x=>x.id===tema)||TEMAS[0],box=$('vars');
@@ -970,16 +976,32 @@ const pkey=(t,v,d)=>[t,v,d.nombre,d.marca,d.estilo].join('|');
 function addPick(){const d=data(),T=TEMAS.find(x=>x.id===tema)||TEMAS[0],m=T.pals?d.mensaje:'',k=pkey(tema,vari,d),
     ps={estilo:d.estilo,marca:d.marca,nombre:d.nombre,puesto:d.puesto,tel:d.tel,correo:d.correo},i=PICK.findIndex(x=>pkey(x.tema,x.vari,x.d)===k);
   if(i>=0)PICK[i].mensaje=m;else PICK.push({tema,vari,mensaje:m,d:ps});renderSel()}
+const TPALS=()=>TEMAS.filter(x=>x.pals);
+function lotePick(T){const d=data(),ps={estilo:d.estilo,marca:d.marca,nombre:d.nombre,puesto:d.puesto,tel:d.tel,correo:d.correo};
+  return Array.from({length:T.msgs.length},(_,v)=>({tema:T.id,vari:v,mensaje:T.msgs[v],d:ps}))}
+function loteEstado(T){const d=data();return PICK.filter(x=>x.tema===T.id&&x.d.nombre===d.nombre&&x.d.marca===d.marca&&x.d.estilo===d.estilo).length}
+function renderLotes(){
+  const L=$('lotes');if(!L)return;const all=TPALS();
+  const tot=all.reduce((n,T)=>n+T.msgs.length,0),hechas=all.reduce((n,T)=>n+loteEstado(T),0);
+  L.innerHTML=all.map(T=>{const e=loteEstado(T),ok=e>=T.msgs.length;return `<button type="button" class="chip${ok?' on':''}" data-l="${T.id}" title="${ok?'Quitar':'Agregar'} las ${T.msgs.length} variantes de ${esc(T.n)}">${T.ic} ${esc(T.n)} ${ok?'✓':'('+T.msgs.length+')'}</button>`}).join('')
+   +`<button type="button" class="chip all${hechas>=tot?' on':''}" data-l="*" title="${hechas>=tot?'Quitar':'Agregar'} todas las festividades">${hechas>=tot?'✓ ':'➕ '}Todas (${tot})</button>`;
+}
+$('lotes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.l,Ts=id==='*'?TPALS():TPALS().filter(x=>x.id===id),d=data();
+  const completo=Ts.every(T=>loteEstado(T)>=T.msgs.length);
+  Ts.forEach(T=>{const same=x=>x.tema===T.id&&x.d.nombre===d.nombre&&x.d.marca===d.marca&&x.d.estilo===d.estilo;
+    PICK=PICK.filter(x=>!same(x));if(!completo)PICK.push(...lotePick(T))});
+  renderSel();renderLotes();
+  const n=Ts.reduce((a,T)=>a+T.msgs.length,0);toast(completo?'Lote quitado de la selección':n+' diseños agregados a la selección')};
 function renderSel(){
   const box=$('selBox'),its=itemsSel();$('selT').textContent='Selección de diseños ('+its.length+')';
   ['bSelZip','bSelPng','bSelOl','bSelClr'].forEach(k=>$(k).disabled=!its.length);$('bSelSave').disabled=!PICK.length;
-  if(!its.length){box.innerHTML='<p class="empty">Elige diseños abajo, pulsa “Agregar este diseño” o marca “Elegir” en el catálogo: se acumulan aquí y los descargas todos juntos.</p>';return}
+  if(!its.length){box.innerHTML='<p class="empty">Elige diseños abajo, pulsa “Agregar este diseño” o marca “Elegir” en el catálogo: se acumulan aquí y los descargas todos juntos.</p>';renderLotes();return}
   box.innerHTML=its.map(it=>{
     if(it.k==='p'){const x=it.x,T=TEMAS.find(y=>y.id===x.tema)||TEMAS[0];
       return `<div class="sc${pkey(x.tema,x.vari,x.d)===pkey(tema,vari,data())?' on':''}" data-k="p" data-i="${it.i}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>${esc(x.d.nombre||'(sin nombre)')} · ${T.pals?T.ic+' '+esc(T.n)+' '+(x.vari+1):T.ic+' Normal'}</span></div>`}
     const f=it.f,T=TEMAS.find(y=>y.id===f.tema)||TEMAS[0];
     return `<div class="sc sccat" data-k="c" data-id="${f.id}"><canvas></canvas><button type="button" class="dl" data-a="dl" title="Descargar este PNG">⬇</button><button type="button" class="x" data-a="rm" title="Quitar de la selección">✕</button><span>📚 ${esc(f.nombre||'(sin nombre)')} · ${T.pals?esc(T.n)+' '+((f.vari|0)+1):'Normal'}</span></div>`}).join('');
-  drawSel();
+  drawSel();renderLotes();
 }
 function drawSel(){
   [...$('selBox').querySelectorAll('.sc')].forEach(el=>{
