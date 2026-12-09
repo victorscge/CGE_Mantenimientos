@@ -1266,7 +1266,8 @@ function buildReq(pdf,w,h,R2,fol){const k=w/215.9,M=12*k,cw=w-2*M,sub=(Q.rsub||'
 const head=(t,s2)=>{if(page++)pdf.addPage([w,h],'p');const lw=drawLogo(pdf,M,9*k,logoH,40*k);pdf.setFont('helvetica','bold');pdf.setFontSize(16*k);pdf.setTextColor(20);pdf.text(t,M+lw+6*k,16*k);pdf.setFont('helvetica','normal');pdf.setFontSize(8.5*k);pdf.setTextColor(110);pdf.text(s2,M+lw+6*k,21.5*k);if(fol){pdf.setFont('helvetica','bold');pdf.setFontSize(9*k);pdf.setTextColor(30);pdf.text('Folio '+fol,w-M,16*k,{align:'right'});pdf.setFont('helvetica','normal');pdf.setFontSize(8*k);pdf.setTextColor(110);pdf.text(new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),w-M,21.5*k,{align:'right'})}};
 const link=(t,x,y,url,sz)=>{pdf.setFont('helvetica','normal');pdf.setFontSize(sz);pdf.setTextColor(29,78,216);pdf.text(t,x,y);const tw=pdf.getTextWidth(t);pdf.setDrawColor(29,78,216);pdf.setLineWidth(.15*k);pdf.line(x,y+.6*k,x+tw,y+.6*k);if(url)pdf.link(x,y-3*k,tw,4*k,{url});return tw};
 // tabla
-const C=[['#',8*k,'center'],['Equipo',44*k,'left'],['Cant.',13*k,'center'],['Referencia / modelo',74*k,'left'],['Proveedor',34*k,'left'],['Link',0,'center']];C[5][1]=cw-C.slice(0,5).reduce((a,c)=>a+c[1],0);
+const RQN=n=>'P-'+String(n).padStart(2,'0'),PZ=q=>q+' '+(q==1?'pza':'pzas');
+const C=[['Partida',12*k,'center'],['Equipo',42*k,'left'],['Cantidad',17*k,'center'],['Referencia / modelo',68*k,'left'],['Proveedor',34*k,'left'],['Link',0,'center']];C[5][1]=cw-C.slice(0,5).reduce((a,c)=>a+c[1],0);
 const X=[];C.reduce((a,c)=>{X.push(a);return a+c[1]},M);
 const thead=y=>{pdf.setFillColor(28,28,30);pdf.rect(M,y,cw,9*k,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(7*k);pdf.setTextColor(255);C.forEach((c,j)=>pdf.text(c[0],c[2]=='center'?X[j]+c[1]/2:X[j]+2*k,y+5.6*k,{align:c[2]=='center'?'center':'left'}));return y+9*k};
 const bottom=h-22*k;let y;const newTablePage=()=>{head('Requisición de compras',BN+'  |  '+sub);y=thead(34*k)};newTablePage();if(PREVIEW)HOT.push({pg:1,hdr:1,x:M,y:6*k,w:cw,h:26*k});
@@ -1274,15 +1275,16 @@ R2.forEach((r,i)=>{pdf.setFontSize(7.6*k);const nm=pdf.splitTextToSize(r.name,C[
 const rh=Math.max(10*k,Math.max(nm.length,rf.length,sp.length)*3.4*k+4*k);if(y+rh>bottom)newTablePage();if(PREVIEW)HOT.push({pg:pdf.getNumberOfPages(),gk:r.gk||r.code,code:r.code,x:M,y,w:cw,h:rh});
 pdf.setFillColor(i%2?246:255,i%2?246:255,i%2?247:255);pdf.rect(M,y,cw,rh,'F');pdf.setDrawColor(200);pdf.setLineWidth(.2*k);pdf.rect(M,y,cw,rh);X.slice(1).forEach(x=>pdf.line(x,y,x,y+rh));
 const mid=(L,sz)=>y+rh/2-(L-1)*sz*.2+sz*.13;
-pdf.setFont('helvetica','bold');pdf.setFontSize(7.6*k);pdf.setTextColor(20);pdf.text(String(i+1),X[0]+C[0][1]/2,mid(1,7.6*k),{align:'center'});pdf.text(nm,X[1]+2*k,mid(nm.length,7.6*k*1.15*.94));pdf.text(String(r.qty),X[2]+C[2][1]/2,mid(1,7.6*k),{align:'center'});
+pdf.setFont('helvetica','normal');pdf.setFontSize(6.4*k);pdf.setTextColor(140);pdf.text(RQN(i+1),X[0]+C[0][1]/2,mid(1,6.4*k),{align:'center'});pdf.setFont('helvetica','bold');pdf.setFontSize(7.6*k);pdf.setTextColor(20);pdf.text(nm,X[1]+2*k,mid(nm.length,7.6*k*1.15*.94));
+pdf.setFillColor(255,247,214);pdf.rect(X[2]+.15*k,y+.15*k,C[2][1]-.3*k,rh-.3*k,'F');pdf.setFontSize(9.4*k);pdf.setTextColor(0);pdf.text(PZ(r.qty),X[2]+C[2][1]/2,mid(1,9.4*k),{align:'center'});
 pdf.setFont('helvetica','normal');pdf.setFontSize(6.6*k);pdf.setTextColor(40);pdf.text(rf,X[3]+2*k,mid(rf.length,6.6*k*1.15*.94));pdf.setFontSize(7.4*k);pdf.text(sp,X[4]+2*k,mid(sp.length,7.4*k*1.15*.94));
 if(r.link){pdf.setFontSize(7.4*k);const tw=pdf.getTextWidth('Ver');link('Ver',X[5]+C[5][1]/2-tw/2,mid(1,7.4*k),r.link,7.4*k)}else{pdf.setTextColor(160);pdf.text('—',X[5]+C[5][1]/2,mid(1,7.4*k),{align:'center'})}y+=rh});
 // fichas
 const gap=7*k,bw=(cw-gap)/2,top=34*k,bh=(bottom-top-gap)/2;
 const card=(r,n,bx,by,bh)=>{const P=4*k;pdf.setDrawColor(150);pdf.setLineWidth(.25*k);pdf.rect(bx,by,bw,bh);
-pdf.setFillColor(28,28,30);pdf.circle(bx+P+3.6*k,by+P+3.6*k,3.6*k,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(8.5*k);pdf.setTextColor(255);pdf.text(String(n),bx+P+3.6*k,by+P+4.6*k,{align:'center'});
-pdf.setFillColor(236,237,240);const pill='Cant. '+r.qty;pdf.setFontSize(7*k);const pw=pdf.getTextWidth(pill)+7*k;pdf.roundedRect(bx+bw-P-pw,by+P,pw,7.2*k,1.6*k,1.6*k,'F');pdf.setTextColor(30);pdf.text(pill,bx+bw-P-pw/2,by+P+4.7*k,{align:'center'});
-pdf.setFontSize(8.6*k);pdf.setTextColor(20);const tt=pdf.splitTextToSize(r.name,bw-2*P-pw-11*k).slice(0,2);pdf.text(tt,bx+P+9.5*k,by+P+(tt.length>1?2.6*k:4.6*k));
+pdf.setFont('helvetica','normal');pdf.setFontSize(6.4*k);pdf.setTextColor(140);pdf.text(RQN(n),bx+P,by+P+2.2*k);
+pdf.setFont('helvetica','bold');const pill='Cantidad: '+PZ(r.qty);pdf.setFontSize(8.4*k);const pw=pdf.getTextWidth(pill)+7*k;pdf.setFillColor(255,247,214);pdf.setDrawColor(217,170,40);pdf.setLineWidth(.3*k);pdf.roundedRect(bx+bw-P-pw,by+P,pw,7.6*k,1.6*k,1.6*k,'FD');pdf.setTextColor(0);pdf.text(pill,bx+bw-P-pw/2,by+P+5.1*k,{align:'center'});
+pdf.setFontSize(8.6*k);pdf.setTextColor(20);const tt=pdf.splitTextToSize(r.name,bw-2*P-pw-3*k).slice(0,2);pdf.text(tt,bx+P,by+P+(tt.length>1?5.8*k:6.6*k));
 const iy=by+16*k,ih=bh*.42,iw=bw-2*P;if(r.img){const s2=Math.min(iw/(r.iw||1),ih/(r.ih||1)),W2=(r.iw||1)*s2,H2=(r.ih||1)*s2;try{pdf.addImage(r.img,'JPEG',bx+(bw-W2)/2,iy+(ih-H2)/2,W2,H2)}catch(e){}}
 else{pdf.setFillColor(243,244,246);pdf.setDrawColor(200);pdf.setLineDashPattern([1.2*k,1*k],0);pdf.rect(bx+bw/2-28*k,iy+ih/2-12*k,56*k,24*k,'FD');pdf.setLineDashPattern([],0);pdf.setFont('helvetica','normal');pdf.setFontSize(7.5*k);pdf.setTextColor(150);pdf.text(['Imagen de referencia','(pegar aquí al cotizar)'],bx+bw/2,iy+ih/2-1*k,{align:'center'})}
 let ty=iy+ih+6*k;const lab=(a,b)=>{pdf.setFont('helvetica','bold');pdf.setFontSize(7.4*k);pdf.setTextColor(20);pdf.text(a,bx+P,ty);const lw=pdf.getTextWidth(a+' ');pdf.setFont('helvetica','normal');const L=pdf.splitTextToSize(b,bw-2*P-lw);pdf.text(L[0]||'',bx+P+lw,ty);ty+=3.4*k;
