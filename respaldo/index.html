@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Respaldo · Apps anteriores</title>
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f6f8;color:#111}main{max-width:640px;margin:40px auto;padding:0 16px}a.c{display:block;background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:16px 18px;margin:10px 0;color:inherit;text-decoration:none}a.c:hover{border-color:#1d4ed8}small{color:#5c6967}</style></head><body>
+<!-- Candado de acceso (contraseña 1234): evita visitas casuales; el código es público en GitHub, no es seguridad real. -->
+<div id="lockScreen" style="position:fixed;inset:0;z-index:100000;background:#0f1115;display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.4 system-ui,sans-serif">
+  <form id="lockForm" style="background:#fff;color:#111;border-radius:14px;padding:26px 24px;width:min(340px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:center">
+    <div style="font-size:30px;margin-bottom:6px">🔒</div>
+    <h1 style="margin:0 0 4px;font-size:19px">Apps de respaldo</h1>
+    <p style="margin:0 0 16px;color:#5C6967;font-size:13.5px">Versión de respaldo. Escribe la contraseña para entrar.</p>
+    <input id="lockPass" type="password" inputmode="numeric" autocomplete="current-password" aria-label="Contraseña" style="width:100%;padding:10px 12px;border:1px solid #D8DEDC;border-radius:8px;font-size:18px;text-align:center;letter-spacing:4px;color:#111;background:#fff">
+    <p id="lockErr" style="margin:8px 0 0;color:#C4473B;font-size:13px;min-height:18px"></p>
+    <button type="submit" style="margin-top:6px;width:100%;padding:10px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:600;font-size:15px;cursor:pointer">Entrar</button>
+    <p style="margin:12px 0 0;font-size:12.5px"><a href="../plano-integral/" style="color:#1d4ed8">Ir a Plano Integral (versión nueva)</a></p>
+  </form>
+</div>
+<script>
+(function(){var H='b3e819e10ae5e42143b9ff70b5ff9e5152647e4df9199a023fdfd7f8d67e930f',K='respaldo-apps:lock',el=document.getElementById('lockScreen');
+  try{if(sessionStorage.getItem(K)===H){el.remove();return}}catch(e){}
+  setTimeout(function(){var i=document.getElementById('lockPass');if(i)i.focus()},50);
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  document.getElementById('lockForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('lockPass').value;
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode('respaldo-apps:'+v)).then(function(b){
+      if(hex(b)===H){try{sessionStorage.setItem(K,H)}catch(e){}el.remove()}
+      else{document.getElementById('lockErr').textContent='Contraseña incorrecta';var i=document.getElementById('lockPass');i.value='';i.focus()}})})})();
+</script>
+<!-- -->
+<main><p><a href="../menu/">☰ Apps</a></p><h1>Apps anteriores (respaldo)</h1>
+<p><small>Se conservan con sus datos guardados en este navegador. La app vigente es <a href="../plano-integral/">Plano Integral</a>, que une las dos; ahí usa <b>Proyectos ▾ → Traer de apps anteriores</b> para pasar tus proyectos.</small></p>
+<a class="c" href="camaras-plano/"><b>📹 Cámaras en Plano</b><br><small>Cámaras, detectores de humo, extintores y muros.</small></a>
+<a class="c" href="muebles-plano/"><b>🛋️ Muebles en Plano</b><br><small>Catálogo de muebles, presupuesto y requisición.</small></a>
+</main></body></html>

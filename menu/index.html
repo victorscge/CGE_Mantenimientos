@@ -120,8 +120,8 @@ footer{color:var(--mut);font-size:11.5px;text-align:center;padding:0 16px 14px}
 const APPS=[
  {id:'mantenimientos',n:'Mantenimientos intermedios',d:'Seguimiento de solicitudes, reportes semanales, Gantt e importación/exportación. Base compartida del equipo.',url:'../',ic:'🛠️',c:'#0b3d91',t:'Obra',on:true},
  {id:'solicitudes-de-pago',n:'Solicitudes de Pago',d:'Anticipos, estimaciones y finiquitos con comparativa de cotizaciones; exporta PDF y otros formatos.',url:'../solicitudes-de-pago/',ic:'💳',c:'#047857',t:'Pagos',on:true},
- {id:'camaras-plano',n:'Cámaras y protección contra incendio',d:'Coloca cámaras, detectores de humo y extintores sobre el plano, revisa coberturas con muros y exporta el reporte en PDF.',url:'../camaras-plano/',ic:'📹',c:'#1d4ed8',t:'Seguridad',on:true},
- {id:'muebles-plano',n:'Muebles en Plano',d:'Catálogo de muebles y equipo con fotos y precios: amuebla planos por zonas, presupuesto interno o cotización a cliente y requisición de compras en PDF y Excel.',url:'../muebles-plano/',ic:'🛋️',c:'#9333ea',t:'Obra',on:true},
+ {id:'plano-integral',n:'Plano Integral',d:'Un solo plano para todo: amuebla por zonas con el catálogo (presupuesto interno, requisición y solicitud de cotización) y coloca cámaras, detectores de humo, extintores y muros con sus reportes CCTV y protección contra incendio. Cada módulo puede imprimir su propia zona del plano.',url:'../plano-integral/',ic:'🗺️',c:'#1d4ed8',t:'Obra',on:true},
+ {id:'respaldo',n:'Respaldo: apps anteriores',d:'Cámaras en Plano y Muebles en Plano tal como estaban, con sus datos. Pide contraseña.',url:'../respaldo/',ic:'🗄️',c:'#6b7280',t:'Obra',on:true},
  {id:'reporte-fotografico',n:'Reporte Fotográfico',d:'Reportes de actividades con fotos por agencia: anotaciones sobre cada foto, 25 formatos y exportación directa a PDF o imágenes.',url:'../reporte-fotografico/',ic:'📷',c:'#7c3aed',t:'Obra',on:true},
  {id:'viaticos',n:'Viáticos',d:'Solicitud y comprobación de viáticos editando directo sobre la hoja, con totales automáticos y exportación directa a PDF.',url:'../viaticos/',ic:'🧾',c:'#b45309',t:'Administración',on:true},
  {id:'seguimiento-actividades',n:'Seguimiento de actividades',d:'Notas rápidas con avisos, pedidos con temporizador por fase, cotizaciones a proveedores con semáforo de seguimiento y reportes en PDF. Pide contraseña.',url:'../seguimiento-actividades/',ic:'⏱️',c:'#0f766e',t:'Administración',on:true},
@@ -178,7 +178,7 @@ const RB_DBS=['CamarasPlano','fichero-app','MueblesPlano','rfcge','SolicitudesPa
 const RB_DUENO=[[/^cge_mto_/,'Mantenimientos intermedios'],[/^(sp|spcfg|spn)$|^SolicitudesPago/,'Solicitudes de Pago'],[/^camaras|^CamarasPlano$/,'Cámaras y protección contra incendio'],[/^muebles|^MueblesPlano$/,'Muebles en Plano'],[/^rfcge/,'Reporte Fotográfico'],[/^vtcge/,'Viáticos'],[/^cge_firmas/,'Firmas de correo'],[/^fichero/,'Directorio de agencias (Fichero)'],[/^cge_menu_/,'Menú de apps'],[/^sa[-_]/,'Seguimiento de actividades']];
 const rbDueno=n=>{for(const [r,a] of RB_DUENO)if(r.test(n))return a;return 'Otros'};
 // Archivos extra que no son index.html
-const RB_EXTRA={'muebles-plano':['catalogo.json'],'recortador-circulo':[]};
+const RB_EXTRA={'plano-integral':['catalogo.json'],'recortador-circulo':[]};
 const RB_LOGOS=['audi','avis','budget','car4u','cge','dodge','fiat','jeep','peugeot','ram','renault','stellantis','suzuki'].map(n=>'logos/'+n+'.png');
 
 const rbOk=()=>{try{return sessionStorage.getItem(RB_K)===RB_H}catch(e){return false}};
