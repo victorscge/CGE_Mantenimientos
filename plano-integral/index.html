@@ -52,7 +52,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #side .body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
 #side .fld .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:#1f2937;margin-bottom:3px}
 #side .lb small{font-weight:400;color:#6b7280;font-size:11.5px}
-#side input[type=text],#side input[type=search],#side textarea{width:100%;padding:7px 9px;border:1px solid #c5cbd3;border-radius:6px;font:inherit;background:#fff}
+#side input[type=text],#side input[type=search],#side input[type=tel],#side textarea{width:100%;padding:7px 9px;border:1px solid #c5cbd3;border-radius:6px;font:inherit;background:#fff}
 #side textarea{resize:vertical;min-height:62px;font-size:12.5px}
 #side .r{display:flex;gap:10px;align-items:center}
 #side .num{display:flex;align-items:center;gap:2px;flex:none;width:84px;border:1px solid #c5cbd3;border-radius:6px;background:#fff;padding:0 7px}
@@ -322,7 +322,10 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <label title="Se suma al costo de catálogo de cada mueble; el cliente no la ve desglosada">Utilidad<span class="num w"><input type="number" id="q_util" min="0" step="1"><em>%</em></span></label><label>Descuento<span class="num w"><input type="number" id="q_desc" min="0" max="100" step="0.5"><em>%</em></span></label></div>
 <div class="q2" data-d="req"><label>Folio<input type="text" id="q_freq" autocomplete="off"></label><span></span></div>
 <div class="q2" data-d="sol"><label>Folio<input type="text" id="q_fsol" autocomplete="off"></label><label>Proveedor<input type="text" id="q_sprov" autocomplete="off" placeholder="Ej. Minor+Santana"></label></div>
-<div class="q1" data-d="sol"><label>Dirección de la obra<input type="text" id="q_sdir" autocomplete="off" placeholder="Calle, número, colonia, ciudad"></label></div>
+<div class="sub" style="margin-top:4px">Datos de entrega <small style="font-weight:400;color:#6b7280;text-transform:none;letter-spacing:0">(de este proyecto; salen en la requisición y en la solicitud de cotización)</small></div>
+<div class="q1"><label>Dirección del inmueble al que se envía<input type="text" id="q_sdir" autocomplete="off" placeholder="Calle, número, colonia, ciudad, C.P."></label></div>
+<div class="q2"><label>Quién recibe<input type="text" id="q_rnom" autocomplete="off" placeholder="Nombre"></label><label>Teléfono<input type="tel" id="q_rtel" autocomplete="off" placeholder="Ej. 449 123 4567"></label></div>
+<div class="q1"><label>Horario o restricciones del lugar<textarea id="q_rhor" rows="2" placeholder="Ej. Lunes a viernes 9:00 a 17:00. Sin acceso a tráiler; avisar 1 día antes."></textarea></label></div>
 <div class="q1" data-d="cot"><label>Cliente<input type="text" id="q_cli" autocomplete="off"></label><label>Atención a<input type="text" id="q_att" autocomplete="off"></label></div>
 <div class="q1" data-d="pre sol"><label>Responsable / solicita<input type="text" id="q_resp" autocomplete="off" placeholder="Ej. Desarrollo de Red"></label></div>
 <div class="q1" data-d="sol"><label>Título (opcional)<input type="text" id="q_ltit" autocomplete="off" placeholder="Automático: Solicitud de cotización / Cotización de mobiliario"></label></div>
@@ -413,7 +416,7 @@ let bg=null,items=[],zones=[],sel=null,tool='sel',view={x:20,y:20,z:1},drag=null
 const PAL=['#2563eb','#16a34a','#f97316','#9333ea','#e11d48','#0891b2','#ca8a04','#475569'];
 const SHOWD={zon:true,lab:true,mue:true,cam:true,smoke:true,ext:true,ap:true,rep:true,node:true,wall:true,pz:true};let SHOW={...SHOWD};
 const AVTX='Presupuesto aproximado. Los precios son de referencia y pueden variar según el proveedor, la disponibilidad y la fecha de compra. Se tomaron de tiendas en internet y de cotizaciones anteriores; confirmar con cotización formal antes de comprar.';
-let REFS=[];const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
+let REFS=[];const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',rnom:'',rtel:'',rhor:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
 function loadQ(q){const o={...newQ(),...(q||{})};if(!o.st||typeof o.st!='object')o.st={};if(!o.xsel)o.xsel=newQ().xsel;if(o.fol&&!o.fpre&&!o.fcot)o[o.mode=='cli'?'fcot':'fpre']=o.fol;delete o.fol;delete o.mode;return o}
 const STS=['Por cotizar','Cotizado','Solicitado','Comprado','Entregado'],STC={'Por cotizar':'#9ca3af','Cotizado':'#2563eb','Solicitado':'#ca8a04','Comprado':'#16a34a','Entregado':'#0f766e'};
 const stOf=r=>(Q.st&&Q.st[r.code])||(r.cost>0?'Cotizado':'Por cotizar');
@@ -877,7 +880,7 @@ if(d.dsc)h+=L('Descuento '+fm(Q.desc)+'%','−'+money(d.dsc));if(d.cont)h+=L('Im
 if(d.cli)h+=L('Tu costo de muebles (sin IVA)',money(d.costSub),'sub')+L('Utilidad estimada (sin IVA)',money(d.util),'sub');else if(d.m2&&d.tot)h+=L('Por m² de zonas ('+d.m2.toFixed(1)+' m²)',money(d.tot/d.m2)+'/m²','sub');
 if(d.noPrice)h+='<div style="color:#b45309;font-size:12px">'+d.noPrice+' código(s) sin precio en el catálogo</div>';return h}
 function quoteUI(){$('qsum_int').innerHTML=sumHTML(quoteData('int'));$('qsum_cli').innerHTML=sumHTML(quoteData('cli'))}
-const QSTR=['cli','att','cond','resp','nota','avtx','rsub','fpre','fcot','freq','fsol','sdir','sprov','ltit','lpres'],QNUM=['desc','fle','iva','vig','cont','util'];
+const QSTR=['cli','att','cond','resp','nota','avtx','rsub','fpre','fcot','freq','fsol','sdir','rnom','rtel','rhor','sprov','ltit','lpres'],QNUM=['desc','fle','iva','vig','cont','util'];
 function qUI(){[...QSTR,...QNUM].forEach(k=>$('q_'+k).value=Q[k]??'');$('q_avis').checked=Q.avis!==false;$('q_avtx').disabled=Q.avis===false;$('q_rpend').checked=!!Q.rpend;$('q_sprec').checked=!!Q.sprec;$('q_brand').value=BRANDS[Q.brand]?Q.brand:'cge';brandUI();folioPh();rsig='';if(window.__docok)docUI()}
 $('q_avis').onchange=()=>{Q.avis=$('q_avis').checked;$('q_avtx').disabled=!Q.avis;sched()};
 QSTR.forEach(k=>$('q_'+k).oninput=()=>{Q[k]=$('q_'+k).value;if(k[0]=='f'&&k.length==4)bumpFolio(k.slice(1),Q[k]);sched()});
@@ -1264,8 +1267,8 @@ const PEND=['Por cotizar','Cotizado'];
 function reqRows(){const d=quoteData('int');return d.rows.filter(r=>!Q.rpend||PEND.includes(stOf(r))).map(r=>{const c=CAT.get(r.code)||{};return{...r,st:stOf(r),ref:r.ref||c.ref||'',det:r.det||c.det||'',img:c.img||'',iw:c.iw,ih:c.ih,sup:r.sup||'',link:r.link||''}})}
 function markRequested(R2){const n=R2.filter(r=>PEND.includes(r.st)).length;if(!n)return;if(confirm('¿Marcar como "Solicitado" los '+n+' artículos de la requisición?')){R2.forEach(r=>{if(PEND.includes(r.st))Q.st[r.code]='Solicitado'});rsig='';sched();draw()}}
 async function reqXls(){const R2=reqRows();if(!R2.length)return alert('La requisición está vacía'+(Q.rpend?' (todo ya está solicitado)':'')+'.');const name=$('pname').value.trim()||'Proyecto',fol=await takeFolio('req');
-saveTable([['Requisición de compras',fol],[brandOf().n,Q.rsub||name],['Fecha',new Date().toLocaleDateString('es-MX')],[],['#','Equipo','Cant.','Referencia / modelo','Proveedor','Link','Ficha','Código','Estatus','Precio unitario (sin IVA)','Importe (sin IVA)'],
-...R2.map((r,i)=>[i+1,r.name,r.qty,r.ref||'Por cotizar',r.sup||'Por definir',r.link,r.det,r.code,r.st,r.cost||'',r.cost?+(r.cost*r.qty).toFixed(2):''])],safeName(name)+' - Requisición '+fol,'Requisición',[5,34,7,44,18,40,50,10,12,14,14]);markRequested(R2)}
+saveTable([['Requisición de compras',fol],[brandOf().n,Q.rsub||name],['Fecha',new Date().toLocaleDateString('es-MX')],...entInfo(),[],['Partida','Equipo','Cantidad','Referencia / modelo','Proveedor','Link','Ficha','Código','Estatus','Precio unitario (sin IVA)','Importe (sin IVA)'],
+...R2.map((r,i)=>['P-'+String(i+1).padStart(2,'0'),r.name,r.qty+' '+(r.qty==1?'pza':'pzas'),r.ref||'Por cotizar',r.sup||'Por definir',r.link,r.det,r.code,r.st,r.cost||'',r.cost?+(r.cost*r.qty).toFixed(2):''])],safeName(name)+' - Requisición '+fol,'Requisición',[5,34,7,44,18,40,50,10,12,14,14]);markRequested(R2)}
 
 
 // ---------- exportar ----------
@@ -1308,6 +1311,10 @@ if(RASTER)alert('El plano no se pudo incrustar como vector (el PDF original pued
 catch(err){console.error(err);alert('No se pudo generar el PDF: '+err.message)}finally{setBusy(false)}
 if(reqR)setTimeout(()=>markRequested(reqR),out_delay(X))}
 const out_delay=X=>X.one===false?1500:300;
+function entInfo(){const t=k=>(Q[k]||'').trim(),n=t('rnom'),tel=t('rtel');return[['Dirección de entrega',t('sdir')],['Recibe',[n,tel?'Tel. '+tel:''].filter(Boolean).join('  ·  ')],['Horario / restricciones',t('rhor').replace(/\.?\s*\n\s*/g,'. ')]].filter(x=>x[1])}
+function entBox(pdf,x,y,cw,k){const L=entInfo();if(!L.length)return 0;const lw=40*k,P=3*k;pdf.setFontSize(8.2*k);const rows=L.map(([a,b])=>[a,pdf.splitTextToSize(b,cw-lw-2*P).slice(0,3)]),bh=P+5*k+rows.reduce((s,r)=>s+r[1].length*3.7*k+1.2*k,0)+P-1.2*k;
+pdf.setFillColor(255,251,235);pdf.setDrawColor(217,170,40);pdf.setLineWidth(.3*k);pdf.roundedRect(x,y,cw,bh,1.5*k,1.5*k,'FD');pdf.setFont('helvetica','bold');pdf.setFontSize(7.6*k);pdf.setTextColor(146,64,14);pdf.text('DATOS DE ENTREGA',x+P,y+P+2.6*k);
+let yy=y+P+7.4*k;rows.forEach(([a,b])=>{pdf.setFont('helvetica','bold');pdf.setFontSize(8.2*k);pdf.setTextColor(40);pdf.text(a+':',x+P,yy);pdf.setFont('helvetica','normal');pdf.setTextColor(20);pdf.text(b,x+P+lw,yy);yy+=b.length*3.7*k+1.2*k});return bh+4*k}
 function buildReq(pdf,w,h,R2,fol){const k=w/215.9,M=12*k,cw=w-2*M,sub=(Q.rsub||'').trim()||$('pname').value.trim()||'Proyecto',logoH=13*k,BN=brandOf().n;let page=0;
 const head=(t,s2)=>{if(page++)pdf.addPage([w,h],'p');const lw=drawLogo(pdf,M,9*k,logoH,40*k);pdf.setFont('helvetica','bold');pdf.setFontSize(16*k);pdf.setTextColor(20);pdf.text(t,M+lw+6*k,16*k);pdf.setFont('helvetica','normal');pdf.setFontSize(8.5*k);pdf.setTextColor(110);pdf.text(s2,M+lw+6*k,21.5*k);if(fol){pdf.setFont('helvetica','bold');pdf.setFontSize(9*k);pdf.setTextColor(30);pdf.text('Folio '+fol,w-M,16*k,{align:'right'});pdf.setFont('helvetica','normal');pdf.setFontSize(8*k);pdf.setTextColor(110);pdf.text(new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),w-M,21.5*k,{align:'right'})}};
 const link=(t,x,y,url,sz)=>{pdf.setFont('helvetica','normal');pdf.setFontSize(sz);pdf.setTextColor(29,78,216);pdf.text(t,x,y);const tw=pdf.getTextWidth(t);pdf.setDrawColor(29,78,216);pdf.setLineWidth(.15*k);pdf.line(x,y+.6*k,x+tw,y+.6*k);if(url)pdf.link(x,y-3*k,tw,4*k,{url});return tw};
@@ -1316,7 +1323,7 @@ const RQN=n=>'P-'+String(n).padStart(2,'0'),PZ=q=>q+' '+(q==1?'pza':'pzas');
 const C=[['Partida',12*k,'center'],['Equipo',42*k,'left'],['Cantidad',17*k,'center'],['Referencia / modelo',68*k,'left'],['Proveedor',34*k,'left'],['Link',0,'center']];C[5][1]=cw-C.slice(0,5).reduce((a,c)=>a+c[1],0);
 const X=[];C.reduce((a,c)=>{X.push(a);return a+c[1]},M);
 const thead=y=>{pdf.setFillColor(28,28,30);pdf.rect(M,y,cw,9*k,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(7*k);pdf.setTextColor(255);C.forEach((c,j)=>pdf.text(c[0],c[2]=='center'?X[j]+c[1]/2:X[j]+2*k,y+5.6*k,{align:c[2]=='center'?'center':'left'}));return y+9*k};
-const bottom=h-22*k;let y;const newTablePage=()=>{head('Requisición de compras',BN+'  |  '+sub);y=thead(34*k)};newTablePage();if(PREVIEW)HOT.push({pg:1,hdr:1,x:M,y:6*k,w:cw,h:26*k});
+const bottom=h-22*k;let y;let firstTP=true;const newTablePage=()=>{head('Requisición de compras',BN+'  |  '+sub);let y0=34*k;if(firstTP){firstTP=false;y0+=entBox(pdf,M,31*k,cw,k)}y=thead(y0)};newTablePage();if(PREVIEW)HOT.push({pg:1,hdr:1,x:M,y:6*k,w:cw,h:26*k});
 R2.forEach((r,i)=>{pdf.setFontSize(7.6*k);const nm=pdf.splitTextToSize(r.name,C[1][1]-4*k).slice(0,3);pdf.setFontSize(6.6*k);const rf=pdf.splitTextToSize(r.ref||'Por cotizar',C[3][1]-4*k).slice(0,3);pdf.setFontSize(7.4*k);const sp=pdf.splitTextToSize(r.sup||'Por definir',C[4][1]-4*k).slice(0,2);
 const rh=Math.max(10*k,Math.max(nm.length,rf.length,sp.length)*3.4*k+4*k);if(y+rh>bottom)newTablePage();if(PREVIEW)HOT.push({pg:pdf.getNumberOfPages(),gk:r.gk||r.code,code:r.code,x:M,y,w:cw,h:rh});
 pdf.setFillColor(i%2?246:255,i%2?246:255,i%2?247:255);pdf.rect(M,y,cw,rh,'F');pdf.setDrawColor(200);pdf.setLineWidth(.2*k);pdf.rect(M,y,cw,rh);X.slice(1).forEach(x=>pdf.line(x,y,x,y+rh));
@@ -1640,8 +1647,8 @@ function buildSol(pdf,w,h,R,fol,prec){const k=w/215.9,M=12*k,cw=w-2*M,sub=(Q.rsu
 const title=(Q.ltit||'').trim()||(prec?'Cotización de mobiliario':'Solicitud de cotización'),IMG=R.some(r=>r.img),LNK=Q.slnk!==false;
 const head=()=>{if(page++)pdf.addPage([w,h],'p');const lw=drawLogo(pdf,M,9*k,13*k,44*k);pdf.setFont('helvetica','bold');pdf.setFontSize(15*k);pdf.setTextColor(20);pdf.text(title,w-M,15*k,{align:'right'});
 pdf.setFont('helvetica','normal');pdf.setFontSize(8.5*k);pdf.setTextColor(90);pdf.text('Folio '+fol+'   ·   '+new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),w-M,20.5*k,{align:'right'});y=27*k;
-if(page==1){const L=[['Proyecto',sub],['Dirección',(Q.sdir||'').trim()],['Fecha',new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})],['Proveedor',(Q.sprov||'').trim()],['Solicita',BN+((Q.resp||'').trim()?' · '+Q.resp.trim():'')]].filter(x=>x[1]);
-pdf.setFontSize(9*k);L.forEach(([a,b])=>{pdf.setFont('helvetica','bold');pdf.setTextColor(30);pdf.text(a+':',M,y+4*k);const t=pdf.getTextWidth(a+': ');pdf.setFont('helvetica','normal');pdf.text(pdf.splitTextToSize(b,cw-t)[0],M+t,y+4*k);y+=5*k});y+=3*k}};
+if(page==1){const L=[['Proyecto',sub],['Fecha',new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})],['Proveedor',(Q.sprov||'').trim()],['Solicita',BN+((Q.resp||'').trim()?' · '+Q.resp.trim():'')]].filter(x=>x[1]);
+pdf.setFontSize(9*k);L.forEach(([a,b])=>{pdf.setFont('helvetica','bold');pdf.setTextColor(30);pdf.text(a+':',M,y+4*k);const t=pdf.getTextWidth(a+': ');pdf.setFont('helvetica','normal');pdf.text(pdf.splitTextToSize(b,cw-t)[0],M+t,y+4*k);y+=5*k});y+=2*k;y+=entBox(pdf,M,y,cw,k)+1*k}};
 const C=[['CLAVE',21*k],['IMAGEN',IMG?32*k:0],['DESCRIPCIÓN',0],['CANT.',15*k],['PU',25*k],['TOTAL',27*k]];C[2][1]=cw-C.reduce((a,c)=>a+c[1],0);const X=[];C.reduce((a,c)=>{X.push(a);return a+c[1]},M);
 const band=(t)=>{pdf.setFillColor(55,55,60);pdf.rect(M,y,cw,7*k,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(9.5*k);pdf.setTextColor(255);pdf.text(t.toUpperCase(),M+cw/2,y+4.9*k,{align:'center'});y+=7*k;
 pdf.setFillColor(95,95,102);pdf.rect(M,y,cw,7*k,'F');pdf.setFontSize(7.4*k);C.forEach((c,j)=>{if(c[1])pdf.text(c[0],X[j]+c[1]/2,y+4.7*k,{align:'center'})});y+=7*k;pdf.setFillColor(214,214,218);pdf.rect(M,y,cw,1.6*k,'F');y+=1.6*k};
@@ -1673,7 +1680,7 @@ else{const L=['Favor de cotizar cada clave indicando:','• Precio unitario sin 
 if(y+L.length*4.4*k+12*k>bottom)head();y+=2*k;pdf.setFont('helvetica','bold');pdf.setFontSize(8.6*k);pdf.setTextColor(30);pdf.text('Total de piezas: '+fm(R.reduce((a,r)=>a+(+r.qty||0),0))+'   ·   Partidas: '+R.length,M,y);y+=7*k;
 pdf.setFontSize(8.4*k);L.forEach((t,i)=>{pdf.setFont('helvetica',i?'normal':'bold');pdf.text(t,M,y);y+=4.4*k})}
 const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(7.4*k);pdf.setTextColor(130);pdf.text(BN+'  ·  '+sub,M,h-8*k);pdf.text('Página '+i+' de '+N,w-M,h-8*k,{align:'right'})}}
-async function solXls(){const R=solRows();if(!R.length)return alert('La lista de compra está vacía.');const name=$('pname').value.trim()||'Proyecto',fol=await takeFolio('sol'),prec=!!Q.sprec,aoa=[[brandOf().n],[prec?'Cotización de mobiliario':'Solicitud de cotización',fol],['Proyecto',Q.rsub||name],['Dirección',Q.sdir||''],['Proveedor',Q.sprov||''],['Fecha',new Date().toLocaleDateString('es-MX')],[]];
+async function solXls(){const R=solRows();if(!R.length)return alert('La lista de compra está vacía.');const name=$('pname').value.trim()||'Proyecto',fol=await takeFolio('sol'),prec=!!Q.sprec,aoa=[[brandOf().n],[prec?'Cotización de mobiliario':'Solicitud de cotización',fol],['Proyecto',Q.rsub||name],...entInfo(),['Proveedor',Q.sprov||''],['Fecha',new Date().toLocaleDateString('es-MX')],[]];
 solGroups(R).forEach(g=>{aoa.push([g.cat.toUpperCase()],['Clave','Descripción','Detalle','Cantidad','PU (sin IVA)','Total']);g.rows.forEach(r=>aoa.push([r.code,r.name,r.det,r.qty,prec&&+r.cost?+r.cost:'',prec&&+r.cost?+(r.cost*r.qty).toFixed(2):'']));aoa.push([])});
 saveTable(aoa,safeName(name)+' - '+(prec?'Cotización ':'Solicitud de cotización ')+fol,'Solicitud',[12,40,60,10,14,14])}
 $('q_sprec').onchange=()=>{Q.sprec=$('q_sprec').checked;sched()};
