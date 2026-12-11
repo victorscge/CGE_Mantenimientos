@@ -291,7 +291,7 @@ A:{n:'Institucional (tabla clásica)',f(){return `
 <div class="cap">OBSERVACIONES</div>
 <table class="obs"><tr><td>${OBS()}</td></tr></table>
 <div class="cap">ENTERADOS</div>
-<table class="fr"><tr><td><div class="ln"></div><b>NOMBRE Y FIRMA DEL TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</td></tr>
+<table class="fr"><tr><td><div class="ln"></div><b>NOMBRE Y FIRMA DEL TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>DIRECTOR DE DESARROLLO DE RED</b>${I('jefe',{ph:'Nombre'})}</td></tr>
 <tr><td><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</td><td><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</td></tr></table>
 <div class="pie"><span>Original: Recursos Humanos · Copia: Trabajador</span><span>Grupo CGE</span></div>`}},
 
@@ -316,7 +316,7 @@ B:{n:'Corporativo azul',f(){return `
 <div class="nt">Año de servicio: ${I('periodo',{inl:1,st:'width:220px;font-weight:bold'})}${RS('periodo')}</div>
 <h3>Observaciones</h3>
 <div class="obs">${OBS()}</div>
-<div class="fr"><div><div class="ln"></div><b>SOLICITA</b>${V('nombre')}</div><div><div class="ln"></div><b>AUTORIZA JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</div>
+<div class="fr"><div><div class="ln"></div><b>SOLICITA</b>${V('nombre')}</div><div><div class="ln"></div><b>AUTORIZA DIRECTOR DE DESARROLLO DE RED</b>${I('jefe',{ph:'Nombre'})}</div>
 <div><div class="ln"></div><b>Vo. Bo. GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECIBE RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</div></div>`}},
 
 C:{n:'Carta formal',f(){const il=(k,w,o={})=>I(k,{inl:1,c:'il',st:'width:'+w+'px',...o});return `
@@ -331,7 +331,7 @@ C:{n:'Carta formal',f(){const il=(k,w,o={})=>I(k,{inl:1,c:'il',st:'width:'+w+'px
 <div class="ob"><span>Observaciones:</span>${OBS('')}</div>
 <p style="margin-top:10px">Sin otro particular, agradezco de antemano la atención a la presente.</p>
 <div class="at">Atentamente<div class="ln"></div>${V('nombre')}<div style="font-size:12px">Solicitante</div></div>
-<div class="au"><div><div class="ln"></div><b>AUTORIZA</b>Jefe de área${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>Vo. Bo.</b>Gerente de área${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECIBE</b>Recursos Humanos${I('rh',{ph:'Nombre'})}</div></div>
+<div class="au"><div><div class="ln"></div><b>AUTORIZA</b>Director de Desarrollo de Red${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>Vo. Bo.</b>Gerente de área${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECIBE</b>Recursos Humanos${I('rh',{ph:'Nombre'})}</div></div>
 <div class="ccp">c.c.p. Expediente del trabajador</div>`}},
 
 D:{n:'Ejecutivo gris',f(){return `
@@ -355,7 +355,7 @@ D:{n:'Ejecutivo gris',f(){return `
 <div class="bar">Observaciones</div>
 <div class="obs">${OBS()}</div>
 <div class="bar">Firmas</div>
-<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}<small>Nombre y firma</small></div><div><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}<small>Nombre y firma</small></div>
+<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}<small>Nombre y firma</small></div><div><div class="ln"></div><b>DIRECTOR DE DESARROLLO DE RED</b>${I('jefe',{ph:'Nombre'})}<small>Nombre y firma</small></div>
 <div><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}<small>Nombre y firma</small></div><div><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}<small>Nombre y firma</small></div></div>
 <div class="pie"><span>Grupo CGE</span><span>Original: Recursos Humanos · Copia: Colaborador</span></div>`}},
 
@@ -376,7 +376,7 @@ E:{n:'Con talón para el colaborador',cls:'dA dE',f(){return `
 <div class="cap" style="margin-top:6px">OBSERVACIONES</div>
 <table class="obs"><tr><td>${OBS()}</td></tr></table>
 <div class="cap">ENTERADOS</div>
-<table class="fr"><tr><td><div class="ln"></div><b>TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</td><td><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</td><td><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</td></tr></table>
+<table class="fr"><tr><td><div class="ln"></div><b>TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>DIRECTOR DE DESARROLLO DE RED</b>${I('jefe',{ph:'Nombre'})}</td><td><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</td><td><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</td></tr></table>
 <div class="cut"><span>✂ RECORTAR · COMPROBANTE PARA EL TRABAJADOR</span></div>
 <div class="tal">
 <table class="hdr"><tr><td class="lg" style="width:90px">${LOGOI}</td><td class="ti"><strong>COMPROBANTE DE SOLICITUD DE VACACIONES Y PERMISOS</strong></td><td style="width:160px;font-size:10px"><b>FOLIO:</b> ${V('folio',{inl:1,st:'width:90px'})}<br><b>FECHA:</b> ${V('fecha',{inl:1,fmt:'dmy',st:'width:90px'})}</td></tr></table>
@@ -401,7 +401,7 @@ M:{n:'Moderno (anterior)',f(){const B=(lab,inner,c='')=>`<div class="bk ${c}"><l
 <div class="nt">Año de servicio: ${I('periodo',{inl:1,st:'width:220px;font-weight:bold'})}${RS('periodo')}</div>
 <div class="sec">MOTIVO / OBSERVACIONES</div>
 <div class="obs">${OBS()}</div>
-<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}</div><div><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</div></div>
+<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}</div><div><div class="ln"></div><b>DIRECTOR DE DESARROLLO DE RED</b>${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</div></div>
 <div class="ft"><span>GRUPO CGE</span><span>SOLICITUD DE VACACIONES Y PERMISOS</span></div>`}}
 };
 if(!DIS[S.diseno])S.diseno='A';
