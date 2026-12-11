@@ -2,86 +2,198 @@
 <title>Solicitud de Vacaciones y Permisos · Grupo CGE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#e7e7ea;font-family:"Segoe UI",Calibri,Carlito,Arial,sans-serif;color:#111}
-header.tb{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;background:#111;color:#fff;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px}
+body{margin:0;background:#e5e5e5;font-family:"Segoe UI",Calibri,Carlito,Arial,sans-serif;color:#111}
+header.tb{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;background:#1f2937;color:#fff;font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px}
 header.tb b{font-size:15px;margin-right:10px;font-weight:600}
 header.tb .sp{flex:1}
 header.tb button,header.tb a,header.tb select{font:inherit;padding:6px 11px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-decoration:none}
 header.tb select option{color:#111}
 header.tb button:hover,header.tb a:hover{background:rgba(255,255,255,.2)}
 header.tb button.p{background:#fff;color:#111;border-color:#fff;font-weight:600}
-header.tb label{display:inline-flex;align-items:center;gap:6px;opacity:.9}
+header.tb label{display:inline-flex;align-items:center;gap:6px;opacity:.92}
 #msg{font-size:12px;opacity:.8}
 #help{max-width:816px;margin:12px auto 0;font-size:12px;color:#4b5563;padding:0 4px}
 #wrap{padding:14px 0 40px}
 
 /* ===== Hoja carta (816 x 1056 px) ===== */
-.pg{position:relative;width:816px;height:1056px;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.16);padding:52px 64px 40px;font-family:"Segoe UI",Calibri,Carlito,Arial,sans-serif;color:#111;font-size:13px;line-height:1.3;overflow:hidden}
-.pg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:#111}
-.hd{display:flex;align-items:flex-end;gap:22px;padding-bottom:16px;border-bottom:2px solid #111}
-.hd img{width:72px;height:auto;display:block}
-.hd .t{flex:1}
-.hd .t small{display:block;font-size:10.5px;letter-spacing:.28em;color:#6b7280;font-weight:600;margin-bottom:4px}
-.hd .t h1{margin:0;font-size:23px;font-weight:700;letter-spacing:.01em;line-height:1.1}
-.hd .f{text-align:right;font-size:11px;color:#6b7280;min-width:150px}
-.hd .f .v{display:block;font-size:14px;color:#111;font-weight:600;margin-top:3px}
-.sec{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:#111}
-.sec i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:10px;letter-spacing:0}
-.sec::after{content:"";flex:1;height:1px;background:#d1d5db}
-.g{display:grid;gap:10px 18px}
-.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1.4fr 1fr 1fr}
-.fl label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#6b7280;text-transform:uppercase;margin-bottom:2px}
-.fl .in{display:block;width:100%;border:0;border-bottom:1px solid #9ca3af;padding:3px 0 4px;font:inherit;font-size:13.5px;color:#111;background:transparent;min-height:25px;outline:none}
-.fl .in:focus{border-bottom-color:#111;background:#fafafa}
-.fl.w2{grid-column:span 2}
-/* Tipo de solicitud */
-.tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.tp{display:flex;align-items:center;gap:9px;border:1px solid #d1d5db;border-radius:6px;padding:10px 11px;cursor:pointer;font-size:12.5px;font-weight:600;user-select:none}
-.tp .bx{flex:none;width:16px;height:16px;border:1.5px solid #111;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;line-height:1}
-.tp.on{border-color:#111;background:#f4f4f5}
-.tp.on .bx{background:#111}
-.tp.on .bx::after{content:"✓"}
-.tp:hover{border-color:#6b7280}
-/* Periodo */
-.per{display:grid;grid-template-columns:1fr 1fr 1fr 130px;gap:0;border:1px solid #d1d5db;border-radius:6px;overflow:hidden}
-.per>div{padding:9px 12px;border-right:1px solid #e5e7eb}
-.per>div:last-child{border-right:0;background:#111;color:#fff;text-align:center}
-.per label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#6b7280;text-transform:uppercase;margin-bottom:3px}
-.per>div:last-child label{color:#d1d5db}
-.per .in{border:0;font:inherit;font-size:14px;font-weight:600;width:100%;padding:2px 0;background:transparent;color:inherit;outline:none}
-.per .big{font-size:26px;font-weight:700;text-align:center;line-height:1.05}
-.per .big::-webkit-inner-spin-button{opacity:.4}
-.nt{font-size:10.5px;color:#6b7280;margin-top:6px;min-height:14px}
-/* Saldo */
-.sal{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #d1d5db;border-radius:6px;overflow:hidden}
-.sal>div{padding:8px 10px;border-right:1px solid #e5e7eb;text-align:center}
-.sal>div:last-child{border-right:0;background:#f4f4f5}
-.sal label{display:block;font-size:9px;font-weight:600;letter-spacing:.06em;color:#6b7280;text-transform:uppercase;line-height:1.2;min-height:22px}
-.sal .in{border:0;font:inherit;font-size:15px;font-weight:700;width:100%;text-align:center;padding:2px 0;background:transparent;outline:none;color:#111}
-.sal .dt{font-size:12px}
-.sal .neg{color:#b91c1c}
-.obs{width:100%;height:74px;border:1px solid #d1d5db;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;resize:none;outline:none;color:#111;white-space:pre-wrap;overflow:hidden}
-.obs:focus{border-color:#111}
-/* Firmas */
-.fir{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:62px}
-.fir>div{text-align:center}
-.fir .ln{border-top:1px solid #111;margin-bottom:5px}
-.fir b{display:block;font-size:10.5px;letter-spacing:.08em}
-.fir .in{border:0;font:inherit;font-size:11px;color:#374151;width:100%;text-align:center;background:transparent;outline:none;margin-top:3px;padding:0}
-.ft{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-size:9.5px;color:#9ca3af;letter-spacing:.06em;border-top:1px solid #e5e7eb;padding-top:7px}
-/* Sólo en pantalla */
+.pg{position:relative;width:816px;height:1056px;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.16);overflow:hidden;color:#000}
+.pg p{margin:0}
+.pg table{border-collapse:collapse;width:100%;table-layout:fixed}
+.in{display:block;border:0;background:transparent;font:inherit;color:inherit;width:100%;padding:0;margin:0;outline:none;min-height:1.25em;text-align:inherit}
+input.in[data-inl]{display:inline-block}
+textarea.in{resize:none;overflow:hidden;white-space:pre-wrap}
+.tp{cursor:pointer;user-select:none;white-space:nowrap}
+.neg{color:#b91c1c}
+.rs{border:0;background:none;color:#6b7280;cursor:pointer;font-size:11px;padding:0 0 0 3px;font-weight:normal}
+.rs:hover{color:#000}
+.bx{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border:1px solid #000;font-size:10px;line-height:1;margin-right:6px;vertical-align:-2px;font-family:Arial,sans-serif;font-weight:bold}
+
+/* ===== A · Institucional ===== */
+.dA{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:11.5px;padding:44px 52px}
+.dA td{border:1px solid #000;padding:4px 6px;vertical-align:middle}
+.dA .hdr td{height:86px}
+.dA .hdr .lg{width:118px;text-align:center}
+.dA .hdr img{height:72px;vertical-align:middle}
+.dA .ti{text-align:center}
+.dA .ti b{display:block;font-size:12px;letter-spacing:.12em;margin-bottom:5px}
+.dA .ti strong{display:block;font-size:16px}
+.dA .hdr .fo{width:172px;padding:0;vertical-align:top}
+.dA .mini td{border:0;height:43px;padding:3px 8px;vertical-align:top}
+.dA .mini tr:first-child td{border-bottom:1px solid #000}
+.dA .mini small{display:block;font-size:9.5px;font-weight:bold;margin-bottom:3px}
+.dA .mini .in{font-size:12.5px}
+.dA .cap{background:#d9d9d9;font-weight:bold;text-align:center;font-size:11px;letter-spacing:.05em;border:1px solid #000;border-bottom:0;padding:3px;margin-top:14px}
+.dA .lb{background:#f2f2f2;font-weight:bold;font-size:10.5px}
+.dA .dat td{height:27px}
+.dA .hl td{background:#f2f2f2;font-weight:bold;font-size:10px;text-align:center;line-height:1.2}
+.dA .vl td{height:29px;text-align:center;font-size:12.5px}
+.dA .ck td{height:30px;text-align:center;font-weight:bold;font-size:11px}
+.dA .x{display:inline-block;width:12px;text-align:center}
+.dA .obs td{height:84px;vertical-align:top}
+.dA .obs .in{height:74px}
+.dA .fr td{height:112px;vertical-align:bottom;text-align:center;font-size:10.5px;padding-bottom:6px}
+.dA .fr .ln{border-top:1px solid #000;margin:0 22px 3px}
+.dA .fr b{display:block}
+.dA .fr .in{font-size:10.5px}
+.dA .pie{font-size:9.5px;margin-top:6px;display:flex;justify-content:space-between}
+.dA .nt{font-size:10px;padding:3px 0 0;min-height:14px}
+
+/* ===== E · Con talón (usa la base Institucional) ===== */
+.dE{padding:34px 52px}
+.dE .hdr td{height:74px}.dE .hdr img{height:60px}
+.dE .cap{margin-top:9px}
+.dE .cap{margin-top:11px}
+.dE .dat td{height:27px}.dE .vl td{height:29px}.dE .ck td{height:29px}
+.dE .obs td{height:54px}.dE .obs .in{height:44px}
+.dE .fr td{height:92px}
+.dE .cut{margin:30px -52px 22px;border-top:1.5px dashed #000;position:relative}
+.dE .cut span{position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:#fff;padding:0 10px;font-size:10px;letter-spacing:.1em;white-space:nowrap}
+.dE .tal .ti strong{font-size:13px}
+.dE .tal .hdr td{height:58px}.dE .tal .hdr img{height:46px}
+.dE .tal .vl td{height:34px}
+.dE .sello{height:88px;vertical-align:bottom!important;text-align:center;font-size:10px}
+
+/* ===== B · Corporativo azul ===== */
+.dB{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:13px;padding:56px 72px;line-height:1.2}
+.dB .hd{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid #1F3B63;padding-bottom:10px}
+.dB .hd img{height:88px}
+.dB .ti{text-align:right;color:#1F3B63;font-weight:bold;font-size:20px;line-height:1.15}
+.dB .fe{text-align:right;font-size:12px;margin-top:10px;color:#000;font-weight:normal}
+.dB h3{color:#1F3B63;font-size:13px;font-weight:bold;margin:20px 0 7px;text-transform:uppercase}
+.dB .intro{margin:14px 0 0}
+.dB td{border:.75px solid #000;padding:3px 7px;height:27px}
+.dB .lb{background:#EAF0F7;font-weight:bold}
+.dB th{background:#1F3B63;color:#fff;font-size:11.5px;font-weight:bold;padding:4px 3px;border:.75px solid #000;line-height:1.15}
+.dB .c td{text-align:center}
+.dB .ck td{text-align:left;padding-left:10px}
+.dB .nt{font-size:11px;margin-top:4px;color:#333;min-height:13px}
+.dB .obs{border:.75px solid #000;padding:5px 7px;height:76px}
+.dB .obs .in{height:64px}
+.dB .fr{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.dB .fr>div{text-align:center;font-size:12px}
+.dB .fr .ln{border-top:.75px solid #000;margin-top:60px}
+.dB .fr b{display:block;margin-top:3px;color:#1F3B63}
+.dB .fr .in{font-size:12px}
+
+/* ===== C · Carta formal ===== */
+.dC{font-family:Cambria,Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.6;padding:46px 84px}
+.dC .top{text-align:center}
+.dC .top img{height:80px}
+.dC h1{font-size:14.5px;letter-spacing:.16em;font-weight:bold;margin:10px 0 0}
+.dC .rule{border-top:1px solid #000;border-bottom:1px solid #000;height:4px;margin:8px 0 16px}
+.dC .lugar{text-align:right;margin-bottom:12px}
+.dC .il{border-bottom:1px solid #000;text-align:center;font-weight:bold;padding:0 2px;line-height:1.3}
+.dC .dest{margin-bottom:12px;font-weight:bold;line-height:1.35}
+.dC .dest span{font-weight:normal;letter-spacing:.2em}
+.dC .opts{display:flex;justify-content:space-between;font-size:12.5px;margin:0 0 12px;padding:5px 12px;border:1px solid #000}
+.dC .txt{text-align:justify;margin-bottom:12px}
+.dC td{border:.75px solid #000;padding:3px 6px;text-align:center;font-size:12px;height:24px;line-height:1.25}
+.dC th{border:.75px solid #000;background:#efefef;font-size:10.5px;font-weight:bold;padding:3px;line-height:1.2}
+.dC .cap{font-size:12px;font-weight:bold;margin:0 0 4px}
+.dC .ob{display:flex;gap:8px;margin-top:12px}
+.dC .ob .in{flex:1;height:44px;line-height:22px;background-image:linear-gradient(transparent 21px,#000 21px);background-size:100% 22px}
+.dC .at{text-align:center;margin-top:16px}
+.dC .at .ln{width:280px;border-top:1px solid #000;margin:42px auto 2px}
+.dC .at .in{font-weight:bold}
+.dC .au{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:14px;text-align:center;font-size:11.5px;line-height:1.3}
+.dC .au .ln{border-top:1px solid #000;margin-top:44px;margin-bottom:2px}
+.dC .au b{display:block;font-size:11px;letter-spacing:.04em}
+.dC .ccp{position:absolute;left:84px;bottom:30px;font-size:10px;line-height:1.3}
+
+/* ===== D · Ejecutivo gris ===== */
+.dD{font-family:Arial,"Liberation Sans",sans-serif;font-size:12px;padding:46px 56px;color:#1a1a1a}
+.dD .hd{display:flex;align-items:center;gap:18px;padding-bottom:12px;border-bottom:1.5px solid #1a1a1a}
+.dD .hd img{height:76px;padding-right:18px;border-right:1px solid #bbb}
+.dD .ti{flex:1}
+.dD .ti b{font-size:18px;display:block;letter-spacing:.01em}
+.dD .ti span{color:#555;font-size:11.5px;display:block;margin-top:4px}
+.dD .fol{width:200px}
+.dD .fol td{border:1px solid #999;padding:3px 6px;height:24px;font-size:11.5px}
+.dD .fol .l{background:#ececec;font-weight:bold;width:62px;font-size:10.5px}
+.dD .bar{background:#3a3a3a;color:#fff;font-weight:bold;font-size:10.5px;letter-spacing:.07em;padding:4px 8px;margin:21px 0 10px;text-transform:uppercase}
+.dD .gr{display:grid;grid-template-columns:118px 1fr 118px 1fr;gap:9px 12px;align-items:end}
+.dD .gr .l{font-weight:bold;font-size:11px;padding-bottom:2px}
+.dD .gr .v{border-bottom:1px solid #777;min-height:20px;padding-bottom:1px}
+.dD .gr .s3{grid-column:span 3}
+.dD .opts{display:flex;gap:34px;padding:2px}
+.dD td{border:1px solid #999;padding:4px 6px;text-align:center;height:28px}
+.dD th{border:1px solid #999;background:#ececec;font-size:10px;font-weight:bold;padding:4px 3px;line-height:1.2}
+.dD .nt{font-size:10.5px;color:#444;margin-top:5px;min-height:13px}
+.dD .obs{border:1px solid #999;padding:6px 8px;height:76px}
+.dD .obs .in{height:62px}
+.dD .fr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;font-size:11px}
+.dD .fr .ln{border-top:1px solid #1a1a1a;margin-top:70px;margin-bottom:3px}
+.dD .fr b{display:block;font-size:10.5px}
+.dD .fr small{color:#666;font-size:9.5px}
+.dD .pie{position:absolute;left:56px;right:56px;bottom:30px;border-top:1px solid #bbb;padding-top:5px;font-size:9.5px;color:#666;display:flex;justify-content:space-between}
+
+/* ===== M · Moderno (diseño anterior) ===== */
+.dM{font-family:"Segoe UI",Calibri,Carlito,Arial,sans-serif;font-size:13px;line-height:1.3;padding:52px 64px 40px;color:#111}
+.dM::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:#111}
+.dM .hd{display:flex;align-items:flex-end;gap:22px;padding-bottom:16px;border-bottom:2px solid #111}
+.dM .hd img{width:72px}
+.dM .hd .t{flex:1}
+.dM .hd small{display:block;font-size:10.5px;letter-spacing:.28em;color:#6b7280;font-weight:600;margin-bottom:4px}
+.dM .hd h1{margin:0;font-size:23px;font-weight:700;line-height:1.1}
+.dM .hd .f{text-align:right;font-size:11px;color:#6b7280;min-width:150px}
+.dM .hd .f .in{font-size:14px;color:#111;font-weight:600;margin-top:3px}
+.dM .sec{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.16em}
+.dM .sec::after{content:"";flex:1;height:1px;background:#d1d5db}
+.dM .g{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.dM .w2{grid-column:span 2}
+.dM .fl label,.dM .bk label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:#6b7280;text-transform:uppercase;margin-bottom:2px}
+.dM .fl .in{border-bottom:1px solid #9ca3af;padding:3px 0 4px;font-size:13.5px;min-height:25px}
+.dM .tipos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dM .tp{display:flex;align-items:center;border:1px solid #d1d5db;border-radius:6px;padding:10px 11px;font-size:12.5px;font-weight:600}
+.dM .tp.on{border-color:#111;background:#f4f4f5}
+.dM .row{display:grid;border:1px solid #d1d5db;border-radius:6px;overflow:hidden}
+.dM .bk{padding:8px 10px;border-right:1px solid #e5e7eb;text-align:center}
+.dM .bk:last-child{border-right:0}
+.dM .bk .in{font-size:15px;font-weight:700}
+.dM .dk{background:#111;color:#fff}.dM .dk label{color:#d1d5db}
+.dM .nt{font-size:10.5px;color:#6b7280;margin-top:6px;min-height:14px}
+.dM .obs{border:1px solid #d1d5db;border-radius:6px;padding:8px 10px;height:74px}
+.dM .obs .in{height:56px}
+.dM .fr{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;text-align:center}
+.dM .fr .ln{border-top:1px solid #111;margin-bottom:5px}
+.dM .fr b{display:block;font-size:10.5px;letter-spacing:.08em}
+.dM .fr .in{font-size:11px;color:#374151;margin-top:3px}
+.dM .ft{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font-size:9.5px;color:#9ca3af;letter-spacing:.06em;border-top:1px solid #e5e7eb;padding-top:7px}
+
+/* ===== Sólo en pantalla ===== */
 .in:hover{background:#fffbea}
-.in::placeholder,.obs::placeholder{color:#c0c4cc;font-weight:400}
-.rs{border:0;background:none;color:#6b7280;cursor:pointer;font-size:11px;padding:0 0 0 4px;vertical-align:1px}
-.rs:hover{color:#111}
-.out .np{display:none!important}
-@media print{header.tb,#help{display:none}body{background:#fff}#wrap{padding:0}.pg{margin:0;box-shadow:none}.np{display:none!important}.in:hover{background:none}.in::placeholder,.obs::placeholder{color:transparent}@page{size:letter;margin:0}}
+.in:focus{background:#fff6cc}
+.in[readonly]:hover,.in[readonly]:focus{background:transparent}
+.in::placeholder{color:#b8bcc4;font-weight:normal;font-style:italic}
+.tp:hover{background:#fffbea}
+@media print{header.tb,#help{display:none}body{background:#fff}#wrap{padding:0}.pg{margin:0;box-shadow:none}.np{display:none!important}.in:hover,.in:focus,.tp:hover{background:none}.in::placeholder{color:transparent}@page{size:letter;margin:0}}
 </style></head><body>
 <header class="tb">
  <b>Vacaciones y Permisos</b>
  <button id="nv" title="Empezar una solicitud en blanco (conserva tus datos personales)">Nueva</button>
  <button id="ab" title="Abrir una solicitud guardada (.json)">Abrir…</button>
  <button id="gu" title="Guardar esta solicitud como archivo .json">Guardar…</button>
+ <label>Diseño <select id="ds"></select></label>
  <label title="Días que no cuentan al calcular los días hábiles">Descanso <select id="de"><option value="0">Domingo</option><option value="60">Sábado y domingo</option><option value="">Ninguno</option></select></label>
  <span class="sp"></span><span id="msg"></span>
  <button id="im">Imprimir</button>
@@ -89,7 +201,7 @@ header.tb label{display:inline-flex;align-items:center;gap:6px;opacity:.9}
  <a id="mn" href="../menu/" hidden>Apps</a>
  <input type="file" id="fi" accept=".json,application/json" hidden>
 </header>
-<div id="help">Llena directo sobre la hoja. Los <b>días hábiles</b>, la <b>fecha de regreso</b> y el <b>saldo</b> se calculan solos (descuentan días de descanso y festivos oficiales); puedes escribir otro valor y regresar al cálculo con ↺. Se guarda solo en este navegador.</div>
+<div id="help">Llena directo sobre la hoja y elige el <b>Diseño</b> arriba; los datos se conservan al cambiar de diseño. Los <b>días hábiles</b>, la <b>fecha de regreso</b> y el <b>saldo</b> se calculan solos (descuentan días de descanso y festivos oficiales); puedes escribir otro valor y regresar al cálculo con ↺. Se guarda solo en este navegador.</div>
 <div id="wrap"><div class="pg" id="pg"></div></div>
 <script>
 const LOGO='data:image/jpeg;base64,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39ofS5Ckvwp12QjvbLHMPzRzWYf2Hvj6pIPwj8V8f9Q56APDsUYr36w/YI/aE1KQJF8J/ESE97iBYR+bsK73w9/wSq/aL15FeTwjZaQrHBOo6tboV9yFZj+lFgPkSgk461+jHgv/AIIqfEjUxG/ibxt4c0OMn547KOa9kAz7hF/Wvo34d/8ABGb4SeHGjm8Va/4g8XzrgmISJY27exWMF/8Ax+mB+L1vazXUyRQxtLK5wsaAszH0AHJr6e+CP/BOD44fGwW93B4Ybwvok2CNU8Rk2qlT/EsRBkb8Fx71+23wv/Zm+FnwYRf+EM8CaLocy/8AL3FbCS5P1mfc5/76r03FAHwj+z7/AMEjfhf8MXtdU8czy/ETXI8P5FynkadG3tADmTH/AE0Yg/3a+5NL0qy0TT4LHTrOCwsYFCQ21rEscUajoFVQAB7CrdFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFJS0UAJgelGKWigBMUYpaKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKw/F/jnw78P8AR5NV8Ta5p+gabHndd6ldJBGOM43MQCfYc0AblFfLHiP/AIKc/s4+G7prd/iCmoOvBbTdPubhM+zLHg/gateFP+ClP7Ovi67W2g+Itrp8rkBf7VtJ7RCf990Cj8SKAPp2iqGia9pviXTINR0jULXVNPnG6K7splmikHqrqSD+FX6ACiiigAork/ib8VfCfwa8LSeJPGmuW3h/RI5Uga8utxXe/wB1cKCSTg9u1eO/8PFP2cv+iqaT/wB+bj/41QB9HUV84j/gop+zkTj/AIWppP4w3H/xquo8H/tlfBDx5exWeifFHw1c3cpxHby3ywSOfQLJtJoA9mopsciyorowdGAIZTkEHoRTqACiiigAorx34oftffB74L+KW8N+NfHVhoGtrClw1nPFMziN87WJRCOcHvXf/D74ieG/ir4TsfE/hPV7fXNBvQxt762zsfaxVuoBBBBBBHagDo6KKOlABRXiHjz9tj4IfDHxXqHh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';
@@ -101,10 +213,15 @@ const pd=v=>{if(!v)return null;const [y,m,d]=v.split('-').map(Number);return new
 const dmy=v=>{if(!v)return '';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const largo=v=>{const d=pd(v);return d?`${DIA[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`:''};
+const fecha=v=>{const d=pd(v);return d?`${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`:''};
+const largo=v=>{const d=pd(v);return d?`${DIA[d.getDay()]} ${fecha(v)}`:''};
+const fmtv=(v,f)=>f==='dmy'?dmy(v):f==='fecha'?fecha(v):f==='largo'?largo(v):v;
 const TIPOS=[['vac','Vacaciones'],['cg','Permiso con goce'],['sg','Permiso sin goce'],['txt','Tiempo por tiempo']];
-const PERS=['nombre','puesto','depto','agencia','jefe','gerente','rh','ingreso','tomados'];
-const nueva=(b={})=>{const s={fecha:iso(new Date()),tipo:'vac',del:'',al:'',regreso:'',dias:'',periodo:'',anios:'',corresp:'',obs:'',nombre:'',puesto:'',depto:'',agencia:'',jefe:'',gerente:'',rh:'',ingreso:'',tomados:'',desc:'0',man:{}};PERS.forEach(k=>{if(b[k])s[k]=b[k]});if(b.desc!=null)s.desc=b.desc;return s};
+const TIPOL={vac:'Vacaciones',cg:'Permiso con goce de sueldo',sg:'Permiso sin goce de sueldo',txt:'Tiempo por tiempo'};
+const TIPOC={vac:'el disfrute de mis vacaciones',cg:'un permiso con goce de sueldo',sg:'un permiso sin goce de sueldo',txt:'tiempo por tiempo'};
+const PERS=['nombre','numemp','puesto','depto','agencia','jefe','gerente','rh','ingreso','tomados','lugar'];
+const nueva=(b={})=>{const s={fecha:iso(new Date()),folio:'',tipo:'vac',del:'',al:'',regreso:'',dias:'',periodo:'',anios:'',corresp:'',obs:'',nombre:'',numemp:'',puesto:'',depto:'',agencia:'',jefe:'',gerente:'',rh:'',ingreso:'',tomados:'',lugar:'Aguascalientes, Ags.',desc:'0',diseno:'A',man:{}};
+ PERS.forEach(k=>{if(b[k])s[k]=b[k]});if(b.desc!=null)s.desc=b.desc;if(b.diseno)s.diseno=b.diseno;return s};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||typeof S!=='object')S=nueva();S={...nueva(),...S};S.man=S.man||{};
 let tS;const guardar=()=>{clearTimeout(tS);tS=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));msg('Guardado')}catch(e){msg('No se pudo guardar en el navegador')}},300)};
@@ -120,9 +237,10 @@ const descanso=d=>{const c=String(S.desc);return c!==''&&c.includes(String(d.get
 const habil=d=>!descanso(d)&&!esFest(d);
 
 /* ---- Cálculos automáticos ---- */
+let FEST=[];
 function calc(){
- const a=pd(S.del),b=pd(S.al);let fest=[];
- if(a&&b&&b>=a){let n=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const f=esFest(d);if(f&&!descanso(d))fest.push(`${d.getDate()} de ${MES[d.getMonth()]} (${f})`);if(habil(d))n++}
+ const a=pd(S.del),b=pd(S.al);FEST=[];
+ if(a&&b&&b>=a){let n=0;for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1)){const f=esFest(d);if(f&&!descanso(d))FEST.push(`${d.getDate()} de ${MES[d.getMonth()]} (${f})`);if(habil(d))n++}
   if(!S.man.dias)S.dias=String(n);
   if(!S.man.regreso){const r=new Date(b);let k=0;do{r.setDate(r.getDate()+1);k++}while(!habil(r)&&k<30);S.regreso=iso(r)}}
  else{if(!S.man.dias)S.dias='';if(!S.man.regreso)S.regreso=''}
@@ -132,66 +250,172 @@ function calc(){
   const ini=new Date(ing.getFullYear()+n-1,ing.getMonth(),ing.getDate()),fin=new Date(ini.getFullYear()+1,ini.getMonth(),ini.getDate()-1);
   if(!S.man.periodo)S.periodo=n>=1?`${dmy(iso(ini))} – ${dmy(iso(fin))}`:'Aún sin año cumplido';
   if(!S.man.corresp){const t=+S.anios;S.corresp=t<1?'0':String(t<=5?10+2*t:22+2*Math.floor((t-6)/5))}}
- else{['anios','periodo','corresp'].forEach(k=>{if(!S.man[k])S[k]=''})}
- return fest}
+ else{['anios','periodo','corresp'].forEach(k=>{if(!S.man[k])S[k]=''})}}
 const saldo=()=>{const c=parseFloat(S.corresp),t=parseFloat(S.tomados)||0,d=S.tipo==='vac'?(parseFloat(S.dias)||0):0;return isNaN(c)?'':String(c-t-d)};
+const val=(v,f)=>v==='esta'?(S.tipo==='vac'?S.dias:'—'):v==='saldo'?saldo():v==='tipo'?TIPOL[S.tipo]:v==='tipoc'?TIPOC[S.tipo]:fmtv(S[v],f||'');
 
-/* ---- Hoja ---- */
-const fld=(k,lab,ph='',cls='',type='text',extra='')=>`<div class="fl ${cls}"><label>${lab}</label><input class="in" data-k="${k}" type="${type}" value="${esc(S[k])}" placeholder="${esc(ph)}" ${extra}></div>`;
-const rs=k=>S.man[k]?`<button class="rs np" data-rs="${k}" title="Volver al cálculo automático">↺</button>`:'';
-function render(){
- const fest=calc(),sd=saldo();
- $('pg').innerHTML=`
-<div class="hd"><img src="${LOGO}" alt="Grupo CGE"><div class="t"><small>RECURSOS HUMANOS</small><h1>Solicitud de Vacaciones<br>y Permisos</h1></div>
- <div class="f">Fecha de solicitud<span class="v"><input class="in" data-k="fecha" type="date" value="${esc(S.fecha)}" style="border:0;font:inherit;font-weight:600;text-align:right;width:132px;padding:0;background:transparent"></span></div></div>
+/* ---- Piezas comunes ---- */
+const attrs=o=>`${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.list?` list="${o.list}"`:''}${o.st?` style="${o.st}"`:''}${o.inl?' data-inl="1"':''}${o.fmt?` data-fmt="${o.fmt}"`:''}`;
+const I=(k,o={})=>`<input class="in${o.c?' '+o.c:''}" data-k="${k}" type="${o.t||'text'}" value="${esc(S[k])}"${o.t==='number'?' min="0" step="0.5"':''}${attrs(o)}>`;
+const D=(k,o={})=>I(k,{fmt:'dmy',...o,t:'date'});
+const N=(k,o={})=>I(k,{...o,t:'number'});
+const V=(v,o={})=>{const x=val(v,o.fmt);return `<input class="in${o.c?' '+o.c:''}${v==='saldo'&&+x<0?' neg':''}" data-v="${v}" value="${esc(x)}" readonly tabindex="-1"${attrs(o)}>`};
+const OBS=(ph='Opcional')=>`<textarea class="in" data-k="obs" placeholder="${esc(ph)}">${esc(S.obs)}</textarea>`;
+const RS=k=>S.man[k]?`<button class="rs np" data-rs="${k}" title="Volver al cálculo automático">↺</button>`:'';
+const CKP=(k,n)=>`<span class="tp" data-tp="${k}">( <span class="x">${S.tipo===k?'X':''}</span> ) ${n.toUpperCase()}</span>`;
+const CKB=(k,n)=>`<span class="tp" data-tp="${k}"><span class="bx">${S.tipo===k?'✓':''}</span>${n}</span>`;
+const NOTA=()=>S.del&&S.al&&pd(S.al)<pd(S.del)?'<span class="neg">La fecha final es anterior a la inicial.</span>':(S.del&&S.al&&FEST.length?'No se cuentan como hábiles: '+esc(FEST.join(', '))+'.':'');
+const LOGOI=`<img src="${LOGO}" alt="Grupo CGE">`;
 
-<div class="sec"><i>1</i>DATOS DEL COLABORADOR</div>
-<div class="g c2">${fld('nombre','Nombre completo','Nombre y apellidos','w2')}${fld('puesto','Puesto')}${fld('depto','Departamento / Área','','','text','list="ldep"')}${fld('agencia','Agencia / Sucursal','Escribe o elige','w2','text','list="lag"')}</div>
+/* ===== Diseños ===== */
+const DIS={
+A:{n:'Institucional (tabla clásica)',f(){return `
+<table class="hdr"><tr><td class="lg">${LOGOI}</td><td class="ti"><b>GRUPO CGE</b><strong>SOLICITUD DE VACACIONES Y PERMISOS</strong></td>
+<td class="fo"><table class="mini"><tr><td><small>FOLIO</small>${I('folio')}</td></tr><tr><td><small>FECHA DE SOLICITUD</small>${D('fecha')}</td></tr></table></td></tr></table>
+<div class="cap">DATOS DEL TRABAJADOR</div>
+<table class="dat"><colgroup><col style="width:20%"><col style="width:42%"><col style="width:16%"><col></colgroup>
+<tr><td class="lb">NOMBRE:</td><td colspan="3">${I('nombre')}</td></tr>
+<tr><td class="lb">PUESTO:</td><td>${I('puesto')}</td><td class="lb">No. EMPLEADO:</td><td>${I('numemp')}</td></tr>
+<tr><td class="lb">DEPARTAMENTO:</td><td>${I('depto',{list:'ldep'})}</td><td class="lb">FECHA INGRESO:</td><td>${D('ingreso')}</td></tr>
+<tr><td class="lb">AGENCIA / SUCURSAL:</td><td colspan="3">${I('agencia',{list:'lag'})}</td></tr></table>
+<div class="cap">CONCEPTO</div>
+<table class="ck"><tr>${TIPOS.map(([k,n])=>`<td>${CKP(k,n)}</td>`).join('')}</tr></table>
+<div class="cap">PERIODO SOLICITADO</div>
+<table><tr class="hl"><td>DEL</td><td>AL</td><td>REGRESA A LABORAR ${RS('regreso')}</td><td>DÍAS HÁBILES ${RS('dias')}</td></tr>
+<tr class="vl"><td>${D('del')}</td><td>${D('al')}</td><td>${D('regreso')}</td><td>${N('dias',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">${NOTA()}</div>
+<div class="cap" style="margin-top:8px">CONTROL DE VACACIONES</div>
+<table><tr class="hl"><td>AÑOS DE SERVICIO ${RS('anios')}</td><td>DÍAS QUE CORRESPONDEN ${RS('corresp')}</td><td>DÍAS DISFRUTADOS</td><td>DÍAS ESTA SOLICITUD</td><td>DÍAS PENDIENTES</td></tr>
+<tr class="vl"><td>${N('anios')}</td><td>${N('corresp')}</td><td>${N('tomados',{ph:'0'})}</td><td>${V('esta')}</td><td>${V('saldo',{st:'font-weight:bold'})}</td></tr>
+<tr><td class="lb" colspan="2">PERIODO (AÑO DE SERVICIO) ${RS('periodo')}</td><td colspan="3">${I('periodo')}</td></tr></table>
+<div class="cap">OBSERVACIONES</div>
+<table class="obs"><tr><td>${OBS()}</td></tr></table>
+<div class="cap">ENTERADOS</div>
+<table class="fr"><tr><td><div class="ln"></div><b>NOMBRE Y FIRMA DEL TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</td></tr>
+<tr><td><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</td><td><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</td></tr></table>
+<div class="pie"><span>Original: Recursos Humanos · Copia: Trabajador</span><span>Grupo CGE</span></div>`}},
 
-<div class="sec"><i>2</i>TIPO DE SOLICITUD</div>
-<div class="tipos">${TIPOS.map(([k,n])=>`<div class="tp${S.tipo===k?' on':''}" data-tp="${k}"><span class="bx"></span>${n}</div>`).join('')}</div>
+B:{n:'Corporativo azul',f(){return `
+<div class="hd">${LOGOI}<div class="ti">SOLICITUD DE VACACIONES<br>Y PERMISOS<div class="fe">Fecha: ${D('fecha',{inl:1,st:'width:112px;text-align:right'})}</div></div></div>
+<p class="intro">Por medio de la presente solicito autorización para ausentarme de mis labores conforme a lo siguiente:</p>
+<h3>Datos del colaborador</h3>
+<table><colgroup><col style="width:23%"><col style="width:33%"><col style="width:19%"><col></colgroup>
+<tr><td class="lb">Nombre:</td><td colspan="3">${I('nombre')}</td></tr>
+<tr><td class="lb">Puesto:</td><td>${I('puesto')}</td><td class="lb">No. de empleado:</td><td>${I('numemp')}</td></tr>
+<tr><td class="lb">Departamento / Área:</td><td>${I('depto',{list:'ldep'})}</td><td class="lb">Fecha de ingreso:</td><td>${D('ingreso')}</td></tr>
+<tr><td class="lb">Agencia:</td><td colspan="3">${I('agencia',{list:'lag'})}</td></tr></table>
+<h3>Tipo de solicitud</h3>
+<table class="ck"><tr>${TIPOS.map(([k,n])=>`<td>${CKB(k,n)}</td>`).join('')}</tr></table>
+<h3>Periodo solicitado</h3>
+<table class="c"><tr><th>Del</th><th>Al</th><th>Regresa a laborar ${RS('regreso')}</th><th>Días hábiles ${RS('dias')}</th></tr>
+<tr><td>${D('del')}</td><td>${D('al')}</td><td>${D('regreso')}</td><td>${N('dias',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">${NOTA()}</div>
+<h3>Control de vacaciones</h3>
+<table class="c"><tr><th>Años de servicio ${RS('anios')}</th><th>Días que corresponden ${RS('corresp')}</th><th>Días disfrutados</th><th>Días de esta solicitud</th><th>Días pendientes</th></tr>
+<tr><td>${N('anios')}</td><td>${N('corresp')}</td><td>${N('tomados',{ph:'0'})}</td><td>${V('esta')}</td><td>${V('saldo',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">Año de servicio: ${I('periodo',{inl:1,st:'width:220px;font-weight:bold'})}${RS('periodo')}</div>
+<h3>Observaciones</h3>
+<div class="obs">${OBS()}</div>
+<div class="fr"><div><div class="ln"></div><b>SOLICITA</b>${V('nombre')}</div><div><div class="ln"></div><b>AUTORIZA JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</div>
+<div><div class="ln"></div><b>Vo. Bo. GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECIBE RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</div></div>`}},
 
-<div class="sec"><i>3</i>PERIODO SOLICITADO</div>
-<div class="per">
- <div><label>Del</label><input class="in" data-k="del" type="date" value="${esc(S.del)}"></div>
- <div><label>Al</label><input class="in" data-k="al" type="date" value="${esc(S.al)}"></div>
- <div><label>Regresa a laborar ${rs('regreso')}</label><input class="in" data-k="regreso" type="date" value="${esc(S.regreso)}"></div>
- <div><label>Días hábiles ${rs('dias')}</label><input class="in big" data-k="dias" type="number" min="0" step="0.5" value="${esc(S.dias)}"></div>
-</div>
-<div class="nt">${S.del&&S.al&&pd(S.al)<pd(S.del)?'<span style="color:#b91c1c">La fecha final es anterior a la inicial.</span>':(S.del&&S.al?`${largo(S.del)} al ${largo(S.al)}${fest.length?' · No cuenta día festivo: '+esc(fest.join(', ')):''}`:'')}</div>
+C:{n:'Carta formal',f(){const il=(k,w,o={})=>I(k,{inl:1,c:'il',st:'width:'+w+'px',...o});return `
+<div class="top">${LOGOI}<h1>SOLICITUD DE VACACIONES Y PERMISOS</h1></div><div class="rule"></div>
+<p class="lugar">${I('lugar',{inl:1,st:'width:170px;text-align:right'})}, a ${D('fecha',{inl:1,st:'width:160px',fmt:'fecha'})}</p>
+<p class="dest">RECURSOS HUMANOS<br>GRUPO CGE<br><span>PRESENTE</span></p>
+<div class="opts">${TIPOS.map(([k,n])=>CKB(k,n)).join('')}</div>
+<p class="txt">Por medio de la presente, yo ${il('nombre',290)}, con número de empleado ${il('numemp',80)}, quien ocupa el puesto de ${il('puesto',220)} en el área de ${il('depto',190,{list:'ldep'})}, adscrito(a) a ${il('agencia',300,{list:'lag'})}, solicito de la manera más atenta se me autorice ${V('tipoc',{inl:1,st:'width:235px'})} del día ${D('del',{inl:1,c:'il',st:'width:150px',fmt:'fecha'})} al día ${D('al',{inl:1,c:'il',st:'width:150px',fmt:'fecha'})}, que comprenden ${N('dias',{inl:1,c:'il',st:'width:52px'})}${RS('dias')} días hábiles, reincorporándome a mis labores el día ${D('regreso',{inl:1,c:'il',st:'width:150px',fmt:'fecha'})}${RS('regreso')}.</p>
+<p class="cap">Control de vacaciones</p>
+<table><tr><th>Fecha de ingreso</th><th>Años de servicio ${RS('anios')}</th><th>Días que corresponden ${RS('corresp')}</th><th>Días disfrutados</th><th>Esta solicitud</th><th>Días pendientes</th></tr>
+<tr><td>${D('ingreso')}</td><td>${N('anios')}</td><td>${N('corresp')}</td><td>${N('tomados',{ph:'0'})}</td><td>${V('esta')}</td><td>${V('saldo',{st:'font-weight:bold'})}</td></tr></table>
+<div class="ob"><span>Observaciones:</span>${OBS('')}</div>
+<p style="margin-top:10px">Sin otro particular, agradezco de antemano la atención a la presente.</p>
+<div class="at">Atentamente<div class="ln"></div>${V('nombre')}<div style="font-size:12px">Solicitante</div></div>
+<div class="au"><div><div class="ln"></div><b>AUTORIZA</b>Jefe de área${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>Vo. Bo.</b>Gerente de área${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECIBE</b>Recursos Humanos${I('rh',{ph:'Nombre'})}</div></div>
+<div class="ccp">c.c.p. Expediente del trabajador</div>`}},
 
-<div class="sec"><i>4</i>SALDO DE VACACIONES</div>
-<div class="sal">
- <div><label>Fecha de ingreso</label><input class="in dt" data-k="ingreso" type="date" value="${esc(S.ingreso)}"></div>
- <div><label>Años de servicio ${rs('anios')}</label><input class="in" data-k="anios" type="number" min="0" value="${esc(S.anios)}"></div>
- <div><label>Días que corresponden ${rs('corresp')}</label><input class="in" data-k="corresp" type="number" min="0" step="0.5" value="${esc(S.corresp)}"></div>
- <div><label>Días ya disfrutados</label><input class="in" data-k="tomados" type="number" min="0" step="0.5" value="${esc(S.tomados)}" placeholder="0"></div>
- <div><label>Días de esta solicitud</label><input class="in" type="text" value="${S.tipo==='vac'?esc(S.dias):'—'}" readonly tabindex="-1"></div>
- <div><label>Saldo pendiente</label><input class="in${+sd<0?' neg':''}" id="sd" type="text" value="${esc(sd)}" readonly tabindex="-1"></div>
-</div>
-<div class="nt">Año de servicio que se disfruta: <input class="in" data-k="periodo" value="${esc(S.periodo)}" placeholder="dd/mm/aaaa – dd/mm/aaaa" style="display:inline;border:0;font:inherit;color:#111;font-weight:600;width:250px;padding:0;background:transparent">${rs('periodo')}</div>
+D:{n:'Ejecutivo gris',f(){return `
+<div class="hd">${LOGOI}<div class="ti"><b>SOLICITUD DE VACACIONES Y PERMISOS</b><span>Grupo CGE · Recursos Humanos</span></div>
+<table class="fol"><tr><td class="l">Folio</td><td>${I('folio')}</td></tr><tr><td class="l">Fecha</td><td>${D('fecha')}</td></tr></table></div>
+<div class="bar">Datos del colaborador</div>
+<div class="gr"><div class="l">Nombre</div><div class="v s3">${I('nombre')}</div>
+<div class="l">Puesto</div><div class="v">${I('puesto')}</div><div class="l">No. de empleado</div><div class="v">${I('numemp')}</div>
+<div class="l">Departamento</div><div class="v">${I('depto',{list:'ldep'})}</div><div class="l">Fecha de ingreso</div><div class="v">${D('ingreso')}</div>
+<div class="l">Agencia</div><div class="v s3">${I('agencia',{list:'lag'})}</div></div>
+<div class="bar">Tipo de solicitud</div>
+<div class="opts">${TIPOS.map(([k,n])=>CKB(k,n)).join('')}</div>
+<div class="bar">Periodo solicitado</div>
+<table><tr><th>DEL</th><th>AL</th><th>REGRESA A LABORAR ${RS('regreso')}</th><th>DÍAS HÁBILES ${RS('dias')}</th></tr>
+<tr><td>${D('del')}</td><td>${D('al')}</td><td>${D('regreso')}</td><td>${N('dias',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">${NOTA()}</div>
+<div class="bar">Control de vacaciones</div>
+<table><tr><th>AÑOS DE SERVICIO ${RS('anios')}</th><th>DÍAS QUE CORRESPONDEN ${RS('corresp')}</th><th>DÍAS DISFRUTADOS</th><th>DÍAS DE ESTA SOLICITUD</th><th>DÍAS PENDIENTES</th></tr>
+<tr><td>${N('anios')}</td><td>${N('corresp')}</td><td>${N('tomados',{ph:'0'})}</td><td>${V('esta')}</td><td>${V('saldo',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">Año de servicio: ${I('periodo',{inl:1,st:'width:220px;font-weight:bold'})}${RS('periodo')}</div>
+<div class="bar">Observaciones</div>
+<div class="obs">${OBS()}</div>
+<div class="bar">Firmas</div>
+<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}<small>Nombre y firma</small></div><div><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}<small>Nombre y firma</small></div>
+<div><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}<small>Nombre y firma</small></div><div><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}<small>Nombre y firma</small></div></div>
+<div class="pie"><span>Grupo CGE</span><span>Original: Recursos Humanos · Copia: Colaborador</span></div>`}},
 
-<div class="sec"><i>5</i>MOTIVO / OBSERVACIONES</div>
-<textarea class="obs" data-k="obs" placeholder="Opcional: motivo del permiso, pendientes que deja cubiertos, quién lo cubre…">${esc(S.obs)}</textarea>
+E:{n:'Con talón para el colaborador',cls:'dA dE',f(){return `
+<table class="hdr"><tr><td class="lg">${LOGOI}</td><td class="ti"><b>GRUPO CGE</b><strong>SOLICITUD DE VACACIONES Y PERMISOS</strong></td>
+<td class="fo"><table class="mini"><tr><td style="height:37px"><small>FOLIO</small>${I('folio')}</td></tr><tr><td style="height:37px"><small>FECHA DE SOLICITUD</small>${D('fecha')}</td></tr></table></td></tr></table>
+<div class="cap">DATOS DEL TRABAJADOR</div>
+<table class="dat"><colgroup><col style="width:17%"><col style="width:37%"><col style="width:15%"><col></colgroup>
+<tr><td class="lb">NOMBRE:</td><td>${I('nombre')}</td><td class="lb">No. EMPLEADO:</td><td>${I('numemp')}</td></tr>
+<tr><td class="lb">PUESTO:</td><td>${I('puesto')}</td><td class="lb">FECHA INGRESO:</td><td>${D('ingreso')}</td></tr>
+<tr><td class="lb">DEPARTAMENTO:</td><td>${I('depto',{list:'ldep'})}</td><td class="lb">AGENCIA:</td><td>${I('agencia',{list:'lag'})}</td></tr></table>
+<div class="cap">CONCEPTO</div>
+<table class="ck"><tr>${TIPOS.map(([k,n])=>`<td>${CKP(k,n)}</td>`).join('')}</tr></table>
+<div class="cap">PERIODO Y CONTROL DE VACACIONES</div>
+<table><tr class="hl"><td>DEL</td><td>AL</td><td>REGRESA ${RS('regreso')}</td><td>DÍAS HÁBILES ${RS('dias')}</td><td>DÍAS QUE CORRESPONDEN ${RS('corresp')}</td><td>DÍAS DISFRUTADOS</td><td>DÍAS PENDIENTES</td></tr>
+<tr class="vl"><td>${D('del')}</td><td>${D('al')}</td><td>${D('regreso')}</td><td>${N('dias',{st:'font-weight:bold'})}</td><td>${N('corresp')}</td><td>${N('tomados',{ph:'0'})}</td><td>${V('saldo',{st:'font-weight:bold'})}</td></tr></table>
+<div class="nt">${NOTA()}</div>
+<div class="cap" style="margin-top:6px">OBSERVACIONES</div>
+<table class="obs"><tr><td>${OBS()}</td></tr></table>
+<div class="cap">ENTERADOS</div>
+<table class="fr"><tr><td><div class="ln"></div><b>TRABAJADOR</b>${V('nombre')}</td><td><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</td><td><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</td><td><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</td></tr></table>
+<div class="cut"><span>✂ RECORTAR · COMPROBANTE PARA EL TRABAJADOR</span></div>
+<div class="tal">
+<table class="hdr"><tr><td class="lg" style="width:90px">${LOGOI}</td><td class="ti"><strong>COMPROBANTE DE SOLICITUD DE VACACIONES Y PERMISOS</strong></td><td style="width:160px;font-size:10px"><b>FOLIO:</b> ${V('folio',{inl:1,st:'width:90px'})}<br><b>FECHA:</b> ${V('fecha',{inl:1,fmt:'dmy',st:'width:90px'})}</td></tr></table>
+<table class="dat" style="margin-top:8px"><colgroup><col style="width:16%"><col style="width:46%"><col style="width:16%"><col></colgroup>
+<tr><td class="lb">TRABAJADOR:</td><td>${V('nombre')}</td><td class="lb">CONCEPTO:</td><td>${V('tipo')}</td></tr></table>
+<table style="margin-top:8px"><tr class="hl"><td>DEL</td><td>AL</td><td>REGRESA A LABORAR</td><td>DÍAS HÁBILES</td><td rowspan="2" class="sello" style="width:30%;background:#fff;font-weight:normal">Sello y firma de Recursos Humanos</td></tr>
+<tr class="vl"><td>${V('del',{fmt:'dmy'})}</td><td>${V('al',{fmt:'dmy'})}</td><td>${V('regreso',{fmt:'dmy'})}</td><td>${V('dias',{st:'font-weight:bold'})}</td></tr></table>
+</div>`}},
 
-<div class="sec" style="margin-top:20px"><i>6</i>FIRMAS DE ENTERADO Y AUTORIZACIÓN</div>
-<div class="fir">
- <div><div class="ln"></div><b>COLABORADOR</b><input class="in" value="${esc(S.nombre)}" readonly tabindex="-1"></div>
- <div><div class="ln"></div><b>JEFE DE ÁREA</b><input class="in" data-k="jefe" value="${esc(S.jefe)}" placeholder="Nombre"></div>
- <div><div class="ln"></div><b>GERENTE DE ÁREA</b><input class="in" data-k="gerente" value="${esc(S.gerente)}" placeholder="Nombre"></div>
- <div><div class="ln"></div><b>RECURSOS HUMANOS</b><input class="in" data-k="rh" value="${esc(S.rh)}" placeholder="Nombre"></div>
-</div>
-<div class="ft"><span>GRUPO CGE</span><span>SOLICITUD DE VACACIONES Y PERMISOS</span></div>`}
+M:{n:'Moderno (anterior)',f(){const B=(lab,inner,c='')=>`<div class="bk ${c}"><label>${lab}</label>${inner}</div>`;return `
+<div class="hd">${LOGOI}<div class="t"><small>RECURSOS HUMANOS</small><h1>Solicitud de Vacaciones<br>y Permisos</h1></div><div class="f">Fecha de solicitud${D('fecha',{st:'text-align:right'})}</div></div>
+<div class="sec">DATOS DEL COLABORADOR</div>
+<div class="g"><div class="fl w2"><label>Nombre completo</label>${I('nombre')}</div><div class="fl"><label>Puesto</label>${I('puesto')}</div><div class="fl"><label>No. de empleado</label>${I('numemp')}</div>
+<div class="fl"><label>Departamento / Área</label>${I('depto',{list:'ldep'})}</div><div class="fl"><label>Agencia / Sucursal</label>${I('agencia',{list:'lag'})}</div></div>
+<div class="sec">TIPO DE SOLICITUD</div>
+<div class="tipos">${TIPOS.map(([k,n])=>`<div class="tp${S.tipo===k?' on':''}" data-tp="${k}"><span class="bx">${S.tipo===k?'✓':''}</span>${n}</div>`).join('')}</div>
+<div class="sec">PERIODO SOLICITADO</div>
+<div class="row" style="grid-template-columns:1fr 1fr 1fr 130px">${B('Del',D('del'))}${B('Al',D('al'))}${B('Regresa a laborar '+RS('regreso'),D('regreso'))}${B('Días hábiles '+RS('dias'),N('dias',{st:'font-size:24px'}),'dk')}</div>
+<div class="nt">${NOTA()}</div>
+<div class="sec">SALDO DE VACACIONES</div>
+<div class="row" style="grid-template-columns:repeat(6,1fr)">${B('Fecha de ingreso',D('ingreso',{st:'font-size:12px'}))}${B('Años de servicio '+RS('anios'),N('anios'))}${B('Días que corresponden '+RS('corresp'),N('corresp'))}${B('Días disfrutados',N('tomados',{ph:'0'}))}${B('Esta solicitud',V('esta'))}${B('Saldo pendiente',V('saldo'))}</div>
+<div class="nt">Año de servicio: ${I('periodo',{inl:1,st:'width:220px;font-weight:bold'})}${RS('periodo')}</div>
+<div class="sec">MOTIVO / OBSERVACIONES</div>
+<div class="obs">${OBS()}</div>
+<div class="fr"><div><div class="ln"></div><b>COLABORADOR</b>${V('nombre')}</div><div><div class="ln"></div><b>JEFE DE ÁREA</b>${I('jefe',{ph:'Nombre'})}</div><div><div class="ln"></div><b>GERENTE DE ÁREA</b>${I('gerente',{ph:'Nombre'})}</div><div><div class="ln"></div><b>RECURSOS HUMANOS</b>${I('rh',{ph:'Nombre'})}</div></div>
+<div class="ft"><span>GRUPO CGE</span><span>SOLICITUD DE VACACIONES Y PERMISOS</span></div>`}}
+};
+if(!DIS[S.diseno])S.diseno='A';
 
-/* ---- Edición: actualiza sin redibujar mientras se escribe ---- */
+function render(){calc();const d=DIS[S.diseno];const p=$('pg');p.className='pg '+(d.cls||'d'+S.diseno);p.innerHTML=d.f()}
+function syncV(){document.querySelectorAll('#pg [data-v]').forEach(e=>{const v=e.dataset.v,x=val(v,e.dataset.fmt);e.value=x;if(v==='saldo')e.classList.toggle('neg',+x<0)})}
+
+/* ---- Edición ---- */
 const AUTO=['dias','regreso','anios','corresp','periodo'];
-const RECALC=['del','al','ingreso','fecha','tomados','dias','corresp'];
+const RECALC=['del','al','ingreso','fecha','tomados','dias','corresp','anios'];
 const pg=$('pg');
-pg.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(AUTO.includes(k))S.man[k]=e.target.value!=='';guardar();
- if(['tomados','dias','corresp','nombre'].includes(k)&&e.target.type!=='date'){calc();const sd=saldo(),x=$('sd');x.value=sd;x.classList.toggle('neg',+sd<0);
-  pg.querySelectorAll('.sal .in[readonly]')[0].value=S.tipo==='vac'?S.dias:'—';pg.querySelector('.fir .in[readonly]').value=S.nombre}});
-pg.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(AUTO.includes(k))S.man[k]=e.target.value!=='';guardar();if(RECALC.includes(k)||AUTO.includes(k))rerender(k)});
-function rerender(k){const y=scrollY;render();scrollTo(0,y);if(k){const e=pg.querySelector(`[data-k="${k}"]`);e&&e.type!=='date'&&e.focus()}}
+pg.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(AUTO.includes(k))S.man[k]=e.target.value!=='';guardar();calc();syncV()});
+pg.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(AUTO.includes(k))S.man[k]=e.target.value!=='';guardar();if(RECALC.includes(k)||AUTO.includes(k))rerender(e.target.type==='date'?null:k)});
+function rerender(k){const y=scrollY;render();scrollTo(0,y);if(k){const e=pg.querySelector(`[data-k="${k}"]`);e&&e.focus()}}
 pg.addEventListener('click',e=>{const t=e.target.closest('[data-tp]');if(t){S.tipo=t.dataset.tp;guardar();rerender();return}
  const r=e.target.closest('[data-rs]');if(r){delete S.man[r.dataset.rs];guardar();rerender();msg('Cálculo automático')}});
 
@@ -201,20 +425,26 @@ const DEP=['Desarrollo de Red','Expansión y Desarrollo','Recursos Humanos','Adm
 document.body.insertAdjacentHTML('beforeend',`<datalist id="lag">${AGB.map(a=>`<option value="${esc(a)}">`).join('')}</datalist><datalist id="ldep">${DEP.map(a=>`<option value="${esc(a)}">`).join('')}</datalist>`);
 
 /* ---- Barra ---- */
+$('ds').innerHTML=Object.entries(DIS).map(([k,d])=>`<option value="${k}">${d.n}</option>`).join('');
+$('ds').value=S.diseno;$('ds').onchange=e=>{S.diseno=e.target.value;guardar();rerender();msg('Diseño: '+DIS[S.diseno].n)};
 $('de').value=S.desc;$('de').onchange=e=>{S.desc=e.target.value;guardar();rerender();msg('Días de descanso actualizados')};
-$('nv').onclick=()=>{if(!confirm('¿Empezar una solicitud nueva? Se conservan nombre, puesto, área, agencia, fecha de ingreso y firmantes.'))return;S=nueva(S);guardar();rerender()};
+$('nv').onclick=()=>{if(!confirm('¿Empezar una solicitud nueva? Se conservan tus datos (nombre, puesto, área, agencia, ingreso, firmantes) y el diseño.'))return;S=nueva(S);guardar();rerender()};
 const nombreArchivo=x=>`Solicitud_Vacaciones_${(S.nombre||'CGE').trim().replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ]+/g,'_').replace(/^_|_$/g,'')||'CGE'}_${dmy(S.del||S.fecha).replace(/\//g,'-')||'sin_fecha'}.${x}`;
 const dl=(blob,x)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombreArchivo(x);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-$('gu').onclick=()=>dl(new Blob([JSON.stringify({app:'vacaciones',v:1,...S},null,1)],{type:'application/json'}),'json');
+$('gu').onclick=()=>dl(new Blob([JSON.stringify({app:'vacaciones',v:2,...S},null,1)],{type:'application/json'}),'json');
 $('ab').onclick=()=>$('fi').click();
-$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='vacaciones')throw new Error('no es una solicitud de vacaciones');delete d.app;delete d.v;S={...nueva(),...d};S.man=S.man||{};$('de').value=S.desc;guardar();rerender();msg('Solicitud abierta')}catch(err){alert('No se pudo abrir: '+err.message)}};
+$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='vacaciones')throw new Error('no es una solicitud de vacaciones');delete d.app;delete d.v;S={...nueva(),...d};S.man=S.man||{};if(!DIS[S.diseno])S.diseno='A';$('de').value=S.desc;$('ds').value=S.diseno;guardar();rerender();msg('Solicitud abierta')}catch(err){alert('No se pudo abrir: '+err.message)}};
 $('im').onclick=()=>{document.activeElement&&document.activeElement.blur();setTimeout(()=>print(),50)};
 if(location.protocol.startsWith('http'))$('mn').hidden=false;
 
 /* ---- Exportar PDF: la hoja se dibuja en un canvas y el PDF se arma aquí mismo ---- */
-function copiaLimpia(){const c=$('pg').cloneNode(true);c.style.margin='0';c.style.boxShadow='none';c.classList.add('out');c.querySelectorAll('.np').forEach(e=>e.remove());
- c.querySelectorAll('input,textarea').forEach(i=>{const s=document.createElement('span');s.className=i.className;s.style.cssText=i.style.cssText;
-  s.textContent=i.type==='date'?dmy(i.value):i.value;if(i.tagName==='TEXTAREA'){s.style.display='block'}else{s.style.display=i.style.display==='inline'?'inline':'block';s.style.minHeight=getComputedStyle(i).height}
+function copiaLimpia(){const src=$('pg'),c=src.cloneNode(true);c.style.margin='0';c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
+ const orig=[...src.querySelectorAll('input,textarea')];
+ c.querySelectorAll('input,textarea').forEach((i,n)=>{const o=orig[n],s=document.createElement('span');s.className=i.className;s.style.cssText=i.style.cssText;
+  s.textContent=o.dataset.v?o.value:fmtv(o.value,o.dataset.fmt||'');
+  if(i.tagName==='TEXTAREA'){s.style.display='block';s.style.height=getComputedStyle(o).height}
+  else if(i.dataset.inl){s.style.display='inline-block';if(['fecha','largo'].includes(i.dataset.fmt)||i.dataset.v==='tipoc'||i.dataset.k==='lugar')s.style.width='auto';s.style.minHeight='1.2em'}
+  else{s.style.display='block';s.style.minHeight=getComputedStyle(o).height}
   if(!s.textContent)s.innerHTML='&nbsp;';i.replaceWith(s)});return c}
 $('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();await new Promise(r=>setTimeout(r,30));b.disabled=true;b.textContent='Generando…';try{
  const css=document.querySelector('style').textContent,CW=2040,CH=2640,c=copiaLimpia();
