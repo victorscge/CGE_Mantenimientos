@@ -1129,7 +1129,8 @@ const idbGet=k=>IDBP(st().get(k)),idbPut=(k,v)=>IDBP(st('readwrite').put(v,k)),i
 const idbProjects=()=>IDBP(st().getAll(IDBKeyRange.bound('proj:','proj:￿')));
 function setSv(t){const e=$('sv');if(e&&e.textContent!=t)e.textContent=t}
 function mkLevel(nm,sc){return{nm,bg:null,items:[],zones:[],cams:[],walls:[],pz:{},sc:sc||20,blob:null,blobOf:null,src:null}}
-function stash(){const L=levels[lv];if(!L)return;L.bg=bg;L.items=items;L.zones=zones;L.cams=cams;L.walls=walls;L.sc=$('sc').value}
+var LOADING=false;
+function stash(){if(LOADING)return;const L=levels[lv];if(!L)return;L.bg=bg;L.items=items;L.zones=zones;L.cams=cams;L.walls=walls;L.sc=$('sc').value}
 function unstash(i){lv=i;hi=null;const L=levels[i];bg=L.bg;items=L.items;zones=L.zones;cams=L.cams=L.cams||[];walls=L.walls=L.walls||[];L.pz=L.pz||{};wallPts=[];gridR=null;pzDraft=null;clsig='';SEGC={k:null,s:[]};setV('sc',L.sc||20);cropStack=[];sel=null;zonePts=[];crop=null;scalePts=[];showCB();view={x:20,y:20,z:1};if(bg)fit();renderLv();lsig='';if(!hist().st.length)checkpoint();undoUI()}
 function sig(){stash();return JSON.stringify([NUMC,levels.map(L=>[L.nm,L.items,L.zones,L.cams,L.walls,L.pz,L.sc,L.src&&[L.src.th,L.src.win,L.src.S,L.src.page]]),SHOW,Q,lv,$('pname').value.trim(),$('fmt').value,$('ori').value,REFS.map(x=>x.id+x.cap).join('|')])}
 const bgDirty=()=>levels.some(L=>L.bg!==L.blobOf);
@@ -1141,12 +1142,15 @@ for(const L of levels)if(L.bg!==L.blobOf){const B=L.bg;L.blob=B?await new Promis
 if(id!==curId)return;const sg=sig();if(sg===lastSig){setSv('Guardado ✓');return}
 const cl=x=>JSON.parse(JSON.stringify(x)),qd=quoteData();
 const rec={id,num:{...NUMC},nc:levels.reduce((a,L)=>a+(L.cams||[]).length,0),levels:levels.map(L=>({nm:L.nm,bg:L.blob,items:cl(L.items),zones:cl(L.zones),cams:cl(L.cams||[]),walls:cl(L.walls||[]),pz:cl(L.pz||{}),sc:L.sc,src:L.src?{...L.src,win:{...L.src.win}}:null})),lv,nm:$('pname').value.trim(),fmt:$('fmt').value,ori:$('ori').value,t:Date.now(),n:qd.pcs,tot:qd.tot,q:{...Q},vis:{...SHOW},np:levels.length,thumb:mkThumb(),refs:REFS};
+try{const old=await idbGet('proj:'+id);if(old&&recLoss(old,rec))await idbPut('prev:'+id,{...old,prevT:Date.now()})}catch(e){}
 await idbPut('proj:'+id,rec);await idbPut('meta',{cur:id});lastSig=sg;setSv('Guardado ✓')}
+function recWeight(r){return(r.levels||[]).reduce((a,L)=>a+((L.bg||(L.src&&L.src.blob))?50:0)+(L.items||[]).length+(L.cams||[]).length+(L.zones||[]).length+(L.walls||[]).length,0)}
+function recLoss(o,n){const a=recWeight(o),b=recWeight(n),pl=(o.levels||[]).filter(L=>L.bg||(L.src&&L.src.blob)).length,nl=(n.levels||[]).filter(L=>L.bg||(L.src&&L.src.blob)).length;return nl<pl||b<a*.6&&a-b>=5}
 async function blobToCanvas(b){const img=new Image(),u=URL.createObjectURL(b);img.src=u;await img.decode();const c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(u);return c}
-async function applyRec(r){const out=[];for(const L of(r.levels||[])){let c=L.bg?await blobToCanvas(L.bg):null,blob=L.bg||null,bof=c;if(!c&&L.src&&L.src.blob){try{const V={src:L.src};c=await renderWin(V,L.src.S||SFor(L.src.win,L.src.kind),L.src.win,L.src.th||0);if(!L.src.S)L.src.S=SFor(L.src.win,L.src.kind);bof=null}catch(e){console.warn(e)}}
+async function applyRec(r){LOADING=true;try{const out=[];for(const L of(r.levels||[])){let c=L.bg?await blobToCanvas(L.bg):null,blob=L.bg||null,bof=c;if(!c&&L.src&&L.src.blob){try{const V={src:L.src};c=await renderWin(V,L.src.S||SFor(L.src.win,L.src.kind),L.src.win,L.src.th||0);if(!L.src.S)L.src.S=SFor(L.src.win,L.src.kind);bof=null}catch(e){console.warn(e)}}
 out.push({nm:L.nm||'Planta',bg:c,items:L.items||[],zones:L.zones||[],cams:L.cams||[],walls:L.walls||[],pz:L.pz||{},sc:L.sc||20,blob,blobOf:bof,src:L.src||null})}NUMC={...NUMD,...(r.num||{})};numUI();
 if(!out.length)out.push(mkLevel('Planta baja'));levels=out;Q=loadQ(r.q);qUI();SHOW={...SHOWD,...(r.vis||{})};layUI();$('pname').value=r.nm||'';$('fmt').value=r.fmt||'carta';$('ori').value=r.ori||'h';upTitle();REFS=Array.isArray(r.refs)?r.refs:[];refsUI();
-unstash(Math.max(0,Math.min(r.lv||0,levels.length-1)));lastSig=sig()}
+LOADING=false;unstash(Math.max(0,Math.min(r.lv||0,levels.length-1)));lastSig=sig()}finally{LOADING=false}try{sxUI()}catch(e){}}
 async function openProj(id){if(id==curId){closePM();return}restored=false;clearTimeout(tm);await persist(true);
 try{const r=await idbGet('proj:'+id);if(r){curId=id;await applyRec(r);await idbPut('meta',{cur:id})}}catch(e){}restored=true;draw();closePM()}
 async function newProj(){restored=false;clearTimeout(tm);await persist(true);const all=await idbProjects(),names=new Set(all.map(x=>x.nm));let n=all.length+1;while(names.has('Proyecto '+n))n++;
@@ -1158,14 +1162,14 @@ if(rest.length){curId=rest[0].id;await applyRec(rest[0]);await idbPut('meta',{cu
 function fmtT(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return'ahora';if(m<60)return'hace '+m+' min';const d=new Date(t);return d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})}
 const PM=$('pm');function closePM(){PM.hidden=true;if(PMSEL){PMSEL=null;$('selbar').hidden=true;$('pzip').hidden=false;$('pnew').hidden=false}}
 async function openPM(){await persist(true);PM.hidden=false;renderPM()}
-async function renderPM(){const q=normNm($('pmq').value||''),srt=$('pmsort').value,all0=await idbProjects();let all=all0.filter(p=>!q||normNm(p.nm||'').includes(q));
+async function renderPM(){const q=normNm($('pmq').value||''),srt=$('pmsort').value,all0=await idbProjects();let PRV=new Set();try{PRV=new Set((await IDBP(st().getAllKeys(IDBKeyRange.bound('prev:','prev:\uffff')))).map(k=>String(k).slice(5)))}catch(e){}let all=all0.filter(p=>!q||normNm(p.nm||'').includes(q));
 all.sort(srt=='nm'?(a,b)=>(a.nm||'').localeCompare(b.nm||'','es'):srt=='tot'?(a,b)=>(b.tot||0)-(a.tot||0):(a,b)=>b.t-a.t);const L=$('plist');L.innerHTML='';PMALL=all.map(p=>p.id);
 $('pmcount').textContent=all0.length+' proyecto'+(all0.length==1?'':'s')+(q?' · '+all.length+' coinciden':'');if(PMSEL){[...PMSEL].forEach(i=>{if(!PMALL.includes(i))PMSEL.delete(i)});selCount()}
 if(!PMSEL&&!q){const n=document.createElement('div');n.className='pc newc';n.innerHTML='<i>+</i>Nuevo proyecto';n.onclick=()=>$('pnew').click();L.appendChild(n)}
 if(!all.length&&q)L.insertAdjacentHTML('beforeend','<div class="pmnone">Ningún proyecto coincide con «'+esc($('pmq').value)+'».</div>');
 all.forEach(p=>{const d=document.createElement('div');d.className='pc'+(p.id==curId?' cur':'')+(PMSEL?' pick'+(PMSEL.has(p.id)?' on':''):'');
 const Ls=p.levels||[],ne=Ls.reduce((a,L)=>a+(L.cams||[]).length,0),np=Math.max(p.np||0,Ls.length||1);
-d.innerHTML='<div class="th"><div class="bdg"></div></div><div class="pb"><div class="pn"></div><div class="pi"></div><div class="pt"><span class="tm"></span></div></div><div class="pa"><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Eliminar">🗑</button></div>';
+d.innerHTML='<div class="th"><div class="bdg"></div></div><div class="pb"><div class="pn"></div><div class="pi"></div><div class="pt"><span class="tm"></span></div></div><div class="pa">'+(PRV.has(p.id)?'<button data-a="prev" title="Recuperar la versión anterior (guardada antes de que se perdiera plano o equipos)">↶</button>':'')+'<button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Eliminar">🗑</button></div>';
 const th=d.querySelector('.th'),bd=d.querySelector('.bdg');if(p.id==curId)bd.insertAdjacentHTML('beforeend','<span class="op">ABIERTO</span>');if(np>1)bd.insertAdjacentHTML('beforeend','<span>'+np+' PLANTAS</span>');
 if(p.thumb){const im=document.createElement('img');im.src=p.thumb;im.alt='';th.appendChild(im)}else th.insertAdjacentHTML('beforeend','<div class="emp"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 10h36v28H6z"/><path d="M6 24h14v14M20 10v8M28 24h14M28 24v6"/></svg>Sin plano</div>');
 d.querySelector('.pn').textContent=p.nm||'Sin nombre';
@@ -1173,7 +1177,11 @@ const pi=d.querySelector('.pi'),chip=(t,c)=>{const e=document.createElement('spa
 chip('🛋 '+(p.n||0)+' mueble'+(p.n==1?'':'s'));if(ne)chip('◉ '+ne+' equipo'+(ne==1?'':'s'),'e');if(p.tot)chip(money(p.tot),'m');
 d.querySelector('.tm').textContent='Editado '+fmtT(p.t);
 if(PMSEL)d.insertAdjacentHTML('afterbegin','<span class="ck2">✓</span>');
-d.onclick=e=>{if(PMSEL){if(PMSEL.has(p.id))PMSEL.delete(p.id);else PMSEL.add(p.id);d.classList.toggle('on',PMSEL.has(p.id));selCount();return}const b=e.target.closest('[data-a]'),a=b&&b.dataset.a;if(a=='dup')dupProj(p.id);else if(a=='del')delProj(p.id);else openProj(p.id)};L.appendChild(d)})}
+d.onclick=e=>{if(PMSEL){if(PMSEL.has(p.id))PMSEL.delete(p.id);else PMSEL.add(p.id);d.classList.toggle('on',PMSEL.has(p.id));selCount();return}const b=e.target.closest('[data-a]'),a=b&&b.dataset.a;if(a=='prev')restorePrev(p.id);else if(a=='dup')dupProj(p.id);else if(a=='del')delProj(p.id);else openProj(p.id)};L.appendChild(d)})}
+async function restorePrev(id){const pv=await idbGet('prev:'+id),cu=await idbGet('proj:'+id);if(!pv)return;const w=r=>(r.levels||[]).map(L=>(L.items||[]).length+' muebles, '+(L.cams||[]).length+' equipos'+((L.bg||(L.src&&L.src.blob))?', con plano':', SIN plano')).join(' | ');
+if(!confirm('¿Recuperar la versión anterior de «'+(pv.nm||'Proyecto')+'»?\n\nAnterior ('+new Date(pv.prevT||pv.t).toLocaleString('es-MX')+'):\n'+w(pv)+'\n\nActual:\n'+(cu?w(cu):'—')+'\n\nLa versión actual queda guardada como «anterior», por si te arrepientes.'))return;
+restored=false;clearTimeout(tm);if(id==curId)await persist(true);const cu2=await idbGet('proj:'+id);const{prevT,...rec}=pv;rec.t=Date.now();await idbPut('proj:'+id,rec);if(cu2)await idbPut('prev:'+id,{...cu2,prevT:Date.now()});
+if(id==curId){await applyRec(rec)}restored=true;draw();renderPM();toast&&toast('Versión anterior recuperada')}
 {let qt=0;$('pmq').oninput=()=>{clearTimeout(qt);qt=setTimeout(renderPM,120)};$('pmsort').onchange=()=>{try{localStorage.setItem('integral_pmsort',$('pmsort').value)}catch(e){}renderPM()};try{$('pmsort').value=localStorage.getItem('integral_pmsort')||'t'}catch(e){}}
 // ---- exportar varios proyectos en PDF dentro de un ZIP ----
 let PMSEL=null,PMALL=[];
@@ -1833,7 +1841,7 @@ $('q_slnk').onchange=()=>{Q.slnk=$('q_slnk').checked;sched();if(PVON)pvRender(tr
 $('mailbtn').addEventListener('click',()=>{const m=DOCS[curDoc()].m;if(m){$('mtype').value=m;mGen()}});
 const PVEMPTY={cctv:'Este proyecto no tiene plano o no tiene cámaras.',fire:'Este proyecto no tiene plano o no tiene detectores ni extintores.',net:'Este proyecto no tiene plano o no tiene equipos de red.',secx:'Este proyecto no tiene plano o en «Mostrar» no hay nada marcado que exportar.',seg:'Este proyecto no tiene plano o no tiene equipos de seguridad.',plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
 function pvEmpty(d){if(DOCS[d]&&DOCS[d].F)return!levels.some(L=>L.bg)||!secHas(new Set(DOCS[d].F));if(d=='sol')return!solDocRows().length;if(d=='req')return!reqRows().length;if(d=='plan')return!levels.some(L=>L.bg);const qd=quoteData('int');if(d=='rep')return!(qd.pcs+qd.exPcs);return!qd.rows.length&&!qd.exRows.length}
-function pvSigNow(){stash();try{sxUI()}catch(e){}return JSON.stringify([curDoc(),SHOW,REFS.map(x=>x.id+x.cap).join('|'),Q,$('pname').value,$('fmt').value,$('ori').value,NUMC,levels.map(L=>[L.items,L.zones,L.cams,L.walls,L.pz,L.sc,!!L.bg]),CATALOG.length])}
+function pvSigNow(){stash();return JSON.stringify([curDoc(),SHOW,REFS.map(x=>x.id+x.cap).join('|'),Q,$('pname').value,$('fmt').value,$('ori').value,NUMC,levels.map(L=>[L.items,L.zones,L.cams,L.walls,L.pz,L.sc,!!L.bg]),CATALOG.length])}
 let pvT0=0;async function pvRender(force){if(!PVON)return;if(pvBusy){if(Date.now()-pvT0<20000)return;pvBusy=false}pvT0=Date.now();const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
 $('pvn').textContent=R.length&&d!='plan'?R.length+' partida(s) · '+fm(n)+' pz':'';$('pvprec').checked=!!Q.sprec;$('pvprec').parentNode.style.display=d=='sol'?'':'none';$('pvprec').checked=!!Q.sprec;
 $('pvempty').textContent=(d=='sol'&&Q.rpend&&solRows().length?'Todo ya está solicitado (está activo «Solo lo que aún no se ha solicitado»).':PVEMPTY[d])||'La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.';$('pvempty').hidden=!emp;$('pvc').hidden=emp;if(emp){$('pvf').hidden=true;return}
@@ -1915,9 +1923,9 @@ const dc=cv.ondblclick;cv.ondblclick=e=>{if(PRESENT){fit();draw();return}return 
 
 // ---- plano según «Mostrar» ----
 function secxF(){return ALLT.filter(t=>SHOW[t]!==false)}
-function secxHas(){stash();const F=new Set(secxF());return secHas(F)||(SHOW.mue!==false&&levels.some(L=>(L.items||[]).length))||(SHOW.zon!==false&&levels.some(L=>(L.zones||[]).length))}
-function sxUI(){const el=$('sxlist');if(!el)return;stash();const n={};levels.forEach((L,i)=>(i==lv?cams:L.cams||[]).forEach(c=>{const t=typ(c);n[t]=(n[t]||0)+1}));
-const ni=levels.reduce((a,L)=>a+(L.items||[]).length,0),nz=levels.reduce((a,L)=>a+(L.zones||[]).length,0),nw=levels.reduce((a,L)=>a+(L.walls||[]).length,0),out=[];
+function secxHas(){const F=new Set(secxF());return secHas(F)||(SHOW.mue!==false&&levels.some(L=>(L.items||[]).length))||(SHOW.zon!==false&&levels.some(L=>(L.zones||[]).length))}
+function sxUI(){const el=$('sxlist');if(!el||LOADING)return;const n={},cur=i=>i==lv&&levels[lv]&&levels[lv].bg===bg;levels.forEach((L,i)=>(cur(i)?cams:L.cams||[]).forEach(c=>{const t=typ(c);n[t]=(n[t]||0)+1}));
+const ni=levels.reduce((a,L,i)=>a+(cur(i)?items:L.items||[]).length,0),nz=levels.reduce((a,L,i)=>a+(cur(i)?zones:L.zones||[]).length,0),nw=levels.reduce((a,L,i)=>a+(cur(i)?walls:L.walls||[]).length,0),out=[];
 if(SHOW.mue!==false&&ni)out.push('Muebles ('+ni+')');if(SHOW.lab&&SHOW.mue!==false&&ni)out.push('Códigos');if(SHOW.zon!==false&&nz)out.push('Zonas ('+nz+')');
 ALLT.forEach(t=>{if(SHOW[t]!==false&&n[t])out.push(TN2[t]+' ('+n[t]+')')});if(SHOW.wall!==false&&nw)out.push('Muros');
 el.innerHTML=out.length?out.map(x=>'<span>'+x+'</span>').join(''):'<i>Nada: marca algo en «Mostrar».</i>'}
