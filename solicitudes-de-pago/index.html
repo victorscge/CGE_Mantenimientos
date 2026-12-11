@@ -35,7 +35,30 @@ input.bad,select.bad,textarea.bad{border-color:#f59e0b!important;background:#f59
 .pe{min-height:110px;border:1px solid var(--bd);border-radius:6px;padding:8px;line-height:2.1;background:var(--card);color:var(--tx);outline:none;white-space:pre-wrap}.pe:focus{outline:2px solid var(--ac)}
 .pill{display:inline-block;color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;margin:0 2px;user-select:none}button.pill{border:0;cursor:pointer;padding:3px 12px;margin:6px 4px 0 0}
 .pg{position:relative;overflow:hidden}.wm{position:absolute;left:50%;top:50%;pointer-events:none;white-space:nowrap;font:700 90px Arial;z-index:0;user-select:none}.pg>*:not(.wm){position:relative;z-index:1}
-.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.xc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;text-align:left;margin:0;padding:9px 10px;border-radius:8px}.xc:hover{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}.xc b{color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;min-width:40px;text-align:center}.xc span{font-weight:600}.xc small{flex-basis:100%;color:var(--mut);font-size:11px}.xc.xl{box-shadow:0 0 0 2px #16a34a inset}
+.xw{background:var(--card);border-radius:16px;width:min(840px,95vw);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px #0006;animation:xin .18s ease-out}
+@keyframes xin{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes xp{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.xw,.xc.xr{animation:none}.xc{transition:none}}
+.xh{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,var(--hd),var(--ac))}
+.xi{width:38px;height:38px;border-radius:10px;background:#ffffff26;display:grid;place-items:center;font-size:19px;flex:none}
+.xhd{flex:1;min-width:0}.xhd b{font-size:16px;display:block}.xhd small{display:block;opacity:.8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xh button{margin:0;background:#ffffff1f;color:#fff;border:0;width:30px;height:30px;padding:0;border-radius:50%;flex:none}.xh button:hover{background:#ffffff40}
+.xtb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--bd);overflow-x:auto;background:var(--sub)}
+.xtb button{margin:0;padding:4px 11px;border-radius:99px;font-size:12px;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.xtb button i{font-style:normal;font-size:10px;background:var(--bd);color:var(--tx);border-radius:99px;padding:0 6px}
+.xtb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.xtb button.on i{background:#ffffff40;color:#fff}
+.xbd{overflow:auto;padding:2px 16px 12px}.xbd section{margin-top:12px}
+.xbd h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--k);display:flex;align-items:center;gap:8px}.xbd h4:after{content:"";flex:1;height:1px;background:var(--bd)}.xbd h4 span{font-weight:600;color:var(--mut)}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.xc{display:flex;align-items:center;gap:8px;margin:0;padding:5px 8px 5px 5px;border-radius:9px;text-align:left;position:relative;min-width:0;transition:transform .12s,box-shadow .12s,border-color .12s}
+.xc b{flex:none;width:38px;height:26px;display:grid;place-items:center;color:#fff;font-size:9.5px;letter-spacing:.02em;border-radius:6px}
+.xc span{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc:hover,.xc:focus-visible{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 3px 10px #0002;outline:none}
+.xc em{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:10px;background:#16a34a;color:#fff;border-radius:99px;padding:0 5px;line-height:15px}
+.xc.xl{border-color:#16a34a}.xc.xr{pointer-events:none;animation:xp .8s infinite alternate}
+.xft{border-top:1px solid var(--bd);padding:8px 16px;background:var(--sub);display:flex;flex-direction:column;gap:3px;font-size:12px}
+#xst{font-weight:600}#xst:empty{display:none}#xst.ok{color:#15803d}#xst.err{color:#b91c1c}#xst.run{color:var(--ac)}
+.xdn{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:11px}
+
 .dctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--bd)}.dctl label{display:flex;gap:6px;align-items:center;margin:0;font-size:12px;color:var(--tx)}.dctl input{width:auto}.dctl input[type=color]{width:34px;height:26px;padding:0}
 .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding-top:12px}.dc{display:flex;flex-direction:column;gap:4px;margin:0;padding:8px;border-radius:10px;text-align:left}.dc img{width:100%;aspect-ratio:612/792;background:#f3f4f6;border:1px solid var(--bd);border-radius:4px;display:block}.dc span{font-weight:600;font-size:12px}.dc small{color:var(--mut);font-size:11px}.dc:hover{box-shadow:0 0 0 2px var(--ac) inset}.dc.on{box-shadow:0 0 0 3px #16a34a inset}
 .pmt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:8px;font-size:12px;color:var(--mut)}.pmt label{display:flex;gap:4px;align-items:center;margin:0;font-size:12px;color:var(--tx);font-weight:600}.pmt input{width:auto}.pmt small{color:var(--mut);font-weight:400}#rt .rauto{font-size:11px;color:var(--tx);white-space:nowrap;padding:0 6px}
@@ -387,9 +410,9 @@ r(x,y,w,h,f){c.push({o:'r',x,y,w,h,f:f2hex(f)})},i(x,y,w,h,k){c.push({o:'i',x,y,
 function xOps(pv){const d=compose();d.contratista=v('contratista');REC=true;PV=!!pv;try{return{d,P:hf(draw(d),d)}}finally{REC=false;PV=false;FAM='h'}}
 let XLI=null,XLK='';const xLogo=()=>new Promise(r=>{const g=LG();if(XLI&&XLK==g.d)return r(XLI);const im=new Image();im.onload=()=>{XLI=im;XLK=g.d;r(im)};im.onerror=()=>r(null);im.src='data:image/jpeg;base64,'+g.d});
 const xImg=d=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='data:image/jpeg;base64,'+d});
-async function xCanvas(sc=2,pv=false,one=false){const{P}=xOps(pv),im=await xLogo(),ex={};for(const k of new Set(P.pg.flat().filter(o=>o.o=='i'&&o.k).map(o=>o.k)))ex[k]=await xImg(logoOf(k).d);const n=one?1:P.pg.length,H=792*n+XGAP*(n-1),cv=document.createElement('canvas');cv.width=Math.round(612*sc);cv.height=Math.round(H*sc);
+async function xCanvas(sc=2,pv=false,one=false,pk=-1){const{P}=xOps(pv),im=await xLogo(),ex={};for(const k of new Set(P.pg.flat().filter(o=>o.o=='i'&&o.k).map(o=>o.k)))ex[k]=await xImg(logoOf(k).d);const n=(one||pk>=0)?1:P.pg.length,H=792*n+XGAP*(n-1),cv=document.createElement('canvas');cv.width=Math.round(612*sc);cv.height=Math.round(H*sc);
 const g=cv.getContext('2d');g.scale(sc,sc);g.fillStyle='#9ca3af';g.fillRect(0,0,612,H);
-P.pg.slice(0,n).forEach((ops,k)=>{g.save();g.translate(0,k*(792+XGAP));g.fillStyle='#fff';g.fillRect(0,0,612,792);g.beginPath();g.rect(0,0,612,792);g.clip();
+(pk>=0?[P.pg[pk]]:P.pg.slice(0,n)).forEach((ops,k)=>{g.save();g.translate(0,k*(792+XGAP));g.fillStyle='#fff';g.fillRect(0,0,612,792);g.beginPath();g.rect(0,0,612,792);g.clip();
 ops.forEach(o=>{if(o.o=='wm'){g.save();g.globalAlpha=o.op;g.translate(306,396);g.rotate(-o.a);if(o.mode=='Logo'){if(im){const h=o.w*im.naturalHeight/im.naturalWidth;g.drawImage(im,-o.w/2,-h/2,o.w,h)}}else{g.fillStyle=o.col;g.font=`bold ${o.f}px ${XF}`;g.textAlign='center';g.fillText(o.t,0,o.f*.35)}g.restore()}
 else if(o.o=='bx'){if(o.fi){g.fillStyle=o.fi;g.fillRect(o.x,o.y,o.w,o.h)}if(o.st){g.lineWidth=o.lw;g.strokeStyle=o.st;g.strokeRect(o.x,o.y,o.w,o.h)}}
 else if(o.o=='ln'){g.lineWidth=o.lw;g.strokeStyle=o.col;g.beginPath();g.moveTo(o.x1,o.y1);g.lineTo(o.x2,o.y2);g.stroke()}
@@ -561,6 +584,79 @@ async function xEml(m){const pdf=new Uint8Array(await mkBlob(false).arrayBuffer(
 const txt=`Buen día,\r\n\r\nSe envía la solicitud de pago de ${m.tipo} por los trabajos de ${m.trabajos} en la agencia ${m.agenciaCorta}.\r\n\r\nContratista: ${m.contratista}\r\nMonto de contrato: ${m.montoTxt}\r\n${m.pagos.filter(p=>p.solicitado).map(p=>`Monto solicitado (${p.concepto}): ${f$(p.solicitado)}\r\n`).join('')}\r\nSe adjunta el documento en PDF.\r\n\r\nSaludos.`;
 return new Blob([`To: \r\nSubject: ${E('Solicitud de pago de '+m.tipo+' - '+m.agenciaCorta+' - '+m.contratista)}\r\nX-Unsent: 1\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${bd}"\r\n\r\n--${bd}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${x76(xB64(XU8(txt)))}\r\n--${bd}\r\nContent-Type: application/pdf; name="${E(fn)}"\r\nContent-Disposition: attachment; filename="${fn.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'_').replace(/"/g,'')}"; filename*=UTF-8''${encodeURIComponent(fn)}\r\nContent-Transfer-Encoding: base64\r\n\r\n${x76(xB64(pdf))}\r\n--${bd}--\r\n`],{type:'message/rfc822'})}
 async function xPkg(m){const b=xName(m,'x').slice(0,-2);return xZip([[b+'.pdf',mkBlob(false)],[b+'.png',await xCvBlob(await xCanvas(2),'image/png')],[b+'.docx',await xDocx(m)],[b+'.xlsx',await xXlsx(m)],[b+'.json',JSON.stringify(xData(m),null,2)]])}
+/* ===== PowerPoint (.pptx) ===== */
+const PXH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',PXN='xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"',PXR='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pxE=n=>Math.round(n*12700);
+let PID=1;
+const pxHex=c=>{const g=document.createElement('canvas').getContext('2d');g.fillStyle='#1d4ed8';g.fillStyle=String(c||'').trim()||'#1d4ed8';const s=g.fillStyle;return(s[0]=='#'?s:'#1d4ed8').slice(1).toUpperCase()};
+const pxMix=(h,t)=>[0,2,4].map(i=>Math.round(parseInt(h.substr(i,2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('').toUpperCase();
+const pxR=(t,z,o={})=>`<a:r><a:rPr lang="es-MX" sz="${Math.round(z*100)}"${o.b?' b="1"':''}${o.i?' i="1"':''} dirty="0"><a:solidFill><a:srgbClr val="${o.c||'1F2937'}"/></a:solidFill><a:latin typeface="Arial"/><a:cs typeface="Arial"/></a:rPr><a:t>${esc(String(t??''))}</a:t></a:r>`;
+const pxP=(runs,o={})=>`<a:p><a:pPr algn="${o.al||'l'}"${o.bul?' marL="228600" indent="-228600"':''}>${o.ls?`<a:lnSpc><a:spcPct val="${o.ls*1000}"/></a:lnSpc>`:''}<a:spcBef><a:spcPts val="${(o.sb||0)*100}"/></a:spcBef>${o.bul?'<a:buFont typeface="Arial"/>'+(o.bul=='n'?'<a:buAutoNum type="arabicPeriod"/>':'<a:buChar char="&#8226;"/>'):'<a:buNone/>'}</a:pPr>${runs}</a:p>`;
+const pxTx=(t,z,o={})=>pxP(pxR(t,z,o),o);
+function pxSp(o){const id=++PID,i=o.ins||[7,4,7,4],ps=o.p||[];
+return`<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${o.name||'Forma'} ${id}"/><p:cNvSpPr${o.fill||o.line?'':' txBox="1"'}/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${pxE(o.x)}" y="${pxE(o.y)}"/><a:ext cx="${pxE(o.w)}" cy="${pxE(o.h)}"/></a:xfrm><a:prstGeom prst="${o.geom||'rect'}"><a:avLst>${o.adj!=null?`<a:gd name="adj" fmla="val ${o.adj}"/>`:''}</a:avLst></a:prstGeom>${o.fill?`<a:solidFill><a:srgbClr val="${o.fill}"/></a:solidFill>`:'<a:noFill/>'}${o.line?`<a:ln w="${pxE(o.lw||1)}"><a:solidFill><a:srgbClr val="${o.line}"/></a:solidFill></a:ln>`:'<a:ln><a:noFill/></a:ln>'}</p:spPr><p:txBody><a:bodyPr wrap="square" lIns="${pxE(i[0])}" tIns="${pxE(i[1])}" rIns="${pxE(i[2])}" bIns="${pxE(i[3])}" anchor="${o.an||'t'}" rtlCol="0"><a:noAutofit/></a:bodyPr><a:lstStyle/>${ps.length?ps.join(''):'<a:p><a:endParaRPr lang="es-MX"/></a:p>'}</p:txBody></p:sp>`}
+function pxPic(rid,x,y,w,h,nm){const id=++PID;return`<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="${esc(nm)}" descr="${esc(nm)}"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${pxE(x)}" y="${pxE(y)}"/><a:ext cx="${pxE(w)}" cy="${pxE(h)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`}
+function pxTbl(x,y,cols,rows,o){const id=++PID,z=o.z||11,rh=o.rh||28,al=o.al||[],ac=o.ac;
+const tc=(t,ri,ci)=>{const h=ri==0,hl=!h&&o.hl&&o.hl(ri,rows.length),fill=h?ac:(hl?pxMix(ac,.88):(ri%2==0?'F9FAFB':'FFFFFF'));
+return`<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>${pxTx(t,z,{b:h||hl||(ci==0&&o.fb),c:h?'FFFFFF':'1F2937',al:al[ci]||'l'})}</a:txBody><a:tcPr marL="91440" marR="91440" marT="45720" marB="45720" anchor="ctr"><a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="0"><a:noFill/></a:lnT><a:lnB w="9525"><a:solidFill><a:srgbClr val="D1D5DB"/></a:solidFill></a:lnB><a:solidFill><a:srgbClr val="${fill}"/></a:solidFill></a:tcPr></a:tc>`};
+return`<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Tabla ${id}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${pxE(x)}" y="${pxE(y)}"/><a:ext cx="${pxE(cols.reduce((a,b)=>a+b,0))}" cy="${pxE(rh*rows.length)}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"/><a:tblGrid>${cols.map(w=>`<a:gridCol w="${pxE(w)}"/>`).join('')}</a:tblGrid>${rows.map((r,ri)=>`<a:tr h="${pxE(rh)}">${r.map((t,ci)=>tc(t,ri,ci)).join('')}</a:tr>`).join('')}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`}
+const pxSld=sh=>PXH+`<p:sld ${PXN}><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${sh}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
+function pxPack(sw,sh,slides,media,title,ac){const T='http://schemas.openxmlformats.org/package/2006/relationships',RL=(a)=>PXH+`<Relationships xmlns="${T}">${a.map(([id,ty,tg])=>`<Relationship Id="${id}" Type="${ty.startsWith('http')?ty:PXR+'/'+ty}" Target="${tg}"/>`).join('')}</Relationships>`,n=slides.length,OV=(p,t)=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.${t}+xml"/>`,
+emp='<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>',
+fl='<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>',ln='<a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>',
+cl=(nm,h)=>`<a:${nm}><a:srgbClr val="${h}"/></a:${nm}>`,
+theme=PXH+`<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="CGE"><a:themeElements><a:clrScheme name="CGE">${cl('dk1','1F2937')}${cl('lt1','FFFFFF')}${cl('dk2','111827')}${cl('lt2','F9FAFB')}${cl('accent1',ac)}${cl('accent2','6B7280')}${cl('accent3','047857')}${cl('accent4','B45309')}${cl('accent5','7C3AED')}${cl('accent6','B91C1C')}${cl('hlink',ac)}${cl('folHlink','6B7280')}</a:clrScheme><a:fontScheme name="CGE"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="CGE"><a:fillStyleLst>${fl}${fl}${fl}</a:fillStyleLst><a:lnStyleLst>${ln}${ln}${ln}</a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst>${fl}${fl}${fl}</a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`,
+master=PXH+`<p:sldMaster ${PXN}><p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree>${emp}</p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>`,
+layout=PXH+`<p:sldLayout ${PXN} type="blank" preserve="1"><p:cSld name="En blanco"><p:spTree>${emp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`,
+pres=PXH+`<p:presentation ${PXN} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:sldIdLst>${slides.map((_,i)=>`<p:sldId id="${256+i}" r:id="rId${i+2}"/>`).join('')}</p:sldIdLst><p:sldSz cx="${pxE(sw)}" cy="${pxE(sh)}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`,
+ct=PXH+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/>${OV('/ppt/presentation.xml','presentationml.presentation.main')}${OV('/ppt/slideMasters/slideMaster1.xml','presentationml.slideMaster')}${OV('/ppt/slideLayouts/slideLayout1.xml','presentationml.slideLayout')}${OV('/ppt/theme/theme1.xml','theme')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${OV('/docProps/app.xml','extended-properties')}${slides.map((_,i)=>OV(`/ppt/slides/slide${i+1}.xml`,'presentationml.slide')).join('')}</Types>`,
+core=PXH+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${esc(title)}</dc:title><dc:creator>Grupo CGE</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created></cp:coreProperties>`,
+app=PXH+`<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Solicitudes de Pago CGE</Application><Slides>${n}</Slides></Properties>`;
+const files=[['[Content_Types].xml',ct],['_rels/.rels',RL([['rId1','officeDocument','ppt/presentation.xml'],['rId2','http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties','docProps/core.xml'],['rId3','extended-properties','docProps/app.xml']])],['docProps/core.xml',core],['docProps/app.xml',app],['ppt/presentation.xml',pres],
+['ppt/_rels/presentation.xml.rels',RL([['rId1','slideMaster','slideMasters/slideMaster1.xml'],...slides.map((_,i)=>[`rId${i+2}`,'slide',`slides/slide${i+1}.xml`]),[`rId${n+2}`,'theme','theme/theme1.xml']])],
+['ppt/slideMasters/slideMaster1.xml',master],['ppt/slideMasters/_rels/slideMaster1.xml.rels',RL([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','theme','../theme/theme1.xml']])],
+['ppt/slideLayouts/slideLayout1.xml',layout],['ppt/slideLayouts/_rels/slideLayout1.xml.rels',RL([['rId1','slideMaster','../slideMasters/slideMaster1.xml']])],['ppt/theme/theme1.xml',theme]];
+slides.forEach((s,i)=>{files.push([`ppt/slides/slide${i+1}.xml`,s.xml],[`ppt/slides/_rels/slide${i+1}.xml.rels`,RL([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],...s.imgs.map((m,j)=>[`rId${j+2}`,'image','../media/'+m])])])});
+media.forEach(([nm,d])=>files.push(['ppt/media/'+nm,d]));
+return xZip(files,'application/vnd.openxmlformats-officedocument.presentationml.presentation')}
+const pxBlob=async b=>new Uint8Array(await b.arrayBuffer());
+// Hoja idéntica al PDF: una diapositiva (carta vertical) por página
+async function xPptxSheet(m){const{P}=xOps(false),n=P.pg.length,media=[],slides=[];
+for(let k=0;k<n;k++){const nm=`image${k+1}.png`;media.push([nm,await pxBlob(await xCvBlob(await xCanvas(2,false,false,k),'image/png'))]);PID=1;slides.push({imgs:[nm],xml:pxSld(pxPic('rId2',0,0,612,792,'Hoja '+(k+1)))})}
+return pxPack(612,792,slides,media,'Solicitud de pago de '+m.tipo+' - '+m.agenciaCorta,pxHex(getComputedStyle(document.documentElement).getPropertyValue('--ac')))}
+async function pxLogoPng(w,h){const ks=fmtKeys(),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);const im={};for(const k of ks)im[k]=await xImg(logoOf(k).d);
+const fit=(k,bx,by,bw,bh)=>{const l=logoOf(k),s=Math.min(bw/l.w,bh/l.h);if(im[k])g.drawImage(im[k],bx+(bw-l.w*s)/2,by+(bh-l.h*s)/2,l.w*s,l.h*s)},n=ks.length,gp=8;
+if(n==1)fit(ks[0],0,0,w,h);else{const hh=(h-gp)/2;fit(ks[0],0,0,w,hh);if(n==2)fit(ks[1],0,hh+gp,w,hh);else{const ww=(w-gp)/2;fit(ks[1],0,hh+gp,ww,hh);fit(ks[2],ww+gp,hh+gp,ww,hh)}}
+return pxBlob(await xCvBlob(cv,'image/png'))}
+// Presentación editable: portada, pagos, cotizaciones y justificación con texto y tablas nativas
+async function xPptxEdit(m){const cs=getComputedStyle(document.documentElement),AC=pxHex(cs.getPropertyValue('--ac')),TX='1F2937',MU='6B7280',LI=pxMix(AC,.9),sol=m.pagos.reduce((a,p)=>a+(+p.solicitado||0),0),N=4,
+media=[['image1.png',await pxLogoPng(488,220)]],ti=`SOLICITUD DE PAGO DE ${m.tipo}`;
+const foot=k=>pxSp({x:40,y:508,w:760,h:20,ins:[0,0,0,0],p:[pxTx(`${ti}  ·  ${m.agenciaCorta}  ·  ${m.contratista}`,9,{c:MU})]})+pxSp({x:820,y:508,w:100,h:20,ins:[0,0,0,0],p:[pxTx(`${k} / ${N}`,9,{c:MU,al:'r'})]}),
+head=(t,s)=>pxSp({x:40,y:34,w:6,h:46,fill:AC,name:'Barra'})+pxSp({x:58,y:30,w:860,h:34,ins:[0,0,0,0],an:'ctr',p:[pxTx(t,24,{b:1})]})+pxSp({x:58,y:62,w:860,h:20,ins:[0,0,0,0],p:[pxTx(s,12,{c:MU})]}),S=[];
+// 1 · Portada
+PID=1;{let s=pxSp({x:0,y:0,w:300,h:540,fill:AC,name:'Panel'})+pxSp({x:28,y:30,w:244,h:110,fill:'FFFFFF',geom:'roundRect',adj:8000,name:'Logo fondo'})+pxPic('rId2',40,35.4,220,99.2,'Logo')
++pxSp({x:28,y:172,w:250,h:22,ins:[0,0,0,0],p:[pxTx('SOLICITUD DE PAGO',12,{c:pxMix(AC,.75),b:1})]})+pxSp({x:28,y:196,w:250,h:120,ins:[0,0,0,0],p:[pxTx(m.tipo,30,{c:'FFFFFF',b:1})]})+pxSp({x:28,y:462,w:250,h:50,ins:[0,0,0,0],an:'b',p:[pxTx(m.fecha,12,{c:'FFFFFF'})]})
++pxSp({x:340,y:42,w:580,h:16,ins:[0,0,0,0],p:[pxTx('AGENCIA',10,{c:MU,b:1})]})+pxSp({x:340,y:60,w:580,h:76,ins:[0,0,0,0],p:[pxTx(m.agencia,24,{b:1})]})
++pxSp({x:340,y:138,w:580,h:50,ins:[0,0,0,0],p:[pxTx(m.trabajos,13,{c:MU})]})+pxSp({x:340,y:200,w:580,h:2,fill:'D1D5DB',name:'Línea'})
++pxSp({x:340,y:216,w:580,h:16,ins:[0,0,0,0],p:[pxTx('CONTRATISTA',10,{c:MU,b:1})]})+pxSp({x:340,y:233,w:580,h:34,ins:[0,0,0,0],p:[pxTx(m.contratista,18,{b:1})]})
++pxSp({x:340,y:284,w:282,h:72,fill:'F9FAFB',line:'D1D5DB',geom:'roundRect',adj:9000,ins:[14,8,14,6],an:'ctr',p:[pxTx('MONTO DE CONTRATO',10,{c:MU,b:1}),pxTx(m.montoTxt,22,{b:1})]})
++pxSp({x:638,y:284,w:282,h:72,fill:LI,line:pxMix(AC,.6),geom:'roundRect',adj:9000,ins:[14,8,14,6],an:'ctr',p:[pxTx('MONTO SOLICITADO',10,{c:MU,b:1}),pxTx(f$(sol),22,{b:1,c:AC})]});
+const rf=m.refs.slice(0,6),rh=Math.min(26,150/Math.max(rf.length,1));rf.forEach(([a,b],i)=>{s+=pxSp({x:340,y:376+i*rh,w:200,h:rh,ins:[0,0,0,0],an:'ctr',p:[pxTx(a,10,{c:MU,b:1})]})+pxSp({x:545,y:376+i*rh,w:375,h:rh,ins:[0,0,0,0],an:'ctr',p:[pxTx(b,12)]})});
+S.push({imgs:['image1.png'],xml:pxSld(s)})}
+// 2 · Pagos
+PID=1;{const rows=[m.pagosH,...m.pagosF],sp=m.pagos.map(p=>p.solicitado>0),y0=108,rh=30;
+S.push({imgs:[],xml:pxSld(head('Pagos',`${m.tipo}  ·  ${m.agencia}`)+pxTbl(40,y0,[250,130,130,130,130,110],rows,{ac:AC,al:['l','r','r','r','ctr','ctr'],rh,z:11,fb:1,hl:ri=>sp[ri-1]})+pxSp({x:40,y:y0+rh*rows.length+14,w:880,h:24,ins:[0,0,0,0],p:[pxR('Monto de contrato: ',12,{c:MU})+pxR(m.montoTxt,12,{b:1})+pxR('      Solicitado en esta hoja: ',12,{c:MU})+pxR(f$(sol),12,{b:1,c:AC})].map(r=>`<a:p>${r}</a:p>`)})+foot(2))})}
+// 3 · Cotizaciones
+PID=1;{const rows=[m.compH,...m.comp],nc=m.compH.length,c0=nc>5?150:190,cw=(880-c0)/(nc-1),al=m.compH.map((_,i)=>i?'r':'l'),ad=m.cots[0];
+S.push({imgs:[],xml:pxSld(head('Tabla comparativa de cotizaciones',`Cotización adjudicada: 1  ·  ${ad?ad.proveedor:''}`)+pxTbl(40,108,[c0,...Array(nc-1).fill(cw)],rows,{ac:AC,al,rh:34,z:11,fb:1,hl:(ri,n)=>ri==n-1})+foot(3))})}
+// 4 · Justificación y contenido
+PID=1;{const jr=m.justSeg.filter(x=>x[0]).map(([t,b])=>pxR(t,14,b?{b:1,c:AC}:{})).join('')||pxR('(sin justificación)',14,{c:MU,i:1}),
+ct=m.contenido.length?m.contenido.map(c=>pxP(pxR(c,12),{bul:'n',sb:3})).join(''):pxP(pxR('(sin contenido)',12,{c:MU,i:1}));
+let s=head('Justificación y contenido',m.agenciaCorta+'  ·  '+m.contratista)+pxSp({x:40,y:108,w:560,h:384,fill:'FFFFFF',line:'D1D5DB',geom:'roundRect',adj:2500,ins:[16,14,16,14],p:[`<a:p><a:pPr algn="l"><a:lnSpc><a:spcPct val="115000"/></a:lnSpc></a:pPr>${jr}</a:p>`]})
++pxSp({x:624,y:108,w:296,h:18,ins:[0,0,0,0],p:[pxTx('CONTENIDO',10,{c:MU,b:1})]})+pxSp({x:624,y:128,w:296,h:190,ins:[0,0,0,0],p:[ct]});
+if(m.com)s+=pxSp({x:624,y:330,w:296,h:18,ins:[0,0,0,0],p:[pxTx('COMENTARIOS',10,{c:MU,b:1})]})+pxSp({x:624,y:350,w:296,h:140,ins:[0,0,0,0],p:[pxTx(m.com,11)]});
+S.push({imgs:[],xml:pxSld(s+foot(4))})}
+return pxPack(960,540,S,media,ti+' - '+m.agenciaCorta,AC)}
+
 const XT=(s,t)=>new Blob([s],{type:t});
 const FMTS=[
 ['PDF','pdf','PDF original','El formato oficial, en negro',()=>mkBlob(false)],
@@ -579,6 +675,8 @@ const FMTS=[
 ['Documento','md','Markdown (.md)','Texto con formato ligero',m=>XT(xMd(m),'text/markdown')],
 ['Documento','txt','Texto plano (.txt)','Sin formato, con tablas en texto',m=>XT('\ufeff'+xTxt(m),'text/plain')],
 ['Documento','tex','LaTeX (.tex)','Para componer con LaTeX',m=>XT(xTex(m),'application/x-tex')],
+['Presentación','pptx','PowerPoint · hoja','La hoja idéntica al PDF, una diapositiva por página',m=>xPptxSheet(m),' (hoja)'],
+['Presentación','pptx','PowerPoint · editable','Portada, pagos, cotizaciones y justificación en texto y tablas editables',m=>xPptxEdit(m),' (editable)'],
 ['Datos','xlsx','Excel (.xlsx)','Hojas Solicitud, Pagos y Cotizaciones',m=>xXlsx(m)],
 ['Datos','xls','Excel 2003 XML (.xls)','Para Excel antiguo',m=>XT(xXls(m),'application/vnd.ms-excel')],
 ['Datos','ods','OpenDocument hoja (.ods)','LibreOffice / OpenOffice Calc',m=>xOds(m)],
@@ -590,13 +688,29 @@ const FMTS=[
 ['Datos','sql','SQL','Tablas e INSERT para una base de datos',m=>XT(xSql(m),'application/sql')],
 ['Paquete','eml','Correo (.eml)','Borrador de correo con el PDF adjunto',m=>xEml(m)],
 ['Paquete','zip','Paquete ZIP','PDF + PNG + Word + Excel + JSON',m=>xPkg(m)]];
-const XCOL={PDF:'#b91c1c',Imagen:'#7c3aed',Documento:'#1d4ed8',Datos:'#047857',Paquete:'#b45309'};
-async function xRun(i){const[cat,ext,lab,,fn,suf]=FMTS[i];if(!chk()){alert('Faltan campos por llenar antes de exportar.');return}const st=$('xst');st.textContent='Generando '+lab+'…';
-try{render();const m=xModel(),b=await fn(m);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=xName(m,ext,suf||'');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);st.textContent='✔ '+lab+' descargado: '+a.download;try{localStorage.spxl=i}catch(e){}}
-catch(e){console.error(e);st.textContent='No se pudo generar '+lab+': '+e.message}}
-function xOpen(){let last=-1;try{last=+(localStorage.spxl??-1)}catch(e){}const cats=[...new Set(FMTS.map(f=>f[0]))];
-$('xm').innerHTML=`<div class=mb><div class=mh><b>⬇ Exportar como…</b><button id=xx>✕</button></div><div class=mc>${cats.map(c=>`<h3 style="margin:14px 0 6px">${c}</h3><div class=xg>${FMTS.map((f,i)=>f[0]!=c?'':`<button class="xc${i==last?' xl':''}" data-x=${i}><b style="background:${XCOL[c]}">${f[1].toUpperCase()}</b> <span>${f[2]}</span><small>${f[3]}</small></button>`).join('')}</div>`).join('')}</div><div class=mf><span id=xst class=hint>Elige un formato; se descarga con el mismo nombre que el PDF.</span><span class=hint>${FMTS.length} formatos</span></div></div>`;$('xm').hidden=false}
-$('xb').onclick=xOpen;$('xm').onclick=e=>{const t=e.target.closest('[data-x],#xx')||e.target;if(t.id=='xx'||t==$('xm'))$('xm').hidden=true;else if(t.dataset&&t.dataset.x!=null)xRun(+t.dataset.x)};
+const XCOL={PDF:'#b91c1c',Imagen:'#7c3aed',Documento:'#1d4ed8','Presentación':'#c2410c',Datos:'#047857',Paquete:'#a16207'};
+async function xRun(i){const[cat,ext,lab,,fn,suf]=FMTS[i],st=$('xst'),ch=document.querySelector(`#xm [data-x="${i}"]`);
+if(!chk()){st.className='err';st.textContent='Faltan campos por llenar antes de exportar.';return}
+st.className='run';st.textContent='Generando '+lab+'…';ch&&ch.classList.add('xr');
+try{render();const m=xModel(),b=await fn(m),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=xName(m,ext,suf||'');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+st.className='ok';st.textContent='✔ '+lab+' descargado: '+a.download;try{localStorage.spxl=i}catch(e){}
+document.querySelectorAll('#xm .xc.xl').forEach(x=>{x.classList.remove('xl');x.querySelector('em')?.remove()});if(ch){ch.classList.add('xl');ch.insertAdjacentHTML('beforeend','<em>★</em>')}}
+catch(e){console.error(e);st.className='err';st.textContent='No se pudo generar '+lab+': '+e.message}
+finally{ch&&ch.classList.remove('xr')}}
+let XTAB='Todos';
+function xTab(c){XTAB=c;document.querySelectorAll('#xm .xtb button').forEach(b=>b.classList.toggle('on',b.dataset.t==c));document.querySelectorAll('#xm section').forEach(x=>x.hidden=c!='Todos'&&x.dataset.c!=c)}
+function xOpen(){let last=-1,sub='Elige un formato para descargar';try{last=+(localStorage.spxl??-1)}catch(e){}
+try{sub=xName(xModel(),'x').slice(0,-2)}catch(e){}
+const cats=[...new Set(FMTS.map(f=>f[0]))],cnt=c=>FMTS.filter(f=>f[0]==c).length,short=l=>{l=l.replace(/\s*\(\.\w+\)$/,'').replace(/^PowerPoint · /,'').replace(/^OpenDocument hoja$/,'OpenDoc hoja');return l[0].toUpperCase()+l.slice(1)};
+$('xm').innerHTML=`<div class=xw><div class=xh><div class=xi>⬇</div><div class=xhd><b>Exportar solicitud</b><small>${esc(sub)}</small></div><button id=xx title="Cerrar (Esc)">✕</button></div>
+<div class=xtb>${['Todos',...cats].map(c=>`<button data-t="${c}">${c}<i>${c=='Todos'?FMTS.length:cnt(c)}</i></button>`).join('')}</div>
+<div class=xbd>${cats.map(c=>`<section data-c="${c}"><h4 style="--k:${XCOL[c]}">${c}<span>${cnt(c)}</span></h4><div class=xg>${FMTS.map((f,i)=>f[0]!=c?'':`<button class="xc${i==last?' xl':''}" data-x=${i} title="${esc(f[3])}"><b style="background:${XCOL[c]}">${f[1].toUpperCase()}</b><span>${esc(short(f[2]))}</span>${i==last?'<em>★</em>':''}</button>`).join('')}</div></section>`).join('')}</div>
+<div class=xft><div id=xst></div><div class=xdn><span id=xd>Pasa el cursor sobre un formato para ver para qué sirve.</span><span>${FMTS.length} formatos</span></div></div></div>`;
+xTab(XTAB);$('xm').hidden=false}
+$('xb').onclick=xOpen;
+$('xm').onclick=e=>{const t=e.target.closest('[data-x],[data-t],#xx');if(e.target==$('xm')||(t&&t.id=='xx'))$('xm').hidden=true;else if(t&&t.dataset.t)xTab(t.dataset.t);else if(t&&t.dataset.x!=null)xRun(+t.dataset.x)};
+$('xm').onmouseover=$('xm').onfocusin=e=>{const t=e.target.closest&&e.target.closest('[data-x]');if(t&&$('xd'))$('xd').textContent=FMTS[+t.dataset.x][3]};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('xm').hidden)$('xm').hidden=true});
 
 // ===== Diseños profesionales de la hoja =====
 const DSGO='Original (formato oficial)';
