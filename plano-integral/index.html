@@ -107,6 +107,15 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #side .r2{display:flex;flex-wrap:wrap;gap:4px 14px}#side .pref{display:grid;grid-template-columns:1fr 1fr;gap:6px}#side .pref label{font-size:11.5px;color:#6b7280;display:flex;flex-direction:column;gap:3px}
 #side .it button.mv{font-size:10px;padding:0 3px;color:#9ca3af}#side .it button.mv:hover{color:#2563eb}#side .it.off{opacity:.45}
 #bar .tfire{box-shadow:inset 0 -3px 0 #ef4444}#bar .tcam{box-shadow:inset 0 -3px 0 #60a5fa}#bar .tnet{box-shadow:inset 0 -3px 0 #10b981}
+body.present #bar,body.present #side,body.present #rpanel,body.present #lvbar,body.present #laybar,body.present #pv,body.present #cb,body.present .tool{display:none!important}
+body.present #wrap{display:block!important;background:#fff}body.present #main{height:100vh}body.present #cv{cursor:grab}body.present #cv:active{cursor:grabbing}
+#prtop{position:absolute;top:14px;left:16px;z-index:20;background:#111827e6;color:#fff;border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;gap:1px;transition:opacity .4s;pointer-events:none}
+#prtop b{font-size:17px}#prtop span{font-size:12.5px;color:#cbd5e1}
+#prh{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;background:#111827eb;color:#e5e7eb;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:6px;font-size:13px;box-shadow:0 8px 30px #0005;transition:opacity .4s;white-space:nowrap}
+#prh button{background:#374151;color:#fff;border:0;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer}#prh button:hover{background:#4b5563}#prh button:disabled{opacity:.35;cursor:default}
+#prh label{display:flex;align-items:center;gap:4px;cursor:pointer;padding:0 3px}#prh .vs{width:1px;align-self:stretch;background:#4b5563;margin:2px 3px}#prlvn{min-width:110px;text-align:center;font-weight:600}
+#prh[hidden],#prtop[hidden]{display:none}.prfade #prh,.prfade #prtop{opacity:0}.prfade #cv{cursor:none}
+
 #bar .row.tools{gap:5px;flex-wrap:wrap}
 #bar .row.tools button,#bar .row.tools select{padding:5px 9px;font-size:12.5px;white-space:nowrap}
 #bar .row.tools select{padding:5px 2px 5px 6px;width:auto;max-width:96px;background:#374151;color:#f9fafb;border-radius:6px;cursor:pointer}#bar .row.tools select option{background:#fff;color:#111}
@@ -204,7 +213,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <div id="bar">
 <div class="row">
 <a id="mn" class="mnl" href="../menu/" hidden title="Menú de apps de Grupo CGE">☰ Apps</a><input id="pname" placeholder="Nombre del proyecto" title="Nombre del proyecto (se usa en el PDF)"><button id="projbtn" style="background:#2563eb">Proyectos ▾</button><span id="sv"></span>
-<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="pvbtn" title="Ver en vivo el PDF del documento elegido mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar PDF</button></span>
+<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="present" title="Pantalla completa para presentar el plano (Esc para salir)">▶ Presentar</button><button id="pvbtn" title="Ver en vivo el PDF del documento elegido mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar PDF</button></span>
 </div>
 <div class="row tools">
 <button data-t="sel" class="tsel" title="Seleccionar y mover (Esc)">⬚ Seleccionar</button>
@@ -263,7 +272,10 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 <div class="fld"><div class="lb"><span>Color</span></div><div class="sw" id="zsw"></div></div>
 <div class="info" id="zinfo"></div>
 </div>
-</div></section></aside><canvas id="cv"></canvas><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label><label class="ly"><input type="checkbox" data-l="mue" checked><i></i>Muebles</label><label class="ly lcam"><input type="checkbox" data-l="cam" checked><i></i>Cámaras</label><label class="ly lfire"><input type="checkbox" data-l="smoke" checked><i></i>Detectores</label><label class="ly lfire"><input type="checkbox" data-l="ext" checked><i></i>Extintores</label><label class="ly lnet"><input type="checkbox" data-l="ap" checked><i></i>Access points</label><label class="ly lnet"><input type="checkbox" data-l="rep" checked><i></i>Repetidores</label><label class="ly lnet"><input type="checkbox" data-l="node" checked><i></i>Nodos</label><label class="ly"><input type="checkbox" data-l="wall" checked><i></i>Muros</label><label class="ly"><input type="checkbox" data-l="pz" checked><i></i>Zonas de impresión</label></div></div>
+</div></section></aside><canvas id="cv"></canvas><div id="prtop" hidden><b id="prpn"></b><span id="prlv"></span></div>
+<div id="prh" hidden><button id="prprev" title="Planta anterior (←)">◀</button><span id="prlvn"></span><button id="prnext" title="Planta siguiente (→)">▶</button><span class="vs"></span>
+<label title="Mostrar u ocultar"><input type="checkbox" data-pl="mue" checked> Muebles</label><label><input type="checkbox" data-pl="zon" checked> Zonas</label><label><input type="checkbox" data-pl="sec" checked> Equipos</label><label><input type="checkbox" data-pl="lab" checked> Códigos</label><span class="vs"></span>
+<button id="prfit" title="Ver el plano completo (F)">⤢ Ajustar</button><button id="prexit" title="Salir (Esc)">✕ Salir</button></div><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label><label class="ly"><input type="checkbox" data-l="mue" checked><i></i>Muebles</label><label class="ly lcam"><input type="checkbox" data-l="cam" checked><i></i>Cámaras</label><label class="ly lfire"><input type="checkbox" data-l="smoke" checked><i></i>Detectores</label><label class="ly lfire"><input type="checkbox" data-l="ext" checked><i></i>Extintores</label><label class="ly lnet"><input type="checkbox" data-l="ap" checked><i></i>Access points</label><label class="ly lnet"><input type="checkbox" data-l="rep" checked><i></i>Repetidores</label><label class="ly lnet"><input type="checkbox" data-l="node" checked><i></i>Nodos</label><label class="ly"><input type="checkbox" data-l="wall" checked><i></i>Muros</label><label class="ly"><input type="checkbox" data-l="pz" checked><i></i>Zonas de impresión</label></div></div>
 <div id="side">
 <div class="tabs" id="tabs"><button data-tab="plano" class="on">Muebles</button><button data-tab="sec">Seguridad <span id="tsec"></span></button><button data-tab="docs">Documentos <span id="tdocs"></span></button></div>
 <div class="pane" data-pane="plano">
@@ -529,7 +541,8 @@ else if(m=='circle'){const r=Math.hypot(q.x-a.x,q.y-a.y);g.beginPath();g.arc(a.x
 g.setLineDash([]);wallPts.forEach(p=>{g.fillStyle='#dc2626';g.beginPath();g.arc(p.x,p.y,4*u,0,7);g.fill()});
 if(t){g.font=`bold ${12*u}px system-ui`;g.fillStyle='#b91c1c';g.fillText(t,q.x+10*u,q.y-10*u)}}
 // zonas de impresión por módulo
-function renderPZ(g,u){const Z=(levels[lv]&&levels[lv].pz)||{};for(const m in Z){const z=Z[m];if(!z)continue;g.save();g.setLineDash([10*u,6*u]);g.lineWidth=2.5*u;g.strokeStyle=PZC[m];g.strokeRect(z.x,z.y,z.w,z.h);g.setLineDash([]);
+var PRESENT=false;
+function renderPZ(g,u){if(PRESENT)return;const Z=(levels[lv]&&levels[lv].pz)||{};for(const m in Z){const z=Z[m];if(!z)continue;g.save();g.setLineDash([10*u,6*u]);g.lineWidth=2.5*u;g.strokeStyle=PZC[m];g.strokeRect(z.x,z.y,z.w,z.h);g.setLineDash([]);
 const t='Impresión · '+PZN[m];g.font=`bold ${12*u}px system-ui`;const tw=g.measureText(t).width;g.fillStyle=PZC[m];g.fillRect(z.x,z.y-18*u,tw+12*u,18*u);g.fillStyle='#fff';g.fillText(t,z.x+6*u,z.y-5*u);g.restore()}
 if(pzDraft){const z=pzDraft;g.save();g.fillStyle=rgba(PZC[PZM],.08);g.fillRect(z.x,z.y,z.w,z.h);g.setLineDash([10*u,6*u]);g.lineWidth=2.5*u;g.strokeStyle=PZC[PZM];g.strokeRect(z.x,z.y,z.w,z.h);g.restore()}}
 function hitPZ(p){const Z=(levels[lv]&&levels[lv].pz)||{},u=1/view.z;for(const m in Z){const z=Z[m];if(!z)continue;const inX=p.x>=z.x-6*u&&p.x<=z.x+z.w+6*u,inY=p.y>=z.y-6*u&&p.y<=z.y+z.h+6*u;
@@ -895,7 +908,8 @@ if(d.cli)h+=L('Tu costo de muebles (sin IVA)',money(d.costSub),'sub')+L('Utilida
 if(d.noPrice)h+='<div style="color:#b45309;font-size:12px">'+d.noPrice+' código(s) sin precio en el catálogo</div>';return h}
 function quoteUI(){$('qsum_int').innerHTML=sumHTML(quoteData('int'));$('qsum_cli').innerHTML=sumHTML(quoteData('cli'))}
 const QSTR=['cli','att','cond','resp','nota','avtx','rsub','fpre','fcot','freq','fsol','sdir','rnom','rtel','rhor','sprov','ltit','lpres'],QNUM=['desc','fle','iva','vig','cont','util'];
-function qUI(){[...QSTR,...QNUM].forEach(k=>$('q_'+k).value=Q[k]??'');$('q_avis').checked=Q.avis!==false;$('q_avtx').disabled=Q.avis===false;$('q_rpend').checked=!!Q.rpend;$('q_sprec').checked=!!Q.sprec;$('q_brand').value=BRANDS[Q.brand]?Q.brand:'cge';brandUI();folioPh();rsig='';if(window.__docok)docUI()}
+function qUI(){[...QSTR,...QNUM].forEach(k=>$('q_'+k).value=Q[k]??'');$('q_avis').checked=Q.avis!==false;$('q_avtx').disabled=Q.avis===false;$('q_rpend').checked=!!Q.rpend;$('q_sprec').checked=!!Q.sprec;$('q_brand').value=BRANDS[Q.brand]?Q.brand:'cge';brandUI();folioPh();rsig='';if(
+window.__docok)docUI()}
 $('q_avis').onchange=()=>{Q.avis=$('q_avis').checked;$('q_avtx').disabled=!Q.avis;sched()};
 QSTR.forEach(k=>$('q_'+k).oninput=()=>{Q[k]=$('q_'+k).value;if(k[0]=='f'&&k.length==4)bumpFolio(k.slice(1),Q[k]);sched()});
 QNUM.forEach(k=>$('q_'+k).oninput=()=>{Q[k]=+$('q_'+k).value||0;quoteUI();rsig='';sched()});
@@ -1828,5 +1842,30 @@ const N=pdf.getNumberOfPages();for(let i=1;i<=N;i++){pdf.setPage(i);pdf.setFont(
 function lisXls(){const R=solRows();if(!R.length)return alert('La lista de compra está vacía.');const name=$('pname').value.trim()||'Proyecto',title=(Q.ltit||'').trim()||'Lista de compra',aoa=[[title],[brandOf().n+(Q.rsub?' · '+Q.rsub:'')],['Precios con IVA al '+new Date().toLocaleDateString('es-MX')],[],['Producto','Detalle','Cantidad','Precio unitario','Total','Tienda','Link']];let tot=0;
 R.forEach(r=>{const u=grossU(r);tot+=u*r.qty;aoa.push([r.name,r.det,r.qty,u?+u.toFixed(2):'',u?+(u*r.qty).toFixed(2):'',shopName(r.link),r.link||''])});aoa.push([],['TOTAL','','','',+tot.toFixed(2)]);
 const pres=parseFloat(String(Q.lpres||'').replace(/[^\d.]/g,''))||0;if(pres)aoa.push(['Presupuesto','','','',pres],[pres>=tot?'Sobran':'Faltan','','','',+Math.abs(pres-tot).toFixed(2)]);saveTable(aoa,safeName(name)+' - '+title,'Lista',[42,50,10,14,14,16,60])}
+
+
+// ---------- modo presentación (pantalla completa) ----------
+var prT=0,PRSV=null;
+function prUI(){$('prpn').textContent=($('pname').value||'').trim()||'Proyecto';$('prlv').textContent=levels.length>1?levels[lv].nm+'  ·  '+(lv+1)+' de '+levels.length:levels[lv].nm;
+$('prlvn').textContent=levels[lv].nm;$('prprev').disabled=lv<=0;$('prnext').disabled=lv>=levels.length-1;['prprev','prnext','prlvn'].forEach(i=>$(i).hidden=levels.length<2);
+document.querySelectorAll('#prh [data-pl]').forEach(c=>{const k=c.dataset.pl;c.checked=k=='sec'?['cam','smoke','ext','ap','rep','node'].some(t=>SHOW[t]!==false):SHOW[k]!==false})}
+function prWake(){document.body.classList.remove('prfade');clearTimeout(prT);prT=setTimeout(()=>{if(PRESENT)document.body.classList.add('prfade')},2800)}
+function prRefit(){requestAnimationFrame(()=>{resize();fit();draw()})}
+async function enterPresent(){if(PRESENT)return;if(!bg)return alert('Primero importa un plano.');stash();sel=null;if(typeof setTool=='function')setTool('sel');PRESENT=true;PRSV=JSON.stringify(SHOW);document.body.classList.add('present');$('prh').hidden=$('prtop').hidden=false;prUI();prWake();
+try{if(document.fullscreenEnabled&&!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}prRefit()}
+function exitPresent(){if(!PRESENT)return;PRESENT=false;document.body.classList.remove('present','prfade');$('prh').hidden=$('prtop').hidden=true;clearTimeout(prT);
+try{const o=JSON.parse(PRSV);Object.assign(SHOW,o)}catch(e){}if(typeof layUI=='function')layUI();document.querySelectorAll('#laybar [data-l],#side [data-l]').forEach(c=>c.checked=SHOW[c.dataset.l]!==false);
+try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}prRefit()}
+function prGo(d){const i=lv+d;if(i<0||i>=levels.length)return;switchLv(i);prUI();prRefit()}
+$('present').onclick=enterPresent;$('prexit').onclick=exitPresent;$('prfit').onclick=()=>{fit();draw()};$('prprev').onclick=()=>prGo(-1);$('prnext').onclick=()=>prGo(1);
+document.querySelectorAll('#prh [data-pl]').forEach(c=>c.onchange=()=>{const k=c.dataset.pl,ks=k=='sec'?['cam','smoke','ext','ap','rep','node','wall']:[k];ks.forEach(t=>SHOW[t]=c.checked);clsig='';draw()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PRESENT)exitPresent();else prRefit()});
+addEventListener('pointermove',()=>{if(PRESENT)prWake()},true);
+addEventListener('keydown',e=>{if(!PRESENT){if(e.key=='F5'&&!e.ctrlKey&&bg&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();enterPresent()}return}
+e.stopImmediatePropagation();const k=e.key;prWake();
+if(k=='Escape'){e.preventDefault();exitPresent()}else if(k=='ArrowRight'||k=='PageDown'||k==' '){e.preventDefault();prGo(1)}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();prGo(-1)}
+else if(k=='f'||k=='F'||k=='Home'||k=='0'){e.preventDefault();fit();draw()}else if(k=='+'||k=='='||k=='-'){e.preventDefault();const f=k=='-'?1/1.25:1.25,cx=CW/2,cy=CH/2;view.x=cx-(cx-view.x)*f;view.y=cy-(cy-view.y)*f;view.z*=f;draw()}},true);
+{const pd=cv.onpointerdown;cv.onpointerdown=e=>{if(!PRESENT)return pd(e);if(e.button==2)return;drag={m:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};cv.setPointerCapture(e.pointerId)};
+const dc=cv.ondblclick;cv.ondblclick=e=>{if(PRESENT){fit();draw();return}return dc&&dc(e)};const cm=cv.oncontextmenu;cv.oncontextmenu=e=>{if(PRESENT){e.preventDefault();return}return cm&&cm(e)}}
 
 </script></body></html>
