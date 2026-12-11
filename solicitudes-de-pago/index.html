@@ -35,29 +35,31 @@ input.bad,select.bad,textarea.bad{border-color:#f59e0b!important;background:#f59
 .pe{min-height:110px;border:1px solid var(--bd);border-radius:6px;padding:8px;line-height:2.1;background:var(--card);color:var(--tx);outline:none;white-space:pre-wrap}.pe:focus{outline:2px solid var(--ac)}
 .pill{display:inline-block;color:#fff;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;margin:0 2px;user-select:none}button.pill{border:0;cursor:pointer;padding:3px 12px;margin:6px 4px 0 0}
 .pg{position:relative;overflow:hidden}.wm{position:absolute;left:50%;top:50%;pointer-events:none;white-space:nowrap;font:700 90px Arial;z-index:0;user-select:none}.pg>*:not(.wm){position:relative;z-index:1}
-.xw{background:var(--card);border-radius:16px;width:min(840px,95vw);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px #0006;animation:xin .18s ease-out}
-@keyframes xin{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes xp{to{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.xw,.xc.xr{animation:none}.xc{transition:none}}
-.xh{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,var(--hd),var(--ac))}
-.xi{width:38px;height:38px;border-radius:10px;background:#ffffff26;display:grid;place-items:center;font-size:19px;flex:none}
-.xhd{flex:1;min-width:0}.xhd b{font-size:16px;display:block}.xhd small{display:block;opacity:.8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.xh button{margin:0;background:#ffffff1f;color:#fff;border:0;width:30px;height:30px;padding:0;border-radius:50%;flex:none}.xh button:hover{background:#ffffff40}
-.xtb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--bd);overflow-x:auto;background:var(--sub)}
-.xtb button{margin:0;padding:4px 11px;border-radius:99px;font-size:12px;white-space:nowrap;display:flex;gap:6px;align-items:center}
-.xtb button i{font-style:normal;font-size:10px;background:var(--bd);color:var(--tx);border-radius:99px;padding:0 6px}
-.xtb button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.xtb button.on i{background:#ffffff40;color:#fff}
-.xbd{overflow:auto;padding:2px 16px 12px}.xbd section{margin-top:12px}
-.xbd h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--k);display:flex;align-items:center;gap:8px}.xbd h4:after{content:"";flex:1;height:1px;background:var(--bd)}.xbd h4 span{font-weight:600;color:var(--mut)}
-.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.xc{display:flex;align-items:center;gap:8px;margin:0;padding:5px 8px 5px 5px;border-radius:9px;text-align:left;position:relative;min-width:0;transition:transform .12s,box-shadow .12s,border-color .12s}
-.xc b{flex:none;width:38px;height:26px;display:grid;place-items:center;color:#fff;font-size:9.5px;letter-spacing:.02em;border-radius:6px}
-.xc span{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.xc:hover,.xc:focus-visible{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 3px 10px #0002;outline:none}
-.xc em{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:10px;background:#16a34a;color:#fff;border-radius:99px;padding:0 5px;line-height:15px}
-.xc.xl{border-color:#16a34a}.xc.xr{pointer-events:none;animation:xp .8s infinite alternate}
-.xft{border-top:1px solid var(--bd);padding:8px 16px;background:var(--sub);display:flex;flex-direction:column;gap:3px;font-size:12px}
-#xst{font-weight:600}#xst:empty{display:none}#xst.ok{color:#15803d}#xst.err{color:#b91c1c}#xst.run{color:var(--ac)}
-.xdn{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:11px}
+.xw{background:var(--card);border-radius:18px;width:min(980px,96vw);height:min(640px,92vh);display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:hidden;box-shadow:0 30px 80px #0008;animation:xin .2s ease-out}
+@keyframes xin{from{opacity:0;transform:translateY(10px) scale(.985)}}@keyframes xp{to{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.xw,.xrw.xr{animation:none}}
+.xside{background:var(--sub);border-right:1px solid var(--bd);padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}
+.xpg{position:relative;background:#fff;border-radius:3px;aspect-ratio:612/792;box-shadow:0 1px 2px #0003,0 10px 28px #0003;overflow:hidden;flex:none}.xpg img{display:block;width:100%;height:100%;object-fit:cover}.xpg:empty:after,.xpg.ld:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#f3f4f6 30%,#fff 50%,#f3f4f6 70%);background-size:200% 100%;animation:xsh 1.1s linear infinite}
+@keyframes xsh{to{background-position:-200% 0}}
+.xmeta{display:flex;flex-direction:column;gap:2px;min-width:0}.xmeta b{font-size:14px;line-height:1.25}.xmeta span{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xmeta .xmt{color:var(--tx);font-weight:600;font-size:13px;margin-top:4px}
+#xrep{margin:auto 0 0;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:10px;background:var(--ac);color:#fff;border:0;font-weight:600}#xrep:hover{filter:brightness(1.1)}#xrep[hidden]{display:none}
+.xmain{display:flex;flex-direction:column;min-width:0;min-height:0}
+.xtop{display:flex;align-items:center;gap:12px;padding:20px 22px 10px}.xtop h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;flex:1}
+.xtop button{margin:0;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:var(--sub);font-size:14px}.xtop button:hover{background:var(--bd)}
+.xsr{margin:0 22px 6px;position:relative}.xsr input{padding:10px 12px 10px 38px;border-radius:10px;font-size:13px;background:var(--sub)}.xsr svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.xls{flex:1;overflow:auto;padding:0 14px 10px}
+.xls h4{margin:16px 10px 4px;font-size:12.5px;font-weight:700;color:var(--tx);display:flex;align-items:baseline;gap:6px}.xls h4 span{font-weight:500;color:var(--mut);font-size:11.5px}
+.xr2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.xrw{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;margin:0;padding:7px 10px;border:0;border-radius:10px;background:transparent;transition:background .12s}
+.xrw svg{display:block}.xrw .xn{font-weight:600;font-size:13px;line-height:1.25;display:flex;align-items:center;gap:6px}.xrw .xn i{font-style:normal;font-size:10.5px;font-weight:600;color:#15803d;background:#dcfce7;border-radius:99px;padding:0 7px}
+.xrw .xdsc{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xrw .xar{opacity:0;color:var(--ac);transition:opacity .12s,transform .12s;transform:translateY(-3px)}
+.xrw:hover,.xrw:focus-visible{background:color-mix(in srgb,var(--ac) 9%,transparent);outline:none}.xrw:hover .xar,.xrw:focus-visible .xar{opacity:1;transform:none}
+.xrw.xr{pointer-events:none;animation:xp .8s infinite alternate}
+.xno{padding:40px 20px;text-align:center;color:var(--mut)}
+.xft{grid-column:1/-1;border-top:1px solid var(--bd);padding:10px 22px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mut);min-height:40px;align-items:center}
+#xst{font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#xst.ok{color:#15803d}#xst.err{color:#b91c1c}#xst.run{color:var(--ac)}
+@media (max-width:760px){.xw{grid-template-columns:1fr}.xside{display:none}.xr2{grid-template-columns:1fr}}
 
 .dctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--bd)}.dctl label{display:flex;gap:6px;align-items:center;margin:0;font-size:12px;color:var(--tx)}.dctl input{width:auto}.dctl input[type=color]{width:34px;height:26px;padding:0}
 .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding-top:12px}.dc{display:flex;flex-direction:column;gap:4px;margin:0;padding:8px;border-radius:10px;text-align:left}.dc img{width:100%;aspect-ratio:612/792;background:#f3f4f6;border:1px solid var(--bd);border-radius:4px;display:block}.dc span{font-weight:600;font-size:12px}.dc small{color:var(--mut);font-size:11px}.dc:hover{box-shadow:0 0 0 2px var(--ac) inset}.dc.on{box-shadow:0 0 0 3px #16a34a inset}
@@ -689,27 +691,32 @@ const FMTS=[
 ['Paquete','eml','Correo (.eml)','Borrador de correo con el PDF adjunto',m=>xEml(m)],
 ['Paquete','zip','Paquete ZIP','PDF + PNG + Word + Excel + JSON',m=>xPkg(m)]];
 const XCOL={PDF:'#b91c1c',Imagen:'#7c3aed',Documento:'#1d4ed8','Presentación':'#c2410c',Datos:'#047857',Paquete:'#a16207'};
-async function xRun(i){const[cat,ext,lab,,fn,suf]=FMTS[i],st=$('xst'),ch=document.querySelector(`#xm [data-x="${i}"]`);
+async function xRun(i){const[cat,ext,lab,,fn,suf]=FMTS[i],st=$('xst'),ch=document.querySelector(`#xm .xrw[data-x="${i}"]`);
 if(!chk()){st.className='err';st.textContent='Faltan campos por llenar antes de exportar.';return}
 st.className='run';st.textContent='Generando '+lab+'…';ch&&ch.classList.add('xr');
 try{render();const m=xModel(),b=await fn(m),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=xName(m,ext,suf||'');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 st.className='ok';st.textContent='✔ '+lab+' descargado: '+a.download;try{localStorage.spxl=i}catch(e){}
-document.querySelectorAll('#xm .xc.xl').forEach(x=>{x.classList.remove('xl');x.querySelector('em')?.remove()});if(ch){ch.classList.add('xl');ch.insertAdjacentHTML('beforeend','<em>★</em>')}}
+document.querySelectorAll('#xm .xrw.xl').forEach(x=>{x.classList.remove('xl');x.querySelector('.xn i')?.remove()});if(ch){ch.classList.add('xl');ch.querySelector('.xn').insertAdjacentHTML('beforeend','<i>Último</i>')}xRep(i)}
 catch(e){console.error(e);st.className='err';st.textContent='No se pudo generar '+lab+': '+e.message}
 finally{ch&&ch.classList.remove('xr')}}
-let XTAB='Todos';
-function xTab(c){XTAB=c;document.querySelectorAll('#xm .xtb button').forEach(b=>b.classList.toggle('on',b.dataset.t==c));document.querySelectorAll('#xm section').forEach(x=>x.hidden=c!='Todos'&&x.dataset.c!=c)}
-function xOpen(){let last=-1,sub='Elige un formato para descargar';try{last=+(localStorage.spxl??-1)}catch(e){}
-try{sub=xName(xModel(),'x').slice(0,-2)}catch(e){}
-const cats=[...new Set(FMTS.map(f=>f[0]))],cnt=c=>FMTS.filter(f=>f[0]==c).length,short=l=>{l=l.replace(/\s*\(\.\w+\)$/,'').replace(/^PowerPoint · /,'').replace(/^OpenDocument hoja$/,'OpenDoc hoja');return l[0].toUpperCase()+l.slice(1)};
-$('xm').innerHTML=`<div class=xw><div class=xh><div class=xi>⬇</div><div class=xhd><b>Exportar solicitud</b><small>${esc(sub)}</small></div><button id=xx title="Cerrar (Esc)">✕</button></div>
-<div class=xtb>${['Todos',...cats].map(c=>`<button data-t="${c}">${c}<i>${c=='Todos'?FMTS.length:cnt(c)}</i></button>`).join('')}</div>
-<div class=xbd>${cats.map(c=>`<section data-c="${c}"><h4 style="--k:${XCOL[c]}">${c}<span>${cnt(c)}</span></h4><div class=xg>${FMTS.map((f,i)=>f[0]!=c?'':`<button class="xc${i==last?' xl':''}" data-x=${i} title="${esc(f[3])}"><b style="background:${XCOL[c]}">${f[1].toUpperCase()}</b><span>${esc(short(f[2]))}</span>${i==last?'<em>★</em>':''}</button>`).join('')}</div></section>`).join('')}</div>
-<div class=xft><div id=xst></div><div class=xdn><span id=xd>Pasa el cursor sobre un formato para ver para qué sirve.</span><span>${FMTS.length} formatos</span></div></div></div>`;
-xTab(XTAB);$('xm').hidden=false}
+const xShort=l=>{l=l.replace(/\s*\(\.\w+\)$/,'').replace(/^PowerPoint · /,'PowerPoint ').replace(/^OpenDocument hoja$/,'OpenDocument hoja');return l};
+const xIco=(e,c)=>`<svg viewBox="0 0 34 42" width=34 height=42 aria-hidden=true><path d="M3 1h19l9 9v29a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#cbd5e1"/><path d="M22 1v9h9" fill="#eef2f7" stroke="#cbd5e1"/><path d="M6 15h12M6 19h16" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/><rect x="1" y="25" width="32" height="12" fill="${c}"/><text x="17" y="34" text-anchor="middle" font-size="${e.length>3?7.5:8.5}" font-weight="700" fill="#fff" font-family="Segoe UI,Arial,sans-serif">${e.toUpperCase()}</text></svg>`;
+function xRep(i){const b=$('xrep');if(!b)return;if(!(i>=0)){b.hidden=true;return}b.hidden=false;b.dataset.x=i;b.querySelector('span').textContent='Descargar de nuevo: '+xShort(FMTS[i][2])}
+function xFind(q){q=q.trim().toLowerCase();let n=0,last=null;document.querySelectorAll('#xm .xrw').forEach(r=>{const ok=!q||r.dataset.q.includes(q);r.hidden=!ok;if(ok){n++;last=r}});
+document.querySelectorAll('#xm section').forEach(s=>s.hidden=!s.querySelector('.xrw:not([hidden])'));$('xno').hidden=n>0;if(!n)$('xno').textContent='Ningún formato coincide con «'+q+'»';return n==1?last:null}
+function xOpen(){let last=-1,m=null;try{last=+(localStorage.spxl??-1)}catch(e){}try{m=xModel()}catch(e){}
+const cats=[...new Set(FMTS.map(f=>f[0]))],cnt=c=>FMTS.filter(f=>f[0]==c).length,arrow='<svg class=xar width=16 height=16 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>';
+$('xm').innerHTML=`<div class=xw><aside class=xside><div class="xpg ld" id=xpg></div><div class=xmeta>${m?`<b>${esc(m.tipo)}</b><span>${esc(m.agencia)}</span><span>${esc(m.contratista)}</span><span class=xmt>${esc(m.montoTxt)}</span><span id=xpn></span>`:'<b>Solicitud de pago</b>'}</div><button id=xrep hidden><svg width=16 height=16 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg><span></span></button></aside>
+<div class=xmain><div class=xtop><h2>Descargar como</h2><button id=xx title="Cerrar (Esc)">✕</button></div>
+<div class=xsr><svg width=16 height=16 viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><circle cx=7 cy=7 r=5></circle><path d="M11 11l3.5 3.5"/></svg><input id=xq type=search placeholder="Buscar: Word, Excel, imagen, correo…" autocomplete=off></div>
+<div class=xls>${cats.map(c=>`<section data-c="${c}"><h4>${c}<span>${cnt(c)}</span></h4><div class=xr2>${FMTS.map((f,i)=>f[0]!=c?'':`<button class="xrw${i==last?' xl':''}" data-x=${i} data-q="${esc((f[2]+' '+f[1]+' '+f[3]+' '+c).toLowerCase())}">${xIco(f[1],XCOL[c])}<span><span class=xn>${esc(xShort(f[2]))}${i==last?'<i>Último</i>':''}</span><span class=xdsc>${esc(f[3])}</span></span>${arrow}</button>`).join('')}</div></section>`).join('')}<div class=xno id=xno hidden></div></div></div>
+<div class=xft><span id=xst>Se descarga con el nombre de la solicitud.</span><span>${FMTS.length} formatos</span></div></div>`;
+xRep(last);$('xm').hidden=false;try{$('xq').focus({preventScroll:true})}catch(e){}
+(async()=>{try{const{P}=xOps(false),cv=await xCanvas(.7,false,false,0),im=new Image();im.src=cv.toDataURL('image/jpeg',.88);im.alt='Vista previa de la hoja';const pg=$('xpg');if(pg){pg.classList.remove('ld');pg.appendChild(im);const n=$('xpn');if(n)n.textContent=P.pg.length+(P.pg.length>1?' páginas':' página')}}catch(e){console.error(e)}})()}
 $('xb').onclick=xOpen;
-$('xm').onclick=e=>{const t=e.target.closest('[data-x],[data-t],#xx');if(e.target==$('xm')||(t&&t.id=='xx'))$('xm').hidden=true;else if(t&&t.dataset.t)xTab(t.dataset.t);else if(t&&t.dataset.x!=null)xRun(+t.dataset.x)};
-$('xm').onmouseover=$('xm').onfocusin=e=>{const t=e.target.closest&&e.target.closest('[data-x]');if(t&&$('xd'))$('xd').textContent=FMTS[+t.dataset.x][3]};
+$('xm').onclick=e=>{const t=e.target.closest('[data-x],#xx');if(e.target==$('xm')||(t&&t.id=='xx'))$('xm').hidden=true;else if(t&&t.dataset.x!=null)xRun(+t.dataset.x)};
+$('xm').oninput=e=>{if(e.target.id=='xq')xFind(e.target.value)};
+$('xm').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='xq'){const r=xFind($('xq').value);if(r)xRun(+r.dataset.x)}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('xm').hidden)$('xm').hidden=true});
 
 // ===== Diseños profesionales de la hoja =====
