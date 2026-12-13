@@ -110,6 +110,10 @@ body.edit #grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-a
 .rbl{list-style:none;margin:0;padding:0;border:1px solid var(--bd);border-radius:10px}
 .rbl li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--bd)}
 .rbl li:first-child{border-top:0}.rbl li span{flex:1;font-size:13px}
+.rbck{flex:1;display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0}.rbck input{width:17px;height:17px;accent-color:var(--acc);flex:none}
+.rbl li small{display:block;color:var(--mut);font-size:11px}
+.rbl{max-height:300px;overflow:auto}
+.rbsel{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.lb.pri{background:color-mix(in srgb,var(--acc) 80%,#000);color:#fff;border-color:transparent;font-weight:600}.lb.pri:disabled{opacity:.5;cursor:default}
 .rbfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--mut);gap:8px}
 footer{margin-top:12px;color:var(--mu);font-size:12.5px}
 </style>
@@ -143,10 +147,10 @@ footer{margin-top:12px;color:var(--mu);font-size:12.5px}
     <p class="m">Los datos de cada app viven en este navegador. Guarda el ZIP en tu equipo o en la nube para no perderlos si se borra el navegador o cambias de computadora.</p>
     <button class="pb" id="rbZip" type="button"><span class="e">🗂️</span><span>Respaldar datos de todas las apps (ZIP)<small>Proyectos, reportes, fotos, planos, firmas y configuración de todas las apps, en un solo archivo.</small></span></button>
     <button class="pb sec" id="rbRest" type="button"><span class="e">♻️</span><span>Restaurar respaldo<small>Elige un ZIP de respaldo para regresar los datos a este navegador.</small></span></button>
-    <button class="pb sec" id="rbHtml" type="button"><span class="e">📦</span><span>Descargar HTML de todas las apps (ZIP)<small>Todas las apps publicadas con sus carpetas, logos y catálogos.</small></span></button>
+    <button class="pb sec" id="rbHtml" type="button"><span class="e">📦</span><span>Descargar HTML de todas las apps (ZIP)<small>Lo más reciente de GitHub: todas las apps con sus carpetas, logos, catálogos y archivos, en un solo ZIP.</small></span></button>
     <input type="file" id="rbFile" accept=".zip,application/zip" hidden>
     <div class="rbmsg" id="rbMsg" role="status" aria-live="polite"></div>
-    <h3>Descargar el HTML de una sola app</h3><ul class="rbl" id="rbLista"></ul>
+    <h3>Elegir qué apps descargar</h3><div class="rbsel"><button class="lb" id="rbTodas" type="button">Marcar / desmarcar todas</button><button class="lb pri" id="rbSelBtn" type="button" disabled>⬇ Elige las apps</button></div><ul class="rbl" id="rbLista"></ul>
     <div class="rbfoot"><span>La contraseña se vuelve a pedir al cerrar el navegador.</span><button class="lb" id="rbSalir" type="button">🔒 Bloquear</button></div>
   </div>
 </div></div>
@@ -299,7 +303,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',pintaTema);
 $('ed').innerHTML=PEN;pintarFS();pintaTema();pintarChips();draw();
 
 /* ---------- Respaldo: datos de todas las apps y sus HTML (con contraseña) ---------- */
-const RB_H='f2d91d23d09e6ac99679845c0fa16a0649ce65fef18e9e7dc3451f816ab95844',RB_K='cge_menu_respaldo';
+const RB_H='96a622c3325c91439ebf45fd5101904465c41c88ff7255d44b6d83dec3875ff0',RB_K='cge_menu_respaldo';
 // Bases de datos conocidas (por si el navegador no permite listarlas)
 const RB_DBS=['CamarasPlano','fichero-app','MueblesPlano','rfcge','SolicitudesPagoCGE'];
 // A qué app pertenece cada dato guardado (para el LEEME y el resumen)
@@ -315,7 +319,7 @@ const rbFecha=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.ge
 const rbMB=n=>n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
 function rbBajar(blob,nombre){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function rbMsg(t,tipo){const m=$('rbMsg');m.textContent=t||'';m.className='rbmsg'+(tipo?' '+tipo:'')}
-function rbOcupado(on){document.querySelectorAll('#rbPanel button').forEach(b=>b.disabled=on)}
+function rbOcupado(on){document.querySelectorAll('#rbPanel button').forEach(b=>b.disabled=on);if(!on)rbCuentaSel()}
 
 /* ZIP sin librerías: comprime con deflate cuando el navegador lo permite */
 const RB_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -432,32 +436,66 @@ async function rbRestaurar(file){
  }catch(e){console.error(e);rbMsg('No se pudo restaurar: '+(e&&e.message||e),'err')}
  rbOcupado(false)}
 
-/* Descargar los HTML publicados de las apps */
+/* Descargar los HTML publicados de las apps.
+   La lista de archivos se lee del repositorio en GitHub, así siempre sale lo más reciente
+   (si GitHub no responde, se usa la lista fija de abajo). */
 const rbBase=()=>new URL('../',location.href).href;
-function rbCarpetas(){const l=[{id:'mantenimientos',n:'Mantenimientos intermedios',dir:''},{id:'menu',n:'Menú de apps',dir:'menu/'}];
- APPS.filter(a=>a.on&&a.url&&a.url!=='../').forEach(a=>l.push({id:a.id,n:nom(a),dir:a.url.replace(/^\.\.\//,'').replace(/\/?$/,'/')}));
- if(!l.some(x=>x.dir==='recortador-circulo/'))l.push({id:'recortador-circulo',n:'Recortador Circular',dir:'recortador-circulo/'});return l}
-async function rbTraer(ruta){const r=await fetch(rbBase()+ruta,{cache:'no-store'});if(!r.ok)throw new Error(ruta+' ('+r.status+')');return new Uint8Array(await r.arrayBuffer())}
-async function rbArchivosDe(c){const l=[c.dir+'index.html'];(RB_EXTRA[c.dir.replace(/\/$/,'')]||[]).forEach(f=>l.push(c.dir+f));
- if(c.dir==='fichero/'){l.push('fichero/publicado/manifiesto.json');try{const m=JSON.parse(new TextDecoder().decode(await rbTraer('fichero/publicado/manifiesto.json')));(m.archivos||[]).forEach(f=>l.push('fichero/publicado/'+f))}catch(e){}}
- return l}
+const RB_REPO='victorscge/cge_mantenimientos',RB_RAMA='main';
+const RB_NOMBRES={'menu':'Menú de apps','recortador-circulo':'Recortador Circular','taller-foton-sur':'Taller FOTON Sur (listado de equipo)','logos':'Logos de las marcas'};
+let rbArbol=null; // rutas de todos los archivos del repo
+async function rbListarRepo(){
+ if(rbArbol)return rbArbol;
+ try{const r=await fetch('https://api.github.com/repos/'+RB_REPO+'/git/trees/'+RB_RAMA+'?recursive=1',{cache:'no-store'});
+  if(r.ok){const j=await r.json();if(j&&j.tree){rbArbol=j.tree.filter(x=>x.type==='blob'&&!/^\./.test(x.path)&&!/\/\./.test(x.path)).map(x=>x.path);return rbArbol}}}catch(e){}
+ // Respaldo: lista fija
+ const l=['index.html','menu/index.html',...RB_LOGOS];
+ APPS.filter(a=>a.on&&a.url&&a.url!=='../').forEach(a=>{const d=a.url.replace(/^\.\.\//,'').replace(/\/?$/,'/');l.push(d+'index.html');(RB_EXTRA[d.replace(/\/$/,'')]||[]).forEach(f=>l.push(d+f))});
+ l.push('recortador-circulo/index.html','respaldo/camaras-plano/index.html','respaldo/muebles-plano/index.html','respaldo/muebles-plano/catalogo.json');
+ try{const m=JSON.parse(new TextDecoder().decode(await rbTraer('fichero/publicado/manifiesto.json')));l.push('fichero/publicado/manifiesto.json');(m.archivos||[]).forEach(f=>l.push('fichero/publicado/'+f))}catch(e){}
+ return [...new Set(l)]}
+/* Carpetas (apps) que hay en el repositorio */
+async function rbCarpetasRepo(){
+ const rutas=await rbListarRepo(),l=[{id:'mantenimientos',n:'Mantenimientos intermedios',dir:''}],vistas={};
+ rutas.forEach(p=>{const i=p.indexOf('/');if(i>0)vistas[p.slice(0,i)]=1});
+ const orden=Object.keys(vistas).filter(d=>d!=='logos');
+ const porApp=d=>APPS.find(a=>a.url&&a.url.replace(/^\.\.\//,'').replace(/\/$/,'')===d);
+ orden.sort((a,b)=>{const ia=APPS.indexOf(porApp(a)),ib=APPS.indexOf(porApp(b));return (ia<0?999:ia)-(ib<0?999:ib)||a.localeCompare(b)});
+ orden.forEach(d=>{const a=porApp(d);l.push({id:a?a.id:d,n:a?nom(a):(RB_NOMBRES[d]||d.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())),dir:d+'/'})});
+ if(vistas.logos)l.push({id:'logos',n:RB_NOMBRES.logos,dir:'logos/'});
+ return l.map(c=>Object.assign(c,{rutas:rutas.filter(p=>c.dir?p.startsWith(c.dir):!p.includes('/'))}))}
+async function rbTraer(ruta){const r=await fetch(rbBase()+ruta.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'});if(!r.ok)throw new Error(ruta+' ('+r.status+')');return new Uint8Array(await r.arrayBuffer())}
 function rbSinServidor(){if(location.protocol==='file:'){rbMsg('Para descargar los HTML abre el menú desde la página publicada en GitHub (no desde el archivo local).','err');return true}return false}
-async function rbHtmlTodos(){if(rbSinServidor())return;rbOcupado(true);rbMsg('Descargando los HTML de las apps…');
- try{const files=[],fallas=[],rutas=[];for(const c of rbCarpetas())rutas.push(...await rbArchivosDe(c));rutas.push(...RB_LOGOS);
+/* Descarga las carpetas elegidas en un ZIP (con logos si van varias apps) */
+async function rbDescargar(ids,nombreZip){
+ if(rbSinServidor())return;rbOcupado(true);rbMsg('Revisando los archivos en GitHub…');
+ try{const cs=(await rbCarpetasRepo()).filter(c=>ids.includes(c.id));if(!cs.length)throw new Error('No hay apps seleccionadas.');
+  let rutas=[];cs.forEach(c=>rutas.push(...c.rutas));
+  const sola=cs.length===1&&cs[0].id!=='logos';
+  if(!sola&&!ids.includes('logos'))(await rbListarRepo()).filter(p=>p.startsWith('logos/')).forEach(p=>rutas.push(p));
+  rutas=[...new Set(rutas)];
+  if(sola&&rutas.length===1){const c=cs[0],nm=(c.dir?c.dir.replace(/\/$/,''):'mantenimientos-intermedios')+'.html';
+   rbBajar(new Blob([await rbTraer(rutas[0])],{type:'text/html'}),nm);rbMsg('Listo: '+nm,'ok');rbOcupado(false);return}
+  const files=[],fallas=[];
   for(let i=0;i<rutas.length;i++){rbMsg('Descargando '+(i+1)+' de '+rutas.length+'…');try{files.push({name:rutas[i],data:await rbTraer(rutas[i])})}catch(e){fallas.push(rutas[i])}}
   if(!files.length)throw new Error('No se pudo descargar ningún archivo.');
-  rbMsg('Armando el ZIP…');const zip=await rbZip(files);rbBajar(zip,'Apps_CGE_HTML_'+rbFecha()+'.zip');
-  rbMsg('Listo: '+files.length+' archivos, '+rbMB(zip.size)+'. Mantiene las carpetas del repositorio.'+(fallas.length?' No se encontraron: '+fallas.join(', ')+'.':''),fallas.length?'err':'ok');
- }catch(e){console.error(e);rbMsg('No se pudieron descargar los HTML: '+(e&&e.message||e),'err')}rbOcupado(false)}
-async function rbHtmlUna(id){if(rbSinServidor())return;const c=rbCarpetas().find(x=>x.id===id);if(!c)return;rbOcupado(true);rbMsg('Descargando '+c.n+'…');
- try{const rutas=await rbArchivosDe(c),nombre=(c.dir?c.dir.replace(/\/$/,''):'mantenimientos-intermedios');
-  if(rutas.length===1){rbBajar(new Blob([await rbTraer(rutas[0])],{type:'text/html'}),nombre+'.html');rbMsg('Listo: '+nombre+'.html','ok')}
-  else{const files=[];for(const r of rutas)files.push({name:r,data:await rbTraer(r)});rbBajar(await rbZip(files),nombre+'.zip');rbMsg('Listo: '+nombre+'.zip (trae el HTML y sus datos publicados).','ok')}
+  rbMsg('Armando el ZIP…');const zip=await rbZip(files);
+  const nombre=nombreZip||(sola?(cs[0].dir?cs[0].dir.replace(/\/$/,''):'mantenimientos-intermedios'):'Apps_CGE_seleccion_'+rbFecha())+'.zip';
+  rbBajar(zip,nombre);
+  rbMsg('Listo: '+nombre+' · '+cs.length+(cs.length===1?' app, ':' apps, ')+files.length+' archivos, '+rbMB(zip.size)+'. Conserva las carpetas del repositorio.'+(fallas.length?' No se encontraron: '+fallas.join(', ')+'.':''),fallas.length?'err':'ok');
  }catch(e){console.error(e);rbMsg('No se pudo descargar: '+(e&&e.message||e),'err')}rbOcupado(false)}
+async function rbHtmlTodos(){const cs=await rbCarpetasRepo();return rbDescargar(cs.map(c=>c.id),'Apps_CGE_HTML_'+rbFecha())}
+function rbHtmlUna(id){return rbDescargar([id])}
+function rbSel(){return Array.from(document.querySelectorAll('#rbLista input[type=checkbox]:checked')).map(x=>x.value)}
+function rbCuentaSel(){const n=rbSel().length;$('rbSelBtn').disabled=!n;$('rbSelBtn').textContent=n?'⬇ Descargar '+n+(n===1?' seleccionada':' seleccionadas')+' (ZIP)':'⬇ Elige las apps'}
+async function rbPintaLista(){
+ $('rbLista').innerHTML='<li><span>Revisando las apps publicadas…</span></li>';
+ const cs=await rbCarpetasRepo();
+ $('rbLista').innerHTML=cs.map(c=>`<li><label class="rbck"><input type="checkbox" value="${esc(c.id)}"><span>${esc(c.n)}<small>${c.rutas.length} ${c.rutas.length===1?'archivo':'archivos'}${c.dir?' · '+esc(c.dir):' · raíz'}</small></span></label><button class="lb" type="button" data-rbh="${esc(c.id)}" title="Descargar solo esta">⬇</button></li>`).join('');
+ rbCuentaSel()}
 
 /* Ventana de respaldo con contraseña */
 function rbPinta(){const ok=rbOk();$('rbLock').hidden=ok;$('rbPanel').hidden=!ok;
- if(ok)$('rbLista').innerHTML=rbCarpetas().map(c=>`<li><span>${esc(c.n)}</span><button class="lb" type="button" data-rbh="${esc(c.id)}">⬇ HTML</button></li>`).join('');
+ if(ok){if(location.protocol==='file:'){$('rbLista').innerHTML='<li><span>Abre el menú desde GitHub para ver y descargar las apps.</span></li>';rbCuentaSel()}else rbPintaLista()}
  else setTimeout(()=>$('rbPass').focus(),30)}
 function rbAbrir(){rbMsg('');$('rbErr').textContent='';$('rbPass').value='';$('rbDlg').hidden=false;document.body.style.overflow='hidden';rbPinta()}
 function rbCerrar(){$('rbDlg').hidden=true;document.body.style.overflow=''}
@@ -473,6 +511,9 @@ $('rbZip').onclick=rbRespaldar;$('rbHtml').onclick=rbHtmlTodos;
 $('rbRest').onclick=()=>$('rbFile').click();
 $('rbFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)rbRestaurar(f)};
 $('rbLista').addEventListener('click',e=>{const b=e.target.closest('[data-rbh]');if(b)rbHtmlUna(b.dataset.rbh)});
+$('rbLista').addEventListener('change',rbCuentaSel);
+$('rbTodas').onclick=()=>{const cs=Array.from(document.querySelectorAll('#rbLista input[type=checkbox]')),on=cs.some(c=>!c.checked);cs.forEach(c=>c.checked=on);rbCuentaSel()};
+$('rbSelBtn').onclick=()=>{const ids=rbSel();if(ids.length)rbDescargar(ids)};
 </script>
 </body>
 </html>
