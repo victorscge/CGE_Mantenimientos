@@ -106,7 +106,7 @@ button:disabled{opacity:.4;cursor:default}button:disabled:hover{background:#3741
 #side .sub{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#991b1b;border-top:1px solid #eef0f3;padding-top:8px;margin-bottom:-4px}
 #side .r2{display:flex;flex-wrap:wrap;gap:4px 14px}#side .pref{display:grid;grid-template-columns:1fr 1fr;gap:6px}#side .pref label{font-size:11.5px;color:#6b7280;display:flex;flex-direction:column;gap:3px}
 #side .it button.mv{font-size:10px;padding:0 3px;color:#9ca3af}#side .it button.mv:hover{color:#2563eb}#side .it.off{opacity:.45}
-#bar .tfire{box-shadow:inset 0 -3px 0 #ef4444}#bar .tcam{box-shadow:inset 0 -3px 0 #60a5fa}#bar .tnet{box-shadow:inset 0 -3px 0 #10b981}.sxbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}.sxbox>b{font-size:12px;color:#334155}.sxl{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.sxl span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#075985}.sxl i{font-style:normal;color:#94a3b8;font-size:12px}.sxg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:4px 10px;margin:6px 0 4px}.sxg label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;padding:3px 6px;border-radius:6px;border-left:3px solid #cbd5e1}.sxg .c{border-color:#3b82f6}.sxg .f{border-color:#ef4444}.sxg .n{border-color:#10b981}.sxg input{width:auto!important;margin:0}.sxbox small{color:#64748b;font-size:11.5px}
+#bar .tfire{box-shadow:inset 0 -3px 0 #ef4444}#bar .tcam{box-shadow:inset 0 -3px 0 #60a5fa}#bar .tnet{box-shadow:inset 0 -3px 0 #10b981}#bar .tsign{box-shadow:inset 0 -3px 0 #22c55e}#laybar .ly.lsig input:checked+i{background:#16a34a;border-color:#16a34a}#side .sw2.g{background:#16a34a}.sxbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}.sxbox>b{font-size:12px;color:#334155}.sxl{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.sxl span{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:#e0f2fe;color:#075985}.sxl i{font-style:normal;color:#94a3b8;font-size:12px}.sxg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:4px 10px;margin:6px 0 4px}.sxg label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;padding:3px 6px;border-radius:6px;border-left:3px solid #cbd5e1}.sxg .c{border-color:#3b82f6}.sxg .f{border-color:#ef4444}.sxg .n{border-color:#10b981}.sxg input{width:auto!important;margin:0}.sxbox small{color:#64748b;font-size:11.5px}
 
 body.present #bar,body.present #side,body.present #rpanel,body.present #lvbar,body.present #laybar,body.present #pv,body.present #cb,body.present .tool{display:none!important}
 body.present #wrap{display:block!important;background:#fff}body.present #main{height:100vh}body.present #cv{cursor:grab}body.present #cv:active{cursor:grabbing}
@@ -249,7 +249,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="row tools">
 <button data-t="sel" class="tsel" title="Seleccionar y mover (Esc)">⬚ Seleccionar</button>
 <span class="tg"><b>Muebles</b><button data-t="place" title="Coloca el mueble elegido en el catálogo">Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble</span></span></span>
-<span class="tg"><b>Equipos</b><button data-t="cam" class="tcam" title="Coloca una cámara (clic en el plano)">Cámara</button><button data-t="smoke" class="tfire" title="Coloca detectores de humo (varios seguidos)">Detector</button><button data-t="ext" class="tfire" title="Coloca extintores (varios seguidos)">Extintor</button><span class="vs"></span><button data-t="ap" class="tnet" title="Coloca access points de Wi-Fi (varios seguidos)">Access point</button><button data-t="rep" class="tnet" title="Coloca repetidores o nodos mesh (varios seguidos)">Repetidor</button><button data-t="node" class="tnet" title="Coloca nodos de red / salidas de datos (varios seguidos)">Nodo</button></span>
+<span class="tg"><b>Equipos</b><button data-t="cam" class="tcam" title="Coloca una cámara (clic en el plano)">Cámara</button><button data-t="smoke" class="tfire" title="Coloca detectores de humo (varios seguidos)">Detector</button><button data-t="ext" class="tfire" title="Coloca extintores (varios seguidos)">Extintor</button><button data-t="lamp" class="tfire" title="Coloca lámparas de emergencia (varias seguidas)">Lámpara</button><button data-t="sign" class="tsign" title="Coloca señalética (el tipo se elige en la pestaña Seguridad o en el panel de la señal)">Señal</button><span class="vs"></span><button data-t="ap" class="tnet" title="Coloca access points de Wi-Fi (varios seguidos)">Access point</button><button data-t="rep" class="tnet" title="Coloca repetidores o nodos mesh (varios seguidos)">Repetidor</button><button data-t="node" class="tnet" title="Coloca nodos de red / salidas de datos (varios seguidos)">Nodo</button></span>
 <span class="tg"><b>Dibujo</b><button data-t="wall" title="Muros que limitan la visión y la cobertura">Muro</button><select id="wmode" title="Tipo de muro"><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="arc">Arco (3 puntos)</option><option value="circle">Círculo</option></select><span class="vs"></span><button data-t="zone" title="Dibuja una zona (área) del mobiliario">Zona</button><select id="zmode" title="Forma de la zona"><option value="rect">Rectángulo</option><option value="poly">Polígono</option></select></span>
 <span class="rgt"></span><span class="dd" id="pdd"><button id="pddb" title="Importar, cambiar, escalar, recortar o girar el plano, y zonas de impresión">🗺 Plano ▾</button><div class="ddm" id="pddm" hidden>
 <label class="b">Importar plano nuevo (PDF / imagen)<small>empieza la planta desde cero</small><input id="file" type="file" accept=".pdf,image/*" hidden></label>
@@ -273,7 +273,9 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="fld"><div class="lb"><span>Tipo de detector</span></div><select id="pk"></select></div>
 <div class="fld"><div class="lb"><span>Altura de techo</span><small>ajusta la separación</small></div><div class="r"><input type="range" id="ph_s" min="2" max="12" step="0.1" value="3"><div class="num"><input type="number" id="ph" min="2" step="0.1" value="3"><em>m</em></div></div><button class="mini" id="prec">Usar radio recomendado</button><div class="note" id="precn"></div></div>
 </div>
-<div id="fnet" class="grp" hidden> <div class="fld"><div class="lb"><span>Tipo</span></div><select id="pnk"></select></div> <div class="fld" id="pnpw"><div class="lb"><span>Salidas</span><small>puertos del nodo</small></div><input type="number" id="pnp" min="1" max="48" step="1" value="1"></div> </div> <div id="fext" class="grp" hidden>
+<div id="fnet" class="grp" hidden> <div class="fld"><div class="lb"><span>Tipo</span></div><select id="pnk"></select></div> <div class="fld" id="pnpw"><div class="lb"><span>Salidas</span><small>puertos del nodo</small></div><input type="number" id="pnp" min="1" max="48" step="1" value="1"></div> </div> <div id="fsl" class="grp" hidden> <div id="psgw"> <div class="fld"><div class="lb"><span>Tipo de señal</span></div><select id="psk"></select></div> <div class="fld" id="ptxw"><div class="lb"><span>Texto de la señal</span><small>máx. 14 letras en el plano</small></div><input type="text" id="ptx" maxlength="40"></div> <div class="fld"><div class="lb"><span>Medida / material</span></div><input type="text" id="pmed"></div> </div>
+ <div class="fld"><div class="lb"><span id="psaL">Giro</span></div><div class="r"><input type="range" id="psa_s" min="0" max="359" step="1" value="0"><div class="num"><input type="number" id="psa" min="0" max="359" step="1" value="0"><em>°</em></div></div></div>
+ <div class="fld"><div class="lb"><span>Precio unitario</span><small>para la tabla del reporte</small></div><div class="num"><input type="number" id="ppu" min="0" step="1" value="0"><em>$</em></div></div> </div> <div id="fext" class="grp" hidden>
 <div class="fld"><div class="lb"><span>Agente extintor</span></div><select id="pg"></select></div>
 <div class="fld"><div class="lb"><span>Capacidad</span></div><div class="r"><input type="range" id="pkg_s" min="1" max="12" step="0.5" value="6"><div class="num"><input type="number" id="pkg" min="1" step="0.5" value="6"><em>kg</em></div></div><div class="chips" id="kchips"></div></div>
 <div class="fld"><div class="lb"><span>Distancia máx. de recorrido</span><small>NOM-002, por clase de fuego</small></div><div class="chips" id="krchips"></div></div>
@@ -306,7 +308,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 </div></section></aside><canvas id="cv"></canvas><div id="prtop" hidden><b id="prpn"></b><span id="prlv"></span></div>
 <div id="prh" hidden><button id="prprev" title="Planta anterior (←)">◀</button><span id="prlvn"></span><button id="prnext" title="Planta siguiente (→)">▶</button><span class="vs"></span>
 <label title="Mostrar u ocultar"><input type="checkbox" data-pl="mue" checked> Muebles</label><label><input type="checkbox" data-pl="zon" checked> Zonas</label><label><input type="checkbox" data-pl="sec" checked> Equipos</label><label><input type="checkbox" data-pl="lab" checked> Códigos</label><span class="vs"></span>
-<button id="prfit" title="Ver el plano completo (F)">⤢ Ajustar</button><button id="prexit" title="Salir (Esc)">✕ Salir</button></div><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label><label class="ly"><input type="checkbox" data-l="mue" checked><i></i>Muebles</label><label class="ly lcam"><input type="checkbox" data-l="cam" checked><i></i>Cámaras</label><label class="ly lfire"><input type="checkbox" data-l="smoke" checked><i></i>Detectores</label><label class="ly lfire"><input type="checkbox" data-l="ext" checked><i></i>Extintores</label><label class="ly lnet"><input type="checkbox" data-l="ap" checked><i></i>Access points</label><label class="ly lnet"><input type="checkbox" data-l="rep" checked><i></i>Repetidores</label><label class="ly lnet"><input type="checkbox" data-l="node" checked><i></i>Nodos</label><label class="ly"><input type="checkbox" data-l="wall" checked><i></i>Muros</label><label class="ly"><input type="checkbox" data-l="pz" checked><i></i>Zonas de impresión</label></div></div>
+<button id="prfit" title="Ver el plano completo (F)">⤢ Ajustar</button><button id="prexit" title="Salir (Esc)">✕ Salir</button></div><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label><label class="ly"><input type="checkbox" data-l="mue" checked><i></i>Muebles</label><label class="ly lcam"><input type="checkbox" data-l="cam" checked><i></i>Cámaras</label><label class="ly lfire"><input type="checkbox" data-l="smoke" checked><i></i>Detectores</label><label class="ly lfire"><input type="checkbox" data-l="ext" checked><i></i>Extintores</label><label class="ly lfire"><input type="checkbox" data-l="lamp" checked><i></i>Lámparas</label><label class="ly lsig"><input type="checkbox" data-l="sign" checked><i></i>Señalética</label><label class="ly lnet"><input type="checkbox" data-l="ap" checked><i></i>Access points</label><label class="ly lnet"><input type="checkbox" data-l="rep" checked><i></i>Repetidores</label><label class="ly lnet"><input type="checkbox" data-l="node" checked><i></i>Nodos</label><label class="ly"><input type="checkbox" data-l="wall" checked><i></i>Muros</label><label class="ly"><input type="checkbox" data-l="pz" checked><i></i>Zonas de impresión</label></div></div>
 <div id="side">
 <div class="tabs" id="tabs"><button data-tab="plano" class="on">Muebles</button><button data-tab="sec">Seguridad <span id="tsec"></span></button><button data-tab="docs">Documentos <span id="tdocs"></span></button></div>
 <div class="pane" data-pane="plano">
@@ -349,6 +351,11 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="fld"><div class="lb"><span>Radio de extintor nuevo</span></div><div class="r"><input type="range" id="de_s" min="1" max="40" step="0.5" value="15"><div class="num"><input type="number" id="de" min="1" step="0.5" value="15"><em>m</em></div></div></div>
 <div class="pref p2"><label>Prefijo detectores<input type="text" id="npd" value="DH"></label><label>Prefijo extintores<input type="text" id="npe" value="EX"></label></div>
 </div></details>
+ <details class="card lay sig" open><summary><span class="sw2 g"></span>Señalética y lámparas <span id="csig"></span></summary><div class="grp"> <div class="r2"><label class="ck"><input type="checkbox" data-l="sign" checked> Señalética</label><label class="ck"><input type="checkbox" data-l="lamp" checked> Lámparas de emergencia</label></div> <div id="lsig" class="clist"></div>
+ <div class="fld"><div class="lb"><span>Tipo de señal nueva</span><small>con el botón Señal</small></div><select id="dsign"></select></div>
+ <div class="pref p2"><label>Prefijo señales<input type="text" id="npsg" value="S"></label><label>Prefijo lámparas<input type="text" id="nple" value="LE"></label></div>
+ <div class="note">Medidas y precios base de la cotización COT-000504 (Ext Fire House). Puedes cambiar medida y precio de cada señal en su panel; el reporte de incendio trae la tabla para cotizar.</div>
+ </div></details>
  <details class="card lay net" open><summary><span class="sw2 n"></span>Red (Wi-Fi y datos) <span id="cnet"></span></summary><div class="grp"> <div class="r2"><label class="ck"><input type="checkbox" data-l="ap" checked> Access points</label><label class="ck"><input type="checkbox" data-l="rep" checked> Repetidores</label><label class="ck"><input type="checkbox" data-l="node" checked> Nodos</label></div> <div id="lnet" class="clist"></div>
  <div class="fld"><div class="lb"><span>Radio de access point nuevo</span><small>interior típico 10–20 m</small></div><div class="r"><input type="range" id="dap_s" min="1" max="60" step="0.5" value="15"><div class="num"><input type="number" id="dap" min="1" step="0.5" value="15"><em>m</em></div></div></div>
  <div class="fld"><div class="lb"><span>Radio de repetidor nuevo</span></div><div class="r"><input type="range" id="drp_s" min="1" max="60" step="0.5" value="10"><div class="num"><input type="number" id="drp" min="1" step="0.5" value="10"><em>m</em></div></div></div>
@@ -472,7 +479,7 @@ let DPR=1,CW=0,CH=0,hi=null,hiT=0,hiTok=0,hiKey='';
 let cams=[],walls=[],wallPts=[],gridR=null,pzDraft=null,PZM='mue',NUMS=null,SHOWX=null,NUMC={pc:'C',pd:'DH',pe:'EX',dig:2,cont:true};
 let bg=null,items=[],zones=[],sel=null,tool='sel',view={x:20,y:20,z:1},drag=null,zonePts=[],mouse=null,crop=null,scalePts=[],active=null,ghostRot=0,cropStack=[];
 const PAL=['#2563eb','#16a34a','#f97316','#9333ea','#e11d48','#0891b2','#ca8a04','#475569'];
-const SHOWD={zon:true,lab:true,mue:true,cam:true,smoke:true,ext:true,ap:true,rep:true,node:true,wall:true,pz:true};let SHOW={...SHOWD};
+const SHOWD={zon:true,lab:true,mue:true,cam:true,smoke:true,ext:true,lamp:true,sign:true,ap:true,rep:true,node:true,wall:true,pz:true};let SHOW={...SHOWD};
 const AVTX='Presupuesto aproximado. Los precios son de referencia y pueden variar según el proveedor, la disponibilidad y la fecha de compra. Se tomaron de tiendas en internet y de cotizaciones anteriores; confirmar con cotización formal antes de comprar.';
 let REFS=[];const QD={doc:'pre',brand:'cge',rsub:'',fpre:'',fcot:'',freq:'',fsol:'',sdir:'',rnom:'',rtel:'',rhor:'',sprov:'',sprec:false,ltit:'',lpres:'',rpend:false,avis:true,avtx:AVTX,resp:'',cont:0,util:0,nota:'',cli:'',att:'',fol:'',desc:0,fle:0,iva:16,vig:15,cond:'Precios en pesos mexicanos (MXN).\nTiempo de entrega sujeto a disponibilidad del proveedor.\nAnticipo del 50% para confirmar el pedido y 50% contra entrega.'};const newQ=()=>({...JSON.parse(JSON.stringify(QD)),st:{},xsel:{plan:true,rep:false,pre:true,cot:false,req:false,one:true}});let Q=newQ();
 function loadQ(q){const o={...newQ(),...(q||{})};if(!o.st||typeof o.st!='object')o.st={};if(!o.xsel)o.xsel=newQ().xsel;if(o.fol&&!o.fpre&&!o.fcot)o[o.mode=='cli'?'fcot':'fpre']=o.fol;delete o.fol;delete o.mode;return o}
@@ -490,21 +497,34 @@ const W=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-view.x
 function rgba(h,a){const n=parseInt((h||'#888888').slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 
 // ================= SEGURIDAD: cámaras, detectores de humo, extintores y muros (de Cámaras en Plano) =================
-const TN={cam:'Cámara',smoke:'Detector de humo',ext:'Extintor',ap:'Access point',rep:'Repetidor',node:'Nodo de red'},TN2={cam:'Cámaras',smoke:'Detectores de humo',ext:'Extintores',ap:'Access points',rep:'Repetidores',node:'Nodos de red'};
-const ALLT=['cam','smoke','ext','ap','rep','node'],NETT=['ap','rep','node'],isNet=T=>NETT.includes(T);
+const TN={cam:'Cámara',smoke:'Detector de humo',ext:'Extintor',ap:'Access point',rep:'Repetidor',node:'Nodo de red',lamp:'Lámpara de emergencia',sign:'Señal'},TN2={cam:'Cámaras',smoke:'Detectores de humo',ext:'Extintores',ap:'Access points',rep:'Repetidores',node:'Nodos de red',lamp:'Lámparas de emergencia',sign:'Señalética'};
+const ALLT=['cam','smoke','ext','lamp','sign','ap','rep','node'],NOCOV=['node','lamp','sign'],noCov=T=>NOCOV.includes(T),NETT=['ap','rep','node'],isNet=T=>NETT.includes(T);
 const NETK={ap:['Techo','Pared','Exterior'],rep:['Repetidor Wi-Fi','Nodo mesh','Extensor por cable'],node:['Datos (RJ45)','Voz y datos','Fibra óptica','Rack / gabinete']};
+// señalética (catálogo base tomado de la cotización COT-000504; precio unitario editable por señal)
+const SIGNK=[
+ {k:'Salida de emergencia',l:'SALIDA',c:'e',m:'20×40 cm, estireno cal. 40',pu:70},
+ {k:'Ruta de evacuación',l:'RUTA',c:'e',m:'20×40 cm, estireno cal. 40',pu:70,ar:1},
+ {k:'Punto de reunión',l:'P. REUNIÓN',c:'e',m:'40×40 cm, estireno cal. 40',pu:100},
+ {k:'Riesgo eléctrico',l:'RIESGO ELÉC.',c:'w',m:'15×20 cm, estireno cal. 40',pu:35},
+ {k:'Extintor',l:'EXTINTOR',c:'f',m:'15×20 cm (incluida con el extintor)',pu:0},
+ {k:'Qué hacer en caso de huracán / incendio',l:'INFO',c:'i',m:'34×40 cm, estireno impreso',pu:110},
+ {k:'Espacio 100% libre de humo de tabaco',l:'NO FUMAR',c:'p',m:'30×20 cm, estireno',pu:60},
+ {k:'Botiquín de primeros auxilios',l:'BOTIQUÍN',c:'e',m:'20×30 cm, estireno',pu:60},
+ {k:'Otra (texto libre)',l:'',c:'i',m:'',pu:0}];
+const SGC={e:['#16a34a','#ffffff','#16a34a'],w:['#facc15','#111111','#111111'],f:['#dc2626','#ffffff','#dc2626'],i:['#2563eb','#ffffff','#2563eb'],p:['#ffffff','#dc2626','#dc2626']};
+const sgk=c=>SIGNK.find(x=>x.k==c.kind)||SIGNK[0],sgLab=c=>{const d=sgk(c);return((d.l||c.txt||'SEÑAL')+'').toUpperCase().slice(0,14)},sgArrow=c=>!!sgk(c).ar,sgDir=c=>Math.cos((c.ang||0)*Math.PI/180)>=0?'der.':'izq.';
 const CSYM={bala:'Bala',domo:'Domo',ptz:'PTZ',fish:'360° (ojo de pez)',punto:'Genérica (punto)'},csym=c=>CSYM[c.sym]?c.sym:'bala';
 const KINDS=['Humo fotoeléctrico','Humo iónico','Temperatura (térmico)','Multicriterio (humo y calor)'],AGS=['PQS (ABC)','CO2','Agua (clase A)','Espuma AFFF','Clase K (acetato de potasio)','Agente limpio'];
 const typ=c=>c.t||'cam';
 // NOM-002-STPS-2010, Guía IV: separación de 9 m con techo de hasta 3 m, reducida según la altura (tabla IV.2)
 const HF=[[3.00,1],[3.66,.91],[4.27,.84],[4.88,.77],[5.49,.71],[6.10,.64],[6.71,.58],[7.32,.52],[7.92,.46],[8.53,.40]];
 const hfac=h=>{for(const[t,f]of HF)if(h<=t)return f;return .40},recR=h=>9*hfac(h)/Math.SQRT2;
-const NUMD={pc:'C',pd:'DH',pe:'EX',pap:'AP',prp:'RP',pnd:'N',dig:2,cont:true};
+const NUMD={pc:'C',pd:'DH',pe:'EX',ple:'LE',psg:'S',pap:'AP',prp:'RP',pnd:'N',dig:2,cont:true};
 const vis=c=>(SHOWX||SHOW)[typ(c)]!==false;
 const PZN={mue:'Mobiliario',cam:'Cámaras (CCTV)',fire:'Protección contra incendio',net:'Red (Wi-Fi y datos)'},PZC={mue:'#9333ea',cam:'#1d4ed8',fire:'#dc2626',net:'#059669'};
-function numbering(){const m=new Map(),pre={cam:NUMC.pc,smoke:NUMC.pd,ext:NUMC.pe,ap:NUMC.pap??'AP',rep:NUMC.prp??'RP',node:NUMC.pnd??'N'},z=()=>Object.fromEntries(ALLT.map(t=>[t,0]));let n=z();
+function numbering(){const m=new Map(),pre={cam:NUMC.pc,smoke:NUMC.pd,ext:NUMC.pe,lamp:NUMC.ple??'LE',sign:NUMC.psg??'S',ap:NUMC.pap??'AP',rep:NUMC.prp??'RP',node:NUMC.pnd??'N'},z=()=>Object.fromEntries(ALLT.map(t=>[t,0]));let n=z();
 levels.forEach((L,i)=>{if(!NUMC.cont)n=z();((i==lv?cams:L.cams)||[]).forEach(c=>{const T=typ(c);n[T]++;m.set(c,(pre[T]||'')+String(n[T]).padStart(+NUMC.dig||1,'0'))})});return m}
-function labC(c,NM){const T=typ(c),N0=NM||NUMS||numbering(),b=(N0.get(c)||(c._o&&N0.get(c._o))||'')+(c.name?' '+c.name:'');return T=='cam'?b+' ('+c.fov+'°)':T=='ext'?b+' · '+(c.kg??6)+' kg':T=='node'&&(c.np||1)>1?b+' · '+c.np+' salidas':b}
+function labC(c,NM){const T=typ(c),N0=NM||NUMS||numbering(),b=(N0.get(c)||(c._o&&N0.get(c._o))||'')+(c.name?' '+c.name:'');return T=='cam'?b+' ('+c.fov+'°)':T=='ext'?b+' · '+(c.kg??6)+' kg':T=='node'&&(c.np||1)>1?b+' · '+c.np+' salidas':T=='sign'?b:b}
 // muros: [x1,y1,x2,y2,bulge]; bulge 0 = recta, otro valor = arco (tan(ángulo/4))
 function arcG(w){const b=w[4]||0;if(Math.abs(b)<1e-6)return null;const x1=w[0],y1=w[1],dx=w[2]-x1,dy=w[3]-y1,c=Math.hypot(dx,dy);if(c<1e-9)return null;
 const mx=x1+dx/2,my=y1+dy/2,nx=-dy/c,ny=dx/c,s=b*c/2,t=(s*s-c*c/4)/(2*s),cx=mx+nx*t,cy=my+ny*t,qx=mx+nx*s,qy=my+ny*s,r=Math.abs(s-t),P2=2*Math.PI,nm=a=>((a%P2)+P2)%P2;
@@ -522,7 +542,7 @@ const cross2=(a,b,c,d)=>a*d-b*c;
 function ray(c,a,SG){let d=c.r*ppm(),dx=Math.cos(a),dy=Math.sin(a);
 for(const w of SG){const ex=w[2]-w[0],ey=w[3]-w[1],qx=w[0]-c.x,qy=w[1]-c.y,den=cross2(dx,dy,ex,ey);
 if(Math.abs(den)<1e-9)continue;const t=cross2(qx,qy,ex,ey)/den,s=cross2(qx,qy,dx,dy)/den;if(t>=0&&s>=0&&s<=1&&t<d)d=t}return d}
-function camPoly(c,SG){SG=SG||segs();if(!(c.r>0)||typ(c)=='node')return[[c.x,c.y]];
+function camPoly(c,SG){SG=SG||segs();if(!(c.r>0)||noCov(typ(c)))return[[c.x,c.y]];
 if(typ(c)!='cam'){const n=144,R=c.r*ppm(),P=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI,d=c.wb===false?R:ray(c,a,SG);P.push([c.x+Math.cos(a)*d,c.y+Math.sin(a)*d])}return P}
 const pts=[[c.x,c.y]],f=c.fov*Math.PI/180,a0=c.ang*Math.PI/180-f/2,n=Math.max(2,Math.ceil(c.fov/0.5));
 for(let i=0;i<=n;i++){const a=a0+f*i/n,d=ray(c,a,SG);pts.push([c.x+Math.cos(a)*d,c.y+Math.sin(a)*d])}return pts}
@@ -541,6 +561,9 @@ else if(y=='fish'){S.push({c:[0,0,9],f:sel?'#fde68a':'#ffffff',s:DK,w:2},{c:[0,0
 else{S.push({c:[0,0,9],f:dk},{l:[[0,0],rt(9,0)],s:'#ffffff',w:2})}}
 else if(T=='smoke')S.push({c:[0,0,9],f:sel?'#fde68a':'#ffffff',s:DK,w:2},{t:'DH',x:0,y:0,z:7.5,f:DK});
 else if(T=='ext')S.push({c:[0,0,9],f:sel?AMB:'#dc2626'},{t:'E',x:0,y:0,z:10.5,f:'#ffffff'});
+else if(T=='lamp')S.push({p:P([[-11,-4.5],[11,-4.5],[11,4.5],[-11,4.5]]),f:sel?'#fde68a':'#fef9c3',s:DK,w:1.6},{c:[...rt(-6,0),2.4],f:DK},{c:[...rt(6,0),2.4],f:DK});
+else if(T=='sign'){const L=sgLab(c),C=SGC[sgk(c).c]||SGC.i,W=Math.max(14,L.length*3.15+5),H=9;if(sgArrow(c)){const ax=Math.cos(a)>=0?1:-1,x0=ax*W/2;S.push({p:[[x0,-5.5],[x0+ax*7,0],[x0,5.5]],f:sel?AMB:C[2]})}
+S.push({p:[[-W/2,-H/2],[W/2,-H/2],[W/2,H/2],[-W/2,H/2]],f:sel?(C[0]=='#ffffff'?'#fde68a':AMB):C[0],s:C[2]=='#111111'||C[0]=='#ffffff'?C[2]:'#ffffff',w:1.3},{t:L,x:0,y:0,z:5.2,f:sel&&C[0]!='#ffffff'?'#111111':C[1]})}
 else if(T=='ap')S.push({c:[0,0,9.5],f:sel?AMB:NB,s:'#ffffff',w:1.2},{t:'AP',x:0,y:0,z:7.2,f:'#ffffff'});
 else if(T=='rep')S.push({c:[0,0,9],f:sel?'#fde68a':'#ffffff',s:NB,w:2},{t:'RP',x:0,y:0,z:6.8,f:NB});
 else{S.push({p:[[0,-10],[9.5,6.5],[-9.5,6.5]],f:sel?AMB:NB,s:'#ffffff',w:1.2});if((c.np||1)>1)S.push({t:String(c.np),x:0,y:1.8,z:7,f:'#ffffff'})}
@@ -552,7 +575,7 @@ if(o.t){g.textAlign='center';g.textBaseline='middle';g.fillStyle=o.f;g.font=`bol
 if(o.f){g.fillStyle=o.f;g.fill()}if(o.s){g.strokeStyle=o.s;g.lineWidth=(o.w||1)*u;g.stroke()}});g.restore();g.textAlign='left';g.textBaseline='alphabetic'}
 // capa de seguridad: coberturas, muros, equipos (F = tipos a dibujar en reportes; sin F respeta "Mostrar")
 function renderSec(g,u,ui,F){if(!cams.length&&!walls.length&&!(ui&&(wallPts.length||gridR)))return;const NM=NUMS||numbering(),SG=segs(),show=c=>F?F.has(typ(c)):vis(c);
-cams.forEach(c=>{if(!show(c)||typ(c)=='node'||!(c.r>0))return;const p=camPoly(c,SG);pathPts(g,p);g.closePath();const cl=c.col||'#2563eb',op=c.op??.22;g.fillStyle=rgba(cl,op);g.fill();g.strokeStyle=rgba(cl,Math.min(1,op+.5));g.lineWidth=1*u;g.stroke()});
+cams.forEach(c=>{if(!show(c)||noCov(typ(c))||!(c.r>0))return;const p=camPoly(c,SG);pathPts(g,p);g.closePath();const cl=c.col||'#2563eb',op=c.op??.22;g.fillStyle=rgba(cl,op);g.fill();g.strokeStyle=rgba(cl,Math.min(1,op+.5));g.lineWidth=1*u;g.stroke()});
 if(F||SHOW.wall!==false){g.strokeStyle='#dc2626';g.lineWidth=3*u;g.lineCap='round';g.lineJoin='round';walls.forEach(w=>{pathPts(g,wallPoly(w));g.stroke()});g.lineCap='butt'}
 g.textAlign='left';g.textBaseline='alphabetic';
 cams.forEach((c,i)=>{if(!show(c))return;const s=ui&&sel&&sel.t=='c'&&sel.i==i,T=typ(c);drawShape(g,c,c.x,c.y,u,s);
@@ -588,6 +611,8 @@ if(L.src){const S=L.src.S;V.src={...L.src,win:{x:L.src.win.x+x/S,y:L.src.win.y+y
 function addDev(T,p){const n=cams.filter(c=>typ(c)==T).length;let o;
 if(T=='smoke')o={t:'smoke',x:p.x,y:p.y,ang:0,fov:360,r:+$('dd').value||6.4,name:'',col:'#0891b2',op:.16,kind:KINDS[0],hc:+$('dh').value||3,wb:true};
 else if(T=='ext')o={t:'ext',x:p.x,y:p.y,ang:0,fov:360,r:+$('de').value||15,name:'',col:'#f97316',op:.14,ag:AGS[0],kg:6,wb:true};
+else if(T=='lamp')o={t:'lamp',x:p.x,y:p.y,ang:0,fov:360,r:0,name:'',col:'#ca8a04',op:.14,pu:780};
+else if(T=='sign'){const d=SIGNK.find(x=>x.k==$('dsign').value)||SIGNK[0];o={t:'sign',x:p.x,y:p.y,ang:0,fov:360,r:0,name:'',col:'#16a34a',op:.14,kind:d.k,med:d.m,pu:d.pu,txt:''}}
 else if(T=='ap')o={t:'ap',x:p.x,y:p.y,ang:0,fov:360,r:+$('dap').value||15,name:'',col:'#0ea5e9',op:.14,kind:NETK.ap[0],wb:true};
 else if(T=='rep')o={t:'rep',x:p.x,y:p.y,ang:0,fov:360,r:+$('drp').value||10,name:'',col:'#8b5cf6',op:.14,kind:NETK.rep[0],wb:true};
 else if(T=='node')o={t:'node',x:p.x,y:p.y,ang:0,fov:360,r:0,name:'',col:NB,op:.14,kind:NETK.node[0],np:+$('dnp').value||1};
@@ -603,7 +628,7 @@ for(let i=cams.length-1;i>=0;i--)if(vis(cams[i])&&Math.hypot(p.x-cams[i].x,p.y-c
 function secDownW(p,u){if(SHOW.wall===false)return false;for(let i=0;i<walls.length;i++)if(distWall(p,walls[i])<6*u){sel={t:'w',i};drag={m:'wm',px:p.x,py:p.y};return true}return false}
 function secTool(p,e){const u=1/view.z;
 if(tool=='cam'){addDev('cam',p);setTool('sel');return true}
-if(['smoke','ext','ap','rep','node'].includes(tool)){addDev(tool,p);draw();return true}
+if(['smoke','ext','lamp','sign','ap','rep','node'].includes(tool)){addDev(tool,p);draw();return true}
 if(tool=='wall'){const m=$('wmode').value,q=(m=='arc'&&wallPts.length==2)?p:(wallPts.length?snapW(p,e.shiftKey):snapE(p,-1));
 if(m=='line'){if(wallPts.length&&Math.hypot(q.x-wallPts[0].x,q.y-wallPts[0].y)>1)walls.push([wallPts[0].x,wallPts[0].y,q.x,q.y]);wallPts=[q]}
 else if(m=='rect'){if(!wallPts.length)wallPts=[q];else{const a=wallPts[0];if(Math.abs(q.x-a.x)>1&&Math.abs(q.y-a.y)>1)walls.push([a.x,a.y,q.x,a.y],[q.x,a.y,q.x,q.y],[q.x,q.y,a.x,q.y],[a.x,q.y,a.x,a.y]);wallPts=[]}}
@@ -630,7 +655,7 @@ if(nx*ny>300&&!confirm('Se colocarán '+nx*ny+' detectores. ¿Continuar?'))retur
 for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){addDev('smoke',{x:R.x+sx*(i+.5),y:R.y+sy*(j+.5)});const c=cams[cams.length-1];c.r=r;c.hc=hc}
 sel=null;setTool('sel')}
 function secMenu(h,p,it){if(h.t=='c'){const c=cams[h.i],T=typ(c);it.push(['Duplicar '+TN[T].toLowerCase(),()=>{cams.push({...c,x:c.x+30/view.z,y:c.y+30/view.z});sel={t:'c',i:cams.length-1}}]);
-if(T=='cam')it.push(['Invertir dirección (180°)',()=>{c.ang=norm360(c.ang+180)}]);if(T!='cam'&&T!='node')it.push([c.wb===false?'Limitar cobertura con muros':'Ignorar muros en la cobertura',()=>{c.wb=c.wb===false}]);it.push(['Eliminar',del])}
+if(T=='cam')it.push(['Invertir dirección (180°)',()=>{c.ang=norm360(c.ang+180)}]);if(T=='sign'&&sgArrow(c))it.push(['Voltear flecha',()=>{c.ang=norm360((c.ang||0)+180)}]);if(T=='lamp')it.push(['Girar 90°',()=>{c.ang=norm360((c.ang||0)+90)}]);if(T!='cam'&&!noCov(T))it.push([c.wb===false?'Limitar cobertura con muros':'Ignorar muros en la cobertura',()=>{c.wb=c.wb===false}]);it.push(['Eliminar',del])}
 else{const w=walls[h.i],i=h.i,g=arcG(w);
 it.push(['Dividir muro aquí',()=>{if(g){const P2=2*Math.PI,nm=a=>((a%P2)+P2)%P2,A=Math.abs(g.sw),a=Math.atan2(p.y-g.cy,p.x-g.cx),pr=g.sw>0?nm(a-g.a1):nm(g.a1-a);let fr=pr/A;if(fr>1)fr=pr>A+(P2-A)/2?.02:.98;fr=Math.max(.02,Math.min(.98,fr));
 const am=g.a1+g.sw*fr,qx=g.cx+g.r*Math.cos(am),qy=g.cy+g.r*Math.sin(am),sb=Math.sign(w[4]);walls.splice(i,1,[w[0],w[1],qx,qy,sb*Math.tan(A*fr/4)],[qx,qy,w[2],w[3],sb*Math.tan(A*(1-fr)/4)])}
@@ -641,11 +666,13 @@ it.push(['Eliminar muro',del])}}
 // panel del equipo seleccionado
 const PIDS=['pn','pf','pa','pr','pf_s','pa_s','pr_s','pc','po','po_s','ph','ph_s','pkg','pkg_s','pk','pg','pwb','prec'];
 function secPanel(){const c=sel&&sel.t=='c'?cams[sel.i]:null,T=c?typ(c):null;$('camcard').classList.toggle('off',!c);if(!c)return;
-$('fcam').hidden=T!='cam';$('fsmoke').hidden=T!='smoke';$('fext').hidden=T!='ext';$('fnet').hidden=!isNet(T);$('pnpw').hidden=T!='node';$('pwbw').hidden=T=='cam'||T=='node';$('prw').hidden=T=='node';$('pcw').hidden=T=='node';$('prl').textContent=T=='cam'?'Alcance':isNet(T)?'Radio de cobertura Wi-Fi':'Radio de cobertura';
+$('fcam').hidden=T!='cam';$('fsmoke').hidden=T!='smoke';$('fext').hidden=T!='ext';$('fnet').hidden=!isNet(T);$('pnpw').hidden=T!='node';$('fsl').hidden=T!='lamp'&&T!='sign';$('psgw').hidden=T!='sign';$('pwbw').hidden=T=='cam'||noCov(T);$('prw').hidden=noCov(T);$('pcw').hidden=noCov(T);$('prl').textContent=T=='cam'?'Alcance':isNet(T)?'Radio de cobertura Wi-Fi':'Radio de cobertura';
 const NM=numbering(),ae=document.activeElement&&document.activeElement.tagName;$('ctitle').textContent=TN[T]+' '+(NM.get(c)||'');
 if(ae!='INPUT'&&ae!='SELECT'){$('pn').value=c.name||'';setV('pr',c.r);$('pc').value=c.col||'#2563eb';setV('po',Math.round((c.op??.22)*100));$('pwb').checked=c.wb!==false;
 if(T=='cam'){setV('pf',c.fov);setV('pa',Math.round(norm360(c.ang)));$('psym').value=csym(c)}
 if(isNet(T)){const sk=$('pnk');sk.innerHTML='';const ks=NETK[T].slice();if(c.kind&&!ks.includes(c.kind))ks.push(c.kind);ks.forEach(v=>sk.add(new Option(v,v)));sk.value=c.kind||ks[0];if(T=='node')$('pnp').value=c.np||1}
+if(T=='lamp'||T=='sign'){setV('psa',Math.round(norm360(c.ang||0)));$('ppu').value=c.pu??(T=='lamp'?780:sgk(c).pu);$('psaL').textContent=T=='sign'?(sgArrow(c)?'Dirección de la flecha':'Giro'):'Giro';
+if(T=='sign'){$('psk').value=sgk(c).k;$('ptx').value=c.txt||'';$('ptxw').hidden=sgk(c).k!='Otra (texto libre)';$('pmed').value=c.med??sgk(c).m}}
 if(T=='smoke'){$('pk').value=c.kind||KINDS[0];setV('ph',c.hc??3)}
 if(T=='ext'){$('pg').value=c.ag||AGS[0];setV('pkg',c.kg??6)}}
 if(T=='smoke'){const h=+(c.hc??3),f=hfac(h),sp=9*f;$('prec').textContent='Usar radio recomendado: '+recR(h).toFixed(1)+' m';
@@ -654,20 +681,20 @@ $('cdot').style.background=c.col||'#2563eb';markChips(c)}
 function markChips(c){const a=Math.round(norm360(c.ang)),col=c.col||'#2563eb',on=(s,v)=>document.querySelectorAll(s+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v==v));
 on('#fchips',c.fov);on('#achips',a);on('#kchips',c.kg??6);on('#krchips',c.r);document.querySelectorAll('#ksw button').forEach(b=>b.classList.toggle('on',b.dataset.c==col))}
 let clsig='';
-function secList(){const NM=numbering(),sg=cams.map(c=>[NM.get(c),c.name,c.col,c.fov,c.r,c.kg,c.t,c.sym,c.kind,c.np].join('~')).join('|')+'#'+(sel&&sel.t=='c'?sel.i:-1)+JSON.stringify(ALLT.map(t=>SHOW[t]));if(sg==clsig)return;clsig=sg;
+function secList(){const NM=numbering(),sg=cams.map(c=>[NM.get(c),c.name,c.col,c.fov,c.r,c.kg,c.t,c.sym,c.kind,c.np,c.txt,c.ang].join('~')).join('|')+'#'+(sel&&sel.t=='c'?sel.i:-1)+JSON.stringify(ALLT.map(t=>SHOW[t]));if(sg==clsig)return;clsig=sg;
 const nCam=cams.filter(c=>typ(c)=='cam').length,nFire=cams.length-nCam;$('tsec').textContent=cams.length?'('+cams.length+')':'';
-[['lcam','ccam',['cam'],'Sin cámaras en esta planta. Usa <b>+ Cámara</b> en la barra o clic derecho sobre el plano.'],['lfire','cfire',['smoke','ext'],'Sin detectores ni extintores en esta planta. Usa <b>+ Detector</b>, <b>+ Extintor</b> o la cuadrícula.'],['lnet','cnet',NETT,'Sin equipos de red en esta planta. Usa <b>+ Access point</b>, <b>+ Repetidor</b> o <b>+ Nodo</b> en la barra.']].forEach(([lid,cid,Ts,empty])=>{
+[['lcam','ccam',['cam'],'Sin cámaras en esta planta. Usa <b>+ Cámara</b> en la barra o clic derecho sobre el plano.'],['lfire','cfire',['smoke','ext'],'Sin detectores ni extintores en esta planta. Usa <b>+ Detector</b>, <b>+ Extintor</b> o la cuadrícula.'],['lsig','csig',['lamp','sign'],'Sin señalética ni lámparas en esta planta. Usa <b>Señal</b> o <b>Lámpara</b> en la barra.'],['lnet','cnet',NETT,'Sin equipos de red en esta planta. Usa <b>+ Access point</b>, <b>+ Repetidor</b> o <b>+ Nodo</b> en la barra.']].forEach(([lid,cid,Ts,empty])=>{
 const L=$(lid);L.innerHTML='';const tot=cams.filter(c=>Ts.includes(typ(c))).length;$(cid).textContent=tot?'('+tot+')':'';if(!tot){L.innerHTML='<div class="mute">'+empty+'</div>';return}
 Ts.forEach(T=>{const idx=cams.map((c,i)=>i).filter(i=>typ(cams[i])==T);if(!idx.length)return;
 if(Ts.length>1){const hd=document.createElement('div');hd.className='lh';hd.textContent=TN2[T]+' ('+idx.length+')'+(SHOW[T]===false?' · oculta':'');L.appendChild(hd)}
 idx.forEach((i,k)=>{const c=cams[i],d=document.createElement('div');d.className='it'+(sel&&sel.t=='c'&&sel.i==i?' on':'')+(SHOW[T]===false?' off':'');
 d.innerHTML='<i></i><span class="nm"></span><small></small><button class="mv" data-a="up" title="Subir (cambia la numeración)">▲</button><button class="mv" data-a="dn" title="Bajar (cambia la numeración)">▼</button><button data-a="x" title="Eliminar">×</button>';
 d.querySelector('i').style.background=c.col||'#2563eb';d.querySelector('.nm').textContent=(NM.get(c)||'')+(c.name?' · '+c.name:'');
-d.querySelector('small').textContent=T=='cam'?CSYM[csym(c)].split(' ')[0]+' · '+c.fov+'° · '+c.r+' m':T=='smoke'||T=='ap'||T=='rep'?'r '+c.r+' m':T=='node'?(c.kind||NETK.node[0]).split(' ')[0]+((c.np||1)>1?' · '+c.np:''):(c.kg??6)+' kg · r '+c.r+' m';
+d.querySelector('small').textContent=T=='cam'?CSYM[csym(c)].split(' ')[0]+' · '+c.fov+'° · '+c.r+' m':T=='smoke'||T=='ap'||T=='rep'?'r '+c.r+' m':T=='node'?(c.kind||NETK.node[0]).split(' ')[0]+((c.np||1)>1?' · '+c.np:''):T=='sign'?(sgk(c).k=='Otra (texto libre)'?(c.txt||'Señal'):sgk(c).k).slice(0,22):T=='lamp'?'60 leds':(c.kg??6)+' kg · r '+c.r+' m';
 d.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a=='x'){cams.splice(i,1);sel=null}else if(a=='up'){if(k>0)swapDev(i,idx[k-1])}else if(a=='dn'){if(k<idx.length-1)swapDev(i,idx[k+1])}else{if(SHOW[T]===false){SHOW[T]=true;layUI()}sel={t:'c',i};centerOn&&centerOn(c.x,c.y)}
 clsig='';blurAll();draw();checkpoint()};L.appendChild(d)})})})}
 function swapDev(i,j){[cams[i],cams[j]]=[cams[j],cams[i]];sel={t:'c',i:j}}
-function numUI(){$('npc').value=NUMC.pc;$('npd').value=NUMC.pd;$('npe').value=NUMC.pe;$('npap').value=NUMC.pap??'AP';$('nprp').value=NUMC.prp??'RP';$('npnd').value=NUMC.pnd??'N';$('ndig').value=String(NUMC.dig);$('ncont').checked=!!NUMC.cont}
+function numUI(){$('nple').value=NUMC.ple??'LE';$('npsg').value=NUMC.psg??'S';$('npc').value=NUMC.pc;$('npd').value=NUMC.pd;$('npe').value=NUMC.pe;$('npap').value=NUMC.pap??'AP';$('nprp').value=NUMC.prp??'RP';$('npnd').value=NUMC.pnd??'N';$('ndig').value=String(NUMC.dig);$('ncont').checked=!!NUMC.cont}
 function mkChips(id,vals,target,lab){const e=$(id);vals.forEach(v=>{const b=document.createElement('button');b.dataset.v=v;b.textContent=lab(v);b.onclick=()=>{if(!sel||sel.t!='c')return;$(target).value=v;$(target).oninput()};e.appendChild(b)})}
 function secInit(){
 $('pn').oninput=()=>{if(sel&&sel.t=='c'){cams[sel.i].name=$('pn').value;clsig='';draw()}};
@@ -684,13 +711,21 @@ mkChips('fchips',[60,90,110,180,360],'pf',v=>v+'°');
 mkChips('achips',[0,90,180,270],'pa',v=>({0:'→ 0°',90:'↓ 90°',180:'← 180°',270:'↑ 270°'})[v]);
 mkChips('kchips',[2,4.5,6,9],'pkg',v=>v+' kg');mkChips('krchips',[23,15,10],'pr',v=>({23:'A, C o D: 23 m',15:'B ordinario: 15 m',10:'B alto o K: 10 m'})[v]);
 PAL.forEach(c=>{const b=document.createElement('button');b.dataset.c=c;b.style.background=c;b.title=c;b.onclick=()=>{if(!sel||sel.t!='c')return;$('pc').value=c;$('pc').oninput();checkpoint()};$('ksw').insertBefore(b,$('pc'))});
-[['npc','pc'],['npd','pd'],['npe','pe'],['npap','pap'],['nprp','prp'],['npnd','pnd']].forEach(([id,k])=>$(id).oninput=()=>{NUMC[k]=$(id).value.trim();clsig='';draw()});
+[['nple','ple'],['npsg','psg'],['npc','pc'],['npd','pd'],['npe','pe'],['npap','pap'],['nprp','prp'],['npnd','pnd']].forEach(([id,k])=>$(id).oninput=()=>{NUMC[k]=$(id).value.trim();clsig='';draw()});
 $('ndig').onchange=()=>{NUMC.dig=+$('ndig').value;clsig='';draw()};$('ncont').onchange=()=>{NUMC.cont=$('ncont').checked;clsig='';draw()};
 $('sortpos').onclick=()=>{if(!cams.length)return;const band=(bg?bg.height:1000)*.04;cams.sort((a,b)=>(Math.round(a.y/band)-Math.round(b.y/band))||(a.x-b.x));sel=null;clsig='';draw();checkpoint()};
 $('gridbtn').onclick=()=>setTool('sgrid');$('wmode').onchange=()=>setTool('wall');
 document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{PZM=b.dataset.pz;$('pddm').hidden=true;setTool('pzone')});
 $('pzclr').onclick=()=>{$('pddm').hidden=true;const L=levels[lv];if(!L.pz||!Object.keys(L.pz).length)return alert('Esta planta no tiene zonas de impresión.');if(confirm('¿Quitar las zonas de impresión de esta planta? Los documentos volverán a usar el plano completo.')){L.pz={};draw();checkpoint();sched()}};
-['pf','pa','pr','po','df','dr','dd','dh','de','dap','drp','ph','pkg'].forEach(i=>setV(i,$(i).value));numUI();
+['pf','pa','pr','po','df','dr','dd','dh','de','dap','drp','ph','pkg','psa'].forEach(i=>setV(i,$(i).value));numUI();
+SIGNK.forEach(d=>{$('psk').add(new Option(d.k,d.k));$('dsign').add(new Option(d.k,d.k))});try{$('dsign').value=localStorage.getItem('integral_dsign')||SIGNK[0].k}catch(e){}
+$('dsign').onchange=()=>{try{localStorage.setItem('integral_dsign',$('dsign').value)}catch(e){}};
+const selC=()=>sel&&sel.t=='c'&&cams[sel.i];
+$('psk').onchange=()=>{const c=selC();if(!c)return;const d=SIGNK.find(x=>x.k==$('psk').value)||SIGNK[0];c.kind=d.k;c.med=d.m;c.pu=d.pu;clsig='';secPanel();draw();checkpoint()};
+$('ptx').oninput=()=>{const c=selC();if(c){c.txt=$('ptx').value;clsig='';draw()}};$('ptx').onchange=()=>checkpoint();
+$('pmed').oninput=()=>{const c=selC();if(c)c.med=$('pmed').value};$('pmed').onchange=()=>checkpoint();
+$('ppu').oninput=()=>{const c=selC();if(c)c.pu=Math.max(0,+$('ppu').value||0)};$('ppu').onchange=()=>checkpoint();
+const psa=()=>{const c=selC();if(c){c.ang=norm360(+$('psa').value||0);clsig='';draw()}};$('psa').addEventListener('input',psa);$('psa_s').addEventListener('input',()=>{$('psa').value=$('psa_s').value;psa()});$('psa').addEventListener('change',()=>checkpoint());
 Object.entries(CSYM).forEach(([k,v])=>{$('psym').add(new Option(v,k));$('dsym').add(new Option(v,k))});try{$('dsym').value=localStorage.getItem('integral_dsym')||'bala'}catch(e){}
 $('dsym').onchange=()=>{try{localStorage.setItem('integral_dsym',$('dsym').value)}catch(e){}};
 $('psym').onchange=()=>{const c=sel&&sel.t=='c'&&cams[sel.i];if(!c)return;c.sym=$('psym').value;if(c.sym=='fish'){c.fov=360;setV('pf',360)}clsig='';draw();checkpoint()};
@@ -699,7 +734,7 @@ $('pnp').oninput=()=>{const c=sel&&sel.t=='c'&&cams[sel.i];if(c){c.np=Math.max(1
 // ---------- reporte de seguridad (formato de Cámaras en Plano) ----------
 function areaData(pp){const SG=segs(),polys=cams.map(c=>camPoly(c,SG)),areas=polys.map(p=>{let A=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];A+=a[0]*b[1]-b[0]*a[1]}return Math.abs(A/2)/(pp*pp)});
 const k=Math.min(1,800/Math.max(bg.width,bg.height)),uc=document.createElement('canvas');uc.width=Math.ceil(bg.width*k);uc.height=Math.ceil(bg.height*k);const ug=uc.getContext('2d'),U=Object.fromEntries(ALLT.map(t=>[t,0]));
-for(const T in U){if(T=='node')continue;const ids=cams.map((c,i)=>i).filter(i=>typ(cams[i])==T&&cams[i].r>0);if(!ids.length)continue;ug.setTransform(1,0,0,1,0,0);ug.clearRect(0,0,uc.width,uc.height);ug.setTransform(k,0,0,k,0,0);
+for(const T in U){if(noCov(T))continue;const ids=cams.map((c,i)=>i).filter(i=>typ(cams[i])==T&&cams[i].r>0);if(!ids.length)continue;ug.setTransform(1,0,0,1,0,0);ug.clearRect(0,0,uc.width,uc.height);ug.setTransform(k,0,0,k,0,0);
 ids.forEach(i=>{pathPts(ug,polys[i]);ug.fill()});const d=ug.getImageData(0,0,uc.width,uc.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>127)n++;U[T]=n/(k*k)/(pp*pp)}
 return{areas,U}}
 function shapePdf(pdf,c,cx,cy,sc){const hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};devShape(c,false).forEach(o=>{
@@ -720,9 +755,9 @@ for(let i=0;i<n;i++){pdf.setFillColor(i%2?255:20,i%2?255:20,i%2?255:20);pdf.rect
 for(let i=0;i<=n;i++)pdf.text(f2(i*u)+(i==n?' m':''),x+i*u*mmPerM,y0+bh+3.5*k,{align:'center'});
 pdf.setFontSize(7.5*k);pdf.setTextColor(30);pdf.text('Escala aprox. 1:'+Math.round(1000/mmPerM),x,y0+bh+9*k);
 pdf.setFontSize(6.5*k);pdf.setTextColor(120);pdf.text(pdf.splitTextToSize('Según la escala calibrada del proyecto.',bw),x,y0+bh+13*k)}
-const secMod=F=>F.has('cam')?'cam':F.has('smoke')||F.has('ext')?'fire':'net';
-const secGroups=F=>{const has=t=>F.has(t)&&levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>typ(c)==t)),G=['cam','fire','net'].filter(g=>({cam:['cam'],fire:['smoke','ext'],net:NETT})[g].some(has));return G.length?G:[secMod(F)]};
-const SECT={cam:['Plano de cobertura de cámaras','Resumen de cámaras'],fire:['Plano de protección contra incendio','Resumen de equipos contra incendio'],net:['Plano de red (Wi-Fi y datos)','Resumen de equipos de red']};
+const secMod=F=>F.has('cam')?'cam':F.has('smoke')||F.has('ext')||F.has('lamp')||F.has('sign')?'fire':'net';
+const secGroups=F=>{const has=t=>F.has(t)&&levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>typ(c)==t)),G=['cam','fire','net'].filter(g=>({cam:['cam'],fire:['smoke','ext','lamp','sign'],net:NETT})[g].some(has));return G.length?G:[secMod(F)]};
+const SECT={get fire(){const sg=levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>typ(c)=='sign'));return[sg?'Plano de protección contra incendio y señalética':'Plano de protección contra incendio','Resumen de equipos contra incendio'+(sg?' y señalética':'')]},cam:['Plano de cobertura de cámaras','Resumen de cámaras'],net:['Plano de red (Wi-Fi y datos)','Resumen de equipos de red']};
 const secHas=F=>levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>F.has(typ(c))));
 async function buildSec(pdf,name,w,h,useVec,F,opt){opt=opt||{};const VIS=!!opt.vis;stash();NUMS=numbering();SHOWX=VIS?{...SHOW}:Object.fromEntries(ALLT.map(t=>[t,true]));const inF=c=>F.has(typ(c)),GR=secGroups(F),hasDev=GR.includes('fire'),hasNet=GR.includes('net'),PT0=GR.length==1?SECT[GR[0]][0]:GR.includes('net')?'Plano de seguridad y red':'Plano de cobertura de seguridad',FUR=VIS&&(SHOW.mue!==false||SHOW.zon!==false),PT=!VIS?PT0:!F.size||!secHas(F)?'Plano de mobiliario':FUR&&levels.some(L=>(L.items||[]).length)?'Plano general':PT0,ST=GR.length==1?SECT[GR[0]][1]:'Resumen de equipos';
 const k=Math.min(w,h)/215.9,M=12*k,logoH=14*k,top=M+logoH+9*k,bot=h-M-9*k,cw=w-2*M,ch=bot-top,ori=w>h?'l':'p',titles=[],subs=[],multi=levels.filter(L=>L.bg).length>1;
@@ -736,7 +771,7 @@ const f=Math.min(Math.max(pw,ph)/25.4*300/Math.max(B.width,B.height),Math.sqrt(2
 const vec=useVec&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
 const saved={bg,cams,walls,items,zones,sc:$('sc').value};let url,pp,ad,job,its;
 try{bg=B;cams=its=(L.cams||[]).filter(inF);walls=VIS&&SHOW.wall===false?[]:L.walls||[];items=FUR?L.items||[]:[];zones=FUR?L.zones||[]:[];$('sc').value=L.sc;pp=ppm();SEGC={k:null,s:[]};
-if(vec){const SG=segs();job={sec:true,L,px,py,pw,ph,bw:.2*k,q:pw/B.width,u:Math.max(1,B.width/1000),polys:cams.map(c=>camPoly(c,SG)),labels:cams.map(c=>labC(c,NUMS)),types:cams.map(typ),cams:cams.map(c=>({x:c.x,y:c.y,ang:c.ang,col:c.col,op:c.op,t:c.t,sym:c.sym,np:c.np})),walls:walls.map(x=>x.slice())};
+if(vec){const SG=segs();job={sec:true,L,px,py,pw,ph,bw:.2*k,q:pw/B.width,u:Math.max(1,B.width/1000),polys:cams.map(c=>camPoly(c,SG)),labels:cams.map(c=>labC(c,NUMS)),types:cams.map(typ),cams:cams.map(c=>({x:c.x,y:c.y,ang:c.ang,col:c.col,op:c.op,t:c.t,sym:c.sym,np:c.np,kind:c.kind,txt:c.txt})),walls:walls.map(x=>x.slice())};
 if(FUR){const uu=job.u;job.lab=SHOW.lab&&SHOW.mue!==false;job.zones=SHOW.zon!==false?zones.filter(z=>z.pts.length>2).map(z=>{const l=zoneLab(z,uu);return{pts:z.pts.map(p=>p.slice()),col:z.col,name:z.name,area:(polyArea(z.pts)/(pp*pp)).toFixed(2)+' m²',lx:l.x,ly:l.y,ly2:l.y2}}):[];job.its=SHOW.mue!==false?items.map(it=>{const fi=inf(it);return{poly:itemPoly(it,pp),col:fi.col,code:it.code,ex:!!it.ex,...labPos(it,pp),fs:lfs(fi,uu,pp)}}):[]}}
 else{const c=document.createElement('canvas');c.width=Math.round(B.width*f);c.height=Math.round(B.height*f);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.scale(f,f);
 if(FUR)render(g,Math.max(1,B.width/1000),false,base,true);else g.drawImage(base||B,0,0,B.width,B.height);renderSec(g,Math.max(1,B.width/1000),false,F);url=c.toDataURL('image/jpeg',.92);c.width=1}
@@ -750,7 +785,7 @@ const cnt=Object.fromEntries(ALLT.map(t=>[t,0])),UA=Object.fromEntries(ALLT.map(
 const total=ALLT.reduce((a,t)=>a+cnt[t],0),NPS=data.reduce((a,d)=>a+d.items.filter(c=>typ(c)=='node').reduce((b,c)=>b+(c.np||1),0),0);
 if(total){const np=()=>{pdf.addPage([w,h],ori);titles.push(titles.includes(ST)?ST+' (continuación)':ST);subs.push('')};np();
 let y=top+2*k;pdf.setFontSize(10*k);
-const info=[['Proyecto',name],['Fecha',fecha]];ALLT.forEach(t=>{if(cnt[t])info.push([TN2[t],t=='node'?cnt[t]+'   ·   '+NPS+' salida'+(NPS==1?'':'s'):cnt[t]+'   ·   '+UA[t].toFixed(1)+' m² cubiertos (sin duplicar traslapes)'])});
+const info=[['Proyecto',name],['Fecha',fecha]];ALLT.forEach(t=>{if(cnt[t])info.push([TN2[t],t=='node'?cnt[t]+'   ·   '+NPS+' salida'+(NPS==1?'':'s'):t=='sign'||t=='lamp'?cnt[t]+' pza'+(cnt[t]==1?'':'s'):cnt[t]+'   ·   '+UA[t].toFixed(1)+' m² cubiertos (sin duplicar traslapes)'])});
 if(multi)info.push(['Plantas',data.map(d=>d.L.nm).join(', ')]);else info.push(['Escala de trabajo',data[0].pp+' px/m']);
 info.forEach(([a,b])=>{pdf.setFont('helvetica','bold');pdf.setTextColor(60);pdf.text(a,M,y);pdf.setFont('helvetica','normal');pdf.setTextColor(20);pdf.text(pdf.splitTextToSize(String(b),cw-46*k)[0],M+46*k,y);y+=6*k});
 const rh=7.5*k;let cols=[];
@@ -758,22 +793,29 @@ const COLS={cam:[['Cámara',M+11*k,'left'],['Tipo',M+cw*.30,'left'],['Apertura (
 ap:[['Access point',M+11*k,'left'],['Montaje',M+cw*.36,'left'],['Radio (m)',M+cw*.84,'right'],['Área (m²)',M+cw,'right']],
 rep:[['Repetidor',M+11*k,'left'],['Tipo',M+cw*.36,'left'],['Radio (m)',M+cw*.84,'right'],['Área (m²)',M+cw,'right']],
 node:[['Nodo',M+11*k,'left'],['Tipo',M+cw*.36,'left'],['Salidas',M+cw*.84,'right']],
+lamp:[['Lámpara',M+11*k,'left'],['Descripción',M+cw*.36,'left'],['P.U. ($)',M+cw,'right']],
+sign:[['Señal',M+11*k,'left'],['Tipo',M+cw*.24,'left'],['Medida / material',M+cw*.62,'left'],['P.U. ($)',M+cw,'right']],
 smoke:[['Detector',M+11*k,'left'],['Tipo',M+cw*.36,'left'],['Techo (m)',M+cw*.70,'right'],['Radio (m)',M+cw*.84,'right'],['Área (m²)',M+cw,'right']],
 ext:[['Extintor',M+11*k,'left'],['Agente',M+cw*.36,'left'],['Capacidad (kg)',M+cw*.70,'right'],['Radio (m)',M+cw*.84,'right'],['Área (m²)',M+cw,'right']]};
-const W0={cam:cw*.18,smoke:cw*.24,ext:cw*.24,ap:cw*.24,rep:cw*.24,node:cw*.24},code=c=>(NUMS.get(c)||(c._o&&NUMS.get(c._o))||'')+(c.name?' '+c.name:'');
-const VAL={cam:(c,a)=>[code(c),CSYM[csym(c)],c.fov,Math.round(norm360(c.ang)),c.r,a],ap:(c,a)=>[code(c),c.kind||NETK.ap[0],c.r,a],rep:(c,a)=>[code(c),c.kind||NETK.rep[0],c.r,a],node:(c,a)=>[code(c),c.kind||NETK.node[0],c.np||1],smoke:(c,a)=>[code(c),c.kind||KINDS[0],c.hc??3,c.r,a],ext:(c,a)=>[code(c),c.ag||AGS[0],c.kg??6,c.r,a]};
+const W0={cam:cw*.18,smoke:cw*.24,ext:cw*.24,ap:cw*.24,rep:cw*.24,node:cw*.24,lamp:cw*.24,sign:cw*.12},code=c=>(NUMS.get(c)||(c._o&&NUMS.get(c._o))||'')+(c.name?' '+c.name:'');
+const VAL={cam:(c,a)=>[code(c),CSYM[csym(c)],c.fov,Math.round(norm360(c.ang)),c.r,a],ap:(c,a)=>[code(c),c.kind||NETK.ap[0],c.r,a],rep:(c,a)=>[code(c),c.kind||NETK.rep[0],c.r,a],node:(c,a)=>[code(c),c.kind||NETK.node[0],c.np||1],lamp:c=>[code(c),'Lámpara de emergencia 60 leds, barra',money(c.pu??780)],sign:c=>[code(c),(sgk(c).k=='Otra (texto libre)'?(c.txt||'Señal'):sgk(c).k)+(sgArrow(c)?' ('+sgDir(c)+')':''),c.med??sgk(c).m,money(c.pu??sgk(c).pu)],smoke:(c,a)=>[code(c),c.kind||KINDS[0],c.hc??3,c.r,a],ext:(c,a)=>[code(c),c.ag||AGS[0],c.kg??6,c.r,a]};
 const hdr=()=>{pdf.setFillColor(232,235,240);pdf.rect(M,y-5.2*k,cw,rh,'F');pdf.setFont('helvetica','bold');pdf.setFontSize(9*k);pdf.setTextColor(30);cols.forEach(q=>pdf.text(q[0],q[1],y,{align:q[2]}));y+=rh;pdf.setFont('helvetica','normal');pdf.setFontSize(9.5*k)};
 const brk=need=>{if(y+need>bot){np();y=top+2*k;if(cols.length)hdr()}};
 ALLT.forEach(t=>{if(!cnt[t])return;cols=[];brk(rh*4);y+=5*k;pdf.setFont('helvetica','bold');pdf.setFontSize(11.5*k);pdf.setTextColor(20);pdf.text(TN2[t]+' ('+cnt[t]+')',M,y);y+=6.5*k;cols=COLS[t];hdr();
 data.forEach(d=>{const its2=d.items.map((c,i)=>[c,i]).filter(([c])=>typ(c)==t);if(!its2.length)return;
 if(multi){brk(rh*2);pdf.setFillColor(219,229,252);pdf.rect(M,y-5.2*k,cw,rh,'F');pdf.setFont('helvetica','bold');pdf.setTextColor(30,58,138);pdf.text(d.L.nm,M+2*k,y);pdf.setFont('helvetica','normal');
-pdf.text(its2.length+' '+(its2.length==1?TN[t].toLowerCase():TN2[t].toLowerCase())+(t=='node'?'':'  ·  '+(d.U[t]||0).toFixed(1)+' m² cubiertos')+'  ·  escala '+d.pp+' px/m',M+cw,y,{align:'right'});y+=rh}
+pdf.text(its2.length+' '+(its2.length==1?TN[t].toLowerCase():TN2[t].toLowerCase())+(noCov(t)?'':'  ·  '+(d.U[t]||0).toFixed(1)+' m² cubiertos')+'  ·  escala '+d.pp+' px/m',M+cw,y,{align:'right'});y+=rh}
 its2.forEach(([c,i])=>{brk(rh);const n2=parseInt((c.col||'#2563eb').slice(1),16);pdf.setFillColor(n2>>16,n2>>8&255,n2&255);pdf.rect(M+1*k,y-3.6*k,6*k,4*k,'F');pdf.setTextColor(20);
 VAL[t](c,d.areas[i].toFixed(1)).forEach((v,j)=>pdf.text(j==0?pdf.splitTextToSize(String(v),W0[t])[0]:j==1?pdf.splitTextToSize(String(v),t=='cam'?cw*.17:cw*.32)[0]:String(v),cols[j][1],y,{align:cols[j][2]}));
 pdf.setDrawColor(215);pdf.setLineWidth(.15*k);pdf.line(M,y+2.2*k,M+cw,y+2.2*k);y+=rh})});
 if(t=='ext'){const g={};data.forEach(d=>d.items.forEach(c=>{if(typ(c)=='ext'){const key=(c.ag||AGS[0])+'  ·  '+(c.kg??6)+' kg';g[key]=(g[key]||0)+1}}));const ks=Object.keys(g);
 brk(8*k+ks.length*5*k);y+=3*k;pdf.setFont('helvetica','bold');pdf.setFontSize(9*k);pdf.setTextColor(30);pdf.text('Extintores por tipo',M,y);y+=5*k;pdf.setFont('helvetica','normal');
 ks.forEach(key=>{pdf.text(key,M+4*k,y);pdf.text(String(g[key]),M+cw*.5,y,{align:'right'});y+=5*k});y-=rh}
+if(t=='sign'||(t=='lamp'&&!cnt.sign)){const g=new Map();data.forEach(d=>d.items.forEach(c=>{const T=typ(c);if(T!='sign'&&T!='lamp')return;const nm=T=='lamp'?'Lámpara de emergencia 60 leds, barra':(sgk(c).k=='Otra (texto libre)'?'Señal «'+(c.txt||'')+'»':'Señalamiento '+sgk(c).k),md=T=='lamp'?'':(c.med??sgk(c).m),pu=+(c.pu??(T=='lamp'?780:sgk(c).pu))||0,key=nm+'|'+md+'|'+pu;
+const o=g.get(key)||{nm,md,pu,n:0};o.n++;g.set(key,o)}));const R=[...g.values()];if(R.length){const tot=R.reduce((a,o)=>a+o.n*o.pu,0);cols=[];brk(14*k+R.length*rh);y+=4*k;pdf.setFont('helvetica','bold');pdf.setFontSize(11*k);pdf.setTextColor(20);pdf.text('Señalética y lámparas para cotizar',M,y);y+=6*k;
+cols=[['Concepto',M+2*k,'left'],['Medida / material',M+cw*.50,'left'],['Cant.',M+cw*.78,'right'],['P.U.',M+cw*.89,'right'],['Importe',M+cw,'right']];hdr();
+R.forEach(o=>{brk(rh);pdf.setTextColor(20);[pdf.splitTextToSize(o.nm,cw*.47)[0],pdf.splitTextToSize(o.md||'—',cw*.24)[0],o.n,money(o.pu),money(o.n*o.pu)].forEach((v,j)=>pdf.text(String(v),cols[j][1],y,{align:cols[j][2]}));pdf.setDrawColor(215);pdf.setLineWidth(.15*k);pdf.line(M,y+2.2*k,M+cw,y+2.2*k);y+=rh});
+brk(rh);pdf.setFont('helvetica','bold');pdf.text('Total (sin IVA)',M+cw*.89,y,{align:'right'});pdf.text(money(tot),M+cw,y,{align:'right'});pdf.setFont('helvetica','normal');y+=2*k;cols=[]}}
 y+=rh});
 y+=4*k;const note=pdf.splitTextToSize('Nota: los muros trazados en el plano son solo de referencia; el área cubierta real puede variar según los muros y obstáculos existentes. Las áreas dependen de la escala calibrada'+(multi?' de cada planta.':' del proyecto.')+(hasDev?' Los radios de detectores y extintores son de referencia (NOM-002-STPS-2010: extintores 23 m clases A, C y D; 15 m clase B en riesgo ordinario; 10 m clase B en riesgo alto y clase K; detectores de humo con separación de 9 m en techos de hasta 3 m). La cobertura limitada por muros no considera rodeos, por lo que es conservadora; verifica con la norma aplicable.':'')+(hasNet?' Los radios de cobertura Wi-Fi son de referencia: la señal real depende de los materiales de muros y losas, la interferencia y el equipo; se recomienda validar con un estudio de sitio.':''),cw);
 if(y+note.length*3.5*k>bot){np();y=top+2*k}
@@ -847,7 +889,7 @@ function pathPts(g,P){g.beginPath();P.forEach((q,j)=>j?g.lineTo(q[0],q[1]):g.mov
 const zoneLab=(z,u)=>{const b=bbox(z.pts);return{x:b.x+6*u,y:b.y+16*u,y2:b.y+29*u}};
 
 // ---------- herramientas ----------
-const HINTS={cam:'Haz clic en el plano para colocar una cámara.',ap:'Clic en el plano para colocar access points de Wi-Fi (varios seguidos). Esc o Seleccionar para terminar.',rep:'Clic en el plano para colocar repetidores (varios seguidos). Esc o Seleccionar para terminar.',node:'Clic en el plano para colocar nodos de red / salidas de datos (varios seguidos). Esc o Seleccionar para terminar.',smoke:'Clic en el plano para colocar detectores de humo (puedes poner varios seguidos). Esc o Seleccionar para terminar.',ext:'Clic en el plano para colocar extintores (puedes poner varios seguidos). Esc o Seleccionar para terminar.',sgrid:'Arrastra un rectángulo sobre el área a proteger: se colocarán detectores en cuadrícula con la separación que indiques.',pzone:'Arrastra un rectángulo con la parte del plano que debe salir impresa.',sel:'Clic en un mueble para editarlo; arrástralo para moverlo y usa el punto azul para girarlo. Flechas = mover 1 cm, Espacio o R = girar 90°, Ctrl+D = duplicar al lado.',
+const HINTS={cam:'Haz clic en el plano para colocar una cámara.',lamp:'Clic en el plano para colocar lámparas de emergencia (varias seguidas). Esc o Seleccionar para terminar.',sign:'Clic en el plano para colocar señales del tipo elegido en la pestaña Seguridad (varias seguidas). Esc para terminar.',ap:'Clic en el plano para colocar access points de Wi-Fi (varios seguidos). Esc o Seleccionar para terminar.',rep:'Clic en el plano para colocar repetidores (varios seguidos). Esc o Seleccionar para terminar.',node:'Clic en el plano para colocar nodos de red / salidas de datos (varios seguidos). Esc o Seleccionar para terminar.',smoke:'Clic en el plano para colocar detectores de humo (puedes poner varios seguidos). Esc o Seleccionar para terminar.',ext:'Clic en el plano para colocar extintores (puedes poner varios seguidos). Esc o Seleccionar para terminar.',sgrid:'Arrastra un rectángulo sobre el área a proteger: se colocarán detectores en cuadrícula con la separación que indiques.',pzone:'Arrastra un rectángulo con la parte del plano que debe salir impresa.',sel:'Clic en un mueble para editarlo; arrástralo para moverlo y usa el punto azul para girarlo. Flechas = mover 1 cm, Espacio o R = girar 90°, Ctrl+D = duplicar al lado.',
 scale:'Clic en los dos extremos de una cota conocida del plano y escribe los metros. Así los muebles salen a escala real.',crop:'Arrastra un rectángulo sobre el plano para recortarlo.',shift:'Alinear: 1) clic en un punto de referencia donde están los muebles (p. ej. la esquina de un muro del plano anterior); 2) clic donde quedó ese mismo punto en el plano nuevo. Se mueven juntos todos los muebles y zonas.'};
 const ZH={rect:'Zona rectangular: clic en una esquina y clic en la esquina opuesta; luego escribe su nombre.',poly:'Zona en polígono: clic en cada vértice; clic en el primer punto, doble clic o Enter para cerrar.'};
 function setTool(t){if(t=='place'&&!active){alert('Primero elige un mueble del catálogo (panel izquierdo).');t='sel'}
@@ -1116,7 +1158,7 @@ else if(pzm){it.push(['Volver a dibujar la zona de impresión de '+PZN[pzm],()=>
 else if(i>=0){sel={t:'i',i};const o=items[i];it.push(['Duplicar al lado (Ctrl+D)',dupItem],['Girar 90° a la derecha (R)',()=>rotSel(90)],['Girar 90° a la izquierda',()=>rotSel(-90)]);
 if(active&&active!=o.code)it.push(['Cambiar por '+active,()=>{o.code=active;o.snap=snapOf(CAT.get(active))}]);it.push([o.ex?'Marcar como nuevo (se compra)':'Marcar como existente (se reutiliza)',()=>{o.ex=!o.ex;lsig=''}]);it.push(['Usar '+o.code+' para colocar más',()=>{if(CAT.has(o.code)){setActive(o.code);ghostRot=o.rot||0;setTool('place')}}],['Eliminar',del])}
 else if(z>=0){sel={t:'z',i:z};it.push(['Renombrar zona',()=>{const n=prompt('Nombre de la zona:',zones[z].name);if(n!=null&&n.trim()){zones[z].name=n.trim();lsig=''}}],['Eliminar zona',del])}
-else{sel=null;if(active)it.push(['Colocar '+active+' aquí',()=>addItem(active,p)]);it.push(['Añadir cámara aquí',()=>addDev('cam',p)],['Añadir detector de humo aquí',()=>addDev('smoke',p)],['Añadir extintor aquí',()=>addDev('ext',p)],['Añadir access point aquí',()=>addDev('ap',p)],['Añadir repetidor aquí',()=>addDev('rep',p)],['Añadir nodo de red aquí',()=>addDev('node',p)],['Llenar área con detectores (cuadrícula)…',()=>setTool('sgrid')],['Trazar muro desde aquí',()=>{$('wmode').value='line';setTool('wall');wallPts=[p]}]);it.push(['Dibujar zona',()=>setTool('zone')],['Calibrar escala',()=>setTool('scale')],['Recortar plano',()=>setTool('crop')],['Alinear muebles con el plano',()=>setTool('shift')]);
+else{sel=null;if(active)it.push(['Colocar '+active+' aquí',()=>addItem(active,p)]);it.push(['Añadir cámara aquí',()=>addDev('cam',p)],['Añadir detector de humo aquí',()=>addDev('smoke',p)],['Añadir extintor aquí',()=>addDev('ext',p)],['Añadir lámpara de emergencia aquí',()=>addDev('lamp',p)],['Añadir señal aquí',()=>addDev('sign',p)],['Añadir access point aquí',()=>addDev('ap',p)],['Añadir repetidor aquí',()=>addDev('rep',p)],['Añadir nodo de red aquí',()=>addDev('node',p)],['Llenar área con detectores (cuadrícula)…',()=>setTool('sgrid')],['Trazar muro desde aquí',()=>{$('wmode').value='line';setTool('wall');wallPts=[p]}]);it.push(['Dibujar zona',()=>setTool('zone')],['Calibrar escala',()=>setTool('scale')],['Recortar plano',()=>setTool('crop')],['Alinear muebles con el plano',()=>setTool('shift')]);
 if(bg)it.push(['Girar plano 90° a la derecha',()=>rotatePlan(90)],['Girar plano 90° a la izquierda',()=>rotatePlan(-90)],['Girar plano (ángulo libre)…',rotateFree]);it.push(['Agregar planta',addLv]);if(cropStack.length)it.push(['Deshacer recorte',uncrop]);it.push(['Ajustar vista',fit])}
 it.push(['Deshacer (Ctrl+Z)',undo],['Rehacer (Ctrl+Y)',redo],['Notas de mejoras',openNotes]);showMenu(e,it);draw()};
 
@@ -1828,8 +1870,8 @@ let PVON=false,pvSig='',pvUrl='',pvBusy=false,PREVIEW=false,HOT=[],PVFOCUS=null;
 const DOCS={pre:{n:'Presupuesto interno',s:'Presupuesto',d:'Lo que le cuesta a la empresa: precio de proveedor + imprevistos + flete + IVA.',x:()=>quoteXls('int'),m:'pre'},
 req:{n:'Requisición de compras',s:'Requisición',d:'Listado para Compras: equipo, cantidad, referencia, proveedor y link, más fichas de referencia (solo de los artículos que tienen imagen). Sin precios.',x:()=>reqXls(),m:'req'},
 cctv:{n:'Plano de cámaras (CCTV)',s:'Plano CCTV',d:'Plano con las cámaras, su campo de visión y los muros, más el resumen de cámaras (apertura, dirección, alcance y área vista). Usa la zona de impresión de cámaras si la dibujaste.',F:['cam']},
-fire:{n:'Plano de protección contra incendio',s:'Plano incendio',d:'Plano con detectores de humo y extintores con su cobertura, simbología y resumen (NOM-002-STPS-2010). Usa la zona de impresión de incendio si la dibujaste.',F:['smoke','ext']},
-net:{n:'Plano de red (Wi-Fi y datos)',s:'Plano de red',d:'Access points, repetidores y nodos de red con su cobertura Wi-Fi, simbología y resumen (incluye el total de salidas). Usa la zona de impresión de red si la dibujaste; si no, la de cámaras.',F:['ap','rep','node']}, secx:{n:'Plano según «Mostrar» (lo que ves)',s:'Plano general',d:'Sale en el PDF exactamente lo que tienes marcado en la barra «Mostrar» del plano: muebles, zonas, códigos, cámaras, detectores, extintores, access points, repetidores, nodos y muros. Para cambiar lo que sale, marca o desmarca ahí.',get F(){return secxF()}}, seg:{n:'Plano de seguridad (cámaras + incendio)',s:'Plano seguridad',d:'Cámaras, detectores y extintores en el mismo plano, con resumen de equipos.',F:['cam','smoke','ext']},
+fire:{n:'Plano de protección contra incendio y señalética',s:'Plano incendio',d:'Plano con detectores de humo, extintores, lámparas de emergencia y señalética, con su cobertura, simbología y resumen (NOM-002-STPS-2010 / NOM-003-SEGOB). Incluye la tabla de señalética con medidas y precio. Usa la zona de impresión de incendio si la dibujaste.',F:['smoke','ext','lamp','sign']},
+net:{n:'Plano de red (Wi-Fi y datos)',s:'Plano de red',d:'Access points, repetidores y nodos de red con su cobertura Wi-Fi, simbología y resumen (incluye el total de salidas). Usa la zona de impresión de red si la dibujaste; si no, la de cámaras.',F:['ap','rep','node']}, secx:{n:'Plano según «Mostrar» (lo que ves)',s:'Plano general',d:'Sale en el PDF exactamente lo que tienes marcado en la barra «Mostrar» del plano: muebles, zonas, códigos, cámaras, detectores, extintores, access points, repetidores, nodos y muros. Para cambiar lo que sale, marca o desmarca ahí.',get F(){return secxF()}}, seg:{n:'Plano de seguridad (cámaras + incendio)',s:'Plano seguridad',d:'Cámaras, detectores y extintores en el mismo plano, con resumen de equipos.',F:['cam','smoke','ext','lamp','sign']},
 sol:{n:'Solicitud de cotización / Lista de compra',s:'Solicitud',d:'Lista por secciones con clave, imagen, descripción, cantidad y link. Sin precios: para Compras o para que el proveedor cotice. Con precios: totales por sección, concentrado, IVA y presupuesto.',x:()=>solXls(),m:'cot'}};
 const curDoc=()=>['pre','req','sol','cctv','fire','net','seg','secx'].includes(Q.doc)?Q.doc:Q.doc=='lis'?'sol':'pre';
 function docUI(){const d=curDoc(),D=DOCS[d];try{sxUI()}catch(e){}$('q_doc').value=d;$('pvdoc').value=d;$('docdesc').textContent=D.d;$('q_slnk').checked=Q.slnk!==false;anxUI();$('docX').hidden=!D.x;
@@ -1900,7 +1942,7 @@ const pres=parseFloat(String(Q.lpres||'').replace(/[^\d.]/g,''))||0;if(pres)aoa.
 var prT=0,PRSV=null;
 function prUI(){$('prpn').textContent=($('pname').value||'').trim()||'Proyecto';$('prlv').textContent=levels.length>1?levels[lv].nm+'  ·  '+(lv+1)+' de '+levels.length:levels[lv].nm;
 $('prlvn').textContent=levels[lv].nm;$('prprev').disabled=lv<=0;$('prnext').disabled=lv>=levels.length-1;['prprev','prnext','prlvn'].forEach(i=>$(i).hidden=levels.length<2);
-document.querySelectorAll('#prh [data-pl]').forEach(c=>{const k=c.dataset.pl;c.checked=k=='sec'?['cam','smoke','ext','ap','rep','node'].some(t=>SHOW[t]!==false):SHOW[k]!==false})}
+document.querySelectorAll('#prh [data-pl]').forEach(c=>{const k=c.dataset.pl;c.checked=k=='sec'?ALLT.some(t=>SHOW[t]!==false):SHOW[k]!==false})}
 function prWake(){document.body.classList.remove('prfade');clearTimeout(prT);prT=setTimeout(()=>{if(PRESENT)document.body.classList.add('prfade')},2800)}
 function prRefit(){requestAnimationFrame(()=>{resize();fit();draw()})}
 async function enterPresent(){if(PRESENT)return;if(!bg)return alert('Primero importa un plano.');stash();sel=null;if(typeof setTool=='function')setTool('sel');PRESENT=true;PRSV=JSON.stringify(SHOW);document.body.classList.add('present');$('prh').hidden=$('prtop').hidden=false;prUI();prWake();
@@ -1910,7 +1952,7 @@ try{const o=JSON.parse(PRSV);Object.assign(SHOW,o)}catch(e){}if(typeof layUI=='f
 try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}prRefit()}
 function prGo(d){const i=lv+d;if(i<0||i>=levels.length)return;switchLv(i);prUI();prRefit()}
 $('present').onclick=enterPresent;$('prexit').onclick=exitPresent;$('prfit').onclick=()=>{fit();draw()};$('prprev').onclick=()=>prGo(-1);$('prnext').onclick=()=>prGo(1);
-document.querySelectorAll('#prh [data-pl]').forEach(c=>c.onchange=()=>{const k=c.dataset.pl,ks=k=='sec'?['cam','smoke','ext','ap','rep','node','wall']:[k];ks.forEach(t=>SHOW[t]=c.checked);clsig='';draw()});
+document.querySelectorAll('#prh [data-pl]').forEach(c=>c.onchange=()=>{const k=c.dataset.pl,ks=k=='sec'?[...ALLT,'wall']:[k];ks.forEach(t=>SHOW[t]=c.checked);clsig='';draw()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PRESENT)exitPresent();else prRefit()});
 addEventListener('pointermove',()=>{if(PRESENT)prWake()},true);
 addEventListener('keydown',e=>{if(!PRESENT){if(e.key=='F5'&&!e.ctrlKey&&bg&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();enterPresent()}return}
