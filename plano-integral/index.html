@@ -417,7 +417,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="note" style="margin-top:0">Todo lo que hay que comprar (todas las plantas + lo agregado sin plano). Aquí llevas el estatus de cada artículo; de esta lista salen todos los documentos.</div>
 <div id="rbox"><div class="stsum" id="stsum"></div>
 <div id="rlist" class="clist" style="max-height:340px"></div>
-<div class="two" style="margin-top:6px"><button class="mini" id="addcat">＋ Del catálogo</button><button class="mini pri" id="addnew">＋ Artículo nuevo</button></div><div class="note">Cambia la cantidad, quita (×) o edita (✎) cada artículo aquí; lo que edites se guarda en el catálogo. Desde el catálogo: clic = colocar en el plano · <b>+</b> = a la lista sin dibujarlo.</div></div><div hidden><select id="xcode"></select><input type="number" id="xqty" value="1"><button id="xadd"></button></div>
+<div class="two" style="margin-top:6px"><button class="mini" id="addcat">＋ Del catálogo</button><button class="mini pri" id="addnew">＋ Artículo nuevo</button></div><button class="mini" id="implst" style="width:100%;margin-top:6px" title="Importa un archivo JSON de lista de compra: agrega sus artículos al catálogo y los que traen cantidad a esta lista">⇪ Importar lista de compra (JSON)</button><input type="file" id="implstf" accept=".json,application/json" hidden><div class="note">Cambia la cantidad, quita (×) o edita (✎) cada artículo aquí; lo que edites se guarda en el catálogo. Desde el catálogo: clic = colocar en el plano · <b>+</b> = a la lista sin dibujarlo.</div></div><div hidden><select id="xcode"></select><input type="number" id="xqty" value="1"><button id="xadd"></button></div>
 </div></details>
 </div>
 </div></div>
@@ -1555,8 +1555,17 @@ if(m&&m.logos){LOGOS={...m.logos,...LOGOS};idbPut('logos',LOGOS)}if(m&&m.folios)
 const C=[];for(const r of Cr)C.push(await camToRec(r));let notas='';try{notas=[localStorage.getItem('muebles_notas'),localStorage.getItem('camaras_notas')].filter(Boolean).join('\n\n')}catch(e){}
 await importForeign(M,C,{catalog:m&&m.catalog&&m.catalog.list,notas})}
 
+// ---- importar lista de compra (JSON app:'plano-integral-lista'): catálogo + artículos con cantidad a la lista del proyecto ----
+async function importLista(d){const cat=(d.catalog||d.list||[]).filter(c=>c&&c.code),it=(d.items||[]).filter(x=>x&&x.code&&+x.qty>0);if(!cat.length&&!it.length)return alert('El archivo no trae artículos.');
+const nw=cat.filter(c=>!CAT.has(c.code)).length,up=cat.length-nw,tot=it.reduce((a,x)=>a+(+x.qty),0);
+if(!confirm((d.title?'«'+d.title+'»\n\n':'')+'• Al catálogo: '+cat.length+' mueble(s) ('+nw+' nuevos'+(up?', '+up+' se actualizan':'')+').\n• A la lista de compra de «'+(($('pname').value||'').trim()||'este proyecto')+'»: '+it.length+' artículo(s), '+tot+' pieza(s) sin plano.'+(d.nota?'\n\n'+d.nota:'')+'\n\n¿Importar?'))return;
+const now=Date.now();cat.forEach(c=>{const o=CATALOG.find(x=>x.code==c.code),n={...c,upd:now};if(o)Object.assign(o,n);else CATALOG.push(n)});CATSAMPLE=false;rebuildCAT();saveCat();csig='';
+let ok=0;it.forEach(x=>{if(!CAT.has(x.code))return;if(!Q.extra)Q.extra=[];const e=Q.extra.find(y=>y.code==x.code);if(e)e.qty=+x.qty;else Q.extra.push({code:x.code,qty:+x.qty,snap:snapOf(CAT.get(x.code))});ok++});
+rsig='';draw();sched();toast('Importado: '+cat.length+' al catálogo · '+ok+' a la lista de compra')}
+$('implst').onclick=()=>$('implstf').click();$('implstf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await importLista(JSON.parse(await f.text()))}catch(err){alert('No se pudo leer el archivo: '+err.message)}};
 $('load').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const M=[],C=[];let cat=null,notas='',single=null;
 setBusy(true,'Leyendo respaldo…');try{for(const f of fs){let d;try{d=JSON.parse(await f.text())}catch(err){alert('No se pudo leer '+f.name+': no es un respaldo válido.');continue}
+if(d.app=='plano-integral-lista'){setBusy(false);closePM();await importLista(d);continue}
 if(Array.isArray(d.projects)&&d.app=='camaras-plano'){for(const p of d.projects){const r=await unpackBlobs(p);if(r)C.push(await camToRec(r))}notas=notas||d.notas||''}
 else if(Array.isArray(d.projects)){for(const p of d.projects)if(p&&p.id&&Array.isArray(p.levels))M.push(await recFromJSON(p));cat=cat||d.catalog;notas=notas||d.notas||''}
 else if(Array.isArray(d.levels)&&d.levels.some(L=>L.cams)&&!d.levels.some(L=>L.items))C.push(await camToRec({...d,id:uid()}));
