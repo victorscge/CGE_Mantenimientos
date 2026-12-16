@@ -637,6 +637,8 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
 </script>
 <!-- ===== Estándar UI Grupo CGE ===== -->
 <script id="cge-app">window.CGE_APP={
+ ventanasPiel:'#np', menusPiel:'#mExp',
+ encabezados:'#np>.nh',
  id:'lev', nombre:'Levantamiento de Equipos',
  slots:{panel:1,proy:1,nuevo:1,pres:1},
  panel:{sel:'.wrap > aside'}, presOcultar:1,
@@ -648,6 +650,7 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
  barra:['#bImp'],
  ajustes:[['Configuración…','#bCfg','settings']],
  notasAntes:'#bNotas',
+ css:'html body #np{top:68px !important}',
  ocultar:'body > header'
 };</script>
 <script id="cge-ui">/* ==== Estándar UI Grupo CGE v1 (estandar-ui-cge.json · 2026-12-16) ====
@@ -684,7 +687,7 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
 
   /* ---------------- Estilos ---------------- */
   var CSS = [
-    ':root{--cge-font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--cge-bar:#0F172A;--cge-bar2:#1E293B;--cge-bartx:#F8FAFC;--cge-pri:#1D4ED8;--cge-green:#16A34A;--cge-save:#0F766E;--cge-danger:#DC2626;--cge-rad:8px;--cge-mrad:14px;--cge-bh:32px;--cge-blur:7px;--cge-dim:rgba(15,23,42,.35);--cge-dur:220ms;--cge-ease:cubic-bezier(.2,.8,.2,1);--cge-sf:#fff;--cge-sf2:#F1F5F9;--cge-tx:#0F172A;--cge-mu:#64748B;--cge-ln:#E2E8F0;--cge-sh:0 12px 32px rgba(15,23,42,.18);--cge-top:56px}',
+    ':root{--cge-font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--cge-bar:#0F172A;--cge-bar2:#1E293B;--cge-bartx:#F8FAFC;--cge-pri:#1D4ED8;--cge-green:#16A34A;--cge-save:#0F766E;--cge-danger:#DC2626;--cge-rad:8px;--cge-mrad:14px;--cge-bh:32px;--cge-blur:7px;--cge-dim:rgba(15,23,42,.35);--cge-dur:220ms;--cge-ease:cubic-bezier(.2,.8,.2,1);--cge-sf:#fff;--cge-sf2:#F1F5F9;--cge-tx:#0F172A;--cge-mu:#64748B;--cge-ln:#E2E8F0;--cge-sh:0 12px 32px rgba(15,23,42,.18);--cge-top:56px;--cge-head:linear-gradient(90deg,color-mix(in srgb,var(--cge-pri) 35%,#0B1220),color-mix(in srgb,var(--cge-pri) 70%,#0B1220))}',
     'html[data-cge-modo=oscuro]{--cge-sf:#111827;--cge-sf2:#1F2937;--cge-tx:#F1F5F9;--cge-mu:#94A3B8;--cge-ln:#334155}',
     /* barra */
     '#cge-bar{position:fixed;left:0;right:0;top:0;height:56px;z-index:9000;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;background:linear-gradient(180deg,var(--cge-bar2),var(--cge-bar));color:var(--cge-bartx);font:600 13.5px/1 var(--cge-font);box-shadow:0 1px 0 rgba(0,0,0,.3)}',
@@ -728,37 +731,37 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
     'html.cge-on body{padding-top:var(--cge-top) !important;box-sizing:border-box}',
     /* ventanas: desenfoque y transición */
     '.cge-ov{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:var(--cge-dim);-webkit-backdrop-filter:blur(var(--cge-blur));backdrop-filter:blur(var(--cge-blur));opacity:0;transition:opacity var(--cge-dur) var(--cge-ease);font:14px/1.4 var(--cge-font);color:var(--cge-tx)}',
-    '.cge-ov.in{opacity:1}.cge-ov.menu{background:rgba(15,23,42,.18);align-items:flex-start;justify-content:flex-start}',
+    '.cge-ov.cge-in{opacity:1}.cge-ov.cge-menu{background:rgba(15,23,42,.18);align-items:flex-start;justify-content:flex-start}',
     '.cge-win{background:var(--cge-sf);color:var(--cge-tx);border:1px solid var(--cge-ln);border-radius:var(--cge-mrad);box-shadow:var(--cge-sh);transform:scale(.96);transition:transform var(--cge-dur) var(--cge-ease);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden}',
-    '.cge-ov.in .cge-win{transform:none}',
-    '.cge-win .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--cge-ln)}.cge-win .hd b{font-size:16px;flex:1}',
-    '.cge-win .bd{padding:12px 16px;overflow:auto;flex:1}.cge-win .ft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--cge-ln)}',
+    '.cge-ov.cge-in .cge-win{transform:none}',
+    '.cge-win .cge-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--cge-head);color:#fff}.cge-win .cge-hd b{font-size:18px;font-weight:800;flex:1}.cge-win .cge-hd .cge-x{color:rgba(255,255,255,.85)}.cge-win .cge-hd .cge-x:hover{background:rgba(255,255,255,.14)}',
+    '.cge-win .cge-bd{padding:12px 16px;overflow:auto;flex:1}.cge-win .cge-ft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--cge-ln);background:var(--cge-sf2)}',
     '.cge-x{border:0;background:none;color:var(--cge-mu);cursor:pointer;padding:4px;border-radius:6px;display:inline-flex}.cge-x:hover{background:var(--cge-sf2)}',
     '.cge-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);font:600 13px/1 var(--cge-font);cursor:pointer;white-space:nowrap}',
-    '.cge-btn:hover{background:var(--cge-sf2)}.cge-btn.pri{background:var(--cge-pri);border-color:var(--cge-pri);color:#fff}.cge-btn.ok{background:var(--cge-green);border-color:var(--cge-green);color:#fff}.cge-btn.save{background:var(--cge-save);border-color:var(--cge-save);color:#fff}.cge-btn.dng{color:var(--cge-danger)}',
-    '.cge-btn.sm{height:28px;padding:0 9px;font-size:12.5px}.cge-btn.ib{width:28px;padding:0;justify-content:center}',
+    '.cge-btn:hover{background:var(--cge-sf2)}.cge-btn.cge-pri{background:var(--cge-pri);border-color:var(--cge-pri);color:#fff}.cge-btn.cge-okb{background:var(--cge-green);border-color:var(--cge-green);color:#fff}.cge-btn.cge-save{background:var(--cge-save);border-color:var(--cge-save);color:#fff}.cge-btn.cge-dng{color:var(--cge-danger)}',
+    '.cge-btn.cge-sm{height:28px;padding:0 9px;font-size:12.5px}.cge-btn.cge-ib{width:28px;padding:0;justify-content:center}',
     '.cge-inp{height:32px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf2);color:var(--cge-tx);padding:0 10px;font:14px var(--cge-font);min-width:0}',
     /* menú desplegable */
     '.cge-dd{position:fixed;min-width:240px;padding:6px;border-radius:var(--cge-mrad)}',
     '.cge-dd button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:calc(var(--cge-mrad) - 6px);cursor:pointer;text-align:left;color:inherit;font:14px var(--cge-font)}.cge-dd button:hover{background:var(--cge-sf2)}.cge-dd hr{border:0;border-top:1px solid var(--cge-ln);margin:5px 0}',
     /* mis proyectos */
     '.cge-pl{list-style:none;margin:0;padding:0}.cge-pl li{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);margin-bottom:8px;cursor:pointer}',
-    '.cge-pl li:hover{border-color:var(--cge-pri)}.cge-pl li.cur{border-color:var(--cge-pri);box-shadow:inset 3px 0 0 var(--cge-pri)}.cge-pl .t{flex:1;min-width:0}.cge-pl .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cge-pl .t small{color:var(--cge-mu)}',
-    '.cge-pl .ac{display:flex;gap:4px}.cge-empty{color:var(--cge-mu);text-align:center;padding:26px 0}',
+    '.cge-pl li:hover{border-color:var(--cge-pri)}.cge-pl li.cge-cur{border-color:var(--cge-pri);box-shadow:inset 3px 0 0 var(--cge-pri)}.cge-pl .cge-t{flex:1;min-width:0}.cge-pl .cge-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cge-pl .cge-t small{color:var(--cge-mu)}',
+    '.cge-pl .cge-ac{display:flex;gap:4px}.cge-empty{color:var(--cge-mu);text-align:center;padding:26px 0}',
     /* exportar como */
     '.cge-xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:10px}.cge-xh{font:700 11.5px var(--cge-font);letter-spacing:.06em;text-transform:uppercase;color:var(--cge-mu);margin:6px 0 8px}',
     '.cge-xc{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);cursor:pointer;font:600 13.5px/1.25 var(--cge-font)}',
     '.cge-xc:hover{border-color:var(--cge-pri);background:color-mix(in srgb,var(--cge-pri) 6%,var(--cge-sf))}.cge-xc small{display:block;font-weight:400;color:var(--cge-mu);font-size:12px;margin-top:3px}.cge-xc svg{flex:none;color:var(--cge-pri);margin-top:1px}',
     /* ajustes */
-    '.cge-ov.side{justify-content:flex-end;align-items:stretch}.cge-ov.side .cge-win{width:min(420px,100vw);max-height:none;border-radius:var(--cge-mrad) 0 0 var(--cge-mrad);transform:translateX(30px)}.cge-ov.side.in .cge-win{transform:none}',
+    '.cge-ov.cge-side{justify-content:flex-end;align-items:stretch}.cge-ov.cge-side .cge-win{width:min(420px,100vw);max-height:none;border-radius:var(--cge-mrad) 0 0 var(--cge-mrad);transform:translateX(30px)}.cge-ov.cge-side.cge-in .cge-win{transform:none}',
     '.cge-f{margin-bottom:16px}.cge-f>span{display:block;font:700 12px var(--cge-font);color:var(--cge-mu);margin-bottom:6px}',
     '.cge-seg{display:inline-flex;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);overflow:hidden}.cge-seg button{border:0;background:var(--cge-sf);color:var(--cge-tx);padding:7px 12px;cursor:pointer;font:600 13px var(--cge-font)}.cge-seg button.on{background:var(--cge-pri);color:#fff}',
     '.cge-cb{display:flex;width:100%;align-items:center;gap:9px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);cursor:pointer;font:600 13.5px var(--cge-font);text-align:left}.cge-cb:hover{border-color:var(--cge-pri)}',
     /* notas */
     '#cge-nb{position:fixed;left:16px;bottom:16px;width:48px;height:48px;border-radius:50%;z-index:9400;border:0;background:var(--cge-pri);color:#fff;box-shadow:0 8px 24px rgba(29,78,216,.4);cursor:pointer;display:grid;place-items:center;transition:transform .15s}#cge-nb:hover{transform:scale(1.06)}',
     '#cge-nb i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--cge-danger);color:#fff;font:700 11px/20px var(--cge-font);font-style:normal;text-align:center}',
-    '.cge-ov.notas{align-items:flex-end;justify-content:flex-start;padding:0 0 76px 16px;background:rgba(15,23,42,.18)}.cge-ov.notas .cge-win{width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));transform-origin:0 100%}',
-    '.cge-nl{list-style:none;margin:0;padding:0}.cge-nl li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--cge-ln)}.cge-nl li .t{flex:1;white-space:pre-wrap;word-break:break-word}.cge-nl li small{display:block;color:var(--cge-mu);font-size:11.5px;margin-top:2px}.cge-nl li.ok .t span{text-decoration:line-through;color:var(--cge-mu)}',
+    '.cge-ov.cge-notas{align-items:flex-end;justify-content:flex-start;padding:0 0 76px 16px;background:rgba(15,23,42,.18)}.cge-ov.cge-notas .cge-win{width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));transform-origin:0 100%}',
+    '.cge-nl{list-style:none;margin:0;padding:0}.cge-nl li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--cge-ln)}.cge-nl li .cge-t{flex:1;white-space:pre-wrap;word-break:break-word}.cge-nl li small{display:block;color:var(--cge-mu);font-size:11.5px;margin-top:2px}.cge-nl li.cge-ok .cge-t span{text-decoration:line-through;color:var(--cge-mu)}',
     '.cge-nta{width:100%;min-height:58px;resize:vertical;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);padding:8px 10px;background:var(--cge-sf2);color:var(--cge-tx);font:14px/1.4 var(--cge-font);box-sizing:border-box}',
     '#cge-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:#0F172A;color:#fff;padding:9px 16px;border-radius:999px;font:600 13.5px var(--cge-font);z-index:9990;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}#cge-toast.on{opacity:1;transform:translate(-50%,0)}',
     /* ventanas propias de cada app: mismo desenfoque */
@@ -790,15 +793,15 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
     ov.innerHTML = '<div class="cge-win" role="dialog" aria-modal="true"' + (w ? ' style="width:min(' + w + 'px,calc(100vw - 32px))"' : '') + '>' + html + '</div>';
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) cerrar(); });
     document.body.appendChild(ov);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('in'); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('cge-in'); }); });
     $$('[data-x]', ov).forEach(function (b) { b.onclick = cerrar; });
     return ov;
   }
-  function cerrar() { var o = $('#cge-ov'); if (!o) return; o.id = ''; o.classList.remove('in'); setTimeout(function () { o.remove(); }, 230); }
-  function head(t, icn) { return '<div class="hd">' + (icn ? ic(icn, 18) : '') + '<b>' + t + '</b><button class="cge-x" data-x title="Cerrar (Esc)">' + ic('x', 18) + '</button></div>'; }
+  function cerrar() { var o = $('#cge-ov'); if (!o) return; o.id = ''; o.classList.remove('cge-in'); setTimeout(function () { o.remove(); }, 230); }
+  function head(t, icn) { return '<div class="cge-hd">' + (icn ? ic(icn, 18) : '') + '<b>' + t + '</b><button class="cge-x" data-x title="Cerrar (Esc)">' + ic('x', 18) + '</button></div>'; }
   function menu(anchor, items) {
     var r = anchor.getBoundingClientRect();
-    var ov = ventana('menu', '', 0); var w = $('.cge-win', ov); w.classList.add('cge-dd');
+    var ov = ventana('cge-menu', '', 0); var w = $('.cge-win', ov); w.classList.add('cge-dd');
     items.forEach(function (it) {
       if (!it) { w.appendChild(el('hr')); return; }
       var b = el('button', { type: 'button' }, (it[2] ? ic(it[2]) : '') + '<span>' + esc(it[0]) + '</span>');
@@ -845,8 +848,8 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
   function abrirProyectos() {
     var orden = ls('cge-proy-orden') || 'rec';
     var ov = ventana('', head('Mis proyectos', 'folder') +
-      '<div class="bd" style="padding-bottom:4px"><div style="display:flex;gap:8px;margin-bottom:12px"><input class="cge-inp" id="cge-pq" placeholder="Buscar proyecto…" style="flex:1"><select class="cge-inp" id="cge-po" style="flex:none"><option value="rec">Recientes</option><option value="ant">Más antiguos</option><option value="nom">Nombre (A–Z)</option></select><button class="cge-btn ok" id="cge-pn">' + ic('plus') + 'Nuevo</button></div><ul class="cge-pl" id="cge-pl"></ul></div>' +
-      '<div class="ft"><button class="cge-btn save" id="cge-pg">' + ic('save') + 'Guardar el actual</button><span style="flex:1"></span><button class="cge-btn" id="cge-pt">' + ic('download') + 'Respaldar todos</button><button class="cge-btn" id="cge-pi">' + ic('upload') + 'Abrir respaldo(s)…</button><input type="file" id="cge-pf" accept=".json,application/json" multiple hidden></div>', 640);
+      '<div class="cge-bd" style="padding-bottom:4px"><div style="display:flex;gap:8px;margin-bottom:12px"><input class="cge-inp" id="cge-pq" placeholder="Buscar proyecto…" style="flex:1"><select class="cge-inp" id="cge-po" style="flex:none"><option value="rec">Recientes</option><option value="ant">Más antiguos</option><option value="nom">Nombre (A–Z)</option></select><button class="cge-btn cge-okb" id="cge-pn">' + ic('plus') + 'Nuevo</button></div><ul class="cge-pl" id="cge-pl"></ul></div>' +
+      '<div class="cge-ft"><button class="cge-btn cge-save" id="cge-pg">' + ic('save') + 'Guardar el actual</button><span style="flex:1"></span><button class="cge-btn" id="cge-pt">' + ic('download') + 'Respaldar todos</button><button class="cge-btn" id="cge-pi">' + ic('upload') + 'Abrir respaldo(s)…</button><input type="file" id="cge-pf" accept=".json,application/json" multiple hidden></div>', 640);
     var q = $('#cge-pq', ov), so = $('#cge-po', ov); so.value = orden;
     function pinta() {
       var a = plist(), t = q.value.trim().toLowerCase(), c = curId();
@@ -854,8 +857,8 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
       a.sort(function (x, y) { return so.value === 'nom' ? (x.n || '').localeCompare(y.n || '', 'es') : so.value === 'ant' ? x.f - y.f : y.f - x.f; });
       var ul = $('#cge-pl', ov);
       ul.innerHTML = a.length ? a.map(function (p) {
-        return '<li data-id="' + p.id + '" class="' + (p.id === c ? 'cur' : '') + '">' + ic('file', 18) + '<div class="t"><b>' + esc(p.n) + '</b><small>' + (p.id === c ? 'Abierto · ' : '') + 'Modificado ' + fFecha(p.f) + '</small></div><div class="ac">' +
-          '<button class="cge-btn sm ib" data-a="ren" title="Renombrar">' + ic('edit', 14) + '</button><button class="cge-btn sm ib" data-a="dup" title="Duplicar">' + ic('copy', 14) + '</button><button class="cge-btn sm ib" data-a="res" title="Respaldar este (.json)">' + ic('download', 14) + '</button><button class="cge-btn sm ib dng" data-a="del" title="Eliminar">' + ic('trash', 14) + '</button></div></li>';
+        return '<li data-id="' + p.id + '" class="' + (p.id === c ? 'cge-cur' : '') + '">' + ic('file', 18) + '<div class="cge-t"><b>' + esc(p.n) + '</b><small>' + (p.id === c ? 'Abierto · ' : '') + 'Modificado ' + fFecha(p.f) + '</small></div><div class="cge-ac">' +
+          '<button class="cge-btn cge-sm cge-ib" data-a="ren" title="Renombrar">' + ic('edit', 14) + '</button><button class="cge-btn cge-sm cge-ib" data-a="dup" title="Duplicar">' + ic('copy', 14) + '</button><button class="cge-btn cge-sm cge-ib" data-a="res" title="Respaldar este (.json)">' + ic('download', 14) + '</button><button class="cge-btn cge-sm cge-ib cge-dng" data-a="del" title="Eliminar">' + ic('trash', 14) + '</button></div></li>';
       }).join('') : '<div class="cge-empty">' + (t ? 'Sin resultados' : 'Aún no hay proyectos guardados.<br>Usa «Guardar el actual» para empezar tu lista.') + '</div>';
     }
     q.oninput = pinta; so.onchange = function () { ls('cge-proy-orden', so.value); pinta(); };
@@ -907,7 +910,7 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
       h += '<button class="cge-xc" data-k="' + k + '">' + ic(x.i || 'file', 20) + '<span>' + esc(x.t) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></button>';
     });
     if (g) h += '</div>';
-    var ov = ventana('', head('Exportar como', 'download') + '<div class="bd">' + h + '</div>', 620);
+    var ov = ventana('', head('Exportar como', 'download') + '<div class="cge-bd">' + h + '</div>', 620);
     $$('.cge-xc', ov).forEach(function (b) { b.onclick = function () { var x = L[+b.dataset.k]; cerrar(); setTimeout(act(x.f), 80); }; });
   }
 
@@ -915,7 +918,7 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
   function ajustes() {
     var z = ls('cge-ui-zoom') || '100';
     var cfg = (A.ajustes || []).map(function (x, k) { return '<button class="cge-cb" data-c="' + k + '">' + ic(x[2] || 'settings') + esc(x[0]) + '</button>'; }).join('');
-    var ov = ventana('side', head('Ajustes · ' + esc(A.nombre), 'settings') + '<div class="bd">' +
+    var ov = ventana('cge-side', head('Ajustes · ' + esc(A.nombre), 'settings') + '<div class="cge-bd">' +
       '<div class="cge-f"><span>Tema (todas las apps)</span><div class="cge-seg" data-s="modo"><button data-v="claro">Claro</button><button data-v="oscuro">Oscuro</button></div></div>' +
       '<div class="cge-f"><span>Tamaño de la interfaz</span><div class="cge-seg" data-s="zoom"><button data-v="90">90%</button><button data-v="100">100%</button><button data-v="110">110%</button></div></div>' +
       (cfg ? '<div class="cge-f"><span>Opciones de esta app</span>' + cfg + '</div>' : '') +
@@ -940,18 +943,18 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
   function copiarNotas() { var t = pendTxt(); if (!t) return toast('No hay notas pendientes'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Notas pendientes copiadas'); }, function () { prompt('Copia las notas', t); }); }
   function pdfNotas() {
     var a = notas(); var w = open('', '_blank'); if (!w) return toast('Permite las ventanas emergentes para el PDF');
-    w.document.write('<!doctype html><meta charset=utf-8><title>Notas · ' + esc(A.nombre) + '</title><style>body{font:14px/1.5 "Segoe UI",Arial;margin:32px;color:#0F172A}h1{font-size:20px;margin:0 0 4px}p{color:#64748B;margin:0 0 18px}li{margin:6px 0}li.ok{color:#94A3B8;text-decoration:line-through}small{color:#64748B}</style><h1>Notas · ' + esc(A.nombre) + '</h1><p>Grupo CGE · ' + fFecha(Date.now()) + '</p><ol>' + a.map(function (n) { return '<li class="' + (n.ok ? 'ok' : '') + '">' + esc(n.t) + ' <small>(' + fFecha(n.f) + ')</small></li>'; }).join('') + '</ol><script>setTimeout(function(){print()},300)<\/script>');
+    w.document.write('<!doctype html><meta charset=utf-8><title>Notas · ' + esc(A.nombre) + '</title><style>body{font:14px/1.5 "Segoe UI",Arial;margin:32px;color:#0F172A}h1{font-size:20px;margin:0 0 4px}p{color:#64748B;margin:0 0 18px}li{margin:6px 0}li.ok{color:#94A3B8;text-decoration:line-through}small{color:#64748B}</style><h1>Notas · ' + esc(A.nombre) + '</h1><p>Grupo CGE · ' + fFecha(Date.now()) + '</p><ol>' + a.map(function (n) { return '<li class="' + (n.ok ? 'cge-ok' : '') + '">' + esc(n.t) + ' <small>(' + fFecha(n.f) + ')</small></li>'; }).join('') + '</ol><script>setTimeout(function(){print()},300)<\/script>');
     w.document.close();
   }
   function abrirNotas() {
     var ver = ls('cge-notas-hechas') === '1';
-    var ov = ventana('notas', head('Notas · cambios sugeridos', 'note') + '<div class="bd"><textarea class="cge-nta" id="cge-nt" placeholder="Escribe una nota y presiona Enter (Shift+Enter: nueva línea)"></textarea><div style="display:flex;align-items:center;gap:8px;margin:8px 0 4px"><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--cge-mu);flex:1;cursor:pointer"><input type="checkbox" id="cge-nv"' + (ver ? ' checked' : '') + '> Mostrar hechas</label><span id="cge-nc" style="font-size:12.5px;color:var(--cge-mu)"></span></div><ul class="cge-nl" id="cge-nl"></ul></div>' +
-      '<div class="ft"><button class="cge-btn sm" id="cge-ncp">' + ic('copy', 14) + 'Copiar pendientes</button><button class="cge-btn sm" id="cge-npd">' + ic('print', 14) + 'PDF</button>' + (A.notasAntes ? '<span style="flex:1"></span><button class="cge-btn sm" id="cge-nan" title="Notas guardadas antes en esta app">' + ic('history', 14) + 'Anteriores</button>' : '') + '</div>', 0);
+    var ov = ventana('cge-notas', head('Notas · cambios sugeridos', 'note') + '<div class="cge-bd"><textarea class="cge-nta" id="cge-nt" placeholder="Escribe una nota y presiona Enter (Shift+Enter: nueva línea)"></textarea><div style="display:flex;align-items:center;gap:8px;margin:8px 0 4px"><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--cge-mu);flex:1;cursor:pointer"><input type="checkbox" id="cge-nv"' + (ver ? ' checked' : '') + '> Mostrar hechas</label><span id="cge-nc" style="font-size:12.5px;color:var(--cge-mu)"></span></div><ul class="cge-nl" id="cge-nl"></ul></div>' +
+      '<div class="cge-ft"><button class="cge-btn cge-sm" id="cge-ncp">' + ic('copy', 14) + 'Copiar pendientes</button><button class="cge-btn cge-sm" id="cge-npd">' + ic('print', 14) + 'PDF</button>' + (A.notasAntes ? '<span style="flex:1"></span><button class="cge-btn cge-sm" id="cge-nan" title="Notas guardadas antes en esta app">' + ic('history', 14) + 'Anteriores</button>' : '') + '</div>', 0);
     var ta = $('#cge-nt', ov);
     function pinta() {
       var a = notas(), v = $('#cge-nv', ov).checked, p = a.filter(function (n) { return !n.ok; }).length;
       $('#cge-nc', ov).textContent = p + ' pendiente' + (p === 1 ? '' : 's') + ' · ' + (a.length - p) + ' hecha' + (a.length - p === 1 ? '' : 's');
-      $('#cge-nl', ov).innerHTML = a.map(function (n, i) { return (!n.ok || v) ? '<li class="' + (n.ok ? 'ok' : '') + '" data-i="' + i + '"><input type="checkbox"' + (n.ok ? ' checked' : '') + ' title="Marcar como hecha"><div class="t"><span>' + esc(n.t) + '</span><small>' + fFecha(n.f) + '</small></div><button class="cge-x" title="Eliminar">' + ic('trash', 14) + '</button></li>' : ''; }).join('') || '<div class="cge-empty">Sin notas</div>';
+      $('#cge-nl', ov).innerHTML = a.map(function (n, i) { return (!n.ok || v) ? '<li class="' + (n.ok ? 'cge-ok' : '') + '" data-i="' + i + '"><input type="checkbox"' + (n.ok ? ' checked' : '') + ' title="Marcar como hecha"><div class="cge-t"><span>' + esc(n.t) + '</span><small>' + fFecha(n.f) + '</small></div><button class="cge-x" title="Eliminar">' + ic('trash', 14) + '</button></li>' : ''; }).join('') || '<div class="cge-empty">Sin notas</div>';
     }
     ta.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); var t = ta.value.trim(); if (!t) return; var a = notas(); a.unshift({ t: t, ok: false, f: Date.now() }); gNotas(a); ta.value = ''; pinta(); } };
     $('#cge-nl', ov).onclick = function (e) { var li = e.target.closest('li'); if (!li) return; var a = notas(), i = +li.dataset.i; if (e.target.matches('input')) { a[i].ok = e.target.checked; gNotas(a); pinta(); } else if (e.target.closest('.cge-x')) { a.splice(i, 1); gNotas(a); pinta(); } };
@@ -996,7 +999,60 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
       } else if (!es) e.classList.remove('cge-natov');
     });
   }
-  function observa() { new MutationObserver(function () { if (!pend) pend = requestAnimationFrame(function () { revisaVentanas(); sincProxys(); if (A.notasCuenta) cuenta(); }); colocar(); }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'], childList: true, subtree: true }); }
+  function observa() { new MutationObserver(function () { if (!pend) pend = requestAnimationFrame(function () { revisaVentanas(); sincProxys(); marcaEncabezados(); if (A.notasCuenta) cuenta(); }); colocar(); }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'], childList: true, subtree: true }); }
+
+
+  /* ---------------- Piel estándar para las ventanas y menús propios de cada app ---------------- */
+  function piel() {
+    var P = ['dialog', '.cge-natov > div:only-child', '.cge-natov > form:only-child'].concat(A.ventanasPiel ? A.ventanasPiel.split(',') : []).map(function (s) { return 'html body ' + s.trim(); }).join(',');
+    var H = 'html body .cge-hdr';
+    var M = (A.menusPiel ? A.menusPiel.split(',') : []).map(function (s) { return 'html body ' + s.trim(); }).join(',') || 'html body .cge-nada';
+    function w(sel, inner) { return sel.split(',').map(function (s) { return s + ' ' + inner; }).join(','); }
+    var inp = ':is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file])';
+    return [
+      P + '{font-family:var(--cge-font) !important;border-radius:var(--cge-mrad) !important;box-shadow:0 24px 64px rgba(15,23,42,.30) !important;overflow:hidden}',
+      w(P, ':is(h1,h2,h3,h4)') + '{font-family:var(--cge-font) !important;letter-spacing:0 !important}',
+      w(P, ':is(button,.btn,label.b,a.btn)') + '{font-family:var(--cge-font) !important;border-radius:var(--cge-rad) !important}',
+      w(P, inp) + '{font-family:var(--cge-font) !important;border-radius:var(--cge-rad) !important}',
+      w(P, ':is(.p,.pri,.primary,.pmn,.go,.btn.primary,button[type=submit][value=ok])') + '{background:var(--cge-pri) !important;border-color:var(--cge-pri) !important;color:#fff !important}',
+      H ? H + '{background:var(--cge-head) !important;color:#fff !important;border-bottom:0 !important}' : '',
+      H ? w(H, ':is(h1,h2,h3,h4,b,strong,.t,.tt)') + '{color:#fff !important;font-family:var(--cge-font) !important}' : '',
+      H ? w(H, ':is(h1,h2,h3)') + '{font-size:18px !important;font-weight:800 !important}' : '',
+      H ? w(H, ':is(small,span:not([class]),.sub,p)') + '{color:rgba(255,255,255,.75) !important}' : '',
+      H ? w(H, inp) + '{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important}' : '',
+      H ? w(H, 'select option') + '{color:#0F172A;background:#fff}' : '',
+      H ? w(H, 'input::placeholder') + '{color:rgba(255,255,255,.6) !important}' : '',
+      H ? w(H, 'button:not(.p):not(.pri):not(.primary):not(.pmn):not([style*=background]):not(.ok):not(.save)') + '{background:transparent !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important}' : '',
+      H ? H.split(',').map(function (s) { return 'html.cge-inv ' + s.replace('html body ', 'body '); }).join(',') + '{filter:invert(1) hue-rotate(180deg)}' : '',
+      M + '{font-family:var(--cge-font) !important;border-radius:var(--cge-mrad) !important;box-shadow:var(--cge-sh) !important;padding:6px !important}',
+      w(M, ':is(button,label.b,a)') + '{font-family:var(--cge-font) !important;border-radius:calc(var(--cge-mrad) - 6px) !important}',
+      w(M, ':not([hidden])') + '{animation:none}',
+      M.split(',').map(function (s) { return s + ':not([hidden])'; }).join(',') + '{animation:cgeIn var(--cge-dur) var(--cge-ease)}'
+    ].join('\n');
+  }
+
+
+  var HREG = /(^|\s)(h|hd|mh|nh|hdr|head|header|tb|pjh|cat-h|dlg-h|wzh|nth|uih|top|title)(\s|$)/;
+  function marcaEncabezados() {
+    var sel = ['dialog[open]', '.cge-natov > div:only-child', '.cge-natov > form:only-child'].concat(A.ventanasPiel ? A.ventanasPiel.split(',') : []).join(',');
+    var extra = A.encabezados ? $$(A.encabezados) : [];
+    $$(sel).forEach(function (p) {
+      if (p.closest('.cge-ov')) return;
+      var c = p.firstElementChild; if (c && c.tagName === 'FORM' && c.firstElementChild) c = c.firstElementChild;
+      if (!c || c.classList.contains('cge-hdr') || c.tagName === 'ASIDE') return;
+      var cl = typeof c.className === 'string' ? c.className : '';
+      if (c.tagName === 'HEADER' || /^H[1-3]$/.test(c.tagName) || HREG.test(cl)) extra.push(c);
+    });
+    extra.forEach(function (c) {
+      if (c.dataset.cgeH) return; c.dataset.cgeH = '1'; c.classList.add('cge-hdr');
+      var p = c.parentElement; if (p && p.tagName === 'FORM' && p.parentElement && p.parentElement.tagName === 'DIALOG' && !parseFloat(getComputedStyle(p).paddingTop)) p = p.parentElement;
+      var cs = getComputedStyle(p), pt = parseFloat(cs.paddingTop) || 0, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+      if (c === p.firstElementChild || c === (p.firstElementChild && p.firstElementChild.firstElementChild)) {
+        if (pt || pl || pr) { c.style.setProperty('margin', (-pt) + 'px ' + (-pr) + 'px ' + Math.max(10, pt) + 'px ' + (-pl) + 'px', 'important'); c.style.setProperty('padding', '12px ' + Math.max(pr, 14) + 'px 12px ' + Math.max(pl, 14) + 'px', 'important'); }
+        else if (parseFloat(getComputedStyle(c).paddingTop) < 8) c.style.setProperty('padding', '12px 16px', 'important');
+      }
+    });
+  }
 
   /* ---------------- Construir barra ---------------- */
   var pendientes = [];
@@ -1012,7 +1068,8 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
   function slot(k, inner) { var s = el('div', { class: 'cge-slot' + (inner ? '' : ' vac'), style: 'width:' + POS[k] + 'px' }); if (inner) s.appendChild(inner); return s; }
   function boton(k, html, fn, tit, cls) { var b = el('button', { type: 'button', class: 'cge-b ' + (cls || ''), 'data-k': k, title: tit || '' }, html); b.onclick = function (e) { e.stopPropagation(); fn(b); }; return b; }
   function construir() {
-    document.head.appendChild(el('style', { id: 'cge-ui-css' }, CSS + '\n' + (A.css || '') + (A.panel && A.panel.sel ? '\nhtml.cge-nopanel ' + A.panel.sel.split(',').join(',html.cge-nopanel ') + '{display:none !important}' + (A.panel.css || '') : '')));
+    if (A.soloTema) return soloTema();
+    document.head.appendChild(el('style', { id: 'cge-ui-css' }, CSS + '\n' + piel() + '\n' + (A.css || '') + (A.panel && A.panel.sel ? '\nhtml.cge-nopanel ' + A.panel.sel.split(',').join(',html.cge-nopanel ') + '{display:none !important}' + (A.panel.css || '') : '')));
     var H = document.documentElement; H.classList.add('cge-on'); if (A.row2) H.style.setProperty('--cge-top', '100px');
     if (A.panel && !A.panel.toggle && ls('cge-nopanel:' + ID) === '1') H.classList.add('cge-nopanel');
     var bar = el('div', { id: 'cge-bar', role: 'banner' });
@@ -1051,6 +1108,15 @@ if(location.protocol.startsWith('http'))$('mn').hidden=false;
     if (G) { pintaNombre(); setInterval(autoGuardar, 4000); addEventListener('beforeunload', autoGuardar); }
     migrarNotas(); cuenta(); aplicarModo(); setTimeout(aplicarModo, 900); aplicarZoom(); observa(); revisaVentanas();
     if (A.listo) try { A.listo({ toast: toast, ventana: ventana, cerrar: cerrar, menu: menu, ic: ic }); } catch (e) { console.warn(e); }
+  }
+
+  /* Apps que conservan su interfaz: solo tema (colores, letra, claro/oscuro), ventanas y menús */
+  function soloTema() {
+    document.head.appendChild(el('style', { id: 'cge-ui-css' }, CSS + '\n' + piel() + '\n' + (A.css || '')));
+    document.body.appendChild(el('div', { id: 'cge-toast', role: 'status' }));
+    aplicarModo(); setTimeout(aplicarModo, 900); setTimeout(aplicarModo, 2000); observa(); revisaVentanas();
+    if (A.temaLeer) setTimeout(function () { new MutationObserver(function () { var d = !!A.temaLeer(); if ((modo() === 'oscuro') !== d) { ls('cge-ui-modo', d ? 'oscuro' : 'claro'); document.documentElement.setAttribute('data-cge-modo', d ? 'oscuro' : 'claro'); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); }, 2500);
+    if (A.listo) try { A.listo({ toast: toast }); } catch (e) { }
   }
   window.CGE_UI = { toast: toast, exportar: exportar, notas: abrirNotas, proyectos: function () { G ? abrirProyectos() : act(A.proy)(); } };
   aplicarModo();
