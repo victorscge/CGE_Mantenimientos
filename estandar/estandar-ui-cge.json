@@ -1,0 +1,3540 @@
+{
+ "version": 1,
+ "fecha": "2026-12-16T05:04:10.871Z",
+ "estado": {
+  "mode": "std",
+  "app": "plano",
+  "sel": null,
+  "pos": {
+   "apps": {
+    "x": 12,
+    "y": 12,
+    "w": 78,
+    "h": 32
+   },
+   "panel": {
+    "x": 98,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "nombre": {
+    "x": 140,
+    "y": 12,
+    "w": 250,
+    "h": 32
+   },
+   "proy": {
+    "x": 398,
+    "y": 12,
+    "w": 130,
+    "h": 32
+   },
+   "nuevo": {
+    "x": 536,
+    "y": 12,
+    "w": 96,
+    "h": 32
+   },
+   "undo": {
+    "x": 640,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "redo": {
+    "x": 682,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "exportar": {
+    "x": 1258,
+    "y": 12,
+    "w": 170,
+    "h": 32
+   },
+   "ajustes": {
+    "x": 1216,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "tema": {
+    "x": 1174,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "pres": {
+    "x": 1132,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "full": {
+    "x": 1090,
+    "y": 12,
+    "w": 34,
+    "h": 32
+   },
+   "notas": {
+    "x": 16,
+    "y": 836,
+    "w": 48,
+    "h": 48
+   }
+  },
+  "inApp": {
+   "apps": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "panel": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": false,
+    "vac": false,
+    "entrega": false,
+    "viat": false,
+    "fichero": false,
+    "firmas": true,
+    "seg": true,
+    "mant": false,
+    "recort": true
+   },
+   "nombre": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "proy": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": false
+   },
+   "nuevo": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "undo": {
+    "plano": true,
+    "reporte": false,
+    "pago": false,
+    "lev": false,
+    "acta": false,
+    "vac": false,
+    "entrega": false,
+    "viat": false,
+    "fichero": false,
+    "firmas": false,
+    "seg": false,
+    "mant": false,
+    "recort": false
+   },
+   "redo": {
+    "plano": true,
+    "reporte": false,
+    "pago": false,
+    "lev": false,
+    "acta": false,
+    "vac": false,
+    "entrega": false,
+    "viat": false,
+    "fichero": false,
+    "firmas": false,
+    "seg": false,
+    "mant": false,
+    "recort": false
+   },
+   "exportar": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "ajustes": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "tema": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "pres": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": false,
+    "seg": false,
+    "mant": false,
+    "recort": false
+   },
+   "full": {
+    "plano": false,
+    "reporte": false,
+    "pago": false,
+    "lev": false,
+    "acta": false,
+    "vac": false,
+    "entrega": false,
+    "viat": false,
+    "fichero": false,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   },
+   "notas": {
+    "plano": true,
+    "reporte": true,
+    "pago": true,
+    "lev": true,
+    "acta": true,
+    "vac": true,
+    "entrega": true,
+    "viat": true,
+    "fichero": true,
+    "firmas": true,
+    "seg": true,
+    "mant": true,
+    "recort": true
+   }
+  },
+  "own": {
+   "plano": [
+    {
+     "id": "o10",
+     "t": "⬚",
+     "x": 12,
+     "y": 64,
+     "w": 34,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o11",
+     "t": "Elige un mueble▾",
+     "x": 52,
+     "y": 64,
+     "w": 141,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o12",
+     "t": "Equipos▾",
+     "x": 199,
+     "y": 64,
+     "w": 76,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o13",
+     "t": "Dibujo▾",
+     "x": 281,
+     "y": 64,
+     "w": 67,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o14",
+     "t": "🗺 Plano ▾",
+     "x": 1311,
+     "y": 64,
+     "w": 77,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o15",
+     "t": "🗑",
+     "x": 1394,
+     "y": 64,
+     "w": 34,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o16",
+     "t": "Planta baja",
+     "x": 338,
+     "y": 112,
+     "w": 95,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o17",
+     "t": "+ Planta",
+     "x": 437,
+     "y": 112,
+     "w": 77,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o18",
+     "t": "▾",
+     "x": 1401,
+     "y": 112,
+     "w": 22,
+     "h": 24,
+     "inp": false
+    },
+    {
+     "id": "o19",
+     "t": "Muebles",
+     "x": 13,
+     "y": 112,
+     "w": 99,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o20",
+     "t": "Seguridad",
+     "x": 115,
+     "y": 112,
+     "w": 99,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o21",
+     "t": "Documentos",
+     "x": 217,
+     "y": 112,
+     "w": 99,
+     "h": 30,
+     "inp": false
+    }
+   ],
+   "reporte": [],
+   "pago": [
+    {
+     "id": "o8",
+     "t": "Hoja editable",
+     "x": 12,
+     "y": 64,
+     "w": 108,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o9",
+     "t": "PDF",
+     "x": 126,
+     "y": 64,
+     "w": 51,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o10",
+     "t": "Actualizar PDF",
+     "x": 183,
+     "y": 64,
+     "w": 118,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o12",
+     "t": "🎨 Diseño: Original",
+     "x": 307,
+     "y": 64,
+     "w": 145,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o13",
+     "t": "☐ Resaltar plantilla",
+     "x": 1406,
+     "y": 64,
+     "w": 22,
+     "h": 30,
+     "inp": false
+    }
+   ],
+   "lev": [
+    {
+     "id": "o2",
+     "t": "⬆ Importar Excel",
+     "x": 732,
+     "y": 12,
+     "w": 130,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o6",
+     "t": "[Buscar agencia…]",
+     "x": 12,
+     "y": 64,
+     "w": 279,
+     "h": 30,
+     "inp": true
+    },
+    {
+     "id": "o7",
+     "t": "Todos",
+     "x": 10,
+     "y": 112,
+     "w": 55,
+     "h": 25,
+     "inp": false
+    },
+    {
+     "id": "o8",
+     "t": "Grupo CGE",
+     "x": 69,
+     "y": 112,
+     "w": 83,
+     "h": 25,
+     "inp": false
+    },
+    {
+     "id": "o9",
+     "t": "CAR4U",
+     "x": 156,
+     "y": 112,
+     "w": 61,
+     "h": 25,
+     "inp": false
+    }
+   ],
+   "acta": [
+    {
+     "id": "o3",
+     "t": "Institucional (tabla clásica)",
+     "x": 732,
+     "y": 12,
+     "w": 208,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o4",
+     "t": "Automático (por agencia)",
+     "x": 12,
+     "y": 64,
+     "w": 200,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o5",
+     "t": "☐ Firma de proveedor",
+     "x": 946,
+     "y": 12,
+     "w": 22,
+     "h": 32,
+     "inp": false
+    }
+   ],
+   "vac": [
+    {
+     "id": "o3",
+     "t": "Institucional (tabla clásica)",
+     "x": 732,
+     "y": 12,
+     "w": 227,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o4",
+     "t": "Domingo",
+     "x": 12,
+     "y": 64,
+     "w": 160,
+     "h": 30,
+     "inp": false
+    }
+   ],
+   "entrega": [
+    {
+     "id": "o3",
+     "t": "+ Agregar filas",
+     "x": 732,
+     "y": 12,
+     "w": 115,
+     "h": 32,
+     "inp": false
+    }
+   ],
+   "viat": [
+    {
+     "id": "o0",
+     "t": "☐ ver colores",
+     "x": 732,
+     "y": 12,
+     "w": 22,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o1",
+     "t": "☐ incluir comprobación",
+     "x": 760,
+     "y": 12,
+     "w": 22,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o2",
+     "t": "Pre-llenar comprobación",
+     "x": 788,
+     "y": 12,
+     "w": 178,
+     "h": 32,
+     "inp": false
+    }
+   ],
+   "fichero": [
+    {
+     "id": "o3",
+     "t": "🔒 Solo consulta · Editar",
+     "x": 1257,
+     "y": 64,
+     "w": 171,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o4",
+     "t": "Grande",
+     "x": 1174,
+     "y": 64,
+     "w": 77,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o7",
+     "t": "Base de datos",
+     "x": 732,
+     "y": 12,
+     "w": 112,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o8",
+     "t": "Gráficas",
+     "x": 850,
+     "y": 12,
+     "w": 84,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o9",
+     "t": "Catálogo",
+     "x": 940,
+     "y": 12,
+     "w": 86,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o10",
+     "t": "Campos",
+     "x": 12,
+     "y": 64,
+     "w": 76,
+     "h": 30,
+     "inp": false
+    }
+   ],
+   "firmas": [],
+   "seg": [],
+   "mant": [
+    {
+     "id": "o0",
+     "t": "Seguimiento",
+     "x": 732,
+     "y": 12,
+     "w": 126,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o2",
+     "t": "Dashboard",
+     "x": 864,
+     "y": 12,
+     "w": 113,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o3",
+     "t": "Reportes",
+     "x": 12,
+     "y": 64,
+     "w": 98,
+     "h": 30,
+     "inp": false
+    },
+    {
+     "id": "o4",
+     "t": "Datos",
+     "x": 983,
+     "y": 12,
+     "w": 71,
+     "h": 32,
+     "inp": false
+    },
+    {
+     "id": "o5",
+     "t": "Importar / exportar",
+     "x": 1253,
+     "y": 64,
+     "w": 175,
+     "h": 30,
+     "inp": false
+    }
+   ],
+   "recort": [
+    {
+     "id": "o0",
+     "t": "Abrir imagen…",
+     "x": 1157,
+     "y": 64,
+     "w": 271,
+     "h": 30,
+     "inp": false
+    }
+   ]
+  },
+  "hide": {},
+  "menu": {
+   "proy": [
+    {
+     "i": 0,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 1,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 2,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 3,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 4,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 5,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 6,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 7,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 8,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 9,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 10,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 11,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 12,
+     "keep": false,
+     "dec": null,
+     "all": true
+    },
+    {
+     "i": 13,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 14,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 15,
+     "keep": true,
+     "dec": null,
+     "all": true
+    },
+    {
+     "i": 16,
+     "keep": false,
+     "dec": null,
+     "all": true
+    }
+   ],
+   "exp": [
+    {
+     "i": 0,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 1,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 2,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 3,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 4,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 5,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 6,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 7,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 8,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 9,
+     "keep": true,
+     "dec": null,
+     "all": true
+    },
+    {
+     "i": 10,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 11,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 12,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 13,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 14,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 15,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 16,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 17,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 18,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 19,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 20,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 21,
+     "keep": true,
+     "dec": null,
+     "all": true
+    },
+    {
+     "i": 22,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 23,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 24,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    }
+   ],
+   "notas": [
+    {
+     "i": 0,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 1,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 2,
+     "keep": true,
+     "dec": null,
+     "all": true
+    },
+    {
+     "i": 3,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 4,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 5,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 6,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 7,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    },
+    {
+     "i": 8,
+     "keep": true,
+     "dec": "ok",
+     "all": true
+    }
+   ]
+  },
+  "ovr": {},
+  "mz": {
+   "proy": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 130,
+     "y": 237,
+     "w": 1180,
+     "h": 426,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "head",
+     "t": "",
+     "x": 130,
+     "y": 237,
+     "w": 1180,
+     "h": 65,
+     "r": "head",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "foot",
+     "t": "",
+     "x": 130,
+     "y": 607,
+     "w": 1180,
+     "h": 56,
+     "r": "foot",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "Mis proyectos",
+     "x": 146,
+     "y": 244,
+     "w": 240,
+     "h": 30,
+     "r": "titleL",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "sub",
+     "t": "1 proyecto",
+     "x": 146,
+     "y": 274,
+     "w": 160,
+     "h": 18,
+     "r": "textL",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "buscar",
+     "t": "🔍 Buscar proyecto…",
+     "x": 616,
+     "y": 252,
+     "w": 233,
+     "h": 34,
+     "r": "inputD",
+     "src": "Plano, Solicitudes, Levantamiento",
+     "tray": false
+    },
+    {
+     "id": "ordenar",
+     "t": "Recientes ▾",
+     "x": 859,
+     "y": 252,
+     "w": 116,
+     "h": 34,
+     "r": "inputD",
+     "src": "Plano (Recientes) · Solicitudes (+ Más antiguas, Nombre)",
+     "tray": false
+    },
+    {
+     "id": "zip",
+     "t": "⇩ PDFs en ZIP",
+     "x": 985,
+     "y": 252,
+     "w": 117,
+     "h": 34,
+     "r": "ghostD",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "nuevo",
+     "t": "+ Nuevo proyecto",
+     "x": 1112,
+     "y": 252,
+     "w": 138,
+     "h": 34,
+     "r": "green",
+     "src": "Todas",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1262,
+     "y": 252,
+     "w": 34,
+     "h": 34,
+     "r": "icon",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "cardn",
+     "t": "＋\nNuevo proyecto",
+     "x": 148,
+     "y": 320,
+     "w": 274,
+     "h": 268,
+     "r": "cardN",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "card",
+     "t": "Proyecto 1 · ABIERTO\n0 muebles · Editado ahora",
+     "x": 438,
+     "y": 320,
+     "w": 274,
+     "h": 268,
+     "r": "card",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "nota",
+     "t": "🛡 Se guarda solo en este navegador. Respalda de vez en cuando.",
+     "x": 146,
+     "y": 622,
+     "w": 480,
+     "h": 26,
+     "r": "text",
+     "src": "Plano, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "guardar",
+     "t": "Respaldar este proyecto",
+     "x": 640,
+     "y": 619,
+     "w": 188,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte, Solicitudes, Fichero, Actas, Viáticos (Guardar…)",
+     "tray": false
+    },
+    {
+     "id": "todos",
+     "t": "Respaldar todos",
+     "x": 834,
+     "y": 619,
+     "w": 140,
+     "h": 32,
+     "r": "teal",
+     "src": "Plano, Reporte, Solicitudes, Levantamiento, Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "traer",
+     "t": "Traer de apps anteriores",
+     "x": 980,
+     "y": 619,
+     "w": 190,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "abrir",
+     "t": "Abrir respaldo(s)",
+     "x": 1176,
+     "y": 619,
+     "w": 124,
+     "h": 32,
+     "r": "sec",
+     "src": "Todas (varios a la vez como Solicitudes)",
+     "tray": false
+    },
+    {
+     "id": "dup",
+     "t": "Duplicar",
+     "x": 150,
+     "y": 744,
+     "w": 110,
+     "h": 32,
+     "r": "sec",
+     "src": "Reporte, Solicitudes, Fichero",
+     "tray": true
+    },
+    {
+     "id": "elim",
+     "t": "Eliminar",
+     "x": 270,
+     "y": 744,
+     "w": 100,
+     "h": 32,
+     "r": "danger",
+     "src": "Reporte, Solicitudes, Levantamiento, Fichero",
+     "tray": true
+    },
+    {
+     "id": "lista",
+     "t": "✔ Marcar como lista",
+     "x": 380,
+     "y": 744,
+     "w": 160,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes de Pago",
+     "tray": true
+    },
+    {
+     "id": "unido",
+     "t": "Varios → un solo PDF unido",
+     "x": 550,
+     "y": 744,
+     "w": 210,
+     "h": 32,
+     "r": "sec",
+     "src": "Reporte (PDF unido) · Levantamiento (PDF de todos)",
+     "tray": true
+    },
+    {
+     "id": "resumen",
+     "t": "Resumen antes de importar · Reemplazar / Combinar",
+     "x": 770,
+     "y": 744,
+     "w": 360,
+     "h": 32,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "ver",
+     "t": "Ver todos los proyectos",
+     "x": 150,
+     "y": 794,
+     "w": 190,
+     "h": 32,
+     "r": "sec",
+     "src": "Fichero (sugiero quitarlo: es este mismo menú)",
+     "tray": true
+    }
+   ],
+   "exp": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 230,
+     "y": 110,
+     "w": 980,
+     "h": 710,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "left",
+     "t": "",
+     "x": 230,
+     "y": 110,
+     "w": 270,
+     "h": 710,
+     "r": "panel",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "prev",
+     "t": "Miniatura del documento",
+     "x": 252,
+     "y": 132,
+     "w": 225,
+     "h": 290,
+     "r": "paper",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "docn",
+     "t": "FINIQUITO\n$ 0.00 · 2 páginas",
+     "x": 252,
+     "y": 436,
+     "w": 225,
+     "h": 48,
+     "r": "text",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "Exportar como",
+     "x": 522,
+     "y": 128,
+     "w": 320,
+     "h": 32,
+     "r": "title",
+     "src": "Solicitudes («Descargar como»)",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1160,
+     "y": 126,
+     "w": 32,
+     "h": 32,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "buscar",
+     "t": "🔍 Buscar: Word, Excel, imagen, correo…",
+     "x": 522,
+     "y": 170,
+     "w": 670,
+     "h": 40,
+     "r": "input",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "hd0",
+     "t": "PDF",
+     "x": 522,
+     "y": 222,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f0_0",
+     "t": "PDF original",
+     "x": 522,
+     "y": 248,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Todas",
+     "tray": false,
+     "ic": "PDF",
+     "icc": "#DC2626"
+    },
+    {
+     "id": "f0_1",
+     "t": "PDF con colores de plantilla",
+     "x": 868,
+     "y": 248,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "PDF",
+     "icc": "#DC2626"
+    },
+    {
+     "id": "hd1",
+     "t": "Imagen",
+     "x": 522,
+     "y": 306,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f1_0",
+     "t": "PNG",
+     "x": 522,
+     "y": 332,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes, Reporte, Firmas, Recortador",
+     "tray": false,
+     "ic": "PNG",
+     "icc": "#7C3AED"
+    },
+    {
+     "id": "f1_1",
+     "t": "JPG · WebP · BMP · TIFF · SVG",
+     "x": 868,
+     "y": 332,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "JPG",
+     "icc": "#7C3AED"
+    },
+    {
+     "id": "hd2",
+     "t": "Documento",
+     "x": 522,
+     "y": 390,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f2_0",
+     "t": "Word · .doc · ODT · RTF",
+     "x": 522,
+     "y": 416,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "DOCX",
+     "icc": "#2563EB"
+    },
+    {
+     "id": "f2_1",
+     "t": "Página web · MD · TXT · LaTeX",
+     "x": 868,
+     "y": 416,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "HTML",
+     "icc": "#2563EB"
+    },
+    {
+     "id": "hd3",
+     "t": "Presentación",
+     "x": 522,
+     "y": 474,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f3_0",
+     "t": "PowerPoint (hoja / editable)",
+     "x": 522,
+     "y": 500,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "PPTX",
+     "icc": "#EA580C"
+    },
+    {
+     "id": "hd4",
+     "t": "Datos",
+     "x": 522,
+     "y": 558,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f4_0",
+     "t": "Excel (.xlsx)",
+     "x": 522,
+     "y": 584,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes, Levantamiento, Plano, Mantenimientos",
+     "tray": false,
+     "ic": "XLSX",
+     "icc": "#16A34A"
+    },
+    {
+     "id": "f4_1",
+     "t": "CSV · TSV",
+     "x": 868,
+     "y": 584,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes, Mantenimientos, Fichero",
+     "tray": false,
+     "ic": "CSV",
+     "icc": "#16A34A"
+    },
+    {
+     "id": "f4_2",
+     "t": "JSON · XML · YAML · SQL",
+     "x": 522,
+     "y": 634,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes",
+     "tray": false,
+     "ic": "JSON",
+     "icc": "#16A34A"
+    },
+    {
+     "id": "hd5",
+     "t": "Compartir",
+     "x": 522,
+     "y": 692,
+     "w": 200,
+     "h": 22,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f5_0",
+     "t": "Correo con el archivo adjunto",
+     "x": 522,
+     "y": 718,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Plano (✉ Redactar) · Solicitudes (.eml)",
+     "tray": false,
+     "ic": "EML",
+     "icc": "#0891B2"
+    },
+    {
+     "id": "f5_1",
+     "t": "Paquete ZIP",
+     "x": 868,
+     "y": 718,
+     "w": 324,
+     "h": 44,
+     "r": "tile",
+     "src": "Solicitudes, Firmas, Plano",
+     "tray": false,
+     "ic": "ZIP",
+     "icc": "#0891B2"
+    },
+    {
+     "id": "pie",
+     "t": "Se descarga con el nombre del documento · recuerda el último formato",
+     "x": 522,
+     "y": 790,
+     "w": 520,
+     "h": 22,
+     "r": "text",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "t0",
+     "t": "Imprimir",
+     "x": 240,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Actas, Vacaciones, Fichero",
+     "tray": true
+    },
+    {
+     "id": "t1",
+     "t": "Vista previa",
+     "x": 402,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Elegir capas / partes",
+     "x": 564,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Copiar al portapapeles",
+     "x": 726,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Recortador, Firmas",
+     "tray": true
+    },
+    {
+     "id": "t4",
+     "t": "Excel consolidado",
+     "x": 888,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    },
+    {
+     "id": "t5",
+     "t": "Plantilla Excel en blanco",
+     "x": 1050,
+     "y": 846,
+     "w": 154,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    }
+   ],
+   "notas": [
+    {
+     "id": "panel",
+     "t": "",
+     "x": 16,
+     "y": 388,
+     "w": 380,
+     "h": 436,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "📝 Notas",
+     "x": 32,
+     "y": 402,
+     "w": 200,
+     "h": 28,
+     "r": "title",
+     "src": "Seguimiento",
+     "tray": false
+    },
+    {
+     "id": "pend",
+     "t": "2 pendientes",
+     "x": 236,
+     "y": 408,
+     "w": 110,
+     "h": 20,
+     "r": "text",
+     "src": "Reporte (contador)",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 356,
+     "y": 400,
+     "w": 28,
+     "h": 28,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "txt",
+     "t": "Escribe una nota… (Enter agrega · Shift+Enter salto)",
+     "x": 32,
+     "y": 440,
+     "w": 348,
+     "h": 64,
+     "r": "input",
+     "src": "Plano (Enter) · Reporte/Solicitudes/Levantamiento (Ctrl+Enter)",
+     "tray": false
+    },
+    {
+     "id": "agregar",
+     "t": "Agregar",
+     "x": 300,
+     "y": 512,
+     "w": 80,
+     "h": 32,
+     "r": "pri",
+     "src": "Todas las que tienen notas",
+     "tray": false
+    },
+    {
+     "id": "lista",
+     "t": "☐ Ajustar márgenes del PDF · 15 dic\n☑ Cambiar logo de AVIS · 14 dic",
+     "x": 32,
+     "y": 554,
+     "w": 348,
+     "h": 196,
+     "r": "list",
+     "src": "Fecha: Plano",
+     "tray": false
+    },
+    {
+     "id": "hechas",
+     "t": "☐ Mostrar las hechas",
+     "x": 32,
+     "y": 762,
+     "w": 150,
+     "h": 28,
+     "r": "check",
+     "src": "Plano / Reporte («Ocultar aplicados»)",
+     "tray": false
+    },
+    {
+     "id": "copiar",
+     "t": "Copiar pendientes",
+     "x": 186,
+     "y": 760,
+     "w": 116,
+     "h": 30,
+     "r": "sec",
+     "src": "Solicitudes, Levantamiento",
+     "tray": false
+    },
+    {
+     "id": "pdf",
+     "t": "PDF",
+     "x": 308,
+     "y": 760,
+     "w": 72,
+     "h": 30,
+     "r": "sec",
+     "src": "Reporte",
+     "tray": false
+    },
+    {
+     "id": "burbuja",
+     "t": "📝",
+     "x": 16,
+     "y": 836,
+     "w": 48,
+     "h": 48,
+     "r": "bubble",
+     "src": "Seguimiento",
+     "tray": false
+    },
+    {
+     "id": "avisos",
+     "t": "⏰ Avisos / recordatorios",
+     "x": 460,
+     "y": 744,
+     "w": 210,
+     "h": 32,
+     "r": "sec",
+     "src": "Seguimiento",
+     "tray": true
+    },
+    {
+     "id": "centro",
+     "t": "Ventana al centro (otra forma)",
+     "x": 680,
+     "y": 744,
+     "w": 240,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte",
+     "tray": true
+    }
+   ],
+   "cfg": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 290,
+     "y": 90,
+     "w": 860,
+     "h": 740,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "⚙ Configuración",
+     "x": 310,
+     "y": 106,
+     "w": 300,
+     "h": 30,
+     "r": "title",
+     "src": "Solicitudes, Levantamiento",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1106,
+     "y": 104,
+     "w": 32,
+     "h": 32,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "tab0",
+     "t": "Catálogos",
+     "x": 310,
+     "y": 148,
+     "w": 90,
+     "h": 32,
+     "r": "tabOn",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "tab1",
+     "t": "Fórmulas",
+     "x": 406,
+     "y": 148,
+     "w": 84,
+     "h": 32,
+     "r": "tab",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "tab2",
+     "t": "Textos",
+     "x": 496,
+     "y": 148,
+     "w": 68,
+     "h": 32,
+     "r": "tab",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "tab3",
+     "t": "PDF",
+     "x": 570,
+     "y": 148,
+     "w": 52,
+     "h": 32,
+     "r": "tab",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "tab4",
+     "t": "Apariencia",
+     "x": 628,
+     "y": 148,
+     "w": 104,
+     "h": 32,
+     "r": "tab",
+     "src": "Solicitudes, Levantamiento, Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "tab5",
+     "t": "Datos",
+     "x": 738,
+     "y": 148,
+     "w": 66,
+     "h": 32,
+     "r": "tab",
+     "src": "Solicitudes, Levantamiento, Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "cont",
+     "t": "Contenido de la pestaña",
+     "x": 310,
+     "y": 192,
+     "w": 820,
+     "h": 560,
+     "r": "list",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "foot",
+     "t": "",
+     "x": 290,
+     "y": 770,
+     "w": 860,
+     "h": 60,
+     "r": "foot",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "nota",
+     "t": "Los cambios se aplican al guardar.",
+     "x": 310,
+     "y": 790,
+     "w": 300,
+     "h": 22,
+     "r": "text",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "cancelar",
+     "t": "Cancelar",
+     "x": 906,
+     "y": 784,
+     "w": 96,
+     "h": 32,
+     "r": "sec",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "guardar",
+     "t": "Guardar y aplicar",
+     "x": 1010,
+     "y": 784,
+     "w": 124,
+     "h": 32,
+     "r": "pri",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "c0",
+     "t": "Tema claro / oscuro",
+     "x": 1176,
+     "y": 150,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Levantamiento, Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "c1",
+     "t": "Tamaño de letra y densidad",
+     "x": 1176,
+     "y": 194,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "c2",
+     "t": "Color de acento",
+     "x": 1176,
+     "y": 238,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "c3",
+     "t": "Pestañas visibles y orden",
+     "x": 1176,
+     "y": 282,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "c4",
+     "t": "Al abrir: pestaña de inicio",
+     "x": 1176,
+     "y": 326,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    },
+    {
+     "id": "c5",
+     "t": "Logos de marcas",
+     "x": 1176,
+     "y": 370,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Mantenimientos, Firmas",
+     "tray": true
+    },
+    {
+     "id": "c6",
+     "t": "Restaurar catálogos originales",
+     "x": 1176,
+     "y": 414,
+     "w": 238,
+     "h": 34,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    },
+    {
+     "id": "c7",
+     "t": "Borrar todo",
+     "x": 1176,
+     "y": 458,
+     "w": 238,
+     "h": 34,
+     "r": "danger",
+     "src": "Levantamiento",
+     "tray": true
+    }
+   ],
+   "pass": [
+    {
+     "id": "card",
+     "t": "",
+     "x": 560,
+     "y": 230,
+     "w": 320,
+     "h": 420,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "logo",
+     "t": "CGE",
+     "x": 690,
+     "y": 258,
+     "w": 60,
+     "h": 60,
+     "r": "logo",
+     "src": "Seguimiento",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "Nombre de la app",
+     "x": 580,
+     "y": 332,
+     "w": 280,
+     "h": 28,
+     "r": "titleC",
+     "src": "Todas",
+     "tray": false
+    },
+    {
+     "id": "sub",
+     "t": "🔒 Acceso protegido · Grupo CGE",
+     "x": 580,
+     "y": 362,
+     "w": 280,
+     "h": 20,
+     "r": "textC",
+     "src": "Seguimiento",
+     "tray": false
+    },
+    {
+     "id": "lbl",
+     "t": "Contraseña",
+     "x": 584,
+     "y": 400,
+     "w": 200,
+     "h": 18,
+     "r": "text",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "campo",
+     "t": "••••••••",
+     "x": 584,
+     "y": 420,
+     "w": 272,
+     "h": 42,
+     "r": "input",
+     "src": "Todas",
+     "tray": false
+    },
+    {
+     "id": "ojo",
+     "t": "👁",
+     "x": 816,
+     "y": 425,
+     "w": 34,
+     "h": 32,
+     "r": "iconK",
+     "src": "Seguimiento (mostrar contraseña)",
+     "tray": false
+    },
+    {
+     "id": "entrar",
+     "t": "Entrar",
+     "x": 584,
+     "y": 476,
+     "w": 272,
+     "h": 44,
+     "r": "pri",
+     "src": "Todas",
+     "tray": false
+    },
+    {
+     "id": "apps",
+     "t": "‹ Apps",
+     "x": 584,
+     "y": 536,
+     "w": 90,
+     "h": 26,
+     "r": "link",
+     "src": "Seguimiento («Menú de apps»)",
+     "tray": false
+    },
+    {
+     "id": "red",
+     "t": "Desarrollo de Red",
+     "x": 736,
+     "y": 536,
+     "w": 120,
+     "h": 26,
+     "r": "textR",
+     "src": "Seguimiento",
+     "tray": false
+    },
+    {
+     "id": "recordar",
+     "t": "☐ Recordar en este equipo",
+     "x": 980,
+     "y": 262,
+     "w": 220,
+     "h": 30,
+     "r": "check",
+     "src": "(nuevo, ninguna lo tiene)",
+     "tray": true
+    },
+    {
+     "id": "consulta",
+     "t": "Entrar solo a consultar",
+     "x": 980,
+     "y": 302,
+     "w": 220,
+     "h": 32,
+     "r": "sec",
+     "src": "Fichero («Solo consulta»)",
+     "tray": true
+    },
+    {
+     "id": "link2",
+     "t": "Ir a Plano Integral (versión nueva)",
+     "x": 980,
+     "y": 344,
+     "w": 260,
+     "h": 28,
+     "r": "link",
+     "src": "Respaldo",
+     "tray": true
+    }
+   ],
+   "diseno": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 240,
+     "y": 96,
+     "w": 960,
+     "h": 706,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "🎨 Diseño de la hoja",
+     "x": 262,
+     "y": 116,
+     "w": 300,
+     "h": 30,
+     "r": "title",
+     "src": "Solicitudes de Pago",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1152,
+     "y": 114,
+     "w": 32,
+     "h": 32,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "c1",
+     "t": "Color principal ■",
+     "x": 262,
+     "y": 160,
+     "w": 150,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "c2",
+     "t": "Acento ■",
+     "x": 420,
+     "y": 160,
+     "w": 110,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "c3",
+     "t": "Usar colores del diseño",
+     "x": 538,
+     "y": 160,
+     "w": 180,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "logo",
+     "t": "Logo: Automático (por agencia) ▾",
+     "x": 730,
+     "y": 160,
+     "w": 250,
+     "h": 32,
+     "r": "input",
+     "src": "Acta, Vacaciones, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "firmas",
+     "t": "☐ Firmas al pie",
+     "x": 990,
+     "y": 164,
+     "w": 180,
+     "h": 26,
+     "r": "check",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "d0",
+     "t": "Original",
+     "x": 262,
+     "y": 210,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d1",
+     "t": "Corporativo Azul",
+     "x": 448,
+     "y": 210,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d2",
+     "t": "Ejecutivo Gris",
+     "x": 634,
+     "y": 210,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d3",
+     "t": "Grafito Moderno",
+     "x": 820,
+     "y": 210,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d4",
+     "t": "Verde Institucional",
+     "x": 1006,
+     "y": 210,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d5",
+     "t": "Clásico Serif",
+     "x": 262,
+     "y": 480,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d6",
+     "t": "Minimal Blanco",
+     "x": 448,
+     "y": 480,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d7",
+     "t": "Rojo Automotriz",
+     "x": 634,
+     "y": 480,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d8",
+     "t": "Marino y Oro",
+     "x": 820,
+     "y": 480,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "d9",
+     "t": "Lateral Azul",
+     "x": 1006,
+     "y": 480,
+     "w": 174,
+     "h": 256,
+     "r": "thumb",
+     "src": "Solicitudes (23 diseños)",
+     "tray": false
+    },
+    {
+     "id": "pie",
+     "t": "El diseño aplica al PDF y a las imágenes exportadas.",
+     "x": 262,
+     "y": 766,
+     "w": 520,
+     "h": 22,
+     "r": "text",
+     "src": "Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "n",
+     "t": "23 diseños",
+     "x": 1080,
+     "y": 766,
+     "w": 100,
+     "h": 22,
+     "r": "textR",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "Selector «Diseño» en la barra",
+     "x": 260,
+     "y": 840,
+     "w": 220,
+     "h": 32,
+     "r": "sec",
+     "src": "Acta (3), Vacaciones (6)",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Formato del reporte (25) en el panel",
+     "x": 490,
+     "y": 840,
+     "w": 260,
+     "h": 32,
+     "r": "sec",
+     "src": "Reporte",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Temporadas",
+     "x": 760,
+     "y": 840,
+     "w": 140,
+     "h": 32,
+     "r": "sec",
+     "src": "Firmas",
+     "tray": true
+    },
+    {
+     "id": "t4",
+     "t": "Descanso: Domingo ▾",
+     "x": 910,
+     "y": 840,
+     "w": 190,
+     "h": 32,
+     "r": "sec",
+     "src": "Vacaciones",
+     "tray": true
+    }
+   ],
+   "sel": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 130,
+     "y": 160,
+     "w": 1180,
+     "h": 520,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "head",
+     "t": "",
+     "x": 130,
+     "y": 160,
+     "w": 1180,
+     "h": 62,
+     "r": "head",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "Mis proyectos",
+     "x": 146,
+     "y": 170,
+     "w": 240,
+     "h": 28,
+     "r": "titleL",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "strip",
+     "t": "",
+     "x": 130,
+     "y": 222,
+     "w": 1180,
+     "h": 48,
+     "r": "strip",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "cnt",
+     "t": "2 de 5 seleccionados",
+     "x": 146,
+     "y": 234,
+     "w": 220,
+     "h": 24,
+     "r": "textG",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "todos",
+     "t": "Todos",
+     "x": 930,
+     "y": 230,
+     "w": 74,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "ninguno",
+     "t": "Ninguno",
+     "x": 1010,
+     "y": 230,
+     "w": 84,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "cancelar",
+     "t": "Cancelar",
+     "x": 1100,
+     "y": 230,
+     "w": 90,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "zip",
+     "t": "Exportar ZIP",
+     "x": 1196,
+     "y": 230,
+     "w": 100,
+     "h": 32,
+     "r": "green",
+     "src": "Plano, Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "docs",
+     "t": "Documentos de cada proyecto: ☑ CCTV ☑ Incendio ☐ Red ☐ Presupuesto",
+     "x": 146,
+     "y": 278,
+     "w": 700,
+     "h": 26,
+     "r": "text",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "k1",
+     "t": "☑ Proyecto 1",
+     "x": 148,
+     "y": 318,
+     "w": 250,
+     "h": 220,
+     "r": "card",
+     "src": "Todas",
+     "tray": false
+    },
+    {
+     "id": "k2",
+     "t": "☑ Proyecto 2",
+     "x": 414,
+     "y": 318,
+     "w": 250,
+     "h": 220,
+     "r": "card",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "k3",
+     "t": "☐ Proyecto 3",
+     "x": 680,
+     "y": 318,
+     "w": 250,
+     "h": 220,
+     "r": "cardN",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "unido",
+     "t": "PDF unido",
+     "x": 150,
+     "y": 742,
+     "w": 120,
+     "h": 32,
+     "r": "sec",
+     "src": "Reporte",
+     "tray": true
+    },
+    {
+     "id": "elim",
+     "t": "Eliminar seleccionados",
+     "x": 280,
+     "y": 742,
+     "w": 190,
+     "h": 32,
+     "r": "danger",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "mover",
+     "t": "Mover a carpeta",
+     "x": 480,
+     "y": 742,
+     "w": 150,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    }
+   ],
+   "aviso": [
+    {
+     "id": "dlg",
+     "t": "",
+     "x": 520,
+     "y": 320,
+     "w": 400,
+     "h": 170,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "ic",
+     "t": "i",
+     "x": 544,
+     "y": 346,
+     "w": 28,
+     "h": 28,
+     "r": "logoS",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "t",
+     "t": "Primero importa un plano.",
+     "x": 584,
+     "y": 346,
+     "w": 310,
+     "h": 28,
+     "r": "title",
+     "src": "Plano Integral",
+     "tray": false
+    },
+    {
+     "id": "d",
+     "t": "Explica qué pasó y qué hacer.",
+     "x": 584,
+     "y": 378,
+     "w": 310,
+     "h": 40,
+     "r": "text",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "ok",
+     "t": "Entendido",
+     "x": 800,
+     "y": 436,
+     "w": 100,
+     "h": 34,
+     "r": "pri",
+     "src": "Plano Integral",
+     "tray": false
+    },
+    {
+     "id": "no",
+     "t": "Cancelar",
+     "x": 688,
+     "y": 436,
+     "w": 104,
+     "h": 34,
+     "r": "sec",
+     "src": "(confirmación)",
+     "tray": false
+    },
+    {
+     "id": "toast",
+     "t": "Catálogo compartido: 9 nuevos, 173 actualizados",
+     "x": 540,
+     "y": 836,
+     "w": 360,
+     "h": 40,
+     "r": "toast",
+     "src": "Plano Integral",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "confirm() del navegador",
+     "x": 920,
+     "y": 600,
+     "w": 220,
+     "h": 32,
+     "r": "sec",
+     "src": "Mantenimientos, Firmas, Fichero",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Aviso «Guardado ✓» junto al nombre",
+     "x": 1150,
+     "y": 600,
+     "w": 250,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano, Reporte",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Barra amarilla de error",
+     "x": 920,
+     "y": 650,
+     "w": 220,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes («Faltan campos»)",
+     "tray": true
+    }
+   ],
+   "pres": [
+    {
+     "id": "fondo",
+     "t": "",
+     "x": 0,
+     "y": 0,
+     "w": 1440,
+     "h": 900,
+     "r": "dark",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "hoja",
+     "t": "Hoja / plano a pantalla completa",
+     "x": 270,
+     "y": 50,
+     "w": 900,
+     "h": 720,
+     "r": "paper",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "barra",
+     "t": "",
+     "x": 500,
+     "y": 792,
+     "w": 440,
+     "h": 56,
+     "r": "pill",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "ant",
+     "t": "◀",
+     "x": 516,
+     "y": 802,
+     "w": 40,
+     "h": 36,
+     "r": "ghostD",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "pag",
+     "t": "3 / 12",
+     "x": 562,
+     "y": 808,
+     "w": 70,
+     "h": 24,
+     "r": "textL",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "sig",
+     "t": "▶ Siguiente",
+     "x": 636,
+     "y": 802,
+     "w": 110,
+     "h": 36,
+     "r": "ghostD",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "ajustar",
+     "t": "⤢ Ajustar",
+     "x": 752,
+     "y": 802,
+     "w": 92,
+     "h": 36,
+     "r": "ghostD",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "salir",
+     "t": "✕ Salir",
+     "x": 850,
+     "y": 802,
+     "w": 80,
+     "h": 36,
+     "r": "ghostD",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "notas",
+     "t": "Notas del presentador",
+     "x": 34,
+     "y": 64,
+     "w": 210,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "laser",
+     "t": "Puntero láser",
+     "x": 34,
+     "y": 104,
+     "w": 150,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "mini",
+     "t": "Miniaturas",
+     "x": 34,
+     "y": 144,
+     "w": 140,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "fs",
+     "t": "⛶ Pantalla completa",
+     "x": 34,
+     "y": 184,
+     "w": 180,
+     "h": 32,
+     "r": "sec",
+     "src": "Menú de apps",
+     "tray": true
+    }
+   ],
+   "importar": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 290,
+     "y": 110,
+     "w": 840,
+     "h": 680,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "Importar",
+     "x": 312,
+     "y": 128,
+     "w": 300,
+     "h": 30,
+     "r": "title",
+     "src": "Mantenimientos, Solicitudes, Reporte, Plano",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1082,
+     "y": 126,
+     "w": 32,
+     "h": 32,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "caja",
+     "t": "⬆\nArrastra aquí tu archivo\n.json · .xlsx · .csv · varios a la vez",
+     "x": 312,
+     "y": 176,
+     "w": 796,
+     "h": 160,
+     "r": "cardN",
+     "src": "Mantenimientos (3 formatos) · Solicitudes (varios)",
+     "tray": false
+    },
+    {
+     "id": "res",
+     "t": "El archivo trae:\n86 solicitudes · 9 reportes semanales · catálogos y parámetros",
+     "x": 312,
+     "y": 352,
+     "w": 796,
+     "h": 150,
+     "r": "list",
+     "src": "Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "reemp",
+     "t": "Reemplazar todo",
+     "x": 312,
+     "y": 520,
+     "w": 180,
+     "h": 40,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "comb",
+     "t": "Combinar",
+     "x": 500,
+     "y": 520,
+     "w": 140,
+     "h": 40,
+     "r": "pri",
+     "src": "Mantenimientos",
+     "tray": false
+    },
+    {
+     "id": "ayuda",
+     "t": "Combinar conserva lo que ya tienes y agrega lo nuevo.",
+     "x": 652,
+     "y": 528,
+     "w": 440,
+     "h": 26,
+     "r": "text",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "foot",
+     "t": "",
+     "x": 290,
+     "y": 730,
+     "w": 840,
+     "h": 60,
+     "r": "foot",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "cancelar",
+     "t": "Cancelar",
+     "x": 912,
+     "y": 744,
+     "w": 96,
+     "h": 34,
+     "r": "sec",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "ok",
+     "t": "Importar",
+     "x": 1016,
+     "y": 744,
+     "w": 96,
+     "h": 34,
+     "r": "pri",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "⬆ Importar Excel",
+     "x": 1176,
+     "y": 160,
+     "w": 230,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Traer de apps anteriores",
+     "x": 1176,
+     "y": 202,
+     "w": 230,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Plantilla Excel en blanco",
+     "x": 1176,
+     "y": 244,
+     "w": 230,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    },
+    {
+     "id": "t4",
+     "t": "Vista previa de la plantilla",
+     "x": 1176,
+     "y": 286,
+     "w": 230,
+     "h": 32,
+     "r": "sec",
+     "src": "Mantenimientos",
+     "tray": true
+    }
+   ],
+   "correo": [
+    {
+     "id": "modal",
+     "t": "",
+     "x": 330,
+     "y": 110,
+     "w": 760,
+     "h": 660,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "title",
+     "t": "✉ Redactar correo",
+     "x": 352,
+     "y": 128,
+     "w": 300,
+     "h": 30,
+     "r": "title",
+     "src": "Plano Integral",
+     "tray": false
+    },
+    {
+     "id": "cerrar",
+     "t": "✕",
+     "x": 1042,
+     "y": 126,
+     "w": 32,
+     "h": 32,
+     "r": "iconK",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "para",
+     "t": "Para: correo@grupocge.mx",
+     "x": 352,
+     "y": 176,
+     "w": 716,
+     "h": 40,
+     "r": "input",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "asunto",
+     "t": "Asunto: Solicitud de … – Agencia",
+     "x": 352,
+     "y": 224,
+     "w": 716,
+     "h": 40,
+     "r": "input",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "cuerpo",
+     "t": "Buen día,\n\nLes comparto el documento de …\n\nQuedo atento a sus comentarios.\nGracias!",
+     "x": 352,
+     "y": 274,
+     "w": 716,
+     "h": 330,
+     "r": "list",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "adj",
+     "t": "📎 Proyecto 1.pdf",
+     "x": 352,
+     "y": 616,
+     "w": 200,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "regen",
+     "t": "⟳ Regenerar texto",
+     "x": 352,
+     "y": 700,
+     "w": 170,
+     "h": 36,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "pdf",
+     "t": "Exportar PDF para adjuntar",
+     "x": 530,
+     "y": 700,
+     "w": 220,
+     "h": 36,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "copiar",
+     "t": "Copiar",
+     "x": 758,
+     "y": 700,
+     "w": 90,
+     "h": 36,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "abrir",
+     "t": "Abrir correo",
+     "x": 856,
+     "y": 700,
+     "w": 212,
+     "h": 36,
+     "r": "pri",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "Descargar .eml",
+     "x": 1126,
+     "y": 150,
+     "w": 200,
+     "h": 32,
+     "r": "sec",
+     "src": "Solicitudes de Pago",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "ZIP para Outlook",
+     "x": 1126,
+     "y": 192,
+     "w": 200,
+     "h": 32,
+     "r": "sec",
+     "src": "Firmas",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Copiar firma",
+     "x": 1126,
+     "y": 234,
+     "w": 200,
+     "h": 32,
+     "r": "sec",
+     "src": "Firmas",
+     "tray": true
+    }
+   ],
+   "drop": [
+    {
+     "id": "btn",
+     "t": "🗺 Plano ▾",
+     "x": 900,
+     "y": 60,
+     "w": 120,
+     "h": 34,
+     "r": "sec",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "menu",
+     "t": "",
+     "x": 900,
+     "y": 100,
+     "w": 320,
+     "h": 330,
+     "r": "zone",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "h1",
+     "t": "PLANO",
+     "x": 916,
+     "y": 112,
+     "w": 200,
+     "h": 18,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "r0",
+     "t": "Calibrar escala con una cota",
+     "x": 908,
+     "y": 134,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "r1",
+     "t": "Recortar plano",
+     "x": 908,
+     "y": 172,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "r2",
+     "t": "⟲ Girar a la izquierda",
+     "x": 908,
+     "y": 210,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "r3",
+     "t": "Girar a la derecha ⟳",
+     "x": 908,
+     "y": 248,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "h2",
+     "t": "ZONAS DE IMPRESIÓN",
+     "x": 916,
+     "y": 290,
+     "w": 200,
+     "h": 18,
+     "r": "hd",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "z0",
+     "t": "▭ Zona del mobiliario",
+     "x": 908,
+     "y": 312,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "z1",
+     "t": "▭ Zona de cámaras (CCTV)",
+     "x": 908,
+     "y": 350,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "z2",
+     "t": "▭ Zona de red",
+     "x": 908,
+     "y": 388,
+     "w": 304,
+     "h": 34,
+     "r": "row",
+     "src": "Plano",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "Atajo a la derecha (Ctrl+…)",
+     "x": 140,
+     "y": 160,
+     "w": 240,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Descripción bajo cada opción",
+     "x": 140,
+     "y": 202,
+     "w": 250,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento (Exportar ▾)",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Separador",
+     "x": 140,
+     "y": 244,
+     "w": 120,
+     "h": 32,
+     "r": "sec",
+     "src": "",
+     "tray": true
+    }
+   ],
+   "panel": [
+    {
+     "id": "panel",
+     "t": "",
+     "x": 14,
+     "y": 70,
+     "w": 392,
+     "h": 820,
+     "r": "panelL",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "s1",
+     "t": "① Encabezado",
+     "x": 30,
+     "y": 86,
+     "w": 360,
+     "h": 26,
+     "r": "sect",
+     "src": "Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "f1",
+     "t": "Fecha",
+     "x": 30,
+     "y": 120,
+     "w": 170,
+     "h": 38,
+     "r": "input",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "f2",
+     "t": "Agencia ▾",
+     "x": 210,
+     "y": 120,
+     "w": 180,
+     "h": 38,
+     "r": "input",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "s2",
+     "t": "② Trabajos",
+     "x": 30,
+     "y": 182,
+     "w": 360,
+     "h": 26,
+     "r": "sect",
+     "src": "Reporte, Solicitudes",
+     "tray": false
+    },
+    {
+     "id": "f3",
+     "t": "Descripción · una actividad por línea",
+     "x": 30,
+     "y": 216,
+     "w": 360,
+     "h": 110,
+     "r": "input",
+     "src": "",
+     "tray": false
+    },
+    {
+     "id": "s3",
+     "t": "③ Fotografías",
+     "x": 30,
+     "y": 350,
+     "w": 360,
+     "h": 26,
+     "r": "sect",
+     "src": "Reporte",
+     "tray": false
+    },
+    {
+     "id": "f4",
+     "t": "⬆ Arrastra aquí las fotos",
+     "x": 30,
+     "y": 384,
+     "w": 360,
+     "h": 90,
+     "r": "cardN",
+     "src": "Reporte",
+     "tray": false
+    },
+    {
+     "id": "s4",
+     "t": "④ Formato y distribución",
+     "x": 30,
+     "y": 498,
+     "w": 360,
+     "h": 26,
+     "r": "sect",
+     "src": "Reporte",
+     "tray": false
+    },
+    {
+     "id": "f5",
+     "t": "Formato del reporte ▾",
+     "x": 30,
+     "y": 532,
+     "w": 360,
+     "h": 38,
+     "r": "input",
+     "src": "Reporte",
+     "tray": false
+    },
+    {
+     "id": "t1",
+     "t": "◧ Ocultar panel",
+     "x": 920,
+     "y": 160,
+     "w": 160,
+     "h": 32,
+     "r": "sec",
+     "src": "Plano",
+     "tray": true
+    },
+    {
+     "id": "t2",
+     "t": "Secciones plegables ▸",
+     "x": 1090,
+     "y": 160,
+     "w": 200,
+     "h": 32,
+     "r": "sec",
+     "src": "(nuevo)",
+     "tray": true
+    },
+    {
+     "id": "t3",
+     "t": "Buscar agencia…",
+     "x": 920,
+     "y": 202,
+     "w": 200,
+     "h": 32,
+     "r": "input",
+     "src": "Levantamiento",
+     "tray": true
+    },
+    {
+     "id": "t4",
+     "t": "Filtros (Todos · CGE · CAR4U)",
+     "x": 1130,
+     "y": 202,
+     "w": 250,
+     "h": 32,
+     "r": "sec",
+     "src": "Levantamiento",
+     "tray": true
+    }
+   ]
+  },
+  "mcur": "proy",
+  "mview": "solo",
+  "mop": 0.45,
+  "ds": {
+   "font": "\"Segoe UI\",system-ui,Arial,sans-serif",
+   "bar": "#0F172A",
+   "bartx": "#F8FAFC",
+   "pri": "#1D4ED8",
+   "green": "#16A34A",
+   "save": "#0F766E",
+   "danger": "#DC2626",
+   "head": "grad",
+   "rad": 8,
+   "mrad": 14,
+   "btnh": 32,
+   "shadow": "media",
+   "blur": 7,
+   "dim": 35,
+   "trans": "scale",
+   "dur": 220,
+   "ease": "suave",
+   "icons": "lucide",
+   "sw": 2
+  },
+  "idc": {
+   "sh": "#7C3AED",
+   "own": "#334155",
+   "sel": "#F59E0B"
+  },
+  "showId": true,
+  "ico": {},
+  "lay2plano": 1
+ }
+}
