@@ -70,11 +70,19 @@ select.in{cursor:pointer;-webkit-appearance:none;appearance:none}
 .fr .ln select.in{font-weight:bold}
 input.in.nac{width:128px;margin-left:4px;font:11px Arial,sans-serif;color:#1E3A8A;background:#EFF6FF;border-radius:3px;padding:0 3px}
 .pr-only{display:none}
+.osel.il{display:inline-block;padding-right:12px;min-width:20px}.osel.il .car{right:0}
+.fdt{position:relative;display:inline-block;min-width:96px;cursor:pointer;border-radius:2px;padding-right:18px}.fdt:hover{background:#FEF9C3}
+.fdt .cal{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:11px}
+.fdt .dpk{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
+.cbo{position:relative;padding-right:20px!important}
+select.cmb{position:absolute;right:2px;top:3px;width:16px;height:18px;opacity:0;cursor:pointer;z-index:2}
+.cbo>.car{position:absolute;right:4px;top:5px;font:11px Arial;color:#1E3A8A;background:#EFF6FF;border-radius:3px;padding:0 3px;pointer-events:none}
+.cx td.rel.cbo .del{right:-26px}
 .osel{position:relative;display:block;border-radius:2px;padding-right:12px}.osel:hover{background:#FEF9C3}.fr .osel{display:block;padding-right:0}
 .osel select.ovl{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .osel .car{position:absolute;right:0;top:50%;transform:translateY(-50%);font:10px Arial;color:#B45309}.fr .osel .car{right:-12px}
 #trato{min-width:110px}
-@media print{.pr-only{display:inline!important}}
+@media print{.pr-only{display:inline!important}.fdt,.osel,.osel.il{padding-right:0!important;min-width:0!important}.cbo{padding-right:7px!important}}
 @media print{
  body{background:#fff}header.tb,#help,#cge-bar,#cge-row2,.np{display:none!important}
  #wrap{padding:0;gap:0}.pg{box-shadow:none;page-break-after:always}
@@ -164,10 +172,10 @@ function fLetra(v){if(!v)return '';const[a,m,d]=v.split('-').map(Number);return 
 const CONF=['contratista','persona','trato','repse','rep','regpat','rfc','domfis','repsefolio','repseact','escritura','volumen','escfecha','notario','notaria','notciudad','ocupacion','fnac','curp','origen','domicilio'];
 function sigNum(){const n=Math.max(+lj(KFOL,FOLIO0)||0,FOLIO0)+1;sj(KFOL,n);return 'CGE-OT-'+String(n).padStart(4,'0')}
 function anotaFolio(){const m=String(S.num||'').match(/^CGE-OT-(\d{4})$/);if(m&&+m[1]>(+lj(KFOL,0)||0))sj(KFOL,+m[1])}
-function base(){return{num:'',fecha:hoy(),razon:'',area:AREA0[0],contratista:'',repse:'',lugar:'',rows:[{ref:'1',desc:'',cant:'1',pu:''}],iva:16,isr:false,inicio:'',fin:'',plazo:'',plzRef:PLZ[0],antT:'Porcentaje',antV:'50',cond:'',condAuto:true,firmaGrupo:REP0[0],persona:'moral',trato:'el señor',rep:'',regpat:'',rfc:'',domfis:'',repsefolio:'',repseact:'',escritura:'',volumen:'',escfecha:'',notario:'',notaria:'',notciudad:'',ocupacion:'Contratista',fnac:'',curp:'',origen:'',domicilio:'',rub:true}}
+function base(){return{num:'',fecha:hoy(),razon:'',area:AREA0[0],contratista:'',repse:'',lugar:'',rows:[{ref:'1',desc:'',cant:'1',pu:''}],iva:'16',isr:false,inicio:'',fin:'',plazo:'',plzRef:PLZ[0],antT:'Porcentaje',antV:'50',cond:'',condAuto:true,firmaGrupo:REP0[0],persona:'moral',trato:'el señor',rep:'',regpat:'',rfc:'',domfis:'',repsefolio:'',repseact:'',escritura:'',volumen:'',escfecha:'',notario:'',notaria:'',notciudad:'',ocupacion:'Contratista',fnac:'',curp:'',origen:'',domicilio:'',rub:true}}
 const PLZ=['días naturales a partir de la recepción del primer pago por concepto de anticipo.','días naturales a partir de la fecha de inicio.','días naturales.'];
 function blanco(){const b=base();b.num=sigNum();b.cond=condStd(b);return b}
-let S=lj(KEY,null);if(!S||!S.rows){S=blanco();guardar()}else{S=Object.assign(base(),S);if(!PLZ.includes(S.plzRef))S.plzRef=PLZ[0]}
+let S=lj(KEY,null);if(!S||!S.rows){S=blanco();guardar()}else{S=Object.assign(base(),S);if(S.escfecha)S.escfecha=aISO(S.escfecha);if(typeof S.iva!=='string')S.iva=String(S.iva)}
 function guardar(){sj(KEY,S)}
 let mT;function msg(t,ms){$('msg').textContent=t;clearTimeout(mT);if(ms!==0)mT=setTimeout(()=>$('msg').textContent='',ms||4500)}
 
@@ -189,40 +197,76 @@ const F=(k,ph,cls)=>`<span class="f${cls?' '+cls:''}" contenteditable="true" spe
 const SEL=(k,ops,st)=>`<select class="in" data-k="${k}"${st?` style="${st}"`:''}>${ops.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${String(S[k])===String(v)?' selected':''}>${esc(t)}</option>`}).join('')}</select>`;
 const OSEL=(k,ops,ph)=>`<span class="osel">${MIR(k,ph)}${SEL(k,ops).replace('class="in"','class="in np ovl"')}<span class="np car">▾</span></span>`;
 const MIR=(k,ph)=>`<span class="mir" data-m="${k}">${esc(S[k]||'')||`<span class="ph">[ ${esc(ph)} ]</span>`}</span>`;
+
+/* ---- listas desplegables (todas admiten agregar y quitar) ---- */
+const pct=v=>{const x=num(v);return String(v||'').trim()&&x>0&&x<=100?String(x):''};
+const cap=v=>{const t=String(v||'').replace(/\s+/g,' ').trim();return t?t.charAt(0).toLocaleUpperCase('es-MX')+t.slice(1):''};
+const DESC0=['Trabajos de adecuación y actualización de imagen corporativa en agencia …, contemplando el suministro e instalación de señalización, rotulación con vinil, logotipos y elementos publicitarios.','Trabajos de mantenimiento integral en agencia …: fachada, sala de exhibición, sistema eléctrico, áreas de servicio y oficinas.','Trabajos de pintura y rehabilitación de agencia ….','Trabajos de fabricación, suministro e instalación de letreros colgantes de señalización para ….','Trabajos de rehabilitación de tótem existente y colocación de nueva imagen corporativa en ….','Remodelación de fachada en acceso de agencia ….','Trabajos de instalación de imagen en fachada de agencia …, incluyendo el suministro e instalación de paneles de aluminio compuesto en fachadas, plafones y elementos de flashing.','Trabajos de construcción de barda perimetral con block de concreto en agencia ….','Construcción de oficinas con sistema ligero de tablaroca, suministro e instalación de cancelería, instalación eléctrica e iluminación, incluyendo acabados de pintura.','Suministro de mobiliario especificado por la marca, hecho a la medida, para imagen interior de agencia ….','Reparación y mantenimiento de daños en agencia ….','Servicio de alquiler de maquinaria y equipo especializado para construcción (con operador incluido) para ….'];
+const LST={
+ razon:{k:KRAZ,s:RAZ0,n:normRS,t:'Razón social de Grupo CGE (se guarda en mayúsculas con S.A. DE C.V.)',ph:'Elige la razón social'},
+ area:{k:'cge_ot_areas',s:AREA0,n:up,t:'Área solicitante',ph:'Área'},
+ firmaGrupo:{k:KREP,s:REP0,n:up,t:'Nombre del representante legal de EL GRUPO',ph:'REPRESENTANTE LEGAL'},
+ iva:{k:'cge_ot_ivas',s:['16','8'],n:pct,t:'Tasa de IVA en % (solo el número)',ph:'%'},
+ plzRef:{k:'cge_ot_plazos',s:PLZ,n:v=>{let t=String(v||'').replace(/\s+/g,' ').trim();if(!t)return '';if(!/^días naturales/i.test(t))t='días naturales '+t;return /\.$/.test(t)?t:t+'.'},t:'¿Desde cuándo se cuenta el plazo? (se antepone «días naturales…»)',ph:'días naturales…'},
+ antV:{k:'cge_ot_anticipos',s:['30','40','50','60','100'],n:pct,t:'Porcentaje de anticipo (solo el número, 1 a 100)',ph:'%',f:v=>v+' %'},
+ ocupacion:{k:'cge_ot_ocupaciones',s:['Contratista','Arquitecto','Ingeniero Civil','Ingeniero Electricista','Ingeniero Mecánico'],n:cap,t:'Ocupación o profesión de la persona física',ph:'OCUPACIÓN'},
+ trato:{k:'cge_ot_tratos',s:['el señor','la señora'],n:v=>String(v||'').trim().toLowerCase(),t:'Trato (ej. «el ingeniero»)',ph:'el señor'},
+ desc:{k:'cge_ot_conceptos',s:DESC0,n:v=>String(v||'').replace(/\s+/g,' ').trim(),t:'Descripción frecuente'}
+};
+function lista(id){const L=LST[id];let v=lj(L.k,null);if(!Array.isArray(v)||!v.length){v=L.s.slice();sj(L.k,v)}return v.map(String)}
+const corto=t=>{t=String(t);return t.length>46?t.slice(0,44)+'…':t};
+function LOPS(id,cur){const L=lista(id),f=LST[id].f||(x=>x);cur=String(cur??'');return [['',`— ${LST[id].ph||'Elige'} —`]].concat(L.map(x=>[x,corto(f(x))])).concat(cur&&!L.includes(cur)?[[cur,corto(f(cur))]]:[]).concat([['__add','＋ Agregar a la lista…']]).concat(cur&&L.includes(cur)?[['__del','🗑 Quitar «'+corto(f(cur))+'» de la lista']]:[])}
+const LSEL=(id,k,st)=>SEL(k,LOPS(id,S[k]),st).replace('<select ',`<select data-l="${id}" `);
+const LOSEL=(id,k,ph,fmt)=>`<span class="osel">${fmt?`<span class="mir" data-m="${k}">${esc(S[k]?fmt(S[k]):'')||`<span class="ph">[ ${esc(ph)} ]</span>`}</span>`:MIR(k,ph)}${LSEL(id,k).replace('class="in"','class="in np ovl"')}<span class="np car">▾</span></span>`;
+function listaAccion(id,k,v,sel){const L=lista(id),D=LST[id];
+ if(v==='__add'){const r=prompt(D.t+':',''),n=D.n(r||'');if(r!==null&&!n){alert('Ese valor no tiene el formato correcto para «'+D.t+'».');return null}if(!n)return null;if(!L.includes(n)){L.push(n);sj(D.k,L)}msg('Agregado a la lista');return n}
+ if(v==='__del'){const c=String(S[k]??'');const i=L.indexOf(c);if(i>=0){L.splice(i,1);sj(D.k,L);msg('Quitado de la lista (esta orden conserva el valor)')}return c}
+ return v}
+
+/* ---- fechas con calendario ---- */
+const fLarga=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return String(v||'');const[a,m,d]=v.split('-').map(Number);return `${d} de ${MES[m-1]} de ${a}`};
+function aISO(t){t=String(t||'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(t))return t;let m=t.match(/^(\d{1,2})\s+de\s+([a-záéíóú]+)\s+(?:de|del)\s+(\d{4})$/i);if(m){const mi=MES.indexOf(m[2].toLowerCase());if(mi>=0)return `${m[3]}-${String(mi+1).padStart(2,'0')}-${String(+m[1]).padStart(2,'0')}`}m=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return t}
+const FMTD={fecha:fFecha,inicio:fFecha,fin:fFecha,fnac:fLetra,escfecha:fLarga};
+const DT=(k,ph)=>`<span class="fdt" data-dk="${k}" title="Elegir fecha"><span class="mir" data-m="${k}">${esc(S[k]?FMTD[k](S[k]):'')||`<span class="ph">[ ${esc(ph)} ]</span>`}</span><span class="np cal">📅</span><input type="date" class="np dpk" data-k="${k}" value="${/^\d{4}-\d{2}-\d{2}$/.test(S[k]||'')?esc(S[k]):''}" tabindex="-1"></span>`;
+
+/* ---- combos: texto libre + catálogo ---- */
+const CMB=(tipo,extra,i)=>`<select class="np cmb" data-cmb="${tipo}"${extra||''} title="Elegir del catálogo">${opsCmb(tipo,i)}</select><span class="np car">▾</span>`;
+function opsCmb(tipo,i){if(tipo==='con'){const L=lj(KCON,[]);return '<option value="">Catálogo de contratistas…</option>'+L.map((c,n)=>`<option value="${n}">${esc(c.contratista)}${c.persona==='fisica'?' (P. física)':''}</option>`).join('')+'<option value="__new">＋ Contratista nuevo (hoja en blanco)</option><option value="__save">💾 Guardar / actualizar el actual en el catálogo</option>'+(L.length?'<option value="__del">🗑 Quitar el actual del catálogo</option>':'')}
+ if(tipo==='lug'){const L=lj(KLUG,[]);return '<option value="">Lugares guardados…</option>'+L.map((l,n)=>`<option value="${n}">${esc(l[0])}</option>`).join('')+'<option value="__add">＋ Guardar el lugar actual</option>'+(L.length?'<option value="__del">🗑 Quitar el lugar actual</option>':'')}
+ if(tipo==='desc'){const L=lista('desc'),c=String(S.rows[i].desc||'').trim();return '<option value="">Descripciones frecuentes…</option>'+L.map((d,n)=>`<option value="${n}">${esc(corto(d))}</option>`).join('')+'<option value="__add">＋ Guardar esta descripción como frecuente</option>'+(L.includes(c)?'<option value="__del">🗑 Quitar esta descripción de las frecuentes</option>':'')}
+ return ''}
 function declC(){const conRepse=S.repse&&S.repse!=='N/A';
  const ins=S.trato==='la señora'?'inscrita':'inscrito';
  return `<b>C)</b> Su Registro Patronal ante el Instituto Mexicano del Seguro Social (IMSS) es el número ${F('regpat','REGISTRO PATRONAL')}, su RFC es ${F('rfc','RFC')} y su domicilio fiscal se ubica en ${F('domfis','DOMICILIO FISCAL COMPLETO')}.`+(conRepse?` Asimismo, declara estar ${ins} en el REPSE de la STPS bajo el registro número ${MIR('repse','REGISTRO REPSE')}, con número de Folio ${F('repsefolio','FOLIO REPSE')}, para la actividad específica de: ${F('repseact','ACTIVIDAD DEL REPSE')}; comprometiéndose a mantener vigentes dichos registros durante la ejecución de los &quot;TRABAJOS&quot; y a sacar en paz y a salvo a <b>EL GRUPO</b> de cualquier contingencia al respecto.`:` Se compromete a mantener vigentes dichos registros durante la ejecución de los &quot;TRABAJOS&quot; y a sacar en paz y a salvo a <b>EL GRUPO</b> de cualquier contingencia al respecto.`)}
-function claus(h){return h.replace('{{@C}}',declC()).replace('{{@trato}}',`<span class="mir" data-m="trato">${esc(S.trato)}</span>`).replace('{{@nom}}',MIR('contratista','NOMBRE DEL CONTRATISTA'))
- .replace('{{@nac}}',`<span class="mir" data-m="fnacL">${esc(fLetra(S.fnac))||'<span class="ph">[ fecha de nacimiento ]</span>'}</span> <input type="date" class="in np nac" data-k="fnac" value="${esc(S.fnac)}" title="Fecha de nacimiento: se escribe en letra sola">`)
+function claus(h){return h.replace('{{@C}}',declC()).replace('{{@trato}}',LOSEL('trato','trato','el señor').replace('class="osel"','class="osel il"')).replace('{{@nom}}',MIR('contratista','NOMBRE DEL CONTRATISTA'))
+ .replace('{{escfecha|DÍA de MES de AÑO}}',DT('escfecha','DÍA de MES de AÑO')).replace('{{ocupacion|OCUPACIÓN}}',LOSEL('ocupacion','ocupacion','OCUPACIÓN').replace('class="osel"','class="osel il"')).replace('{{@nac}}',DT('fnac','fecha de nacimiento'))
  .replace('{{razon|RAZÓN SOCIAL DE GRUPO CGE}}',MIR('razon','RAZÓN SOCIAL DE GRUPO CGE'))
  .replace(/\{\{(\w+)\|([^}]*)\}\}/g,(m,k,ph)=>F(k,ph)).replace('{{porrep}}',S.persona==='fisica'?', por su propio derecho':', por conducto de su representante legal')}
 const pie=(n,t,rev)=>`<div class="pie"><span>Orden de Trabajo <span class="mir" data-m="num">${esc(S.num||'')}</span> · ${rev?'Reverso':'Anverso'}</span>${rev&&S.rub?'<span class="rb"><span>Rúbrica EL GRUPO</span><span>Rúbrica EL CONTRATISTA</span></span>':''}<span>Página ${n} de ${t}</span></div>`;
-function firmas(ed){const g=ed?`<b class="nm">`+OSEL('firmaGrupo',lj(KREP,REP0).concat(lj(KREP,REP0).includes(S.firmaGrupo)?[]:[S.firmaGrupo]).concat([['__add','＋ Otro representante…']]),'REPRESENTANTE LEGAL DE EL GRUPO')+`</b>`:`<b class="nm">${esc(S.firmaGrupo)}</b>`;
+function firmas(ed){const g=ed?`<b class="nm">`+LOSEL('firmaGrupo','firmaGrupo','REPRESENTANTE LEGAL DE EL GRUPO')+`</b>`:`<b class="nm">${esc(S.firmaGrupo)}</b>`;
  const c=S.persona==='fisica'?`<b class="nm">${MIR('contratista','NOMBRE')}</b><small>POR SU PROPIO DERECHO</small>`:`<b class="nm">${MIR('rep','REPRESENTANTE LEGAL')}</b><small>REPRESENTANTE LEGAL DE</small><small>${MIR('contratista','RAZÓN SOCIAL DEL CONTRATISTA')}</small>`;
  return `<div class="fr"><div><b>Por "EL GRUPO"</b><div class="ln">${g}<small>REPRESENTANTE LEGAL DE</small><small>${MIR('razon','RAZÓN SOCIAL')}</small></div></div><div><b>Por "EL CONTRATISTA"</b><div class="ln">${c}</div></div></div>`}
 
 function anverso(){
- const rows=S.rows.map((r,i)=>`<tr><td class="c">${F2(i,'ref','#')}</td><td class="rel">${F2(i,'desc','Trabajos de … en agencia … (alcance general; el detalle va en la cotización anexa)')}${S.rows.length>1?`<button class="xbtn np del" data-del="${i}" title="Quitar renglón">×</button>`:''}</td><td class="c">${F2(i,'cant','1')}</td><td class="n">${F2(i,'pu','0.00')}</td><td class="n" data-imp="${i}">${imp(r)?mon(imp(r)):'—'}</td></tr>`).join('');
- const raz=lj(KRAZ,RAZ0);const razOps=[['','— Elige la razón social —']].concat(raz).concat(S.razon&&!raz.includes(S.razon)?[S.razon]:[]).concat([['__add','＋ Otra razón social…']]);
- const areas=AREA0.concat(AREA0.includes(S.area)?[]:[S.area]);
+ const rows=S.rows.map((r,i)=>`<tr><td class="c">${F2(i,'ref','#')}</td><td class="rel cbo">${CMB('desc',` data-ri="${i}"`,i)}${F2(i,'desc','Trabajos de … en agencia … (alcance general; el detalle va en la cotización anexa)')}${S.rows.length>1?`<button class="xbtn np del" data-del="${i}" title="Quitar renglón">×</button>`:''}</td><td class="c">${F2(i,'cant','1')}</td><td class="n">${F2(i,'pu','0.00')}</td><td class="n" data-imp="${i}">${imp(r)?mon(imp(r)):'—'}</td></tr>`).join('');
  return `<div class="ct" id="anv">
  <div class="hd"><img src="${LOGO}" alt="Grupo CGE"><div class="tt"><b>GRUPO CGE</b><strong>ORDEN DE TRABAJO</strong><small>ANVERSO</small></div><div></div></div>
- <table class="dt"><tr><td class="l">Núm. de Orden:</td><td>${F('num','CGE-OT-0000')}</td><td class="l">Fecha de Emisión:</td><td><input type="date" class="in" data-k="fecha" value="${esc(S.fecha)}"></td></tr>
- <tr><td class="l">Razón Social Contratante:</td><td>${OSEL('razon',razOps,'Elige la razón social')}</td><td class="l">Área Solicitante:</td><td>${OSEL('area',areas,'Área')}</td></tr>
- <tr><td class="l">Contratista:</td><td>${F('contratista',S.persona==='fisica'?'NOMBRE COMPLETO DE LA PERSONA FÍSICA':'RAZÓN SOCIAL COMPLETA (… S.A. DE C.V.)')}</td><td class="l">Registro REPSE Núm:</td><td>${F('repse','AR000000/AAAA o N/A')}</td></tr>
- <tr><td class="l">Lugar de realización de los Trabajos:</td><td colspan="3">${F('lugar','CALLE Y NÚMERO, COLONIA, C.P., CIUDAD, ESTADO (o elige en «Lugares»)')}</td></tr></table>
+ <table class="dt"><tr><td class="l">Núm. de Orden:</td><td>${F('num','CGE-OT-0000')}</td><td class="l">Fecha de Emisión:</td><td>${DT('fecha','DD/MM/AAAA')}</td></tr>
+ <tr><td class="l">Razón Social Contratante:</td><td>${LOSEL('razon','razon','Elige la razón social')}</td><td class="l">Área Solicitante:</td><td>${LOSEL('area','area','Área')}</td></tr>
+ <tr><td class="l">Contratista:</td><td class="cbo">${CMB('con')}${F('contratista',S.persona==='fisica'?'NOMBRE COMPLETO DE LA PERSONA FÍSICA':'RAZÓN SOCIAL COMPLETA (… S.A. DE C.V.)')}</td><td class="l">Registro REPSE Núm:</td><td>${F('repse','AR000000/AAAA o N/A')}</td></tr>
+ <tr><td class="l">Lugar de realización de los Trabajos:</td><td colspan="3" class="cbo">${CMB('lug')}${F('lugar','CALLE Y NÚMERO, COLONIA, C.P., CIUDAD, ESTADO (o elige en «Lugares»)')}</td></tr></table>
  <div class="sec">DESCRIPCIÓN DE LOS TRABAJOS Y ESPECIFICACIONES</div>
  <p class="intro">Con base en la propuesta técnica y cotización presentada por EL CONTRATISTA, se solicita la ejecución de los siguientes conceptos de obra o mantenimiento. Se anexa según corresponda: catálogo de conceptos, planos, proyecto arquitectónico, proyecto ejecutivo y/o cotización, mismos que se tienen por reproducidos como si a la letra se insertasen en el presente instrumento.</p>
  <table class="cx" id="cx"><colgroup><col style="width:38px"><col><col style="width:52px"><col style="width:104px"><col style="width:110px"></colgroup>
  <tr><th>Ref.</th><th>Descripción detallada del trabajo, servicios y materiales específicos</th><th>Cant.</th><th>P. Unitario</th><th>Importe</th></tr>${rows}
  <tr class="tt"><td colspan="4" class="lb">Subtotal:</td><td class="n" id="tS">${mon(sub())}</td></tr>
- <tr class="tt"><td colspan="4" class="lb">I.V.A. (${SEL('iva',[['16','16'],['8','8']],'width:auto;font-weight:bold;color:#1E3A8A')}%):</td><td class="n" id="tI">${mon(ivaM())}</td></tr>
+ <tr class="tt"><td colspan="4" class="lb">I.V.A. (${LOSEL('iva','iva','%').replace('class="osel"','class="osel il"')}%):</td><td class="n" id="tI">${mon(ivaM())}</td></tr>
  ${S.isr?`<tr class="tt"><td colspan="4" class="lb">Retención I.S.R. (1.25%):</td><td class="n" id="tR">- ${mon(isrM())}</td></tr>`:''}
  <tr class="tt tn"><td colspan="4" class="lb">Monto Total Neto:</td><td class="n" id="tT">${mon(tot())}</td></tr></table>
  <div class="np" style="display:flex;gap:8px"><button class="add" id="addr">＋ Agregar concepto</button><button class="add" id="isrb" title="Retención de ISR del 1.25% a personas físicas en RESICO">${S.isr?'Quitar retención de ISR':'＋ Retención ISR 1.25% (persona física RESICO)'}</button></div>
- <table class="dt" style="margin-top:10px"><tr><td class="l">Fecha de Inicio:</td><td><input type="date" class="in" data-k="inicio" value="${esc(S.inicio)}"></td><td class="l">Fecha de Conclusión:</td><td><input type="date" class="in" data-k="fin" value="${esc(S.fin)}"></td></tr>
- <tr><td class="l">Plazo de Ejecución:</td><td colspan="3">${F('plazo','Núm.')} ${SEL('plzRef',PLZ,'width:auto')}</td></tr>
- <tr><td class="l">Anticipo Pactado:</td><td colspan="3"><select class="in np" data-k="antT" style="width:auto;margin-right:8px;color:#1E3A8A">${['No aplica','Porcentaje','Monto'].map(o=>`<option${S.antT===o?' selected':''}>${o}</option>`).join('')}</select><span class="pr-only">${S.antT==='No aplica'?'No aplica':''}</span>${S.antT==='No aplica'?'':F('antV',S.antT==='Porcentaje'?'50':'$ monto')+(S.antT==='Porcentaje'?' %':'')} <span id="antx" class="np">${S.antT==='Porcentaje'&&num(S.antV)?'→ '+mon(tot()*num(S.antV)/100):''}</span></td></tr>
+ <table class="dt" style="margin-top:10px"><tr><td class="l">Fecha de Inicio:</td><td>${DT('inicio','DD/MM/AAAA')}</td><td class="l">Fecha de Conclusión:</td><td>${DT('fin','DD/MM/AAAA')}</td></tr>
+ <tr><td class="l">Plazo de Ejecución:</td><td colspan="3">${F('plazo','Núm.')} ${LOSEL('plzRef','plzRef','días naturales…').replace('class="osel"','class="osel il"')}</td></tr>
+ <tr><td class="l">Anticipo Pactado:</td><td colspan="3"><select class="in np" data-k="antT" style="width:auto;margin-right:8px;color:#1E3A8A">${['No aplica','Porcentaje','Monto'].map(o=>`<option${S.antT===o?' selected':''}>${o}</option>`).join('')}</select><span class="pr-only">${S.antT==='No aplica'?'No aplica':''}</span>${S.antT==='No aplica'?'':S.antT==='Porcentaje'?LOSEL('antV','antV','%',LST.antV.f).replace('class="osel"','class="osel il"'):F('antV','$ monto')} <span id="antx" class="np">${S.antT==='Porcentaje'&&num(S.antV)?'→ '+mon(tot()*num(S.antV)/100):''}</span></td></tr>
  <tr><td class="l">Condiciones de Pago:</td><td colspan="3">${F('cond','Se otorgará el …% de anticipo y …','b')}<button class="add np" id="condb" style="margin-top:3px" title="Vuelve a escribir las condiciones con el texto estándar según el anticipo">↺ Texto estándar según el anticipo</button></td></tr></table>
  <div class="sec" style="margin-top:12px">DECLARACIÓN DE ADHESIÓN Y FIRMA DE CONFORMIDAD</div>
  <div class="decl">"EL PROVEEDOR" manifiesta bajo protesta de decir verdad que conoce, comprende, acepta de absoluta conformidad y se obliga a cumplir en su integridad con las Declaraciones y el Clausulado General de Contratación impresos al reverso de esta Orden de Trabajo, firmando el anverso y reverso del documento en señal de plena vinculación legal y libre voluntad.</div>
@@ -246,22 +290,26 @@ function render(){
 
 /* ---- edición ---- */
 const W=$('wrap');
-function espejo(k){W.querySelectorAll(`.mir[data-m="${k}"]`).forEach(o=>{const v=k==='fnacL'?fLetra(S.fnac):S[k];o.innerHTML=esc(v||'')||'<span class="ph">[ … ]</span>'})}
+function espejo(k){W.querySelectorAll(`.mir[data-m="${k}"]`).forEach(o=>{const v=S[k]?(FMTD[k]?FMTD[k](S[k]):k==='antV'&&S.antT==='Porcentaje'?LST.antV.f(S[k]):S[k]):'';o.innerHTML=esc(v||'')||'<span class="ph">[ … ]</span>'})}
 function ponCond(){if(!S.condAuto)return;S.cond=condStd();const c=W.querySelector('[data-k="cond"]');if(c&&document.activeElement!==c)c.textContent=S.cond}
 W.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.r!=null){const r=S.rows[+t.dataset.r];r[t.dataset.c]=t.textContent;guardar();totales();return}
  const k=t.dataset.k;if(!k)return;
- if(k==='firmaGrupo'&&t.value==='__add'){const v=up(prompt('Nombre del representante legal de EL GRUPO:','')||'');if(v){const L=lj(KREP,REP0);if(!L.includes(v)){L.push(v);sj(KREP,L)}S.firmaGrupo=v;guardar()}render();return}
+ if(t.dataset.l&&(t.value==='__add'||t.value==='__del')){const v=listaAccion(t.dataset.l,k,t.value);if(v!=null&&v!==''){S[k]=v;guardar()}if(k==='antV'||k==='iva'){ponCond()}render();return}
+ if(false&&k==='firmaGrupo'&&t.value==='__add'){const v=up(prompt('Nombre del representante legal de EL GRUPO:','')||'');if(v){const L=lj(KREP,REP0);if(!L.includes(v)){L.push(v);sj(KREP,L)}S.firmaGrupo=v;guardar()}render();return}
  if(k==='razon'&&t.value==='__add'){const v=normRS(prompt('Razón social de Grupo CGE (se guarda en mayúsculas con S.A. DE C.V.):','')||'');if(v){const L=lj(KRAZ,RAZ0);if(!L.includes(v)){L.push(v);L.sort();sj(KRAZ,L)}S.razon=v;guardar()}render();return}
  S[k]=t.tagName==='INPUT'||t.tagName==='SELECT'?t.value:t.textContent;
  if(k==='cond')S.condAuto=false;
  guardar();
  W.querySelectorAll(`[data-k="${k}"]`).forEach(o=>{if(o!==t&&o.classList.contains('f'))o.textContent=S[k]});espejo(k);
- if(k==='fnac')espejo('fnacL');
+ if(t.classList.contains('dpk')){espejo(k);if(k==='inicio'&&S.inicio&&S.plazo&&!S.fin){const d=new Date(S.inicio+'T12:00');d.setDate(d.getDate()+num(S.plazo)-1);S.fin=d.toISOString().slice(0,10);espejo('fin');const fi=W.querySelector('.dpk[data-k="fin"]');if(fi)fi.value=S.fin;guardar()}}
  if(k==='iva'||k==='antV'){totales();ponCond()}
  if(k==='inicio'||k==='fin'){const p=plazoFechas();if(p){S.plazo=p;guardar();const z=W.querySelector('[data-k="plazo"]');if(z)z.textContent=p}}
- if(k==='antT'){if(S.antT==='Porcentaje'&&!num(S.antV))S.antV='50';ponCond();guardar();render()}});
-W.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k==='razon'||k==='firmaGrupo'||k==='area'||k==='iva'||k==='plzRef')espejo(k)});
+ if(k==='antT'){if(S.antT==='Porcentaje'&&!pct(S.antV))S.antV='50';if(S.antT==='Monto')S.antV='';ponCond();guardar();render()}});
+W.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('select.cmb');if(c)c.innerHTML=opsCmb(c.dataset.cmb,+c.dataset.ri)});
+W.addEventListener('mousedown',e=>{const c=e.target.closest&&e.target.closest('select.cmb');if(c)c.innerHTML=opsCmb(c.dataset.cmb,+c.dataset.ri)},true);
+W.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('select.cmb');if(c){const v=c.value;c.value='';if(c.dataset.cmb==='con')elegirCon(v);else if(c.dataset.cmb==='lug')elegirLug(v);else elegirDesc(+c.dataset.ri,v);return}
+ const k=e.target.dataset&&e.target.dataset.k;if(k==='razon'||k==='firmaGrupo'||k==='area'||k==='iva'||k==='plzRef')espejo(k)});
 function rerender(){const f=document.activeElement,k=f&&f.dataset&&(f.dataset.k?'[data-k="'+f.dataset.k+'"]':f.dataset.r!=null?'[data-r="'+f.dataset.r+'"][data-c="'+f.dataset.c+'"]':'');render();if(k){const n=W.querySelector(k);n&&n.focus()}}
 function revisaHojas(){const lim=1056-46-64-(S.rub?14:0)-46;const sobra=[...W.querySelectorAll('.pg .ct')].slice(1).some(ct=>{const l=ct.lastElementChild;return l&&l.offsetTop-ct.offsetTop+l.offsetHeight>lim});
  const a=$('anv');if(a&&a.scrollHeight>a.clientHeight+2)msg('El anverso ya no cabe en una hoja: resume la descripción o refiere a la cotización anexa',0);else if($('msg').textContent.startsWith('El anverso'))msg('');
@@ -277,7 +325,8 @@ W.addEventListener('focusout',e=>{const t=e.target;
  if(t.dataset&&(t.dataset.c==='pu'||t.dataset.c==='cant')&&t.textContent.trim()){const v=num(t.textContent);if(t.dataset.c==='pu'){t.textContent=v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});S.rows[+t.dataset.r].pu=t.textContent}else{t.textContent=String(v);S.rows[+t.dataset.r].cant=t.textContent}guardar()}});
 W.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.classList.contains('f')&&!t.classList.contains('b')){e.preventDefault();t.blur()}});
 W.addEventListener('paste',e=>{const t=e.target.closest('.f');if(!t)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
-W.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){S.rows.splice(+d.dataset.del,1);S.rows.forEach((r,i)=>r.ref=String(i+1));guardar();render();return}
+W.addEventListener('click',e=>{const dt=e.target.closest('.fdt');if(dt){const i=dt.querySelector('.dpk');if(i){try{i.showPicker()}catch(_){i.focus();i.click()}}return}
+ const d=e.target.closest('[data-del]');if(d){S.rows.splice(+d.dataset.del,1);S.rows.forEach((r,i)=>r.ref=String(i+1));guardar();render();return}
  if(e.target.id==='addr'){S.rows.push({ref:String(S.rows.length+1),desc:'',cant:'1',pu:''});guardar();render();const c=W.querySelector(`[data-r="${S.rows.length-1}"][data-c="desc"]`);c&&c.focus()}
  if(e.target.id==='isrb'){S.isr=!S.isr;if(S.isr&&S.persona!=='fisica')msg('La retención de ISR del 1.25% aplica a personas físicas en RESICO');guardar();render()}
  if(e.target.id==='condb'){S.condAuto=true;ponCond();guardar();msg('Condiciones de pago con el texto estándar')}});
@@ -302,6 +351,8 @@ function problemas(){const p=[],t=k=>String(S[k]||'').trim(),f=S.persona==='fisi
  if(f){if(!t('curp'))p.push('Reverso: falta la CURP');if(!t('fnac'))p.push('Reverso: falta la fecha de nacimiento');if(!t('domicilio'))p.push('Reverso: falta el domicilio particular')}
  else{if(!t('rep'))p.push('Reverso: falta el representante legal');if(!t('escritura')||!t('notario'))p.push('Reverso: faltan los datos de la escritura constitutiva')}
  if(S.repse!=='N/A'&&t('repse')&&!t('repsefolio'))p.push('Reverso: falta el folio del REPSE');
+ if(S.inicio&&S.fin&&S.fin<S.inicio)p.push('La fecha de conclusión es anterior a la de inicio');
+ if(!t('fecha'))p.push('Falta la fecha de emisión');
  if(S.antT==='Porcentaje'&&num(S.antV)>50)p.push('Aviso: anticipo mayor al 50% (requiere visto bueno del Gerente de Obras y Mantenimiento, cláusula QUINTA)');
  return p}
 function confirmaFormato(){const p=problemas();if(!p.length)return true;return confirm('La orden tiene '+p.length+' punto(s) por revisar:\n\n• '+p.join('\n• ')+'\n\n¿Continuar de todos modos?')}
@@ -310,8 +361,9 @@ $('rv').onclick=()=>{document.activeElement&&document.activeElement.blur();const
 /* ---- barra propia: catálogos ---- */
 function catCon(){const L=lj(KCON,[]);$('selCon').innerHTML='<option value="">Catálogo de contratistas…</option>'+L.map((c,i)=>`<option value="${i}">${esc(c.contratista)}${c.persona==='fisica'?' (P. física)':''}</option>`).join('')+(L.length?'<option value="__del">🗑 Quitar el contratista actual del catálogo</option>':'')}
 function catLug(){const L=lj(KLUG,[]);$('selLug').innerHTML='<option value="">Lugares…</option>'+L.map((l,i)=>`<option value="${i}">${esc(l[0])}</option>`).join('')+'<option value="__add">＋ Guardar el lugar actual</option>'+(L.length?'<option value="__del">🗑 Quitar el lugar actual</option>':'')}
-$('selCon').onchange=e=>{const v=e.target.value,L=lj(KCON,[]);e.target.value='';if(v==='__del'){const i=L.findIndex(c=>up(c.contratista)===up(S.contratista));if(i<0)return msg('Ese contratista no está en el catálogo');if(!confirm('¿Quitar «'+L[i].contratista+'» del catálogo?'))return;L.splice(i,1);sj(KCON,L);catCon();return msg('Quitado del catálogo')}if(v==='')return;
- const c=L[+v],b=base();CONF.forEach(k=>{S[k]=c[k]!==undefined?c[k]:b[k]});if(S.isr&&S.persona!=='fisica')S.isr=false;guardar();sync();render();msg('Datos de «'+S.contratista+'» cargados (anverso y reverso)')};
+$('selCon').onchange=e=>{const v=e.target.value;e.target.value='';elegirCon(v)};
+function elegirCon(v){const L=lj(KCON,[]);if(v==='__save')return $('btnCon').click();if(v==='__new'){const b=base(),p=S.persona;CONF.forEach(k=>S[k]=b[k]);S.persona=p;guardar();sync();render();const c=W.querySelector('.f[data-k="contratista"]');c&&c.focus();return msg('Captura el contratista nuevo y luego «Guardar contratista»')}if(v==='__del'){const i=L.findIndex(c=>up(c.contratista)===up(S.contratista));if(i<0)return msg('Ese contratista no está en el catálogo');if(!confirm('¿Quitar «'+L[i].contratista+'» del catálogo?'))return;L.splice(i,1);sj(KCON,L);catCon();return msg('Quitado del catálogo')}if(v==='')return;
+ const c=L[+v],b=base();CONF.forEach(k=>{S[k]=c[k]!==undefined?c[k]:b[k]});if(S.isr&&S.persona!=='fisica')S.isr=false;if(S.escfecha)S.escfecha=aISO(S.escfecha);guardar();sync();render();msg('Datos de «'+S.contratista+'» cargados (anverso y reverso)')}
 $('btnCon').onclick=()=>{document.activeElement&&document.activeElement.blur();
  ['contratista','repse','rep','rfc','curp','regpat','repsefolio'].forEach(k=>{if(NORM[k])S[k]=NORM[k](S[k])});
  if(!S.contratista.trim())return msg('Escribe primero el nombre del contratista');
@@ -322,12 +374,17 @@ $('btnCon').onclick=()=>{document.activeElement&&document.activeElement.blur();
  if(S.repse&&S.repse!=='N/A'&&!S.repsefolio)fal.push('folio del REPSE');
  if(fal.length&&!confirm('Faltan datos de «'+S.contratista+'»: '+fal.join(', ')+'.\n¿Guardarlo así en el catálogo?')){render();return}
  const L=lj(KCON,[]),o={};CONF.forEach(k=>o[k]=S[k]);const i=L.findIndex(c=>up(c.contratista)===up(S.contratista));if(i>=0)L[i]=o;else L.push(o);L.sort((a,b)=>a.contratista.localeCompare(b.contratista,'es'));sj(KCON,L);catCon();render();msg(i>=0?'Contratista actualizado en el catálogo':'Contratista guardado en el catálogo')};
-$('selLug').onchange=e=>{const v=e.target.value,L=lj(KLUG,[]);e.target.value='';if(v==='')return;
+$('selLug').onchange=e=>{const v=e.target.value;e.target.value='';elegirLug(v)};
+function elegirLug(v){const L=lj(KLUG,[]);if(v==='')return;
  if(v==='__add'){const d=up(S.lugar);if(!d)return msg('Escribe primero el lugar en la hoja');const n=prompt('Nombre corto para este lugar (ej. «AVIS Cancún · Aeropuerto»):','');if(!n)return;const i=L.findIndex(l=>l[1]===d);if(i>=0)L[i]=[n.trim(),d];else L.push([n.trim(),d]);L.sort((a,b)=>a[0].localeCompare(b[0],'es'));sj(KLUG,L);catLug();return msg('Lugar guardado')}
  if(v==='__del'){const i=L.findIndex(l=>l[1]===up(S.lugar));if(i<0)return msg('Ese lugar no está guardado');L.splice(i,1);sj(KLUG,L);catLug();return msg('Lugar quitado')}
- S.lugar=L[+v][1];guardar();render()};
+ S.lugar=L[+v][1];guardar();render()}
+function elegirDesc(i,v){if(v==='')return;const L=lista('desc'),r=S.rows[i];if(!r)return;
+ if(v==='__add'){const d=LST.desc.n(r.desc);if(!d)return msg('Escribe primero la descripción en el renglón');if(!L.includes(d)){L.push(d);sj(LST.desc.k,L)}return msg('Descripción guardada en las frecuentes')}
+ if(v==='__del'){const n=L.indexOf(String(r.desc||'').trim());if(n>=0){L.splice(n,1);sj(LST.desc.k,L);msg('Quitada de las frecuentes')}return}
+ const d=L[+v];if(String(r.desc||'').trim()&&!confirm('¿Reemplazar la descripción del renglón '+(i+1)+'?'))return;r.desc=d;guardar();render();const c=W.querySelector(`[data-r="${i}"][data-c="desc"]`);if(c){c.focus();const sel=getSelection(),rg=document.createRange(),p=c.textContent.indexOf('…');if(p>=0&&c.firstChild){rg.setStart(c.firstChild,p);rg.setEnd(c.firstChild,p+1);sel.removeAllRanges();sel.addRange(rg)}}}
 $('persona').onchange=e=>{S.persona=e.target.value;if(S.persona==='fisica'&&!S.ocupacion)S.ocupacion='Contratista';S.contratista=NORM.contratista(S.contratista);guardar();render()};
-$('trato').onchange=e=>{S.trato=e.target.value;guardar();render()};
+$('trato').onchange=e=>{const v=listaAccion('trato','trato',e.target.value);if(v!=null&&v!=='')S.trato=v;guardar();sync();render()};
 $('rub').onchange=e=>{S.rub=e.target.checked;guardar();render()};
 $('nv').onclick=()=>{if(!confirm('¿Empezar una orden de trabajo nueva? Se conservan la razón social, el área y quien firma por EL GRUPO.'))return;const k={razon:S.razon,area:S.area,firmaGrupo:S.firmaGrupo,rub:S.rub};S=Object.assign(blanco(),k);guardar();sync();render();msg('Orden nueva: '+S.num)};
 $('gu').onclick=()=>dl(new Blob([JSON.stringify(Object.assign({app:'orden-trabajo',v:2},S),null,1)],{type:'application/json'}),'json');
@@ -335,7 +392,7 @@ $('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.
 $('im').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!confirmaFormato())return;setTimeout(()=>print(),60)};
 function nombreArch(){return ('Orden de Trabajo '+(S.num||'')+(S.contratista?' - '+S.contratista:'')).replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').replace(/[.\s]+$/,'').trim()}
 function dl(b,ext){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArch()+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function sync(){$('persona').value=S.persona;$('trato').value=S.trato;$('rub').checked=!!S.rub}
+function sync(){$('persona').value=S.persona;$('trato').innerHTML=LOPS('trato',S.trato).slice(1).map(([v,t])=>`<option value="${esc(v)}"${v===S.trato?' selected':''}>${esc(t)}</option>`).join('');$('rub').checked=!!S.rub}
 
 /* ---- copia limpia de cada hoja (para PDF y Word) ---- */
 function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
@@ -344,7 +401,7 @@ function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySel
  c.querySelectorAll('.ph').forEach(f=>f.textContent='________________');c.querySelectorAll('.pr-only').forEach(e=>e.style.display='inline');
  c.querySelectorAll('[data-k="antV"]').forEach(f=>{if(S.antT==='No aplica')f.remove()});return c}
 $('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();if(!confirmaFormato())return;await new Promise(r=>setTimeout(r,40));b.disabled=true;const old=b.textContent;b.textContent='Generando…';
- try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}';const pgs=[...document.querySelectorAll('#wrap .pg')],CW=1632,CH=2112,imgs=[];
+ try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}.fdt,.osel,.osel.il{padding-right:0!important;min-width:0!important}.cbo{padding-right:7px!important}';const pgs=[...document.querySelectorAll('#wrap .pg')],CW=1632,CH=2112,imgs=[];
   for(const p of pgs){const c=limpia(p);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1056"><foreignObject width="816" height="1056"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.drawImage(im,0,0,CW,CH);
    imgs.push(new Uint8Array(await(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9))).arrayBuffer()))}
@@ -353,11 +410,11 @@ $('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activ
   imgs.forEach((q,i)=>{const P=3+i*3,cs='q 612 0 0 792 0 0 cm /Im0 Do Q';obj(P,()=>push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</Im0 ${P+2} 0 R>>>>/Contents ${P+1} 0 R>>`));obj(P+1,()=>push(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`));obj(P+2,()=>{push(`<</Type/XObject/Subtype/Image/Width ${CW}/Height ${CH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${q.length}>>\nstream\n`);push(q);push('\nendstream')})});
   const N=3+n*3,xr=len;push(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)push(String(off[i]).padStart(10,'0')+' 00000 n \n');push(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
   dl(new Blob(parts,{type:'application/pdf'}),'pdf');msg('PDF descargado ('+n+' páginas)')}catch(e){alert('No se pudo generar el PDF: '+e.message)}b.disabled=false;b.textContent=old};
-$('wd').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!confirmaFormato())return;const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.pg{width:auto;height:auto;box-shadow:none;padding:0;overflow:visible}.pie{display:none}.ct{height:auto;overflow:visible}.hd{display:block;text-align:center}.hd img{width:70px;height:70px}';
+$('wd').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!confirmaFormato())return;const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.fdt,.osel,.osel.il{padding-right:0!important;min-width:0!important}.cbo{padding-right:7px!important}.pg{width:auto;height:auto;box-shadow:none;padding:0;overflow:visible}.pie{display:none}.ct{height:auto;overflow:visible}.hd{display:block;text-align:center}.hd img{width:70px;height:70px}';
  const body=[...document.querySelectorAll('#wrap .pg')].map((p,i)=>`<div class="pg">${limpia(p).innerHTML}</div>${i?'':'<br style="page-break-before:always">'}`).join('');
  dl(new Blob(['﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(nombreArch())+'</title><style>@page{size:8.5in 11in;margin:.6in}'+css+'</style></head><body>'+body+'</body></html>'],{type:'application/msword'}),'doc');msg('Documento de Word descargado')};
 function impCatalogo(d){const L=lj(KCON,[]);const arr=Array.isArray(d)?d:(d&&d.contratistas)||[];let n=0;
- arr.forEach(c=>{if(!c||!c.contratista)return;const o={};CONF.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});o.persona=o.persona==='fisica'?'fisica':'moral';o.contratista=o.persona==='fisica'?up(o.contratista):normRS(o.contratista);o.repse=normRepse(o.repse||'');const i=L.findIndex(x=>up(x.contratista)===up(o.contratista));if(i>=0)L[i]=Object.assign(L[i],o);else L.push(o);n++});
+ arr.forEach(c=>{if(!c||!c.contratista)return;const o={};CONF.forEach(k=>{if(c[k]!==undefined)o[k]=c[k]});o.persona=o.persona==='fisica'?'fisica':'moral';o.contratista=o.persona==='fisica'?up(o.contratista):normRS(o.contratista);o.repse=normRepse(o.repse||'');if(o.escfecha)o.escfecha=aISO(o.escfecha);const i=L.findIndex(x=>up(x.contratista)===up(o.contratista));if(i>=0)L[i]=Object.assign(L[i],o);else L.push(o);n++});
  L.sort((a,b)=>a.contratista.localeCompare(b.contratista,'es'));sj(KCON,L);catCon();return n}
 if(CON0.length){const L=lj(KCON,[]);if(!L.length)impCatalogo(CON0)}
 $('fic').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const n=impCatalogo(JSON.parse(t));msg(n+' contratista(s) importados al catálogo')}).catch(err=>alert('No se pudo importar: '+err.message))};
