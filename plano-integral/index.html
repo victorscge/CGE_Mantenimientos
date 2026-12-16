@@ -408,6 +408,13 @@ body.present #mcat{display:none!important}
 .cxl{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12.5px;margin-bottom:6px}#side .cxl label,.cxl label{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:6px;cursor:pointer;text-align:left;color:#1f2937;font-size:12.5px;margin:0}.cxl input{margin:0;width:auto!important}
 #im .imact{display:flex;align-items:center;gap:6px}#im .imact input{width:56px;font:inherit;font-size:13px;padding:5px;border:1px solid #c5cbd3;border-radius:6px;text-align:right}#im .imact button{background:#eef2f7;color:#1e293b;padding:6px 10px;font-size:13px}#im .imact button:hover{background:#dbe4ef}
 .cvc .ca button[data-a=lst],.cvc .ca button[data-a=pl]{color:#2563eb;font-weight:700}
+
+#bar .mcb{display:inline-flex;align-items:center;gap:6px;max-width:280px}#bar .mcb #acti{width:12px;height:12px;border-radius:3px;flex:none;background:#c4b5fd}#bar .mcb #actt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar .mcb em,#bar .ddb em{font-style:normal;font-size:10px;opacity:.8}
+#bar .ddb{display:inline-flex;align-items:center;gap:6px}#bar .ddb.on{background:#2563eb}
+#bar .tdm{min-width:230px;gap:2px}#bar .tdm .ddh{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748b;padding:6px 10px 2px}
+#bar .tdm button{border-bottom:0!important;box-shadow:none!important;border-top:0!important;border-right:0!important;flex-direction:row!important;align-items:center;gap:8px;border-left:4px solid transparent}#bar .tdm button.on{background:#e0e7ff;color:#1e3a8a}
+#bar .tdm .tcam{border-left-color:#1d4ed8}#bar .tdm .tfire{border-left-color:#dc2626}#bar .tdm .tsign{border-left-color:#16a34a}#bar .tdm .tnet{border-left-color:#0e7490}
+#bar .tdm .ddr{display:flex;align-items:center;gap:6px;padding:2px 4px}#bar .tdm .ddr button{flex:1}#bar .tdm .ddr select{flex:none}
 </style></head><body>
 <div id="bar">
 <div class="row">
@@ -416,9 +423,9 @@ body.present #mcat{display:none!important}
 </div>
 <div class="row tools">
 <button data-t="sel" class="tsel" title="Seleccionar y mover (Esc)">⬚ Seleccionar</button>
-<span class="tg"><b>Muebles</b><button id="mcatb" class="mcb" title="Catálogo de muebles: elige para colocar en el plano o agrega a la lista">🪑 Catálogo</button><button data-t="place" title="Coloca el mueble elegido en el catálogo">Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble</span></span></span>
-<span class="tg"><b>Equipos</b><button data-t="cam" class="tcam" title="Coloca una cámara (clic en el plano)">Cámara</button><button data-t="smoke" class="tfire" title="Coloca detectores de humo (varios seguidos)">Detector</button><button data-t="ext" class="tfire" title="Coloca extintores (varios seguidos)">Extintor</button><button data-t="lamp" class="tfire" title="Coloca lámparas de emergencia (varias seguidas)">Lámpara</button><button data-t="sign" class="tsign" title="Coloca señalética (el tipo se elige en la pestaña Seguridad o en el panel de la señal)">Señal</button><span class="vs"></span><button data-t="ap" class="tnet" title="Coloca access points de Wi-Fi (varios seguidos)">Access point</button><button data-t="rep" class="tnet" title="Coloca repetidores o nodos mesh (varios seguidos)">Repetidor</button><button data-t="node" class="tnet" title="Coloca nodos de red / salidas de datos (varios seguidos)">Nodo</button></span>
-<span class="tg"><b>Dibujo</b><button data-t="wall" title="Muros que limitan la visión y la cobertura">Muro</button><select id="wmode" title="Tipo de muro"><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="arc">Arco (3 puntos)</option><option value="circle">Círculo</option></select><span class="vs"></span><button data-t="zone" title="Dibuja una zona (área) del mobiliario">Zona</button><select id="zmode" title="Forma de la zona"><option value="rect">Rectángulo</option><option value="poly">Polígono</option></select></span>
+<span class="tg"><b>Muebles</b><button id="mcatb" class="mcb" title="Catálogo de muebles: elige uno para colocarlo en el plano o agrégalo a la lista con +"><i id="acti"></i><span id="actt">Elige un mueble</span><em>▾</em></button><button data-t="place" hidden></button><span id="actv" hidden></span></span>
+<span class="tg dd" id="eqdd"><button id="eqb" class="ddb" title="Cámaras, incendio, señalética y red"><span>Equipos</span><em>▾</em></button><div class="ddm tdm" id="eqm" hidden><div class="ddh">Seguridad</div><button data-t="cam" class="tcam" title="Coloca una cámara (clic en el plano)">Cámara</button><button data-t="smoke" class="tfire" title="Coloca detectores de humo (varios seguidos)">Detector</button><button data-t="ext" class="tfire" title="Coloca extintores (varios seguidos)">Extintor</button><button data-t="lamp" class="tfire" title="Coloca lámparas de emergencia (varias seguidas)">Lámpara</button><button data-t="sign" class="tsign" title="Coloca señalética (el tipo se elige en la pestaña Seguridad o en el panel de la señal)">Señal</button><div class="ddh">Red</div><button data-t="ap" class="tnet" title="Coloca access points de Wi-Fi (varios seguidos)">Access point</button><button data-t="rep" class="tnet" title="Coloca repetidores o nodos mesh (varios seguidos)">Repetidor</button><button data-t="node" class="tnet" title="Coloca nodos de red / salidas de datos (varios seguidos)">Nodo</button></div></span></span>
+<span class="tg dd" id="drdd"><button id="drb" class="ddb" title="Muros y zonas"><span>Dibujo</span><em>▾</em></button><div class="ddm tdm" id="drm" hidden><div class="ddr"><button data-t="wall" title="Muros que limitan la visión y la cobertura">Muro</button><select id="wmode" title="Tipo de muro"><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="arc">Arco (3 puntos)</option><option value="circle">Círculo</option></select></div><div class="ddr"><button data-t="zone" title="Dibuja una zona (área) del mobiliario">Zona</button><select id="zmode" title="Forma de la zona"><option value="rect">Rectángulo</option><option value="poly">Polígono</option></select></div></div></span>
 <span class="rgt"></span><span class="dd" id="pdd"><button id="pddb" title="Importar, cambiar, escalar, recortar o girar el plano, y zonas de impresión">🗺 Plano ▾</button><div class="ddm" id="pddm" hidden>
 <label class="b">Importar plano nuevo (PDF / imagen)<small>empieza la planta desde cero</small><input id="file" type="file" accept=".pdf,image/*" hidden></label>
 <label class="b">Cambiar plano<small>conserva muebles y zonas</small><input id="file2" type="file" accept=".pdf,image/*" hidden></label>
@@ -2347,4 +2354,26 @@ $('imadd').onclick=()=>{const q=Math.max(1,Math.round(+$('imaq').value||1)),code
 $('implace').onclick=()=>{const code=imSaveCode();if(!code)return;if(!CM.hidden)$('cmclose').onclick();mcatOpen(false);if(PVON)pvOpen(false);document.querySelector('[data-tab=plano]').click();if(!levels.some(L=>L.bg)){toast('Primero importa un plano');return}setActive(code);setTool('place');toast('Clic en el plano para colocar '+code)};
 
 {const o=buildSec;buildSec=async function(pdf,name,w,h,useVec,F,opt){if(!(opt&&opt.vis))return o.apply(this,arguments);const sv=SHOW;SHOW=cxVis();try{return await o.apply(this,arguments)}finally{SHOW=sv}}}
+
+// ---- desplegables Equipos / Dibujo ----
+const TDN={cam:'Cámara',smoke:'Detector',ext:'Extintor',lamp:'Lámpara',sign:'Señal',ap:'Access point',rep:'Repetidor',node:'Nodo',wall:'Muro',zone:'Zona'};
+function ddClose(ex){document.querySelectorAll('#bar .ddm').forEach(m=>{if(m!==ex)m.hidden=true})}
+[['eqb','eqm'],['drb','drm']].forEach(([b,m])=>{$(b).onclick=e=>{e.stopPropagation();const M=$(m),open=M.hidden;ddClose();if(!$('mcat').hidden)mcatOpen(false);M.hidden=!open};
+$(m).addEventListener('click',e=>{if(e.target.closest('button'))$(m).hidden=true});$(m).addEventListener('change',e=>{if(e.target.tagName=='SELECT')$(m).hidden=true})});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#eqdd'))$('eqm').hidden=true;if(!e.target.closest('#drdd'))$('drm').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')ddClose()});
+function tbUI(){const inEq=[...$('eqm').querySelectorAll('[data-t]')].some(b=>b.dataset.t==tool),inDr=[...$('drm').querySelectorAll('[data-t]')].some(b=>b.dataset.t==tool);
+$('eqb').classList.toggle('on',inEq);$('eqb').firstChild.textContent=inEq?'Equipos: '+TDN[tool]:'Equipos';$('drb').classList.toggle('on',inDr);$('drb').firstChild.textContent=inDr?'Dibujo: '+TDN[tool]:'Dibujo';$('mcatb').classList.toggle('on',tool=='place'||!$('mcat').hidden)}
+{const o=setTool;setTool=function(){const r=o.apply(this,arguments);try{tbUI()}catch(e){}return r}}
+{const o=mcatOpen;mcatOpen=function(on){if(on)ddClose();const r=o.apply(this,arguments);try{tbUI()}catch(e){}return r}}
+$('mcatb').onclick=e=>{e.stopPropagation();mcatOpen($('mcat').hidden)};
+['openCM','cpOpen','openIM'].forEach(n=>{const o=window[n];if(typeof o!='function')return;window[n]=function(){try{if(!$('mcat').hidden)mcatOpen(false)}catch(e){}return o.apply(this,arguments)}});
+tbUI();
+// ---- que ningún menú flotante se salga de la pantalla ----
+function fitPop(el){if(!el||el.hidden)return;el.style.maxHeight='';if(el.classList.contains('ddm')){el.style.left='';el.style.right=''}
+requestAnimationFrame(()=>{let r=el.getBoundingClientRect();const W=innerWidth,H=innerHeight;
+if(el.classList.contains('ddm')){if(r.right>W-8){el.style.left='auto';el.style.right='0';r=el.getBoundingClientRect();if(r.left<8){el.style.right='auto';el.style.left=(8-el.parentNode.getBoundingClientRect().left)+'px'}}}
+else{if(r.right>W-8)el.style.left=Math.max(8,W-8-r.width)+'px';if(r.left<8)el.style.left='8px'}
+r=el.getBoundingClientRect();if(r.bottom>H-8){if(el.classList.contains('ddm')||el.id=='mcat'){el.style.maxHeight=Math.max(160,H-r.top-10)+'px';el.style.overflowY='auto'}else el.style.top=Math.max(8,H-8-r.height)+'px'}})}
+{const pops=[...document.querySelectorAll('.ddm'),$('mcat'),$('ctx')].filter(Boolean),mo=new MutationObserver(ms=>ms.forEach(m=>fitPop(m.target)));pops.forEach(p=>mo.observe(p,{attributes:true,attributeFilter:['hidden']}));addEventListener('resize',()=>pops.forEach(fitPop))}
 </script></body></html>
