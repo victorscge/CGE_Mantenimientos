@@ -276,6 +276,12 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 .cvc .ca{position:absolute;top:6px;right:6px;display:none;gap:3px}.cvc:hover .ca{display:flex}.cvc .ca button{background:#fff;border:1px solid #dde1e7;color:#475569;padding:2px 7px;font-size:12px;border-radius:6px}.cvc .ca button:hover{background:#eef2f7}.cvc .ca button[data-a=del]:hover{background:#fee2e2;color:#dc2626}
 .cvc .cs{position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0}
 .cvn{border:2px dashed #cbd5e1;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#64748b;font-weight:600;min-height:116px;cursor:pointer;background:transparent}.cvn:hover{border-color:#2563eb;color:#2563eb;background:#eff6ff}
+
+#nm,#cpm,#pm,#fm,#cm,#md,#im,#xd,#uidlg{background:rgba(15,23,42,.35)!important;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.imk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12.5px;color:#475569}.imk b{font-weight:600;margin-right:2px}.imk label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px;padding:4px 10px;border:1px solid #d6dbe2;border-radius:999px;background:#fff;cursor:pointer;color:#1f2937;font-weight:600}.imk label:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)}.imk input{margin:0;accent-color:var(--c)}#im .imk label{flex:none!important;width:auto!important;font-size:12.5px}#im .imk small{flex-basis:100%;font-size:11px;color:#94a3b8}
+.mkc{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:4px;padding:0 5px;margin-left:5px;letter-spacing:.02em;vertical-align:1px}
+#cpm .pmb{width:min(1180px,97vw)!important;height:min(92vh,900px);display:flex;flex-direction:column}#cpm .cpw{display:grid;grid-template-columns:330px 1fr;flex:1;min-height:0}#cpm .cpo{overflow:auto;border-right:1px solid #dde1e7;background:#fff}#cpm .cpv{position:relative;background:#525659;min-height:0}#cpcv{position:absolute;inset:0;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}#cpcv canvas{background:#fff;box-shadow:0 2px 10px #0006;max-width:100%}#cpm .cpv iframe{border:0;width:100%;height:100%;display:block}#cpm .cpv .cpst{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0f172acc;color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px;pointer-events:none}
+#cpm select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid #c5cbd3;border-radius:6px;margin-left:4px}
 </style></head><body>
 <div id="bar">
 <div class="row">
@@ -481,21 +487,22 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <label>Referencia / modelo<input id="im_ref" autocomplete="off" placeholder="Marca · modelo"></label><label>Categoría<input id="im_cat" list="catdl" autocomplete="off"></label>
 <label class="w2">Ficha / características<textarea id="im_det"></textarea></label>
 <label>Precio unitario<input id="im_price" type="number" min="0" step="0.01"></label><label class="ckr"><input type="checkbox" id="im_pi"> El precio ya incluye IVA</label>
-<label>Proveedor / tienda<input id="im_sup" autocomplete="off"></label><label>Catálogo<input id="im_lib" autocomplete="off" placeholder="General" list="libdl"></label>
+<label>Proveedor / tienda<input id="im_sup" autocomplete="off"></label><label>Catálogo / manual de imagen<input id="im_lib" autocomplete="off" placeholder="General (vacío) · Stellantis…" list="libdl"></label>
+<div class="w2 imk" id="im_mk"><b>Marca:</b><label style="--c:#d4002a"><input type="checkbox" value="AVIS">AVIS</label><label style="--c:#ea580c"><input type="checkbox" value="Budget">Budget</label><label style="--c:#1d4ed8"><input type="checkbox" value="CAR4U">CAR4U</label><small>Puede ser varias. Sale en el catálogo general con su etiqueta.</small></div>
 <label class="w2">Link<input id="im_link" autocomplete="off" placeholder="https://"></label>
 <label>Ancho (m)<input id="im_w" type="number" min="0" step="0.01" placeholder="—"></label><label>Fondo (m)<input id="im_d" type="number" min="0" step="0.01" placeholder="—"></label>
 <div class="imgb"><div id="im_drop" class="imdrop" tabindex="0" title="Clic para elegir un archivo"><img id="im_img" alt="" hidden><div class="imtx" id="im_tx"><b>Sin imagen</b><br>Pega una captura con <b>Ctrl+V</b>,<br>arrastra una imagen aquí<br>o haz clic para elegir archivo</div></div>
 <div class="imbtns"><button class="mini" id="im_paste">📋 Pegar del portapapeles</button><label class="b">📁 Elegir archivo<input type="file" id="im_file" accept="image/*" hidden></label><button class="mini" id="im_imgdel">Quitar imagen</button>
 <small>Tip: con <b>Win + Shift + S</b> recortas la pantalla y la captura queda copiada; luego Ctrl+V aquí.</small></div></div>
 </div><footer><span id="imnote" style="font-size:12px;color:#6b7280">Los cambios se guardan en el catálogo.</span><button id="imsave" style="background:#2563eb;margin-left:auto;min-width:110px">Aceptar</button></footer></div></div>
-<div id="cpm" hidden><div class="pmb" style="width:min(460px,94vw)"><header><b>Catálogo en PDF</b></header><div class="cpo">
+<div id="cpm" hidden><div class="pmb"><header><b>Catálogo en PDF</b><span class="bk"><button id="cpno">Cancelar</button><button id="cpok" style="background:#2563eb">Exportar PDF</button></span></header><div class="cpw"><div class="cpo">
 <label><input type="radio" name="cps" value="all" checked> <span>Catálogo completo <small id="cpn0"></small></span></label>
-<label id="cpgw"><input type="radio" name="cps" value="gen"> <span>Solo <b>mobiliario general</b> (sin manual de imagen: no Stellantis, AVIS…) <small id="cpng"></small></span></label>
+<label id="cpgw"><input type="radio" name="cps" value="gen"> <span>Solo <b>mobiliario general</b> <small id="cpng"></small><br><small>Incluye lo de AVIS, Budget y CAR4U con su etiqueta, mezclado por categoría. Sin manuales de imagen (Stellantis…).</small></span></label>
+<label id="cpmw"><input type="radio" name="cps" value="mk"> <span>Solo de la marca<select id="cpmk"><option>AVIS</option><option>Budget</option><option>CAR4U</option></select> <small id="cpnm"></small></span></label>
 <label id="cplw"><input type="radio" name="cps" value="lib"> <span>Solo <b id="cpl"></b> <small id="cpn1"></small></span></label>
 <label id="cpcw"><input type="radio" name="cps" value="cat"> <span>Solo la categoría <b id="cpc"></b> <small id="cpn2"></small></span></label>
 <hr><label><input type="checkbox" id="cpp" checked> <span>Incluir precios</span></label><label><input type="checkbox" id="cpi"> <span>Solo muebles con imagen</span></label>
-<small class="cpn">Se agrupa por catálogo y categoría, con portada e índice. Cada ficha lleva imagen, código, descripción, medidas, proveedor, precio y link.</small></div>
-<footer><span></span><span class="bk"><button id="cpno">Cancelar</button><button id="cpok" style="background:#2563eb">Exportar PDF</button></span></footer></div></div>
+<small class="cpn">Se agrupa por catálogo y categoría, con portada e índice. Cada ficha lleva imagen, código, marca, descripción, medidas, proveedor, precio y link. La vista previa se actualiza al cambiar las opciones.</small></div><div class="cpv"><div id="cpcv"></div><iframe id="cpf" title="Vista previa del catálogo" hidden></iframe><div class="cpst" id="cpst" hidden>Generando vista previa…</div></div></div></div></div>
 <div id="fm" hidden><div class="pmb" style="width:min(760px,96vw)"><header><b>Unir proyectos que usan el mismo plano</b></header>
 <div class="note" style="padding:10px 14px 0;font-size:12.5px;color:#4b5563">Cada proyecto de cámaras se puede unir con su proyecto de muebles: el plano se importa una sola vez y cada documento conserva su zona. Propuse los que tienen el mismo PDF o el mismo nombre; cámbialo si hace falta.</div>
 <div id="fmlist"></div><footer><span></span><span class="bk"><button id="fmno">Cancelar</button><button id="fmok" style="background:#16a34a">Importar</button></span></footer></div></div>
@@ -914,7 +921,13 @@ function catColor(cat,list){const cats=[...new Set((list||CATALOG).map(c=>c.cat|
 function sampleCatalog(){return JSON.parse(JSON.stringify(DEFCAT))}
 // miniatura JPEG (máx. 320 px, fondo blanco) para el catálogo y el PDF
 async function makeThumb(file){const b=await createImageBitmap(file),k=Math.min(1,320/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(b,0,0,c.width,c.height);return{img:c.toDataURL('image/jpeg',.82),iw:c.width,ih:c.height}}
-function rebuildCAT(){CAT=new Map(CATALOG.filter(c=>c.code).map(c=>[c.code,c]))}
+
+const MKS=[['AVIS','#d4002a'],['Budget','#ea580c'],['CAR4U','#1d4ed8']],MKC=Object.fromEntries(MKS);
+function mkCanon(x){x=String(x||'').trim().toUpperCase().replace(/\s+/g,'');return x=='AVIS'?'AVIS':x=='BUDGET'?'Budget':(x=='CAR4U'||x=='CARFORYOU')?'CAR4U':''}
+function normMk(c){if(!c)return;const l=mkCanon(c.lib),cm=mkCanon(c.cat);if(cm){c.mk=[...(Array.isArray(c.mk)?c.mk:[]),cm];c.cat=({'AV-MOS':'Recepción','AV-IMP':'Almacenaje','AV-MCE':'Mesas'})[c.code]||''}let mk=(Array.isArray(c.mk)?c.mk:[]).map(mkCanon).filter(Boolean);if(l){mk.push(l);delete c.lib}mk=MKS.map(m=>m[0]).filter(m=>mk.includes(m));if(mk.length)c.mk=mk;else delete c.mk}
+function mkOf(c){return(c&&Array.isArray(c.mk))?c.mk:[]}
+function mkHTML(c){return mkOf(c).map(m=>'<span class="mkc" style="background:'+MKC[m]+'">'+m+'</span>').join('')}
+function rebuildCAT(){CATALOG.forEach(normMk);CAT=new Map(CATALOG.filter(c=>c.code).map(c=>[c.code,c]))}
 const placeable=c=>!!c,hasDims=c=>!!c&&+c.w>0&&+c.d>0,NOS=.35;
 const snapOf=c=>({gen:c.gen===true||undefined,name:c.name,cat:c.cat,ref:c.ref||'',det:c.det||'',w:+c.w,d:+c.d,price:+c.price,pi:!!c.pi,arm:+c.arm||0,col:c.col,sh:c.sh});
 // precio unitario antes de IVA: si el catálogo trae el precio con IVA, se descuenta con la tasa de IVA del proyecto
@@ -1946,7 +1959,7 @@ let IMC=null,IMT=null,IMDEL=false,IMR=null;
 function openIM(code,r){blurAll();const c=code?CAT.get(code)||(r?{code,...r,price:r.cost}:null):null;IMC=code||null;IMT=null;IMDEL=false;IMR=r||null;
 $('imt').textContent=c?'Editar artículo · '+c.code:'Artículo nuevo';$('im_code').value=c?c.code:'';$('im_code').readOnly=!!c;$('im_code').placeholder=c?'':'Automático: '+nextCode();
 const V={name:'',ref:'',det:'',cat:'',lib:c?'':libSel(),price:'',sup:'',link:'',w:'',d:'',...(c||{})};['name','ref','det','cat','lib','price','sup','link','w','d'].forEach(k=>$('im_'+k).value=(k=='w'||k=='d'||k=='price')?(+V[k]>0?V[k]:''):(V[k]??''));$('im_pi').checked=!!(c&&c.pi);
-$('im_qty').value=r?r.qty:1;$('im_qty').parentNode.hidden=!!(r&&r.gk&&r.gk!=r.code);imShow(c&&c.img?c.img:null);
+document.querySelectorAll('#im_mk input').forEach(x=>x.checked=!!(c&&mkOf(c).includes(x.value)));$('im_qty').value=r?r.qty:1;$('im_qty').parentNode.hidden=!!(r&&r.gk&&r.gk!=r.code);imShow(c&&c.img?c.img:null);
 let dl=$('catdl');if(!dl){dl=document.createElement('datalist');dl.id='catdl';document.body.appendChild(dl)}dl.innerHTML=[...new Set(CATALOG.map(c=>c.cat).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join('');
 let ll=$('libdl');if(!ll){ll=document.createElement('datalist');ll.id='libdl';document.body.appendChild(ll)}ll.innerHTML=[...new Set(CATALOG.map(libOf).filter(Boolean))].map(c=>'<option value="'+esc(c)+'">').join('');
 $('im').hidden=false;setTimeout(()=>$('im_name').focus(),30)}
@@ -1962,7 +1975,7 @@ $('imsave').onclick=()=>{const v=id=>$(id).value.trim(),name=v('im_name');if(!na
 if(isNew){const code=IMC||v('im_code')||nextCode();if(!IMC&&CAT.has(code))return alert('Ya existe un artículo con el código '+code+'.');c={code,sh:'r',arm:0};delete CATDEL[code];CATALOG.push(c)}
 const price=Math.max(0,+$('im_price').value||0);if(price>0&&price!==(+c.price||0))c.pdate=today();
 Object.assign(c,{name,ref:v('im_ref'),det:v('im_det'),cat:v('im_cat'),lib:v('im_lib'),price,pi:$('im_pi').checked,sup:v('im_sup'),link:v('im_link'),w:+$('im_w').value>0?+$('im_w').value:0,d:+$('im_d').value>0?+$('im_d').value:0,upd:Date.now()});
-if(isNew&&!c.lib&&c.cat){const o=CATALOG.find(o=>o!==c&&o.cat==c.cat&&libOf(o));if(o)c.lib=libOf(o)}if(!c.lib||c.lib=='General')delete c.lib;if(IMT)Object.assign(c,IMT);if(IMDEL){delete c.img;delete c.iw;delete c.ih}if(!c.colSet)c.col=catColor(c.cat);
+if(isNew&&!c.lib&&c.cat){const o=CATALOG.find(o=>o!==c&&o.cat==c.cat&&libOf(o));if(o)c.lib=libOf(o)}if(!c.lib||c.lib=='General')delete c.lib;{const mk=[...document.querySelectorAll('#im_mk input:checked')].map(x=>x.value);if(mk.length)c.mk=mk;else delete c.mk;normMk(c)}if(IMT)Object.assign(c,IMT);if(IMDEL){delete c.img;delete c.iw;delete c.ih}if(!c.colSet)c.col=catColor(c.cat);
 CATSAMPLE=false;rebuildCAT();refreshSnaps();(Q.extra||[]).forEach(x=>{const k=CAT.get(x.code);if(k)x.snap=snapOf(k)});saveCat();csig='';rsig='';lsig='';$('im').hidden=true;
 const qn=Math.max(0,Math.round(+$('im_qty').value||0));if(!$('im_qty').parentNode.hidden){const rr=IMR||{code:c.code,gk:c.code,name:c.name,qty:0};if(qn!==rr.qty)setQty({...rr,name:c.name},qn)}
 toast((isNew?'Agregado al catálogo: ':'Catálogo actualizado: ')+c.code+' · '+c.name);draw();sched()};
@@ -2080,13 +2093,20 @@ el.innerHTML=out.length?out.map(x=>'<span>'+x+'</span>').join(''):'<i>Nada: marc
 function cpOpen(){const lb=libSel(),cf=$('ccatf').value,n=f=>CATALOG.filter(f).length;$('cpn0').textContent='('+CATALOG.length+' muebles)';$('cpng').textContent='('+n(c=>!libOf(c))+')';
 $('cplw').hidden=!lb;$('cpl').textContent='Mobiliario '+lb;$('cpn1').textContent='('+n(c=>libOf(c)==lb)+')';$('cpcw').hidden=!cf;$('cpc').textContent=cf;$('cpn2').textContent='('+n(c=>libOf(c)==lb&&(c.cat||'')==cf)+')';
 document.querySelector('[name=cps][value=all]').checked=true;$('cpm').hidden=false}
-$('catpdf').onclick=e=>{e.preventDefault();e.stopPropagation();cpOpen()};$('catpdf2').onclick=cpOpen;$('cpno').onclick=()=>$('cpm').hidden=true;
-$('cpok').onclick=async()=>{const sc=document.querySelector('[name=cps]:checked').value,lb=libSel(),cf=$('ccatf').value;let L=CATALOG.slice(),sub='Catálogo completo';
-if(sc=='gen'){L=L.filter(c=>!libOf(c));sub='Mobiliario general'}else if(sc=='lib'){L=L.filter(c=>libOf(c)==lb);sub='Mobiliario '+lb}else if(sc=='cat'){L=L.filter(c=>libOf(c)==lb&&(c.cat||'')==cf);sub=(lb?'Mobiliario '+lb+' · ':'')+cf}
-if($('cpi').checked)L=L.filter(c=>c.img);if(!L.length)return alert('No hay muebles que exportar con esas opciones.');$('cpm').hidden=true;
+$('catpdf').onclick=e=>{e.preventDefault();e.stopPropagation();cpOpen()};$('catpdf2').onclick=()=>cpOpen();
+function cpSel(){const sc=document.querySelector('[name=cps]:checked').value,lb=libSel(),cf=$('ccatf').value,mk=$('cpmk').value;let L=CATALOG.filter(c=>c.code),sub='Catálogo completo';
+if(sc=='gen'){L=L.filter(c=>!libOf(c));sub='Mobiliario general'}else if(sc=='mk'){L=L.filter(c=>mkOf(c).includes(mk));sub='Mobiliario '+mk}else if(sc=='lib'){L=L.filter(c=>libOf(c)==lb);sub='Mobiliario '+lb}else if(sc=='cat'){L=L.filter(c=>libOf(c)==lb&&(c.cat||'')==cf);sub=(lb?'Mobiliario '+lb+' · ':'')+cf}
+if($('cpi').checked)L=L.filter(c=>c.img);return{L,sub}}
+let CPURL='',CPT=0,CPB=null;
+function cpPreview(){clearTimeout(CPT);$('cpst').hidden=false;$('cpst').textContent='Generando vista previa…';CPT=setTimeout(()=>{const{L,sub}=cpSel();if(!L.length){$('cpst').textContent='No hay muebles con esas opciones';$('cpf').src='about:blank';CPB=null;return}
+try{const bytes=catalogPdf(L,sub,$('cpp').checked);CPB={bytes,sub,n:L.length};if(CPURL)URL.revokeObjectURL(CPURL);CPURL=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));cpPaint(bytes)}catch(err){console.error(err);$('cpst').textContent='No se pudo generar: '+err.message}},250)}
+document.querySelectorAll('#cpm input,#cpm select').forEach(e=>e.addEventListener('change',()=>{if(e.id=='cpmk')document.querySelector('[name=cps][value=mk]').checked=true;cpPreview()}));
+{const o=cpOpen;cpOpen=function(){o();const n=f=>CATALOG.filter(f).length;$('cpng').textContent='('+n(c=>c.code&&!libOf(c))+')';const upd=()=>$('cpnm').textContent='('+n(c=>mkOf(c).includes($('cpmk').value))+')';upd();$('cpmk').onchange=()=>{upd()};cpPreview()}}
+$('cpno').onclick=()=>{$('cpm').hidden=true;$('cpf').src='about:blank'};
+$('cpok').onclick=async()=>{const{L,sub}=cpSel();if(!L.length)return alert('No hay muebles que exportar con esas opciones.');
 setBusy(true,'Armando catálogo de '+L.length+' muebles…');await new Promise(r=>setTimeout(r,30));
-try{const bytes=catalogPdf(L,sub,$('cpp').checked),d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-dlBlob(new Blob([bytes],{type:'application/pdf'}),safeName('Catálogo de mobiliario - '+sub+' '+ds)+'.pdf');toast('Catálogo listo: '+L.length+' muebles')}catch(err){console.error(err);alert('No se pudo armar el catálogo: '+err.message)}finally{setBusy(false)}};
+try{const bytes=CPB&&CPB.sub==sub&&CPB.n==L.length?CPB.bytes:catalogPdf(L,sub,$('cpp').checked),d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+dlBlob(new Blob([bytes],{type:'application/pdf'}),safeName('Catálogo de mobiliario - '+sub+' '+ds)+'.pdf');toast('Catálogo listo: '+L.length+' muebles');$('cpm').hidden=true;$('cpf').src='about:blank'}catch(err){console.error(err);alert('No se pudo armar el catálogo: '+err.message)}finally{setBusy(false)}};
 function catalogPdf(L,sub,withPrice){const{jsPDF}=window.jspdf,[W,H]=[215.9,279.4],pdf=new jsPDF({unit:'mm',format:[W,H],orientation:'p'}),M=12,cw=W-2*M,TOP=30,BOT=H-14,GAP=4,CWD=(cw-GAP)/2,CH=69,fecha=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
 const gname=c=>(libOf(c)?'Mobiliario '+libOf(c):'Mobiliario general'),G=new Map();
 L.slice().sort((a,b)=>gname(a).localeCompare(gname(b),'es')||(a.cat||'~').localeCompare(b.cat||'~','es')||a.code.localeCompare(b.code,'es',{numeric:true})).forEach(c=>{const k=gname(c)+'||'+(c.cat||'Sin categoría');if(!G.has(k))G.set(k,[]);G.get(k).push(c)});
@@ -2097,7 +2117,7 @@ const card=(c,x,yy)=>{const P=3;pdf.setDrawColor(205);pdf.setLineWidth(.25);pdf.
 const iw=CWD*.42,ih=CH-2*P,ix=x+P,iy=yy+P;pdf.setFillColor(247,248,250);pdf.roundedRect(ix,iy,iw,ih,1.5,1.5,'F');
 if(c.img){const s2=Math.min((iw-2)/(c.iw||1),(ih-2)/(c.ih||1)),w2=(c.iw||1)*s2,h2=(c.ih||1)*s2;try{pdf.addImage(c.img,imgFmt(c.img),ix+(iw-w2)/2,iy+(ih-h2)/2,w2,h2)}catch(e){}}
 else{const n=parseInt((c.col||'#94a3b8').slice(1),16);pdf.setFillColor(n>>16,n>>8&255,n&255);const sz=Math.min(iw,ih)*.45;if(c.sh=='o')pdf.circle(ix+iw/2,iy+ih/2-3,sz/2,'F');else pdf.rect(ix+iw/2-sz/2,iy+ih/2-3-sz*.35,sz,sz*.7,'F');pdf.setFont('helvetica','normal');pdf.setFontSize(6.5);pdf.setTextColor(150);pdf.text('Sin imagen',ix+iw/2,iy+ih-4,{align:'center'})}
-const tx=ix+iw+3,tw=x+CWD-P-tx;let ty=yy+P+3.2;pdf.setFont('helvetica','bold');pdf.setFontSize(7.5);pdf.setTextColor(37,99,235);pdf.text(c.code,tx,ty);ty+=4.2;
+const tx=ix+iw+3,tw=x+CWD-P-tx;let ty=yy+P+3.2;pdf.setFont('helvetica','bold');pdf.setFontSize(7.5);pdf.setTextColor(37,99,235);pdf.text(c.code,tx,ty);{let cx=tx+pdf.getTextWidth(c.code)+2;pdf.setFontSize(6.2);mkOf(c).forEach(m=>{const tw2=pdf.getTextWidth(m)+3,n=parseInt(MKC[m].slice(1),16);pdf.setFillColor(n>>16,n>>8&255,n&255);pdf.roundedRect(cx,ty-2.7,tw2,3.6,.8,.8,'F');pdf.setTextColor(255);pdf.text(m,cx+1.5,ty-.1);cx+=tw2+1.2});pdf.setFontSize(7.5)}ty+=4.2;
 pdf.setFontSize(9);pdf.setTextColor(20);const nm=pdf.splitTextToSize(c.name||'',tw).slice(0,3);pdf.text(nm,tx,ty);ty+=nm.length*3.8+1;
 const row=(a,b,mx)=>{if(!b)return;pdf.setFont('helvetica','bold');pdf.setFontSize(6.8);pdf.setTextColor(90);pdf.text(a,tx,ty);ty+=2.9;pdf.setFont('helvetica','normal');pdf.setFontSize(7.2);pdf.setTextColor(30);const t=pdf.splitTextToSize(String(b),tw).slice(0,mx||2);pdf.text(t,tx,ty);ty+=t.length*3+1.2};
 const md=c.w&&c.d?(c.sh=='o'&&Math.abs(c.w-c.d)<.001?'Ø '+c.w.toFixed(2)+' m':c.w.toFixed(2)+' × '+c.d.toFixed(2)+' m'+(c.sh=='L'&&c.arm?' (en L, brazo '+c.arm.toFixed(2)+' m)':'')):'Sin medida (no se dibuja a escala)';
@@ -2135,11 +2155,11 @@ function cmSetView(v){CMVIEW=v;try{localStorage.setItem('pi_cmview',v)}catch(e){
 $('cmvF').onclick=()=>cmSetView('F');$('cmvT').onclick=()=>cmSetView('T');
 function cmvMeas(c){if(!(+c.w>0)||!(+c.d>0))return 'Sin medida';return c.sh=='o'?'Ø '+fm(c.w)+' m':fm(c.w)+' × '+fm(c.d)+' m'+(c.sh=='L'?' (en L)':'')}
 function renderCMV(){const q=$('cmq').value.trim().toLowerCase(),B=$('cmvb'),N=$('cmvi'),st=B.scrollTop;B.innerHTML='';N.innerHTML='';
-const L=CATALOG.filter(c=>!q||(c.code+' '+c.name+' '+(c.cat||'')+' '+(c.sup||'')+' '+(c.ref||'')+' '+(libOf(c)||'')).toLowerCase().includes(q));
+const L=CATALOG.filter(c=>!q||(c.code+' '+c.name+' '+(c.cat||'')+' '+(c.sup||'')+' '+(c.ref||'')+' '+(libOf(c)||'')+' '+mkOf(c).join(' ')).toLowerCase().includes(q));
 const libs=[...new Set(CATALOG.map(c=>libOf(c)||''))].sort((a,b)=>(a?1:0)-(b?1:0)||a.localeCompare(b,'es'));
 if(!L.length){B.innerHTML='<div class="mute" style="padding:20px">No hay muebles con ese filtro.</div>'}
 let sid=0;libs.forEach(lb=>{const LL=L.filter(c=>(libOf(c)||'')==lb);if(!LL.length&&q)return;const gname=lb?'Mobiliario '+lb:'Mobiliario general';
-const lg=document.createElement('div');lg.className='lg';lg.textContent=gname+' ('+LL.length+')';N.appendChild(lg);const tag=document.createElement('div');tag.className='cvl';tag.textContent=gname+(lb?'':' · sin manual de imagen');B.appendChild(tag);
+const lg=document.createElement('div');lg.className='lg';lg.textContent=gname+' ('+LL.length+')';N.appendChild(lg);const tag=document.createElement('div');tag.className='cvl';tag.textContent=gname+(lb?'':' · incluye AVIS, Budget y CAR4U');B.appendChild(tag);
 const cats=[...new Set(LL.map(c=>c.cat||''))].sort((a,b)=>(a?0:1)-(b?0:1)||a.localeCompare(b,'es'));if(!cats.length)cats.push('');
 cats.forEach(cat=>{const CC=LL.filter(c=>(c.cat||'')==cat).sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true})),id='cvs'+(sid++);
 const a=document.createElement('a');a.innerHTML='<span></span><small>'+CC.length+'</small>';a.firstChild.textContent=cat||'Sin categoría';a.onclick=()=>$(id).scrollIntoView({behavior:'smooth',block:'start'});N.appendChild(a);
@@ -2149,7 +2169,7 @@ B.scrollTop=st}
 function cmvCard(c){const d=document.createElement('div');d.className='cvc';d.title='Clic para editar';
 d.innerHTML='<i class="cs"></i><div class="ci">'+(c.img?'<img alt="">':'sin imagen')+'</div><div class="cd2"><div class="cc"></div><div class="cn"></div><div class="cm m1"></div><div class="cm m2"></div><div class="cm m3"></div><div class="cp"></div></div><div class="ca"><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Quitar del catálogo">🗑</button></div>';
 d.querySelector('.cs').style.background=c.col||'#94a3b8';if(c.img)d.querySelector('img').src=c.img;
-d.querySelector('.cc').textContent=c.code+(isGen(c)?' · genérico':'');d.querySelector('.cn').textContent=c.name||'(sin descripción)';d.querySelector('.m1').textContent=cmvMeas(c);
+d.querySelector('.cc').textContent=c.code+(isGen(c)?' · genérico':'');d.querySelector('.cc').insertAdjacentHTML('beforeend',mkHTML(c));d.querySelector('.cn').textContent=c.name||'(sin descripción)';d.querySelector('.m1').textContent=cmvMeas(c);
 d.querySelector('.m2').textContent=c.ref?'Ref.: '+c.ref:'';d.querySelector('.m3').textContent=c.sup?'Proveedor: '+c.sup:'';
 const p=d.querySelector('.cp');if(+c.price>0){p.textContent=money(+c.price)+(c.pi?' IVA incl.':' + IVA')+(c.pdate?' · '+c.pdate:'')}else{p.textContent='Por cotizar';p.classList.add('no')}
 const un=(cmUsed&&cmUsed.get(c.code))||0;if(un){const u=document.createElement('div');u.className='cm';u.textContent='Usado '+un+' en este proyecto';d.querySelector('.cd2').appendChild(u)}
@@ -2160,4 +2180,11 @@ function cmvNew(cat,lb){openIM(null,null);$('im_cat').value=cat||'';$('im_lib').
 $('cmq').oninput=()=>{if(CMVIEW=='F')renderCMV();else renderCM()};
 {const o=openCM;openCM=function(){o();cmSetView(CMVIEW)}}
 {const o=$('cmadd').onclick;$('cmadd').onclick=function(){if(CMVIEW=='F')return cmvNew('',libSel());return o.apply(this,arguments)}}
+
+let CPDOC=0;
+async function cpPaint(bytes){const C=$('cpcv'),my=++CPDOC;if(!window.pdfjsLib){C.hidden=true;$('cpf').hidden=false;$('cpf').src=CPURL+'#view=FitH';$('cpst').hidden=true;return}
+C.hidden=false;$('cpf').hidden=true;try{const doc=await pdfjsLib.getDocument({data:new Uint8Array(bytes.slice(0))}).promise;if(my!=CPDOC)return;const st=C.scrollTop;C.innerHTML='';const W=Math.min(C.clientWidth-40,820),pr=window.devicePixelRatio||1;
+const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;io.unobserve(e.target);const pg=await doc.getPage(+e.target.dataset.p),v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*pr});e.target.width=v.width;e.target.height=v.height;await pg.render({canvasContext:e.target.getContext('2d'),viewport:v}).promise}),{root:C,rootMargin:'600px'});
+for(let i=1;i<=doc.numPages;i++){const cv=document.createElement('canvas'),v0=(await doc.getPage(i)).getViewport({scale:1});cv.dataset.p=i;cv.style.width=W+'px';cv.style.height=Math.round(W*v0.height/v0.width)+'px';C.appendChild(cv);io.observe(cv)}
+C.scrollTop=st;$('cpst').hidden=true}catch(err){console.error(err);$('cpst').textContent='No se pudo mostrar la vista previa'}}
 </script></body></html>
