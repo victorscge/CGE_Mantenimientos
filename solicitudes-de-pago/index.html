@@ -233,14 +233,14 @@ const agNeg=n=>/car\s*4\s*u/i.test(n)?'CAR4U':/avis|budget/i.test(n)?'AB':'CGE',
 const PHC={};
 function logoOf(k){if(k=='cge')return C.logo||{d:LOGOB,w:288,h:288,cs:'gray'};const u=C.logos&&C.logos[k];if(u)return u;if(k=='car4u')return{d:CAR4UB,w:640,h:321,cs:'rgb'};if(k=='avis')return{d:AVISB,w:640,h:228,cs:'rgb'};if(k=='budget')return{d:BUDGETB,w:640,h:173,cs:'rgb'};
 if(!PHC[k]){const cv=document.createElement('canvas');cv.width=420;cv.height=180;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,420,180);g.fillStyle='#4b5563';g.font='bold 92px Arial,Helvetica,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(KNAME[k]||k,210,94);PHC[k]={d:cv.toDataURL('image/jpeg',.9).split(',')[1],w:420,h:180,cs:'rgb',ph:1}}return PHC[k]}
-const LG=()=>logoOf(fmtKeys()[0]);
-function logosIn(P,x,y,w,h){const ks=fmtKeys(),n=ks.length,gp=4,fit=(k,bx,by,bw,bh)=>{const g=logoOf(k),s=Math.min(bw/g.w,bh/g.h);P.i(bx+(bw-g.w*s)/2,by+(bh-g.h*s)/2,g.w*s,g.h*s,k==ks[0]?null:k)};
+const LG=()=>logoOf('cge');
+function logosIn(P,x,y,w,h){const ks=['cge'],n=ks.length,gp=4,fit=(k,bx,by,bw,bh)=>{const g=logoOf(k),s=Math.min(bw/g.w,bh/g.h);P.i(bx+(bw-g.w*s)/2,by+(bh-g.h*s)/2,g.w*s,g.h*s,k==ks[0]?null:k)};
 if(n==1)return fit(ks[0],x,y,w,h);const hh=(h-gp)/2;fit(ks[0],x,y,w,hh);if(n==2)fit(ks[1],x,y+hh+gp,w,hh);else{const ww=(w-gp)/2;fit(ks[1],x,y+hh+gp,ww,hh);fit(ks[2],x+ww+gp,y+hh+gp,ww,hh)}}
-function lgsHTML(){const ks=fmtKeys(),src=k=>'data:image/jpeg;base64,'+logoOf(k).d;if(ks.length==1&&ks[0]=='cge')return`<img src="${src('cge')}" alt="">`;
+function lgsHTML(){const ks=['cge'],src=k=>'data:image/jpeg;base64,'+logoOf(k).d;if(ks.length==1&&ks[0]=='cge')return`<img src="${src('cge')}" alt="">`;
 return`<div class=lgs>${ks.map((k,i)=>`<img src="${src(k)}" alt="${KNAME[k]}" style="${ks.length==1?'max-height:96px;max-width:170px':i==0?'max-height:46px;max-width:170px':ks.length==2?'max-height:46px;max-width:170px':'max-height:44px;max-width:83px'}">`).join('')}</div>`}
 function agFilter(){const s=$('agencia');if(!s)return;[...s.options].forEach(o=>{if(o.value===''||o.value.startsWith('__'))return;const ok=agOK(o.value);o.hidden=!ok;o.disabled=!ok});if(s.value!==''&&!agOK(s.value))s.value=''}
 function fmtUI(){const e=$('fmtl');if(!e)return;const ks=fmtKeys(),miss=ks.filter(k=>logoOf(k).ph);
-e.innerHTML=`<span class=fmtlogos>${ks.map(k=>`<img src="data:image/jpeg;base64,${logoOf(k).d}" alt="${KNAME[k]}" title="${KNAME[k]}">`).join('')}</span> Agencias: ${[...negOK()].map(g=>NEGTXT[g]).join(' + ')}`+(miss.length?`<br><b style="color:#b45309">Falta el logo de ${miss.map(k=>KNAME[k]).join(' y ')}:</b> súbelo en ⚙ Configuración → PDF. Mientras, sale su nombre en texto.`:'')}
+e.innerHTML=`Muestra solo las agencias de: <b>${[...negOK()].map(g=>NEGTXT[g]).join(' + ')}</b>. El logo y la marca de agua siempre son de Grupo CGE.`+(0&&miss.length?`<br><b style="color:#b45309">Falta el logo de ${miss.map(k=>KNAME[k]).join(' y ')}:</b> súbelo en ⚙ Configuración → PDF. Mientras, sale su nombre en texto.`:'')}
 const LGROWS=()=>['car4u','avis','budget'].map(k=>`<div class=fl><label>Logo ${KNAME[k]}${' (ya incluido; puedes cambiarlo)'}${C.logos&&C.logos[k]?' · ✔ subido':''}</label><input type=file data-lg=${k} accept=image/*><button data-lgr=${k}>Quitar logo subido</button></div>`).join('');
 function MIG2(){if(C.mig2)return;let old=AGOLD;try{const sv=JSON.parse(localStorage.spcfg||'{}');if(sv.ag)old=sv.ag}catch(e){}
 const oldL=L(old),oldDef=new Set(L(AGOLD).map(x=>agKey(x.split('|')[0]))),nw=L(AGNEW),nk=new Set(nw.flatMap(x=>x.split('|').slice(0,2).map(agKey)));
@@ -286,7 +286,7 @@ const m=L(C.mot).map(x=>x.split('|'));MOT=m.map(x=>x[0]);MT=m.map(x=>x.slice(1).
 F={iva:fn(C.fx.iva,['s','ip','rp']),isr:fn(C.fx.isr,['s','ip','rp']),tot:fn(C.fx.tot,['s','ip','rp','iva','isr'])}}catch(e){alert('Error en la configuración: '+e.message);C=JSON.parse(JSON.stringify(DEF));persist();derive()}}
 const extraCard=()=>{const x=L(C.extra).map(a=>a.split('|')).filter(a=>a[2]!='formula');return x.length?`<section class=card><h3><i>5</i>Campos extra</h3>${x.map(a=>inp('x_'+a[0],a[1],a[2]=='texto'?'text':'number','step=any')).join('')}</section>`:''};
 function buildForm(){IDS=[...BASE,...L(C.extra).map(x=>x.split('|')).filter(a=>a[2]!='formula').map(a=>'x_'+a[0])];$('f').innerHTML=`<section class=card><h3><i>1</i>Documento</h3><div class=g>${inp('fecha','Fecha','date')}${sel('tipo','Tipo de solicitud',optT(TIPOS))}</div>
-${sel('fmt','Formato (marca y logos)',Object.keys(FMTB).map(k=>`<option>${k}</option>`).join(''))}<div id=fmtl class=hint style="margin-top:4px"></div>${sel('agencia','Agencia','<option value="">— elegir agencia —</option>'+AG.map((a,i)=>`<option value=${i}>${a.n}</option>`).join(''))}
+${sel('fmt','Marca de las agencias',Object.keys(FMTB).map(k=>`<option>${k}</option>`).join(''))}<div id=fmtl class=hint style="margin-top:4px"></div>${sel('agencia','Agencia','<option value="">— elegir agencia —</option>'+AG.map((a,i)=>`<option value=${i}>${a.n}</option>`).join(''))}
 ${inp('trabajo','Trabajos de… (ej. COLOCACIÓN DE PERSIANAS)')}${inp('contratista','Contratista / proveedor adjudicado','text','list=dl')}<datalist id=dl>${Object.keys(CT).map(n=>`<option>${n}`).join('')}</datalist>
 ${sel('cierre','Cierre de la justificación','<option value="">— elegir cierre —</option>'+CIE.map(c=>`<option>${c}`).join(''))}
 <div class=fl><label>Contenido (se numera solo) <span class=x id=addC style="color:var(--ac)">＋ nuevo</span></label><div class=cks>${CNT.map((c,i)=>`<label><input type=checkbox class=ct value="${c}" ${i<2?'checked':''}> ${c}</label>`).join('')}</div></div></section>
@@ -352,7 +352,7 @@ const K0=a=>a.map((r,i)=>({...r,k0:'f',k:i?0:'f'}));
 function draw(d){{const D=dsgCur();if(D)return drawD(d,D)}const P=mk(),L=36,W=540;P.add();P.t(576,56,d.fh,10,0,2);P.t(L,84,'SOLICITUD DE PAGO',14,0,0,'f');P.t(L,106,'CONTENIDO:',9.5,1,0,'f');
 let y=112,h=d.ct.length*12+4;P.r(L,y,W,h);d.ct.forEach((s,i)=>P.t(L+4,y+12+i*12,`${i+1}.- ${s}`,9.5,0,0,'a'));y+=h+22;P.t(L,y-6,'JUSTIFICACIÓN:',9.5,1,0,'f');
 h=wrap(d.just,W-8,9.5).length*12+6;P.r(L,y,W,h);para(P,d.just,L+4,y+12,W-8,9.5,12);y+=h+26;
-{const ks=fmtKeys();if(ks.length==1&&ks[0]=='cge'){const g=LG(),k=Math.min(96/g.w,96/g.h);P.i(112+(96-g.w*k)/2,y+(96-g.h*k)/2,g.w*k,g.h*k)}else logosIn(P,36,y,170,96)}P.r(210,y+22,282,28,rg(C.pdf.banner));P.t(351,y+40,d.ag.n,10,1,1,'a');
+{const ks=['cge'];if(ks.length==1&&ks[0]=='cge'){const g=LG(),k=Math.min(96/g.w,96/g.h);P.i(112+(96-g.w*k)/2,y+(96-g.h*k)/2,g.w*k,g.h*k)}else logosIn(P,36,y,170,96)}P.r(210,y+22,282,28,rg(C.pdf.banner));P.t(351,y+40,d.ag.n,10,1,1,'a');
 const nm=(d.contratista||'').toUpperCase();let q=9.5;while(q>6&&tw(nm,q)>270)q-=.5;P.t(213,y+68,'CONTRATISTA:',9.5,0,0,'f');P.t(305,y+68,nm,q);
 P.t(213,y+88,'MONTO DE',9.5,0,0,'f');P.t(213,y+99,'CONTRATO:',9.5,0,0,'f');P.r(300,y+76,112,34);P.t(305,y+90,f$(d.M),10,1);y+=130;
 grid(P,L,y,[78,93,93,110,79,87],[{c:['CONCEPTO','SOLICITADO','PAGADO','POR PAGAR','AVANCE\nFINANCIERO','AVANCE DE\nOBRA'],b:1,h:28,k:'f',k0:'f'},...d.pr.map(r=>({k0:'a',c:[r[0],f$(r[1]),f$(r[2]),f$(r[3]),r[4]+'%',r[5]+'%']}))],9);
@@ -789,7 +789,7 @@ const pxBlob=async b=>new Uint8Array(await b.arrayBuffer());
 async function xPptxSheet(m){const{P}=xOps(false),n=P.pg.length,media=[],slides=[];
 for(let k=0;k<n;k++){const nm=`image${k+1}.png`;media.push([nm,await pxBlob(await xCvBlob(await xCanvas(2,false,false,k),'image/png'))]);PID=1;slides.push({imgs:[nm],xml:pxSld(pxPic('rId2',0,0,612,792,'Hoja '+(k+1)))})}
 return pxPack(612,792,slides,media,'Solicitud de pago de '+m.tipo+' - '+m.agenciaCorta,pxHex(getComputedStyle(document.documentElement).getPropertyValue('--ac')))}
-async function pxLogoPng(w,h){const ks=fmtKeys(),cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);const im={};for(const k of ks)im[k]=await xImg(logoOf(k).d);
+async function pxLogoPng(w,h){const ks=['cge'],cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);const im={};for(const k of ks)im[k]=await xImg(logoOf(k).d);
 const fit=(k,bx,by,bw,bh)=>{const l=logoOf(k),s=Math.min(bw/l.w,bh/l.h);if(im[k])g.drawImage(im[k],bx+(bw-l.w*s)/2,by+(bh-l.h*s)/2,l.w*s,l.h*s)},n=ks.length,gp=8;
 if(n==1)fit(ks[0],0,0,w,h);else{const hh=(h-gp)/2;fit(ks[0],0,0,w,hh);if(n==2)fit(ks[1],0,hh+gp,w,hh);else{const ww=(w-gp)/2;fit(ks[1],0,hh+gp,ww,hh);fit(ks[2],ww+gp,hh+gp,ww,hh)}}
 return pxBlob(await xCvBlob(cv,'image/png'))}
@@ -914,7 +914,7 @@ function dsgCur(){const r=DSG.find(x=>x[0]==(C.dsg&&C.dsg.id));if(!r)return null
 return{name,h,sec,box,info,tbl,font,pri:P0,acc:A0,txt:mono?'#000000':'#1f2937',mut:mono?'#444444':'#6b7280',tint:mixc(P0,'#ffffff',.92),tint2:mixc(P0,'#ffffff',.84),bord:mixc(P0,'#ffffff',.5)}}
 function drawD(d,D){FAM=D.font;const P=mk(),dark=D.h=='band'||D.h=='split',L=D.h=='sidebar'?54:40,R=572,W=R-L,g=LG(),WH='#ffffff',LT=mixc(D.pri,'#ffffff',.75);
 const T=(x,y,s,z,b,a,col,k)=>P.t(x,y,String(s),z,b,a,k||'f',col||D.txt),fz=(s,z,b,w)=>{while(z>5.5&&tw(s,z,b)>w)z-=.25;return z};
-const KS=fmtKeys(),WIDE=!(KS.length==1&&KS[0]=='cge'),LWf=q=>WIDE?Math.round(q*1.9):q,LOGO=(x,y,q)=>logosIn(P,x,y,LWf(q),q),sub=`${d.tipo} · ${d.ag.c}`;
+const KS=['cge'],WIDE=false,LWf=q=>WIDE?Math.round(q*1.9):q,LOGO=(x,y,q)=>logosIn(P,x,y,LWf(q),q),sub=`${d.tipo} · ${d.ag.c}`;
 const deco=()=>{if(D.h=='sidebar'){P.bx(0,0,24,792,D.pri);P.bx(24,0,4,792,D.acc)}if(D.h=='boxed'){P.bx(22,20,568,742,null,D.pri,1.2);P.bx(26,24,560,734,null,D.bord,.4)}};
 const head1=()=>{deco();const s=sub;
 if(D.h=='band'){P.bx(0,0,612,94,D.pri);P.bx(0,94,612,4,D.acc);P.bx(L,15,LWf(56)+8,64,WH);LOGO(L+4,19,56);T(L+LWf(56)+24,48,'SOLICITUD DE PAGO',20,1,0,WH,'w');T(L+LWf(56)+24,67,s,fz(s,9.5,0,300),0,0,LT,'w');T(R,48,d.fh,9.5,1,2,WH,'w');return 124}
