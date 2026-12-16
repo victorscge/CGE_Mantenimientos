@@ -282,15 +282,141 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 .mkc{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:4px;padding:0 5px;margin-left:5px;letter-spacing:.02em;vertical-align:1px}
 #cpm .pmb{width:min(1180px,97vw)!important;height:min(92vh,900px);display:flex;flex-direction:column}#cpm .cpw{display:grid;grid-template-columns:330px 1fr;flex:1;min-height:0}#cpm .cpo{overflow:auto;border-right:1px solid #dde1e7;background:#fff}#cpm .cpv{position:relative;background:#525659;min-height:0}#cpcv{position:absolute;inset:0;overflow:auto;padding:14px;display:flex;flex-direction:column;align-items:center;gap:12px}#cpcv canvas{background:#fff;box-shadow:0 2px 10px #0006;max-width:100%}#cpm .cpv iframe{border:0;width:100%;height:100%;display:block}#cpm .cpv .cpst{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0f172acc;color:#fff;font-size:12.5px;padding:5px 12px;border-radius:999px;pointer-events:none}
 #cpm select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid #c5cbd3;border-radius:6px;margin-left:4px}
+
+#mcat{flex:none;width:330px;background:#eef0f4;padding:10px;overflow-y:auto;overflow-x:hidden;border-right:1px solid #c9ced6;order:-1;display:flex;flex-direction:column;gap:10px}
+#mcat *{min-width:0}
+#mcat .card{background:#fff;border:1px solid #dce0e6;border-radius:10px;padding:10px 12px;flex:none}
+#mcat .card>header,#mcat summary{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#374151}
+#mcat summary{cursor:pointer}
+#mcat details[open]>summary{margin-bottom:8px}
+#mcat h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#374151;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mcat .dot{width:12px;height:12px;border-radius:3px;background:#cbd0d8;flex:none;display:inline-block}
+#mcat .tool{background:#e8f0fe;border:1px solid #c7d9fb;color:#1e3a8a;font-size:12.5px;line-height:1.4;border-radius:10px;padding:8px 10px}
+#mcat .warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12px;line-height:1.4;border-radius:8px;padding:7px 9px}
+#mcat .empty{display:none;color:#6b7280;font-size:13px;line-height:1.4;padding:8px 0 2px}
+#mcat #hint[hidden],#mcat #shst:empty{display:none}
+#mcat .tabs button{white-space:nowrap;font-size:12.5px}
+#mcat .body{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+#mcat .fld .lb{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:#1f2937;margin-bottom:3px}
+#mcat .lb small{font-weight:400;color:#6b7280;font-size:11.5px}
+#mcat input[type=text],#mcat input[type=search],#mcat input[type=tel],#mcat textarea{width:100%;padding:7px 9px;border:1px solid #c5cbd3;border-radius:6px;font:inherit;background:#fff}
+#mcat textarea{resize:vertical;min-height:62px;font-size:12.5px}
+#mcat .r{display:flex;gap:10px;align-items:center}
+#mcat .num{display:flex;align-items:center;gap:2px;flex:none;width:84px;border:1px solid #c5cbd3;border-radius:6px;background:#fff;padding:0 7px}
+#mcat .num.w{width:100%}
+#mcat .num input{width:100%;border:0;outline:0;padding:5px 0;text-align:right;font:inherit;background:transparent;-moz-appearance:textfield;appearance:textfield}
+#mcat .num input::-webkit-outer-spin-button,#mcat .num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#mcat .num em{font-style:normal;color:#6b7280;font-size:12px;flex:none}
+#mcat input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:22px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+#mcat input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,#2563eb var(--p,0%),#d5dae1 var(--p,0%))}
+#mcat input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #2563eb;margin-top:-5.5px;box-shadow:0 1px 3px #0003}
+#mcat input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:#d5dae1}
+#mcat input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:#2563eb}
+#mcat input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #2563eb}
+#mcat select{width:100%;padding:6px 8px;border:1px solid #c5cbd3;border-radius:6px;font:inherit;background:#fff}
+#mcat .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#mcat .chips button{background:#eef1f5;color:#374151;padding:3px 9px;border-radius:999px;font-size:12px}
+#mcat .chips button:hover{background:#dfe5ee}
+#mcat .chips button.on{background:#2563eb;color:#fff}
+#mcat .sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#mcat .sw button{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #c5cbd3}
+#mcat .sw button.on{box-shadow:0 0 0 2px #111}
+#mcat .info{font-size:12.5px;color:#374151;line-height:1.5;background:#f6f7f9;border-radius:8px;padding:7px 9px}
+#mcat .info b{color:#111}
+#mcat .it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+#mcat .it:hover{background:#f1f4f8}
+#mcat .it.on{background:#e3ecff;box-shadow:inset 3px 0 0 #2563eb}
+#mcat .it img.th{width:44px;height:34px;object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-left-width:3px;border-radius:5px;flex:none}
+#mcat .info img{display:block;max-width:100%;max-height:120px;margin:0 auto 6px;border-radius:6px}
+#mcat .it i{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+#mcat .it .tx{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#mcat .it .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#mcat .it .sb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6b7280;font-size:11.5px}
+#mcat .it .ct{flex:none;background:#2563eb;color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+#mcat .it button{background:none;color:#9ca3af;padding:0 5px;font-size:16px;line-height:1}
+#mcat .it button:hover{color:#dc2626;background:none}
+#mcat .dact{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:8px}
+#mcat .dact button{padding:8px 6px}
+#mcat .q2 select{font:inherit;padding:5px;border:1px solid #d1d5db;border-radius:6px;color:#111}
+#mcat .reflist{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+#mcat .rf{display:flex;gap:6px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:4px}
+#mcat .rf img{width:64px;height:44px;object-fit:cover;border-radius:4px;flex:none}
+#mcat .rf input{flex:1;min-width:0;font:inherit;font-size:12px;padding:4px;border:1px solid #d1d5db;border-radius:5px}
+#mcat .rf button{border:none;background:none;cursor:pointer;padding:2px 4px;color:#475569}
+#mcat summary .sedit{margin-left:auto;width:auto;padding:3px 9px;font-size:11.5px;text-transform:none;letter-spacing:0;font-weight:600}
+#mcat summary{display:flex;align-items:center;gap:6px}
+#mcat .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#mcat .chips button{background:#eef1f5;color:#374151;padding:3px 9px;border-radius:999px;font-size:12px;border:0;cursor:pointer}
+#mcat .chips button:hover{background:#dfe5ee}
+#mcat .chips button.on{background:#2563eb;color:#fff}
+#mcat .lay.cam{border-left:4px solid #2563eb}
+#mcat .lay.fire{border-left:4px solid #dc2626}
+#mcat .sw2{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+#mcat .sw2.c{background:#111}
+#mcat .sw2.f{background:#dc2626}
+#mcat .sub{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#991b1b;border-top:1px solid #eef0f3;padding-top:8px;margin-bottom:-4px}
+#mcat .r2{display:flex;flex-wrap:wrap;gap:4px 14px}
+#mcat .pref{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mcat .pref label{font-size:11.5px;color:#6b7280;display:flex;flex-direction:column;gap:3px}
+#mcat .it button.mv{font-size:10px;padding:0 3px;color:#9ca3af}
+#mcat .it button.mv:hover{color:#2563eb}
+#mcat .it.off{opacity:.45}
+#mcat .sw2.g{background:#16a34a}
+body.present #mcat{display:none!important}
+#mcat .sw2.n{background:#0369a1}
+#mcat .lh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;padding:6px 8px 2px}
+#mcat .mute{color:#6b7280;font-size:12.5px;line-height:1.4;padding:4px}
+#mcat .mini{display:block;text-align:center;background:#eef1f5;color:#1f2937;font-size:12.5px;padding:6px 10px;width:100%}
+#mcat .mini:hover{background:#dfe5ee}
+#mcat .mini.pri{background:#2563eb;color:#fff}
+#mcat .mini.pri:hover{background:#1d4ed8}
+#mcat .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mcat .help{font-size:12.5px;color:#4b5563;line-height:1.5;margin:0;padding-left:16px}
+#mcat .grp{display:flex;flex-direction:column;gap:10px}
+#mcat .note{font-size:11.5px;color:#6b7280;line-height:1.35;margin-top:4px}
+#mcat .ck{display:flex;gap:8px;align-items:center;font-size:13px;color:#1f2937;cursor:pointer}
+#mcat .q2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mcat .q2 label,#mcat .q1 label{font-size:11.5px;color:#6b7280;display:flex;flex-direction:column;gap:3px}
+#mcat .q1{display:flex;flex-direction:column;gap:8px}
+#mcat .seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#eef1f5;border-radius:8px;padding:3px}
+#mcat .seg button{background:transparent;color:#374151;font-size:12.5px;padding:6px 4px;font-weight:600}
+#mcat .seg button.on{background:#fff;color:#1d4ed8;box-shadow:0 1px 3px #0002}
+#mcat .it input.qn{width:46px;padding:3px 5px;border:1px solid #c5cbd3;border-radius:5px;text-align:right;font:inherit;font-size:12.5px;flex:none}
+#mcat .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:#dde1e7;border-radius:9px;padding:3px;flex:none;position:sticky;top:-10px;z-index:3;margin:-2px 0 0}
+#mcat .tabs button{background:transparent;color:#374151;font-weight:700;padding:7px 4px;font-size:13px}
+#mcat .tabs button.on{background:#fff;color:#1d4ed8;box-shadow:0 1px 3px #0002}
+#mcat .pane{display:flex;flex-direction:column;gap:10px}
+#mcat .dk{width:10px;height:10px;border-radius:3px;flex:none}
+#mcat .blogo{height:54px;border:1px dashed #d5dae1;border-radius:8px;margin:6px 0;display:flex;align-items:center;justify-content:center;background:#fff;color:#9ca3af;font-size:12px;text-align:center;padding:4px}
+#mcat .blogo img{max-height:100%;max-width:100%}
+#mcat .shst{font-size:12px;line-height:1.3;border-radius:8px;padding:5px 6px 5px 9px;background:#f1f5f9;color:#334155;display:flex;align-items:center;gap:8px}
+#mcat .shst span{flex:1}
+#mcat .shst button{width:auto;flex:none;padding:4px 10px}
+#mcat .shst.pend{background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe}
+#mcat .stsum{display:flex;flex-wrap:wrap;gap:4px}
+#mcat .stp{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid var(--c);color:var(--c)}
+#mcat .it .sr{display:flex;align-items:center;gap:6px;margin-top:3px}
+#mcat select.stsel{width:auto;font-size:11.5px;padding:2px 4px;border-radius:5px;border:1px solid #c5cbd3;border-left:4px solid var(--c,#9ca3af);font-weight:600;color:#1f2937}
+#mcat .pa{flex:1;min-width:0;font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mcat .pa.w{color:#b45309;font-weight:600}
+#mcat{position:fixed;z-index:75;width:410px;max-width:96vw;background:#eef0f4;border:1px solid #c9ced6;border-radius:12px;box-shadow:0 18px 48px #0f172a55;padding:8px;display:flex;flex-direction:column}#mcat[hidden]{display:none}
+#mcat .card{display:flex;flex-direction:column;min-height:0;flex:1}#mcat .card>.grp{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}#mcat #clist{max-height:none!important;flex:1;min-height:120px;overflow:auto}
+#mcat .card>header{white-space:nowrap}#mcat .card>header .mini{width:auto!important;flex:none;padding:5px 10px}#mcat #ccat{flex:1}#bar .mcb{background:#7c3aed}#bar .mcb.on{background:#5b21b6;box-shadow:inset 0 0 0 2px #c4b5fd}
+#sidetg{padding:6px 10px;font-size:15px}#sidetg.on{background:#2563eb}body.noside #side{display:none!important}
+.cxn{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#475569;margin:6px 0}.cxn input{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid #c5cbd3;border-radius:6px;color:#111}
+.cxh{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#475569;margin:6px 0 4px}.cxh span{display:flex;gap:4px}#side .cxh .mini{width:auto!important;flex:none;padding:3px 10px;font-size:11.5px;display:inline-block}
+.cxl{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12.5px;margin-bottom:6px}#side .cxl label,.cxl label{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:6px;cursor:pointer;text-align:left;color:#1f2937;font-size:12.5px;margin:0}.cxl input{margin:0;width:auto!important}
+#im .imact{display:flex;align-items:center;gap:6px}#im .imact input{width:56px;font:inherit;font-size:13px;padding:5px;border:1px solid #c5cbd3;border-radius:6px;text-align:right}#im .imact button{background:#eef2f7;color:#1e293b;padding:6px 10px;font-size:13px}#im .imact button:hover{background:#dbe4ef}
+.cvc .ca button[data-a=lst],.cvc .ca button[data-a=pl]{color:#2563eb;font-weight:700}
 </style></head><body>
 <div id="bar">
 <div class="row">
-<a id="mn" class="mnl" href="../menu/" hidden title="Menú de apps de Grupo CGE">☰ Apps</a><input id="pname" placeholder="Nombre del proyecto" title="Nombre del proyecto (se usa en el PDF)"><button id="projbtn" style="background:#2563eb">Proyectos ▾</button><span id="sv"></span>
+<button id="sidetg" title="Ocultar o mostrar el panel lateral">◧</button><a id="mn" class="mnl" href="../menu/" hidden title="Menú de apps de Grupo CGE">☰ Apps</a><input id="pname" placeholder="Nombre del proyecto" title="Nombre del proyecto (se usa en el PDF)"><button id="projbtn" style="background:#2563eb">Proyectos ▾</button><span id="sv"></span>
 <span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button id="undo" title="Deshacer (Ctrl+Z)">↶ Deshacer</button><button id="redo" title="Rehacer (Ctrl+Y)">↷ Rehacer</button><span class="sep"></span><button id="present" title="Pantalla completa para presentar el plano (Esc para salir)">▶ Presentar</button><button id="pvbtn" title="Ver en vivo el PDF del documento elegido mientras agregas muebles">📄 Vista previa</button><button id="notas">Notas</button><button id="expbtn" style="background:#16a34a">Exportar PDF</button></span>
 </div>
 <div class="row tools">
 <button data-t="sel" class="tsel" title="Seleccionar y mover (Esc)">⬚ Seleccionar</button>
-<span class="tg"><b>Muebles</b><button data-t="place" title="Coloca el mueble elegido en el catálogo">Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble</span></span></span>
+<span class="tg"><b>Muebles</b><button id="mcatb" class="mcb" title="Catálogo de muebles: elige para colocar en el plano o agrega a la lista">🪑 Catálogo</button><button data-t="place" title="Coloca el mueble elegido en el catálogo">Colocar</button><span class="act" id="actv" title="Mueble activo (elígelo en el catálogo)"><i id="acti"></i><span id="actt">Elige un mueble</span></span></span>
 <span class="tg"><b>Equipos</b><button data-t="cam" class="tcam" title="Coloca una cámara (clic en el plano)">Cámara</button><button data-t="smoke" class="tfire" title="Coloca detectores de humo (varios seguidos)">Detector</button><button data-t="ext" class="tfire" title="Coloca extintores (varios seguidos)">Extintor</button><button data-t="lamp" class="tfire" title="Coloca lámparas de emergencia (varias seguidas)">Lámpara</button><button data-t="sign" class="tsign" title="Coloca señalética (el tipo se elige en la pestaña Seguridad o en el panel de la señal)">Señal</button><span class="vs"></span><button data-t="ap" class="tnet" title="Coloca access points de Wi-Fi (varios seguidos)">Access point</button><button data-t="rep" class="tnet" title="Coloca repetidores o nodos mesh (varios seguidos)">Repetidor</button><button data-t="node" class="tnet" title="Coloca nodos de red / salidas de datos (varios seguidos)">Nodo</button></span>
 <span class="tg"><b>Dibujo</b><button data-t="wall" title="Muros que limitan la visión y la cobertura">Muro</button><select id="wmode" title="Tipo de muro"><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="arc">Arco (3 puntos)</option><option value="circle">Círculo</option></select><span class="vs"></span><button data-t="zone" title="Dibuja una zona (área) del mobiliario">Zona</button><select id="zmode" title="Forma de la zona"><option value="rect">Rectángulo</option><option value="poly">Polígono</option></select></span>
 <span class="rgt"></span><span class="dd" id="pdd"><button id="pddb" title="Importar, cambiar, escalar, recortar o girar el plano, y zonas de impresión">🗺 Plano ▾</button><div class="ddm" id="pddm" hidden>
@@ -302,7 +428,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <button id="del" class="tdel" title="Borrar lo seleccionado: mueble, zona, equipo o muro (Supr)">🗑 Borrar</button>
 </div>
 </div>
-<div id="main"><div id="pv" hidden><div class="pvh"><select id="pvdoc" style="font:inherit;font-weight:600;padding:4px 6px"><option value="pre">Presupuesto interno</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización / Lista de compra</option><option value="cctv">Plano de cámaras (CCTV)</option><option value="fire">Plano de protección contra incendio</option><option value="net">Plano de red (Wi-Fi y datos)</option><option value="seg">Plano de seguridad (cámaras + incendio)</option><option value="secx">Plano según «Mostrar» (lo que ves)</option></select><b id="pvt" hidden></b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
+<div id="main"><div id="pv" hidden><div class="pvh"><select id="pvdoc" style="font:inherit;font-weight:600;padding:4px 6px"><option value="pre">Presupuesto interno</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización / Lista de compra</option><option value="secx">Plano personalizado (tú eliges nombre y capas)</option></select><b id="pvt" hidden></b><span id="pvn"></span><label class="pvc"><input type="checkbox" id="pvprec"> Con precios</label><span style="flex:1"></span><button id="pvexp" style="background:#16a34a">Exportar PDF</button><button id="pvclose">Volver al plano</button></div>
 <div class="pvtip">Edita directo en la hoja: pasa el mouse sobre un artículo para cambiar cantidad (− +), editarlo (✎) o quitarlo (×); clic en el encabezado para los datos del documento. Clic en el catálogo agrega.</div>
 <div class="pvb"><div class="pvm"><div id="pvempty" class="pvempty">La lista está vacía. Elige el catálogo a la izquierda y da clic en los muebles para irlos agregando.</div><iframe id="pvf" title="Vista previa del PDF" hidden></iframe><div id="pvc"></div></div><aside id="pvside"><div class="pvsh">Artículos del documento</div></aside></div></div><div id="wrap"><aside id="rpanel"><section class="card off" id="camcard"><header><span class="dot" id="cdot"></span><h3 id="ctitle">Equipo seleccionado</h3></header>
 <div class="body">
@@ -351,19 +477,20 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div id="prh" hidden><button id="prprev" title="Planta anterior (←)">◀</button><span id="prlvn"></span><button id="prnext" title="Planta siguiente (→)">▶</button><span class="vs"></span>
 <label title="Mostrar u ocultar"><input type="checkbox" data-pl="mue" checked> Muebles</label><label><input type="checkbox" data-pl="zon" checked> Zonas</label><label><input type="checkbox" data-pl="sec" checked> Equipos</label><label><input type="checkbox" data-pl="lab" checked> Códigos</label><span class="vs"></span>
 <button id="prfit" title="Ver el plano completo (F)">⤢ Ajustar</button><button id="prexit" title="Salir (Esc)">✕ Salir</button></div><div id="lvbar"></div><div id="laybar"><b>Mostrar</b><label class="ly"><input type="checkbox" data-l="zon" checked><i></i>Zonas</label><label class="ly"><input type="checkbox" data-l="lab" checked><i></i>Códigos</label><label class="ly"><input type="checkbox" data-l="mue" checked><i></i>Muebles</label><label class="ly" title="Muebles de requisiciones anteriores: se ven tenues en el plano. Desmárcalo para ocultarlos."><input type="checkbox" data-l="ped" checked><i></i>Ya pedidos (tenues)</label><label class="ly lcam"><input type="checkbox" data-l="cam" checked><i></i>Cámaras</label><label class="ly lfire"><input type="checkbox" data-l="smoke" checked><i></i>Detectores</label><label class="ly lfire"><input type="checkbox" data-l="ext" checked><i></i>Extintores</label><label class="ly lfire"><input type="checkbox" data-l="lamp" checked><i></i>Lámparas</label><label class="ly lsig"><input type="checkbox" data-l="sign" checked><i></i>Señalética</label><label class="ly lnet"><input type="checkbox" data-l="ap" checked><i></i>Access points</label><label class="ly lnet"><input type="checkbox" data-l="rep" checked><i></i>Repetidores</label><label class="ly lnet"><input type="checkbox" data-l="node" checked><i></i>Nodos</label><label class="ly"><input type="checkbox" data-l="wall" checked><i></i>Muros</label><label class="ly"><input type="checkbox" data-l="pz" checked><i></i>Zonas de impresión</label></div></div>
-<div id="side">
-<div class="tabs" id="tabs"><button data-tab="plano" class="on">Muebles</button><button data-tab="sec">Seguridad <span id="tsec"></span></button><button data-tab="docs">Documentos <span id="tdocs"></span></button></div>
-<div class="pane" data-pane="plano">
-<div class="tool" id="hint"></div>
-
-<details class="card" open><summary>Catálogo de muebles <span id="ccat"></span><button class="mini sedit" id="catpdf" title="Exportar el catálogo en PDF (fichas con imagen, medidas, proveedor y precio)">📄 PDF</button><button class="mini sedit" id="catedit" title="Editar catálogo: agregar, cambiar, importar o exportar">✎ Editar</button></summary><div class="grp">
+<div id="mcat" hidden><div class="card"><header>Catálogo de muebles <span id="ccat"></span><button class="mini sedit" id="catpdf" title="Exportar el catálogo en PDF (fichas con imagen, medidas, proveedor y precio)">📄 PDF</button><button class="mini sedit" id="catedit" title="Editar catálogo: agregar, cambiar, importar o exportar">✎ Editar</button></header><div class="grp">
 <div class="warn" id="catwarn" hidden>Este es un <b>catálogo de ejemplo</b> con precios inventados. Cámbialo por el tuyo en <b>Editar catálogo</b> o importa tu Excel antes de cotizar.</div>
 <input type="search" id="cq" placeholder="Buscar código o descripción…" autocomplete="off">
 <select id="clib" hidden title="Catálogo: general, AVIS, Stellantis…"></select>
 <select id="ccatf"><option value="">Todas las categorías</option></select>
 <div id="clist" class="clist"></div>
 <div class="note">Clic = colocar en el plano · <b>+</b> = a la lista sin dibujarlo.</div>
-</div></details>
+</div></div></div>
+<div id="side">
+<div class="tabs" id="tabs"><button data-tab="plano" class="on">Muebles</button><button data-tab="sec">Seguridad <span id="tsec"></span></button><button data-tab="docs">Documentos <span id="tdocs"></span></button></div>
+<div class="pane" data-pane="plano">
+<div class="tool" id="hint"></div>
+
+
 <details class="card" open><summary>Colocados en esta planta <span id="cmue"></span></summary><div class="grp"><div id="mlist" class="clist"></div></div></details>
 <details class="card"><summary>Zonas / áreas <span id="czon"></span></summary><div class="grp"><div class="note">Dibuja las zonas (Oficina 1, Recepción…) con el botón <b>Zonas</b>; el reporte agrupa los muebles por zona y calcula sus m².</div><div id="zlist" class="clist"></div></div></details>
 <details class="card"><summary>Escala del plano</summary><div class="grp">
@@ -416,10 +543,13 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 </div>
 <div class="pane" data-pane="docs" hidden>
 <section class="card" id="doccard"><header>Documento</header><div class="grp" style="margin-top:8px">
-<div class="fld"><div class="lb"><span>¿Qué documento vas a hacer?</span><small>la vista previa y Exportar usan este</small></div><select id="q_doc" style="font-weight:600"><option value="pre">Presupuesto interno</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización / Lista de compra</option><option value="cctv">Plano de cámaras (CCTV)</option><option value="fire">Plano de protección contra incendio</option><option value="net">Plano de red (Wi-Fi y datos)</option><option value="seg">Plano de seguridad (cámaras + incendio)</option><option value="secx">Plano según «Mostrar» (lo que ves)</option></select>
+<div class="fld"><div class="lb"><span>¿Qué documento vas a hacer?</span><small>la vista previa y Exportar usan este</small></div><select id="q_doc" style="font-weight:600"><option value="pre">Presupuesto interno</option><option value="req">Requisición de compras</option><option value="sol">Solicitud de cotización / Lista de compra</option><option value="secx">Plano personalizado (tú eliges nombre y capas)</option></select>
 <div class="note" id="docdesc" style="margin:6px 0 0"></div>
 <div class="q1 rqbox" style="margin-top:8px" data-d="req"><b>Pedidos de este proyecto</b><div id="reqp" class="rqp"></div><button class="mini" id="reqreg" title="Registra lo pendiente como pedido con el folio actual, sin descargar nada">✓ Registrar lo pendiente como pedido</button><div id="reqh"></div><small class="rqn">Al exportar la requisición te pregunta si la registras. Lo registrado ya no vuelve a salir; en el plano lo ocultas desmarcando «Ya pedidos» en Mostrar.</small></div>
-<div class="q1 sxbox" style="margin-top:8px" data-d="secx"><b>Va a salir en el PDF</b><div id="sxlist" class="sxl"></div><small>Se toma de la barra <b>Mostrar</b> del plano. Desmarca ahí lo que no quieras exportar.</small></div></div>
+<div class="q1 sxbox" style="margin-top:8px" data-d="secx"><b>Plano personalizado</b>
+<label class="cxn">Nombre del documento<input id="cxt" placeholder="Ej. Plano de seguridad y red" autocomplete="off"></label>
+<div class="cxh">Capas que salen en el PDF<span><button class="mini" data-cx="all">Todas</button><button class="mini" data-cx="none">Ninguna</button><button class="mini" data-cx="show" title="Copia lo marcado en la barra «Mostrar»">= Mostrar</button></span></div>
+<div id="cxl" class="cxl"></div><div id="sxlist" class="sxl"></div><small>No cambia lo que ves en el plano: solo lo que sale en este documento.</small></div></div>
 <div class="dact"><button class="mini" id="docV">📄 Vista previa</button><button class="mini pri" id="docP">Exportar PDF</button><button class="mini" id="docX">Excel</button></div>
 <div class="lh" style="padding-left:0;margin-top:6px">Datos del documento</div>
 <div class="fld"><div class="lb"><span>Marca del formato</span><small>logo y pie de página</small></div><select id="q_brand"><option value="cge">Grupo CGE</option><option value="car4u">CAR4U</option><option value="avis">AVIS</option><option value="budget">Budget</option></select>
@@ -494,7 +624,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="imgb"><div id="im_drop" class="imdrop" tabindex="0" title="Clic para elegir un archivo"><img id="im_img" alt="" hidden><div class="imtx" id="im_tx"><b>Sin imagen</b><br>Pega una captura con <b>Ctrl+V</b>,<br>arrastra una imagen aquí<br>o haz clic para elegir archivo</div></div>
 <div class="imbtns"><button class="mini" id="im_paste">📋 Pegar del portapapeles</button><label class="b">📁 Elegir archivo<input type="file" id="im_file" accept="image/*" hidden></label><button class="mini" id="im_imgdel">Quitar imagen</button>
 <small>Tip: con <b>Win + Shift + S</b> recortas la pantalla y la captura queda copiada; luego Ctrl+V aquí.</small></div></div>
-</div><footer><span id="imnote" style="font-size:12px;color:#6b7280">Los cambios se guardan en el catálogo.</span><button id="imsave" style="background:#2563eb;margin-left:auto;min-width:110px">Aceptar</button></footer></div></div>
+</div><footer><span id="imnote" style="font-size:12px;color:#6b7280">Los cambios se guardan en el catálogo.</span><span class="imact" id="imact" hidden><input id="imaq" type="number" min="1" step="1" value="1" title="Piezas"><button id="imadd" title="Guarda y agrega estas piezas a la lista de compra / requisición">＋ A la lista</button><button id="implace" title="Guarda, cierra y coloca el mueble en el plano">📍 Al plano</button></span><button id="imsave" style="background:#2563eb;margin-left:auto;min-width:110px">Aceptar</button></footer></div></div>
 <div id="cpm" hidden><div class="pmb"><header><b>Catálogo en PDF</b><span class="bk"><button id="cpno">Cancelar</button><button id="cpok" style="background:#2563eb">Exportar PDF</button></span></header><div class="cpw"><div class="cpo">
 <label><input type="radio" name="cps" value="all" checked> <span>Catálogo completo <small id="cpn0"></small></span></label>
 <label id="cpgw"><input type="radio" name="cps" value="gen"> <span>Solo <b>mobiliario general</b> <small id="cpng"></small><br><small>Incluye lo de AVIS, Budget y CAR4U con su etiqueta, mezclado por categoría. Sin manuales de imagen (Stellantis…).</small></span></label>
@@ -516,7 +646,7 @@ body.present #wrap{display:block!important;background:#fff}body.present #main{he
 <div class="note" id="mnote" style="margin:0"></div>
 </div><footer><span style="display:flex;gap:6px;align-items:center"><button id="mregen">Regenerar texto</button><button id="mpdf">Exportar PDF para adjuntar</button></span><span style="display:flex;gap:6px;align-items:center"><select id="mvia" style="font:inherit;padding:5px"><option value="app">App de correo (Outlook)</option><option value="owa">Outlook web</option><option value="gm">Gmail</option></select><button id="mopen" style="background:#2563eb">Abrir correo</button><button id="mcopy">Copiar</button></span></footer></div></div>
 <div id="toast" hidden></div>
-<div id="pm" hidden><div class="pmb"><header><div class="pmt"><b>Mis proyectos</b><small id="pmcount"></small></div><div class="pms"><svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="pmq" type="search" placeholder="Buscar proyecto…" autocomplete="off"></div><select id="pmsort" title="Ordenar"><option value="t">Recientes</option><option value="nm">Nombre A–Z</option><option value="tot">Mayor monto</option></select><button id="pzip" class="pmz" title="Elige proyectos y documentos y descárgalos en PDF dentro de un ZIP">⇩ PDFs en ZIP</button><button id="pnew" class="pmn">+ Nuevo proyecto</button><button id="pclose" class="pmx" title="Cerrar (Esc)">✕</button></header><div id="selbar" hidden><div class="r1"><span id="selcount"></span><button id="selall">Todos</button><button id="selnone">Ninguno</button><button id="selcancel">Cancelar</button><button id="selgo" style="background:#16a34a">Descargar ZIP</button></div><div class="r2"><b>Documentos de cada proyecto:</b><label><input type="checkbox" data-z="cctv" checked> CCTV</label><label><input type="checkbox" data-z="fire" checked> Protección contra incendio</label><label><input type="checkbox" data-z="net"> Red (Wi-Fi y datos)</label><label><input type="checkbox" data-z="seg"> Seguridad (combinado)</label><label title="Usa lo marcado en «Mostrar» de cada proyecto"><input type="checkbox" data-z="secx"> Plano según «Mostrar»</label><label><input type="checkbox" data-z="pre"> Presupuesto interno</label><label><input type="checkbox" data-z="req"> Requisición</label><label><input type="checkbox" data-z="sol"> Solicitud de cotización</label></div><small>Clic en las tarjetas para elegir. Cada PDF sale con la hoja, orientación, marca y zonas guardadas en su proyecto; si un proyecto no tiene lo necesario para un documento, ese se omite.</small></div><div id="plist"></div><footer><span class="pmi"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 2l6 2.5v5c0 4-2.6 6.8-6 8.5-3.4-1.7-6-4.5-6-8.5v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Se guarda solo en este navegador. Respalda de vez en cuando para no perder nada.</span><span class="bk"><button id="save" title="Solo el proyecto abierto">Respaldar este proyecto</button><button id="saveall" style="background:#0f766e" title="Todos los proyectos de este navegador en un solo archivo JSON">Respaldar todos</button><button id="oldimp" title="Trae los proyectos de Muebles en Plano y Cámaras en Plano guardados en este navegador">Traer de apps anteriores</button><label class="b" title="Abre un respaldo de un proyecto o de todos">Abrir respaldo<input id="load" type="file" accept=".json,application/json" multiple hidden></label></span></footer></div></div>
+<div id="pm" hidden><div class="pmb"><header><div class="pmt"><b>Mis proyectos</b><small id="pmcount"></small></div><div class="pms"><svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="pmq" type="search" placeholder="Buscar proyecto…" autocomplete="off"></div><select id="pmsort" title="Ordenar"><option value="t">Recientes</option><option value="nm">Nombre A–Z</option><option value="tot">Mayor monto</option></select><button id="pzip" class="pmz" title="Elige proyectos y documentos y descárgalos en PDF dentro de un ZIP">⇩ PDFs en ZIP</button><button id="pnew" class="pmn">+ Nuevo proyecto</button><button id="pclose" class="pmx" title="Cerrar (Esc)">✕</button></header><div id="selbar" hidden><div class="r1"><span id="selcount"></span><button id="selall">Todos</button><button id="selnone">Ninguno</button><button id="selcancel">Cancelar</button><button id="selgo" style="background:#16a34a">Descargar ZIP</button></div><div class="r2"><b>Documentos de cada proyecto:</b><label><input type="checkbox" data-z="cctv" checked> CCTV</label><label><input type="checkbox" data-z="fire" checked> Protección contra incendio</label><label><input type="checkbox" data-z="net"> Red (Wi-Fi y datos)</label><label><input type="checkbox" data-z="seg"> Seguridad (combinado)</label><label title="Usa lo marcado en «Mostrar» de cada proyecto"><input type="checkbox" data-z="secx"> Plano personalizado</label><label><input type="checkbox" data-z="pre"> Presupuesto interno</label><label><input type="checkbox" data-z="req"> Requisición</label><label><input type="checkbox" data-z="sol"> Solicitud de cotización</label></div><small>Clic en las tarjetas para elegir. Cada PDF sale con la hoja, orientación, marca y zonas guardadas en su proyecto; si un proyecto no tiene lo necesario para un documento, ese se omite.</small></div><div id="plist"></div><footer><span class="pmi"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M10 2l6 2.5v5c0 4-2.6 6.8-6 8.5-3.4-1.7-6-4.5-6-8.5v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Se guarda solo en este navegador. Respalda de vez en cuando para no perder nada.</span><span class="bk"><button id="save" title="Solo el proyecto abierto">Respaldar este proyecto</button><button id="saveall" style="background:#0f766e" title="Todos los proyectos de este navegador en un solo archivo JSON">Respaldar todos</button><button id="oldimp" title="Trae los proyectos de Muebles en Plano y Cámaras en Plano guardados en este navegador">Traer de apps anteriores</button><label class="b" title="Abre un respaldo de un proyecto o de todos">Abrir respaldo<input id="load" type="file" accept=".json,application/json" multiple hidden></label></span></footer></div></div>
 <div id="cm" hidden><div class="pmb wide"><header><b>Catálogo de muebles</b><span class="cmvt"><button id="cmvF" class="on" title="Fichas por catálogo y categoría, como el catálogo en PDF">▦ Fichas</button><button id="cmvT" title="Todas las columnas en tabla">☰ Tabla</button></span><input type="search" id="cmq" placeholder="Filtrar…"><button id="cmadd">+ Agregar mueble</button><label class="cmb">Importar Excel / CSV<input id="catimp" type="file" accept=".xlsx,.xls,.csv,.json" hidden></label><button id="catexp" class="cmb2">Exportar catálogo</button><button id="catpdf2" class="cmb2">📄 Catálogo en PDF</button><button id="cmclose" style="background:#2563eb">Listo</button></header><div class="shst" id="shst"></div><div id="cmv"><nav id="cmvi"></nav><div id="cmvb"></div></div><div class="cmw" hidden><table id="cmt"><thead><tr><th>Imagen</th><th>Código</th><th>Descripción</th><th>Referencia / modelo</th><th>Ficha (detalle)</th><th>Categoría</th><th>Ancho (m)</th><th>Fondo (m)</th><th>Precio unitario</th><th>Precio al</th><th>Origen</th><th>Proveedor</th><th>Link</th><th>Color</th><th title="Catálogo al que pertenece (vacío = general; ej. Stellantis)">Catálogo</th><th title="Solo para uso interno: no sale en documentos para proveedores ni clientes">Otras cotizaciones</th><th>IVA en precio</th><th title="Por cotizar y proponer: se puede ajustar pieza por pieza en el plano">Genérico</th><th>Forma</th><th>Brazo L (m)</th><th>Usados</th><th></th></tr></thead><tbody></tbody></table></div><footer><span>Ancho = frente, fondo = profundidad, en metros. Sin medidas = se marca en el plano con un círculo. Los cambios aplican a todos tus proyectos.</span><span class="bk"><button id="cmsort">Ordenar por código</button></span></footer></div></div>
 <div id="drop" hidden><div>Suelta el PDF o la imagen para insertarlo</div></div>
 <div id="uidlg" hidden><div class="uib" role="dialog" aria-modal="true"><div class="uih"><span id="uiic"></span><b id="uit"></b></div><div id="uim"></div><div class="uif"><button id="uino">Cancelar</button><button id="uiok">Aceptar</button></div></div></div>
@@ -829,7 +959,7 @@ const secMod=F=>F.has('cam')?'cam':F.has('smoke')||F.has('ext')||F.has('lamp')||
 const secGroups=F=>{const has=t=>F.has(t)&&levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>typ(c)==t)),G=['cam','fire','net'].filter(g=>({cam:['cam'],fire:['smoke','ext','lamp','sign'],net:NETT})[g].some(has));return G.length?G:[secMod(F)]};
 const SECT={get fire(){const sg=levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>typ(c)=='sign'));return[sg?'Plano de protección contra incendio y señalética':'Plano de protección contra incendio','Resumen de equipos contra incendio'+(sg?' y señalética':'')]},cam:['Plano de cobertura de cámaras','Resumen de cámaras'],net:['Plano de red (Wi-Fi y datos)','Resumen de equipos de red']};
 const secHas=F=>levels.some((L,i)=>(i==lv?cams:L.cams||[]).some(c=>F.has(typ(c))));
-async function buildSec(pdf,name,w,h,useVec,F,opt){opt=opt||{};const VIS=!!opt.vis;stash();NUMS=numbering();SHOWX=VIS?{...SHOW}:Object.fromEntries(ALLT.map(t=>[t,true]));const inF=c=>F.has(typ(c)),GR=secGroups(F),hasDev=GR.includes('fire'),hasNet=GR.includes('net'),PT0=GR.length==1?SECT[GR[0]][0]:GR.includes('net')?'Plano de seguridad y red':'Plano de cobertura de seguridad',FUR=VIS&&(SHOW.mue!==false||SHOW.zon!==false),PT=!VIS?PT0:!F.size||!secHas(F)?'Plano de mobiliario':FUR&&levels.some(L=>(L.items||[]).length)?'Plano general':PT0,ST=GR.length==1?SECT[GR[0]][1]:'Resumen de equipos';
+async function buildSec(pdf,name,w,h,useVec,F,opt){opt=opt||{};const VIS=!!opt.vis;stash();NUMS=numbering();SHOWX=VIS?{...SHOW}:Object.fromEntries(ALLT.map(t=>[t,true]));const inF=c=>F.has(typ(c)),GR=secGroups(F),hasDev=GR.includes('fire'),hasNet=GR.includes('net'),PT0=GR.length==1?SECT[GR[0]][0]:GR.includes('net')?'Plano de seguridad y red':'Plano de cobertura de seguridad',FUR=VIS&&(SHOW.mue!==false||SHOW.zon!==false),PT=VIS?cxTitle():!VIS?PT0:!F.size||!secHas(F)?'Plano de mobiliario':FUR&&levels.some(L=>(L.items||[]).length)?'Plano general':PT0,ST=GR.length==1?SECT[GR[0]][1]:'Resumen de equipos';
 const k=Math.min(w,h)/215.9,M=12*k,logoH=14*k,top=M+logoH+9*k,bot=h-M-9*k,cw=w-2*M,ch=bot-top,ori=w>h?'l':'p',titles=[],subs=[],multi=levels.filter(L=>L.bg).length>1;
 const fecha=new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}),mod=VIS&&(!F.size||!secHas(F))?'mue':secMod(F);
 const data=[],lvls=levels.filter(L=>L.bg).map(L=>{let V=zoneLevel(L,mod);if(V===L&&mod=='cam'&&F.has('smoke'))V=zoneLevel(L,'fire');if(V===L&&mod=='net')V=zoneLevel(L,'cam');return V});
@@ -968,7 +1098,7 @@ const zoneLab=(z,u)=>{const b=bbox(z.pts);return{x:b.x+6*u,y:b.y+16*u,y2:b.y+29*
 const HINTS={cam:'Haz clic en el plano para colocar una cámara.',lamp:'Clic en el plano para colocar lámparas de emergencia (varias seguidas). Esc o Seleccionar para terminar.',sign:'Clic en el plano para colocar señales del tipo elegido en la pestaña Seguridad (varias seguidas). Esc para terminar.',ap:'Clic en el plano para colocar access points de Wi-Fi (varios seguidos). Esc o Seleccionar para terminar.',rep:'Clic en el plano para colocar repetidores (varios seguidos). Esc o Seleccionar para terminar.',node:'Clic en el plano para colocar nodos de red / salidas de datos (varios seguidos). Esc o Seleccionar para terminar.',smoke:'Clic en el plano para colocar detectores de humo (puedes poner varios seguidos). Esc o Seleccionar para terminar.',ext:'Clic en el plano para colocar extintores (puedes poner varios seguidos). Esc o Seleccionar para terminar.',sgrid:'Arrastra un rectángulo sobre el área a proteger: se colocarán detectores en cuadrícula con la separación que indiques.',pzone:'Arrastra un rectángulo con la parte del plano que debe salir impresa.',sel:'Clic en un mueble para editarlo; arrástralo para moverlo y usa el punto azul para girarlo. Flechas = mover 1 cm, Espacio o R = girar 90°, Ctrl+D = duplicar al lado.',
 scale:'Clic en los dos extremos de una cota conocida del plano y escribe los metros. Así los muebles salen a escala real.',crop:'Arrastra un rectángulo sobre el plano para recortarlo.',shift:'Alinear: 1) clic en un punto de referencia donde están los muebles (p. ej. la esquina de un muro del plano anterior); 2) clic donde quedó ese mismo punto en el plano nuevo. Se mueven juntos todos los muebles y zonas.'};
 const ZH={rect:'Zona rectangular: clic en una esquina y clic en la esquina opuesta; luego escribe su nombre.',poly:'Zona en polígono: clic en cada vértice; clic en el primer punto, doble clic o Enter para cerrar.'};
-function setTool(t){secAuto(t);if(t=='place'&&!active){alert('Primero elige un mueble del catálogo (panel izquierdo).');t='sel'}
+function setTool(t){secAuto(t);if(t=='place'&&!active){mcatOpen(true);toast('Elige un mueble del catálogo');t='sel'}
 tool=t;zonePts=[];crop=null;scalePts=[];wallPts=[];gridR=null;pzDraft=null;showCB();document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
 const h=$('hint');if(t=='place'){const c=CAT.get(active);h.innerHTML='Clic en el plano para colocar <b>'+esc(active)+'</b> · '+esc(c.name)+(hasDims(c)?' ('+fm(c.w)+' × '+fm(c.d)+' m)':' (sin medidas: se marca con un círculo de 35 cm)')+'. Puedes poner varios seguidos; <b>Espacio</b> (o R) lo gira 90° antes de soltarlo, Shift+Espacio al revés. Esc para terminar.'}
 else if(t=='wall')h.textContent=({line:'Muro en línea: clic para trazar tramos seguidos; doble clic o Esc para terminar. Shift = recto.',rect:'Rectángulo: clic en una esquina y clic en la esquina opuesta (crea 4 muros).',arc:'Arco: clic en el inicio, clic en el final y clic en un punto por donde pase el arco.',circle:'Círculo: clic en el centro y clic para definir el radio.'})[$('wmode').value]+' Los muros limitan la visión de cámaras y la cobertura.';else if(t=='pzone')h.textContent='Zona de impresión de '+PZN[PZM]+': '+HINTS.pzone;else h.textContent=t=='zone'?ZH[$('zmode').value]:HINTS[t];h.hidden=t=='sel';const pm=['scale','crop','shift'].includes(t);$('pddb').classList.toggle('on',pm);cv.style.cursor=t=='sel'?'default':'crosshair';draw()}
@@ -1313,8 +1443,8 @@ $('selall').onclick=()=>{PMALL.forEach(i=>PMSEL.add(i));renderPM()};$('selnone')
 document.querySelectorAll('#selbar [data-z]').forEach(c=>{c.onchange=()=>{try{localStorage.setItem('integral_zipdocs',JSON.stringify(zipDocs()))}catch(e){}if(PMSEL)selCount()}});
 try{const z=JSON.parse(localStorage.getItem('integral_zipdocs')||'null');if(Array.isArray(z))document.querySelectorAll('#selbar [data-z]').forEach(c=>c.checked=z.includes(c.dataset.z))}catch(e){}
 $('selgo').onclick=()=>exportZip([...PMSEL],zipDocs());
-const ZIPN={secx:'nada visible en «Mostrar»',cctv:'cámaras',fire:'detectores ni extintores',net:'equipos de red',seg:'equipos de seguridad'};
-function zipWhy(d){if(d=='secx'){if(!levels.some(L=>L.bg))return'sin plano';return secxHas()?'':'nada visible en «Mostrar»'}if(DOCS[d].F){if(!levels.some(L=>L.bg))return'sin plano';if(!secHas(new Set(DOCS[d].F)))return'sin '+ZIPN[d]}
+const ZIPN={secx:'nada en las capas elegidas',cctv:'cámaras',fire:'detectores ni extintores',net:'equipos de red',seg:'equipos de seguridad'};
+function zipWhy(d){if(d=='secx'){if(!levels.some(L=>L.bg))return'sin plano';return secxHas()?'':'nada en las capas elegidas'}if(DOCS[d].F){if(!levels.some(L=>L.bg))return'sin plano';if(!secHas(new Set(DOCS[d].F)))return'sin '+ZIPN[d]}
 if(d=='pre'){const q=quoteData('int');if(!q.rows.length&&!q.exRows.length)return'lista de compra vacía'}if(d=='req'&&!reqRows().length)return'requisición vacía';if(d=='sol'&&!solRows().length)return'lista de compra vacía';return''}
 async function exportZip(ids,docs){if(!ids.length)return alert('Selecciona al menos un proyecto.');if(!docs.length)return alert('Elige al menos un tipo de documento.');if(!window.JSZip)return alert('No se pudo cargar el compresor ZIP. Revisa tu conexión a internet y recarga la página.');
 setBusy(true,'Preparando…');clearTimeout(tm);await persist(true);stash();const S0={id:curId,view:{...view}};restored=false;
@@ -1513,8 +1643,8 @@ function pageDims(){const d=$('fmt').value=='tabloide'?[279.4,431.8]:[215.9,279.
 let RASTER=false;
 async function makeDoc(kind,name,X){const{jsPDF}=window.jspdf,P=pageDims(),mk=(w,h)=>new jsPDF({unit:'mm',format:[w,h],orientation:w>h?'l':'p'});
 if(kind=='sec'){const F=new Set(X.F||DOCS[['cctv','fire','net','seg','secx'].find(k=>X[k])||'seg'].F),[w,h]=P.plan;let pdf=mk(w,h);VEC=[];await buildSec(pdf,name,w,h,!!window.PDFLib&&!PREVIEW,F,{vis:!!X.secx});
-const label=X.secx?'Plano general':F.has('cam')&&F.size>1?'Plano de seguridad':F.has('cam')?'Plano de camaras (CCTV)':F.has('ap')?'Plano de red':'Plano de proteccion contra incendio';
-if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),label}}catch(err){console.warn(err);RASTER=true;pdf=mk(w,h);VEC=[];await buildSec(pdf,name,w,h,false,F)}}return{bytes:pdf.output('arraybuffer'),label}}
+const label=X.secx?cxTitle():F.has('cam')&&F.size>1?'Plano de seguridad':F.has('cam')?'Plano de camaras (CCTV)':F.has('ap')?'Plano de red':'Plano de proteccion contra incendio';
+if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),label}}catch(err){console.warn(err);RASTER=true;pdf=mk(w,h);VEC=[];await buildSec(pdf,name,w,h,false,F,{vis:!!X.secx})}}return{bytes:pdf.output('arraybuffer'),label}}
 if(kind=='lis'){const R=solRows(),[w,h]=P.port,pdf=mk(w,h);buildLis(pdf,w,h,R);return{bytes:pdf.output('arraybuffer'),label:(Q.ltit||'').trim()||'Lista de compra'}}
 if(kind=='sol'){const R=solDocRows(),fol=await takeFolio('sol'),[w,h]=P.port,pdf=mk(w,h);buildSol(pdf,w,h,R,fol,!!Q.sprec);return{bytes:pdf.output('arraybuffer'),label:((Q.ltit||'').trim()||(Q.sprec?'Cotización':'Solicitud de cotización'))+' '+fol,R2:Q.sprec||PREVIEW?null:R}}
 if(kind=='req'){const R2=reqRows(),fol=await takeFolio('req'),[w,h]=P.port,pdf=mk(w,h);buildReq(pdf,w,h,R2,fol);return{bytes:pdf.output('arraybuffer'),label:'Requisición '+fol,RQ:PREVIEW?null:{R2,fol}}}
@@ -1524,7 +1654,7 @@ const label=o.quote?(kind=='pre'?'Presupuesto ':'Cotización ')+fol:o.plan?'Plan
 if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),label}}catch(err){console.warn(err);RASTER=true;pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,false,o)}}
 return{bytes:pdf.output('arraybuffer'),label}}
 async function exportDocs(X){stash();const name=($('pname').value||'').trim()||'Proyecto sin nombre',qd=quoteData('int'),jobs=[];
-if((X.plan&&levels.some(L=>L.bg))||X.rep)jobs.push('planrep');if(X.pre)jobs.push('pre');if(X.cot)jobs.push('cot');if(X.req)jobs.push('req');if(X.sol)jobs.push('sol');if(X.lis)jobs.push('lis');if(['cctv','fire','net','seg','secx'].find(k=>X[k])){const D=['cctv','fire','net','seg','secx'].find(k=>X[k]);if(D=='secx'){if(!levels.some(L=>L.bg))return alert('Primero importa un plano.');if(!secxHas())return alert('En «Mostrar» no hay nada marcado que exportar.')}else {if(!levels.some(L=>L.bg))return alert('Primero importa un plano.');if(!secHas(new Set(DOCS[D].F)))return alert('No hay '+(D=='cctv'?'cámaras':D=='fire'?'detectores ni extintores':D=='net'?'equipos de red':'equipos de seguridad')+' en el plano.')}jobs.push('sec')}
+if((X.plan&&levels.some(L=>L.bg))||X.rep)jobs.push('planrep');if(X.pre)jobs.push('pre');if(X.cot)jobs.push('cot');if(X.req)jobs.push('req');if(X.sol)jobs.push('sol');if(X.lis)jobs.push('lis');if(['cctv','fire','net','seg','secx'].find(k=>X[k])){const D=['cctv','fire','net','seg','secx'].find(k=>X[k]);if(D=='secx'){if(!levels.some(L=>L.bg))return alert('Primero importa un plano.');if(!secxHas())return alert('No hay nada que exportar con las capas marcadas en el plano personalizado.')}else {if(!levels.some(L=>L.bg))return alert('Primero importa un plano.');if(!secHas(new Set(DOCS[D].F)))return alert('No hay '+(D=='cctv'?'cámaras':D=='fire'?'detectores ni extintores':D=='net'?'equipos de red':'equipos de seguridad')+' en el plano.')}jobs.push('sec')}
 if(!jobs.length)return alert(X.plan?'Primero importa un plano.':'Elige al menos un documento.');
 if((X.pre||X.cot)&&!qd.rows.length&&!qd.exRows.length)return alert('La lista de compra está vacía: coloca muebles o agrega artículos sin plano.');
 if(X.rep&&!X.plan&&!(qd.pcs+qd.exPcs)&&jobs.length==1)return alert('No hay muebles en el plano para el reporte.');
@@ -1987,17 +2117,17 @@ const DOCS={pre:{n:'Presupuesto interno',s:'Presupuesto',d:'Lo que le cuesta a l
 req:{n:'Requisición de compras',s:'Requisición',d:'Listado para Compras: equipo, cantidad, referencia, proveedor y link, más fichas de referencia (solo de los artículos que tienen imagen). Sin precios.',x:()=>reqXls(),m:'req'},
 cctv:{n:'Plano de cámaras (CCTV)',s:'Plano CCTV',d:'Plano con las cámaras, su campo de visión y los muros, más el resumen de cámaras (apertura, dirección, alcance y área vista). Usa la zona de impresión de cámaras si la dibujaste.',F:['cam']},
 fire:{n:'Plano de protección contra incendio y señalética',s:'Plano incendio',d:'Plano con detectores de humo, extintores, lámparas de emergencia y señalética, con su cobertura, simbología y resumen (NOM-002-STPS-2010 / NOM-003-SEGOB). Incluye la tabla de señalética con medidas y precio. Usa la zona de impresión de incendio si la dibujaste.',F:['smoke','ext','lamp','sign']},
-net:{n:'Plano de red (Wi-Fi y datos)',s:'Plano de red',d:'Access points, repetidores y nodos de red con su cobertura Wi-Fi, simbología y resumen (incluye el total de salidas). Usa la zona de impresión de red si la dibujaste; si no, la de cámaras.',F:['ap','rep','node']}, secx:{n:'Plano según «Mostrar» (lo que ves)',s:'Plano general',d:'Sale en el PDF exactamente lo que tienes marcado en la barra «Mostrar» del plano: muebles, zonas, códigos, cámaras, detectores, extintores, access points, repetidores, nodos y muros. Para cambiar lo que sale, marca o desmarca ahí.',get F(){return secxF()}}, seg:{n:'Plano de seguridad (cámaras + incendio)',s:'Plano seguridad',d:'Cámaras, detectores y extintores en el mismo plano, con resumen de equipos.',F:['cam','smoke','ext','lamp','sign']},
+net:{n:'Plano de red (Wi-Fi y datos)',s:'Plano de red',d:'Access points, repetidores y nodos de red con su cobertura Wi-Fi, simbología y resumen (incluye el total de salidas). Usa la zona de impresión de red si la dibujaste; si no, la de cámaras.',F:['ap','rep','node']}, secx:{n:'Plano personalizado',get s(){return cxTitle()},d:'Tú le pones el nombre al documento y eliges qué capas salen en el plano: muebles, zonas, cámaras, incendio, señalética, red, muros…',get F(){return secxF()}}, seg:{n:'Plano de seguridad (cámaras + incendio)',s:'Plano seguridad',d:'Cámaras, detectores y extintores en el mismo plano, con resumen de equipos.',F:['cam','smoke','ext','lamp','sign']},
 sol:{n:'Solicitud de cotización / Lista de compra',s:'Solicitud',d:'Lista por secciones con clave, imagen, descripción, cantidad y link. Sin precios: para Compras o para que el proveedor cotice. Con precios: totales por sección, concentrado, IVA y presupuesto.',x:()=>solXls(),m:'cot'}};
-const curDoc=()=>['pre','req','sol','cctv','fire','net','seg','secx'].includes(Q.doc)?Q.doc:Q.doc=='lis'?'sol':'pre';
+const curDoc=()=>['pre','req','sol','secx'].includes(Q.doc)?Q.doc:['cctv','fire','net','seg'].includes(Q.doc)?'secx':Q.doc=='lis'?'sol':'pre';
 function docUI(){const d=curDoc(),D=DOCS[d];try{sxUI()}catch(e){}try{reqUI()}catch(e){}$('q_doc').value=d;$('pvdoc').value=d;$('docdesc').textContent=D.d;$('q_slnk').checked=Q.slnk!==false;anxUI();$('docX').hidden=!D.x;
 document.querySelectorAll('#doccard [data-d]').forEach(e=>e.hidden=!e.dataset.d.split(' ').includes(d));$('expbtn').textContent='Exportar PDF · '+D.s;$('expbtn').title='Exporta: '+D.n+' (cámbialo en Presupuesto y compras)'}
 function setDoc(d){Q.doc=d;sched();docUI();if(PVON)pvRender(true)}
 $('q_doc').onchange=()=>setDoc($('q_doc').value);$('pvdoc').onchange=()=>setDoc($('pvdoc').value);
 $('docP').onclick=()=>exportDocs({[curDoc()]:true,one:true});$('docX').onclick=()=>{const D=DOCS[curDoc()];if(D.x)D.x()};$('docV').onclick=()=>pvOpen(true);
-$('q_slnk').onchange=()=>{Q.slnk=$('q_slnk').checked;sched();if(PVON)pvRender(true)};$('addcat').onclick=()=>{document.querySelector('[data-tab=plano]').click();setTimeout(()=>$('cq').focus(),50)};
+$('q_slnk').onchange=()=>{Q.slnk=$('q_slnk').checked;sched();if(PVON)pvRender(true)};$('addcat').onclick=()=>mcatOpen(true);
 $('mailbtn').addEventListener('click',()=>{const m=DOCS[curDoc()].m;if(m){$('mtype').value=m;mGen()}});
-const PVEMPTY={cctv:'Este proyecto no tiene plano o no tiene cámaras.',fire:'Este proyecto no tiene plano o no tiene detectores ni extintores.',net:'Este proyecto no tiene plano o no tiene equipos de red.',secx:'Este proyecto no tiene plano o en «Mostrar» no hay nada marcado que exportar.',seg:'Este proyecto no tiene plano o no tiene equipos de seguridad.',plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
+const PVEMPTY={cctv:'Este proyecto no tiene plano o no tiene cámaras.',fire:'Este proyecto no tiene plano o no tiene detectores ni extintores.',net:'Este proyecto no tiene plano o no tiene equipos de red.',secx:'Este proyecto no tiene plano o no marcaste ninguna capa con contenido.',seg:'Este proyecto no tiene plano o no tiene equipos de seguridad.',plan:'Este proyecto no tiene plano importado.',rep:'No hay muebles en el plano.',req:'La requisición está vacía (o todo ya está solicitado).'};
 function pvEmpty(d){if(DOCS[d]&&DOCS[d].F)return!levels.some(L=>L.bg)||!secHas(new Set(DOCS[d].F));if(d=='sol')return!solDocRows().length;if(d=='req')return!reqRows().length;if(d=='plan')return!levels.some(L=>L.bg);const qd=quoteData('int');if(d=='rep')return!(qd.pcs+qd.exPcs);return!qd.rows.length&&!qd.exRows.length}
 function pvSigNow(){stash();try{if(curDoc()=='req')reqUI()}catch(e){}return JSON.stringify([curDoc(),SHOW,REFS.map(x=>x.id+x.cap).join('|'),Q,$('pname').value,$('fmt').value,$('ori').value,NUMC,levels.map(L=>[L.items,L.zones,L.cams,L.walls,L.pz,L.sc,!!L.bg]),CATALOG.length])}
 let pvT0=0;async function pvRender(force){if(!PVON)return;if(pvBusy){if(Date.now()-pvT0<20000)return;pvBusy=false}pvT0=Date.now();const sg=pvSigNow();if(!force&&sg==pvSig)return;pvSig=sg;const d=curDoc(),R=solRows(),n=R.reduce((a,r)=>a+(+r.qty||0),0),emp=pvEmpty(d);
@@ -2080,13 +2210,17 @@ const dc=cv.ondblclick;cv.ondblclick=e=>{if(PRESENT){fit();draw();return}return 
 
 
 // ---- plano según «Mostrar» ----
-function secxF(){return ALLT.filter(t=>SHOW[t]!==false)}
-function secxHas(){const F=new Set(secxF());return secHas(F)||(SHOW.mue!==false&&levels.some(L=>(L.items||[]).length))||(SHOW.zon!==false&&levels.some(L=>(L.zones||[]).length))}
-function sxUI(){const el=$('sxlist');if(!el||LOADING)return;const n={},cur=i=>i==lv&&levels[lv]&&levels[lv].bg===bg;levels.forEach((L,i)=>(cur(i)?cams:L.cams||[]).forEach(c=>{const t=typ(c);n[t]=(n[t]||0)+1}));
+const CXL=[['mue','Muebles'],['lab','Códigos de muebles'],['zon','Zonas'],['ped','Ya pedidos'],['cam','Cámaras'],['smoke','Detectores'],['ext','Extintores'],['lamp','Lámparas'],['sign','Señalética'],['ap','Access points'],['rep','Repetidores'],['node','Nodos'],['wall','Muros']];
+function cxVis(){return{...SHOWD,...SHOW,...(Q.cx||{}),pz:false}}
+function cxTitle(){return((Q.cxt||'').trim())||'Plano personalizado'}
+function cxUI(){const el=$('cxl');if(!el)return;const V=cxVis();$('cxt').value=Q.cxt||'';el.innerHTML=CXL.map(([k,n])=>'<label><input type="checkbox" data-cxk="'+k+'"'+(V[k]!==false?' checked':'')+'> '+n+'</label>').join('')}
+function secxF(){const V=cxVis();return ALLT.filter(t=>V[t]!==false)}
+function secxHas(){const F=new Set(secxF()),V=cxVis();return secHas(F)||(V.mue!==false&&levels.some(L=>(L.items||[]).length))||(V.zon!==false&&levels.some(L=>(L.zones||[]).length))}
+function sxUI(){const el=$('sxlist');if(!el||LOADING)return;const SHOW=cxVis();try{if(document.activeElement!==$('cxt'))cxUI()}catch(e){}const n={},cur=i=>i==lv&&levels[lv]&&levels[lv].bg===bg;levels.forEach((L,i)=>(cur(i)?cams:L.cams||[]).forEach(c=>{const t=typ(c);n[t]=(n[t]||0)+1}));
 const ni=levels.reduce((a,L,i)=>a+(cur(i)?items:L.items||[]).length,0),nz=levels.reduce((a,L,i)=>a+(cur(i)?zones:L.zones||[]).length,0),nw=levels.reduce((a,L,i)=>a+(cur(i)?walls:L.walls||[]).length,0),out=[];
 if(SHOW.mue!==false&&ni)out.push('Muebles ('+ni+')');if(SHOW.lab&&SHOW.mue!==false&&ni)out.push('Códigos');if(SHOW.zon!==false&&nz)out.push('Zonas ('+nz+')');
 ALLT.forEach(t=>{if(SHOW[t]!==false&&n[t])out.push(TN2[t]+' ('+n[t]+')')});if(SHOW.wall!==false&&nw)out.push('Muros');
-el.innerHTML=out.length?out.map(x=>'<span>'+x+'</span>').join(''):'<i>Nada: marca algo en «Mostrar».</i>'}
+el.innerHTML=out.length?'Va a salir: '+out.map(x=>'<span>'+x+'</span>').join(''):'<i>Nada que exportar: marca al menos una capa.</i>'}
 
 
 // ---------- catálogo en PDF ----------
@@ -2167,15 +2301,15 @@ const h=document.createElement('div');h.className='cvh';h.id=id;h.innerHTML='<b>
 const g=document.createElement('div');g.className='cvg';CC.forEach(c=>g.appendChild(cmvCard(c)));B.appendChild(g)})});
 B.scrollTop=st}
 function cmvCard(c){const d=document.createElement('div');d.className='cvc';d.title='Clic para editar';
-d.innerHTML='<i class="cs"></i><div class="ci">'+(c.img?'<img alt="">':'sin imagen')+'</div><div class="cd2"><div class="cc"></div><div class="cn"></div><div class="cm m1"></div><div class="cm m2"></div><div class="cm m3"></div><div class="cp"></div></div><div class="ca"><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Quitar del catálogo">🗑</button></div>';
+d.innerHTML='<i class="cs"></i><div class="ci">'+(c.img?'<img alt="">':'sin imagen')+'</div><div class="cd2"><div class="cc"></div><div class="cn"></div><div class="cm m1"></div><div class="cm m2"></div><div class="cm m3"></div><div class="cp"></div></div><div class="ca"><button data-a="lst" title="Agregar 1 pieza a la lista de compra / requisición">＋</button><button data-a="pl" title="Colocar en el plano">📍</button><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" title="Quitar del catálogo">🗑</button></div>';
 d.querySelector('.cs').style.background=c.col||'#94a3b8';if(c.img)d.querySelector('img').src=c.img;
 d.querySelector('.cc').textContent=c.code+(isGen(c)?' · genérico':'');d.querySelector('.cc').insertAdjacentHTML('beforeend',mkHTML(c));d.querySelector('.cn').textContent=c.name||'(sin descripción)';d.querySelector('.m1').textContent=cmvMeas(c);
 d.querySelector('.m2').textContent=c.ref?'Ref.: '+c.ref:'';d.querySelector('.m3').textContent=c.sup?'Proveedor: '+c.sup:'';
 const p=d.querySelector('.cp');if(+c.price>0){p.textContent=money(+c.price)+(c.pi?' IVA incl.':' + IVA')+(c.pdate?' · '+c.pdate:'')}else{p.textContent='Por cotizar';p.classList.add('no')}
 const un=(cmUsed&&cmUsed.get(c.code))||0;if(un){const u=document.createElement('div');u.className='cm';u.textContent='Usado '+un+' en este proyecto';d.querySelector('.cd2').appendChild(u)}
-d.onclick=async e=>{const a=e.target.closest('[data-a]');if(a){e.stopPropagation();if(a.dataset.a=='dup'){const n={...c,code:nextCode(),upd:Date.now()};delete n.req;CATALOG.splice(CATALOG.indexOf(c)+1,0,n);rebuildCAT();saveCat();renderCMV();openIM(n.code,null);$('im_qty').parentNode.hidden=true;toast('Duplicado como '+n.code)}else{await cmDel(CATALOG.indexOf(c));renderCMV()}return}
-openIM(c.code,null);$('im_qty').parentNode.hidden=true};return d}
-function cmvNew(cat,lb){openIM(null,null);$('im_cat').value=cat||'';$('im_lib').value=lb||'';$('im_qty').parentNode.hidden=true}
+d.onclick=async e=>{const a=e.target.closest('[data-a]');if(a){e.stopPropagation();if(a.dataset.a=='lst'){addExtra(c.code,1);rsig='';try{listUI()}catch(e){}sched();return}if(a.dataset.a=='pl'){$('cmclose').onclick();if(!levels.some(L=>L.bg))return toast('Primero importa un plano');setActive(c.code);setTool('place');toast('Clic en el plano para colocar '+c.code);return}if(a.dataset.a=='dup'){const n={...c,code:nextCode(),upd:Date.now()};delete n.req;CATALOG.splice(CATALOG.indexOf(c)+1,0,n);rebuildCAT();saveCat();renderCMV();openIM(n.code,null);imFromCat(true);toast('Duplicado como '+n.code)}else{await cmDel(CATALOG.indexOf(c));renderCMV()}return}
+openIM(c.code,null);imFromCat(true)};return d}
+function cmvNew(cat,lb){openIM(null,null);$('im_cat').value=cat||'';$('im_lib').value=lb||'';imFromCat(true)}
 {const o=$('imsave').onclick;$('imsave').onclick=function(){const r=o.apply(this,arguments);if(!CM.hidden){if(CMVIEW=='F')renderCMV();else renderCM()}return r}}
 $('cmq').oninput=()=>{if(CMVIEW=='F')renderCMV();else renderCM()};
 {const o=openCM;openCM=function(){o();cmSetView(CMVIEW)}}
@@ -2187,4 +2321,30 @@ C.hidden=false;$('cpf').hidden=true;try{const doc=await pdfjsLib.getDocument({da
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;io.unobserve(e.target);const pg=await doc.getPage(+e.target.dataset.p),v0=pg.getViewport({scale:1}),sc=W/v0.width,v=pg.getViewport({scale:sc*pr});e.target.width=v.width;e.target.height=v.height;await pg.render({canvasContext:e.target.getContext('2d'),viewport:v}).promise}),{root:C,rootMargin:'600px'});
 for(let i=1;i<=doc.numPages;i++){const cv=document.createElement('canvas'),v0=(await doc.getPage(i)).getViewport({scale:1});cv.dataset.p=i;cv.style.width=W+'px';cv.style.height=Math.round(W*v0.height/v0.width)+'px';C.appendChild(cv);io.observe(cv)}
 C.scrollTop=st;$('cpst').hidden=true}catch(err){console.error(err);$('cpst').textContent='No se pudo mostrar la vista previa'}}
+
+// ---- personalizado: eventos
+$('cxt').oninput=()=>{Q.cxt=$('cxt').value;sched();$('expbtn').textContent='Exportar PDF · '+cxTitle();if(PVON){clearTimeout(window._cxT);window._cxT=setTimeout(()=>pvRender(true),700)}};
+$('cxl').onchange=e=>{const k=e.target.dataset.cxk;if(!k)return;Q.cx={...cxVis(),[k]:e.target.checked};delete Q.cx.pz;sched();sxUI();if(PVON)pvRender(true)};
+document.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const a=b.dataset.cx,o={};CXL.forEach(([k])=>o[k]=a=='all'?true:a=='none'?false:SHOW[k]!==false);Q.cx=o;sched();cxUI();sxUI();if(PVON)pvRender(true)});
+// ---- catálogo en el ribbon
+function mcatPos(){const r=$('mcatb').getBoundingClientRect(),P=$('mcat');P.style.top=(r.bottom+6)+'px';P.style.left=Math.max(6,Math.min(r.left,innerWidth-P.offsetWidth-8))+'px';P.style.maxHeight=(innerHeight-r.bottom-18)+'px'}
+function mcatOpen(on){const P=$('mcat');P.hidden=!on;$('mcatb').classList.toggle('on',!!on);if(on){csig='';catList();mcatPos();setTimeout(()=>$('cq').focus(),30)}}
+$('mcatb').onclick=e=>{e.stopPropagation();mcatOpen($('mcat').hidden)};
+addEventListener('resize',()=>{if(!$('mcat').hidden)mcatPos()});
+document.addEventListener('mousedown',e=>{const P=$('mcat');if(P.hidden)return;if(P.contains(e.target)||$('mcatb').contains(e.target))return;if(!$('im').hidden||!$('cm').hidden||!$('cpm').hidden||!$('uidlg').hidden)return;mcatOpen(false)},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('mcat').hidden){mcatOpen(false)}});
+$('clist').addEventListener('click',e=>{if(e.target.closest('button'))return;if(e.target.closest('.it')&&!PVON)setTimeout(()=>mcatOpen(false),0)});
+$('actv').style.cursor='pointer';$('actv').onclick=()=>mcatOpen(true);
+// ---- panel lateral ocultable
+function sideSet(hide){document.body.classList.toggle('noside',hide);$('sidetg').classList.toggle('on',!hide);try{localStorage.setItem('pi_noside',hide?'1':'')}catch(e){}requestAnimationFrame(()=>{resize();if(!$('mcat').hidden)mcatPos()})}
+$('sidetg').onclick=()=>sideSet(!document.body.classList.contains('noside'));
+try{sideSet(localStorage.getItem('pi_noside')=='1')}catch(e){}
+// ---- editor: agregar a la lista / al plano
+function imFromCat(on){$('imact').hidden=!on;if(on){$('im_qty').parentNode.hidden=true;$('imaq').value=1}}
+{const o=openIM;openIM=function(code,r){imFromCat(false);return o.apply(this,arguments)}}
+function imSaveCode(){const before=CATALOG.length,want=IMC||$('im_code').value.trim();$('imsave').onclick();if(!$('im').hidden)return null;return want||(CATALOG.length>before?CATALOG[CATALOG.length-1].code:null)}
+$('imadd').onclick=()=>{const q=Math.max(1,Math.round(+$('imaq').value||1)),code=imSaveCode();if(!code)return;addExtra(code,q);rsig='';try{listUI()}catch(e){}sched()};
+$('implace').onclick=()=>{const code=imSaveCode();if(!code)return;if(!CM.hidden)$('cmclose').onclick();mcatOpen(false);if(PVON)pvOpen(false);document.querySelector('[data-tab=plano]').click();if(!levels.some(L=>L.bg)){toast('Primero importa un plano');return}setActive(code);setTool('place');toast('Clic en el plano para colocar '+code)};
+
+{const o=buildSec;buildSec=async function(pdf,name,w,h,useVec,F,opt){if(!(opt&&opt.vis))return o.apply(this,arguments);const sv=SHOW;SHOW=cxVis();try{return await o.apply(this,arguments)}finally{SHOW=sv}}}
 </script></body></html>
