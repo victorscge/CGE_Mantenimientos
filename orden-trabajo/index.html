@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orden de Trabajo · Grupo CGE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E5E7EB;font-family:"Segoe UI",Arial,sans-serif;color:#111}
+header.tb{display:flex;gap:6px;align-items:center;padding:8px 14px;background:#1f2937;color:#fff;font-size:13px}
+header.tb button,header.tb select,header.tb label{font:inherit}
+#row{display:flex;gap:6px;align-items:center}
+#msg{font-size:12.5px;color:#92400e}
+#help{max-width:816px;margin:12px auto 0;font-size:12px;color:#4b5563;padding:0 4px}
+#wrap{padding:14px 0 60px;display:flex;flex-direction:column;align-items:center;gap:18px}
+
+/* ===== Hoja carta (816 x 1056 px) ===== */
+.pg{position:relative;width:816px;height:1056px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.16);overflow:hidden;color:#1F1F1F;font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:13px;line-height:1.32;padding:46px 56px 64px}
+.pg p{margin:0 0 7px;text-align:justify}
+.pg table{border-collapse:collapse;width:100%;table-layout:fixed}
+.pg .ct{height:100%;overflow:hidden}
+.pie{position:absolute;left:56px;right:56px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;font:10.5px Arial,sans-serif;color:#4B5563;gap:16px}
+.pie .rb{display:flex;gap:26px}.pie .rb span{border-top:1px solid #1F1F1F;padding-top:2px;width:150px;text-align:center;color:#1F1F1F}
+/* encabezado */
+.hd{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;margin-bottom:12px}
+.hd img{width:78px;height:78px;object-fit:contain}
+.hd .tt{text-align:center;font-family:Arial,sans-serif}
+.hd .tt b{display:block;font-size:15px;letter-spacing:.14em;color:#1F2937}
+.hd .tt strong{display:block;font-size:17px;color:#1E3A8A;margin-top:3px;letter-spacing:.02em}
+.hd .tt small{display:block;font-size:10.5px;color:#4B5563;margin-top:2px;letter-spacing:.08em}
+.sec{font:bold 12.5px Arial,sans-serif;color:#1E3A8A;text-align:center;letter-spacing:.04em;margin:14px 0 6px}
+.dt td{border:1px solid #94A3B8;padding:5px 7px;vertical-align:middle;font-size:12.5px}
+.dt td.l{background:#F1F5F9;font:bold 11px Arial,sans-serif;color:#1F2937;width:118px}
+.intro{font-style:italic;font-size:11.5px;color:#374151;text-align:justify;margin:0 0 7px}
+/* conceptos */
+.cx th{background:#1E3A8A;color:#fff;font:bold 10.5px Arial,sans-serif;padding:5px 4px;border:1px solid #1E3A8A}
+.cx td{border:1px solid #94A3B8;padding:4px 5px;vertical-align:top;font-size:12px}
+.cx td.n{text-align:right;white-space:nowrap}.cx td.c{text-align:center}
+.cx tr.tt td{background:#F8FAFC;font-weight:bold}
+.cx tr.tt td.lb{text-align:right;font:bold 11px Arial,sans-serif;color:#1F2937}
+.cx tr.tn td{background:#F1F5F9;color:#1E3A8A;font-size:13px}
+.cx .del{position:absolute;right:-26px;top:3px}
+.cx td.rel{position:relative}
+.add{margin:5px 0 0;font:12px "Segoe UI",Arial,sans-serif;border:1px dashed #94A3B8;background:#fff;color:#1E3A8A;border-radius:6px;padding:3px 10px;cursor:pointer}
+.add:hover{background:#EFF6FF}
+.xbtn{font:12px Arial;border:0;background:#FEE2E2;color:#B91C1C;border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:20px;padding:0}
+.decl{font-size:11.5px;color:#1F2937;text-align:justify;border:1px solid #CBD5E1;background:#F8FAFC;padding:7px 10px;margin-top:4px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:10px;text-align:center;font-size:12px}
+.fr .ln{border-top:1px solid #1F1F1F;margin-top:58px;padding-top:4px}
+.fr b{display:block;font-family:Arial,sans-serif;font-size:11px;color:#1F2937}
+.fr small{display:block;font-size:10.5px;color:#4B5563}
+/* reverso */
+.rt{text-align:center;font:bold 13px Arial,sans-serif;color:#1E3A8A;margin:0 0 3px}
+.rs{text-align:center;font:bold 11.5px Arial,sans-serif;color:#1F2937;margin:0 0 10px}
+.rh{text-align:center;font:bold 12.5px Arial,sans-serif;color:#1E3A8A;margin:10px 0 7px;letter-spacing:.08em}
+.rsh{font-weight:bold;margin:8px 0 6px !important}
+.rli{margin:0 0 4px 26px !important;text-indent:-12px}.rli:before{content:"•";display:inline-block;width:12px}
+/* campos editables */
+.f{outline:none;border-radius:2px;min-width:30px;display:inline;white-space:pre-wrap;word-break:break-word}
+.f:hover{background:#FEF9C3}.f:focus{background:#FEF08A;box-shadow:0 0 0 1px #CA8A04}
+.f:empty:before{content:"[ " attr(data-ph) " ]";color:#B45309;font-style:normal}
+.f.b{display:block;min-height:1.3em}
+input.in,select.in{border:0;background:transparent;font:inherit;color:inherit;padding:0;width:100%;outline:none}
+input.in:hover,select.in:hover{background:#FEF9C3}input.in:focus{background:#FEF08A}
+select.in{cursor:pointer;-webkit-appearance:none;appearance:none}
+.ov{color:#B91C1C}
+@media print{
+ body{background:#fff}header.tb,#help,#cge-bar,#cge-row2,.np{display:none!important}
+ #wrap{padding:0;gap:0}.pg{box-shadow:none;page-break-after:always}
+ .f:empty:before{content:"________________";color:#1F1F1F}.f:hover,.f:focus,input.in:hover,select.in:hover{background:none;box-shadow:none}
+ @page{size:letter;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="tb">
+ <b>Orden de Trabajo</b>
+ <button id="nv">Nueva</button>
+ <span id="row">
+  <label title="Persona física o moral del contratista">Contratista: <select id="persona"><option value="moral">Persona moral</option><option value="fisica">Persona física</option></select></label>
+  <select id="selCon" title="Llenar con un contratista guardado"><option value="">Catálogo de contratistas…</option></select>
+  <button id="btnCon" title="Guarda los datos del contratista (anverso y reverso) para usarlos en otra orden">Guardar contratista</button>
+  <select id="selRaz" title="Razón social de Grupo CGE"><option value="">Razón social de Grupo CGE…</option></select>
+  <label title="Línea de rúbricas al pie de cada página del reverso"><input type="checkbox" id="rub"> Rúbricas en el reverso</label>
+ </span>
+ <span id="msg"></span>
+ <button id="im">Imprimir</button>
+ <button id="pr">Exportar PDF</button>
+ <button id="wd">Word</button>
+ <button id="gu">Guardar…</button>
+ <input type="file" id="fi" accept=".json,application/json" hidden>
+</header>
+<div id="help" class="np">Escribe directo sobre la hoja: lo marcado en amarillo se llena con un clic. El número de orden se genera solo (puedes cambiarlo). Los importes, el IVA, el total y el plazo se calculan solos. Los datos del contratista del reverso se guardan en el catálogo para la siguiente orden.</div>
+<div id="wrap"></div>
+<script>
+const LOGO='data:image/png;base64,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';
+const CLAUS=[{"t": "p", "h": "Con la suscripción, emisión y/o aceptación de la presente Orden de Trabajo (en lo sucesivo la <b>&quot;OT&quot;</b>), las partes, es decir, la sociedad mercantil integrante de {{razon|RAZÓN SOCIAL DE GRUPO CGE}} que se identifica en el Anverso del presente documento (en adelante <b>&quot;EL GRUPO&quot;</b>) y la persona física o moral cuyos datos de identificación constan en dicho Anverso (en adelante <b>&quot;EL CONTRATISTA&quot;</b>), se obligan recíprocamente de conformidad con las siguientes Declaraciones y Cláusulas:"}, {"t": "sh", "h": "II. Declara <b>&quot;EL CONTRATISTA&quot;</b>{{porrep}}, que:"}, {"t": "p", "h": "<b>A)</b> Es una persona moral legalmente constituida, registrada y en pleno goce de sus derechos bajo las leyes de los Estados Unidos Mexicanos, según consta en la Escritura Pública número {{escritura|NÚMERO}}, volumen {{volumen|VOLUMEN}}, de fecha {{escfecha|DÍA DE MES DE AÑO}}, otorgada ante la fe del Licenciado {{notario|NOMBRE DEL NOTARIO}}, Notario Público Número {{notaria|NÚM.}} de {{notciudad|CIUDAD Y ESTADO}}, debidamente inscrita en el Registro Público de la Propiedad y del Comercio de esta entidad federativa.", "c": "moral"}, {"t": "p", "c": "fisica", "h": "<b>A)</b> Es una persona física de nacionalidad mexicana, mayor de edad, en pleno goce de sus derechos bajo las leyes de los Estados Unidos Mexicanos, que se identifica con {{idtipo|IDENTIFICACIÓN OFICIAL}} número {{idnum|NÚMERO}} y cuya acta de nacimiento consta en {{acta|DATOS DEL ACTA DE NACIMIENTO}}."}, {"t": "p", "h": "<b>B)</b> Su representante legal, el señor/la señora {{rep|NOMBRE DEL REPRESENTANTE}}, cuenta con personalidad jurídica propia, plena capacidad y facultades vigentes para contratar y obligarse en los términos de esta Orden de Trabajo, las cuales bajo protesta de decir verdad, no le han sido revocadas ni limitadas en forma alguna.", "c": "moral"}, {"t": "p", "c": "fisica", "h": "<b>B)</b> Actúa por su propio derecho, con plena capacidad para contratar y obligarse en los términos de esta Orden de Trabajo."}, {"t": "p", "h": "<b>C)</b> Su Registro Patronal ante el Instituto Mexicano del Seguro Social (IMSS) es el número {{regpat|REGISTRO PATRONAL}}, su RFC es {{rfc|RFC}} y su domicilio fiscal se ubica en {{domfis|DOMICILIO FISCAL COMPLETO}}. Asimismo, declara estar inscrito en el REPSE de la STPS bajo el registro número {{repse|REGISTRO REPSE}}, con número de Folio {{repsefolio|FOLIO REPSE}}, para la actividad específica de: {{repseact|ACTIVIDAD DEL REPSE}}; comprometiéndose a mantener vigentes dichos registros durante la ejecución de los &quot;TRABAJOS&quot; y a sacar en paz y a salvo a <b>EL GRUPO</b> de cualquier contingencia al respecto."}, {"t": "p", "h": "<b>D)</b> Cuenta con la experiencia profesional, los recursos financieros, técnicos, humanos, materiales, de seguridad, andamiaje, maquinaria y herramientas idóneas y suficientes para llevar a cabo la ejecución de los &quot;TRABAJOS&quot; bajo los más altos estándares del mercado, manifestando además que su consentimiento se encuentra libre de dolo, error, mala fe o cualquier vicio de la voluntad."}, {"t": "p", "h": "<b>E)</b> Ha estudiado cuidadosamente el catálogo de conceptos, planos, especificaciones técnicas y programas de obra resumidos en el Anverso de este instrumento, y ha inspeccionado físicamente el sitio donde se llevarán a cabo los &quot;TRABAJOS&quot;, por lo que tiene pleno conocimiento de los factores climáticos, geológicos y logísticos del estado de Aguascalientes que pudieran incidir en el correcto desarrollo y terminación de la obra."}, {"t": "sh", "h": "III. Declaran <b>AMBAS PARTES</b> que:"}, {"t": "p", "h": "<b>ÚNICO.</b> Es su libre y espontánea voluntad celebrar la presente Orden de Trabajo, sujetándose estrictamente a los términos, condiciones y cláusulas que se establecen en este instrumento, obligándose a cumplirlos en todas y cada una de sus partes."}, {"t": "h", "h": "CLÁUSULAS"}, {"t": "p", "h": "<b>PRIMERA. OBJETO.</b> <b>EL CONTRATISTA</b> se obliga a ejecutar a favor de <b>EL GRUPO</b> los servicios, proveedurías, obras o trabajos especializados detallados y especificados en el Anverso de la presente Orden de Trabajo (en lo sucesivo los &quot;Trabajos&quot;), de conformidad con las condiciones, alcances y tarifas establecidos, obligándose a realizarlos con la mayor calidad, seguridad y diligencia profesional."}, {"t": "p", "h": "<b>SEGUNDA. ALCANCE.</b> El alcance de los Trabajos comprenderá de forma enunciativa más no limitativa la ejecución de todas las actividades, mano de obra, suministros de materiales, herramientas, andamios, fletes, supervisiones y limpiezas necesarias para entregar la obra terminada, operando al cien por ciento de su capacidad y a entera satisfacción de <b>EL GRUPO</b>, de conformidad con el proyecto ejecutivo de los Trabajos."}, {"t": "p", "h": "<b>TERCERA. PRECIO.</b> Las partes acuerdan que la presente contratación se realizará bajo el precio estipulado que se encuentra en el Anverso del presente instrumento será fijo, total, inalterable y no estará sujeto a variaciones por incrementos en costos de materiales, mano de obra, inflación o imprevistos de construcción, salvo que exista convenio de modificación por escrito firmado por representantes autorizados de ambas partes."}, {"t": "p", "h": "<b>CUARTA. FORMA DE PAGO.</b> Los pagos se realizarán contra la presentación de estimaciones periódicas de avance de obra aprobadas por el supervisor designado por <b>EL GRUPO</b>, acompañadas de la factura (CFDI) correspondiente que cumpla con todos los requisitos fiscales aplicables. El pago definitivo de finiquito se liberará únicamente contra la firma del Acta de Entrega-Recepción física y formal de los Trabajos a satisfacción total de <b>EL GRUPO</b> o en su caso el Formato de Aceptación de los Trabajos, según corresponda."}, {"t": "p", "h": "<b>QUINTA. ANTICIPOS.</b> En caso de que se pacte el otorgamiento de un anticipo en el Anverso de la OT, por regla general <b>EL GRUPO</b> otorgará a <b>EL CONTRATISTA</b> el 30% (treinta por ciento) de anticipo sobre el monto total de los Trabajos. Dicho porcentaje podrá incrementarse hasta un máximo del 50% (cincuenta por ciento), previa solicitud por escrito de <b>EL PROVEEDOR</b> y sujeto al visto bueno del Gerente de Obras y Mantenimiento, siempre y cuando tal condición se hubiese manifestado desde la Cotización correspondiente. El anticipo otorgado será destinado única y exclusivamente a la adquisición de materiales, movilización e inicio de los Trabajos objeto de este contrato, y será amortizado proporcionalmente en cada una de las estimaciones periódicas que presente <b>EL CONTRATISTA</b>."}, {"t": "p", "h": "<b>SEXTA. VIGENCIA.</b> La vigencia del presente instrumento iniciará en la fecha de su firma en el Anverso y se extenderá hasta la fecha de firma del Acta de Entrega-Recepción de los Trabajos y liquidación total de los saldos pendientes, sin perjuicio de las obligaciones que por su naturaleza deban subsistir tras la terminación del contrato, incluyendo garantías de vicios ocultos y confidencialidad."}, {"t": "p", "h": "<b>SÉPTIMA. PLAZO DE EJECUCIÓN Y PRÓRROGAS.</b> <b>EL CONTRATISTA</b> se obliga a iniciar los Trabajos en la fecha de inicio y a concluirlos a más tardar en la fecha de terminación señalada en el Anverso de la OT. No se admitirá prórroga alguna en el plazo de ejecución salvo por causas graves y justificadas de caso fortuito o fuerza mayor debidamente acreditadas por <b>EL CONTRATISTA</b> y autorizadas expresamente por escrito por <b>EL GRUPO</b> mediante convenio modificatorio."}, {"t": "p", "h": "<b>OCTAVA. MATERIALES.</b> <b>EL CONTRATISTA</b> se obliga de manera estricta a: (a) Suministrar a su costa la totalidad de los materiales, consumibles e insumos requeridos; (b) Garantizar que todos los materiales serán nuevos, originales, de primera calidad, libres de defectos de fabricación o vicios de origen, suficientes para cumplir con el ritmo de obra; (c) Asegurar que los materiales estén plenamente certificados por el fabricante cuando así lo exija la naturaleza de la obra, y que cumplan cabalmente con las Normas Oficiales Mexicanas (NOM) aplicables. Si <b>EL PROVEEDOR</b> instala cualquier material defectuoso, inadecuado o distinto al especificado en el catálogo de conceptos o su cotización, se obliga a sustituirlo y reinstalarlo de forma inmediata por materiales correctos, a su entera costa y subsanar el daño ocasionado, sin que esto justifique retraso alguno en el plazo de entrega."}, {"t": "p", "h": "<b>NOVENA. MANO DE OBRA Y SUPERVISIÓN.</b> <b>EL CONTRATISTA</b> será el único responsable de contratar, dirigir y coordinar a la totalidad del personal que requiera para la ejecución de los Trabajos, garantizando que sea personal técnico calificado, con experiencia probada y que cuente con las herramientas y equipos de protección personal adecuados. Asimismo, <b>EL CONTRATISTA</b> se obliga a mantener a la totalidad de dicho personal al corriente en el pago de sus prestaciones y con el aseguramiento correspondiente, liberando a <b>EL GRUPO</b> de cualquier responsabilidad al respecto. Asimismo, <b>EL CONTRATISTA</b> mantendrá de forma permanente en el sitio de la obra a un supervisor o superintendente de obra con facultades de decisión técnica, quien coordinará las actividades diarias con el residente de obra designado por <b>EL GRUPO</b>."}, {"t": "p", "h": "<b>DÉCIMA. TRABAJOS EXTRAORDINARIOS Y ADICIONALES.</b> En el marco de la realización de los Trabajos, el Gerente de Obras y Mantenimiento o el Residente de Obra correspondiente podrán autorizar la ejecución de trabajos extraordinarios, previa presentación y aprobación de la cotización presentada por <b>EL CONTRATISTA</b>. Asimismo, se podrán realizar movimientos compensados entre los propios conceptos extraordinarios, aditivas, deductivas o cancelaciones. En ningún caso la realización de trabajos adicionales o extraordinarios podrá exceder del 30% (treinta por ciento) del monto originalmente contratado en el Anverso de esta Orden de Trabajo."}, {"t": "p", "h": "<b>DÉCIMOPRIMERA. GARANTÍA DE CALIDAD Y VICIOS OCULTOS.</b> <b>EL CONTRATISTA</b> tiene la obligación de garantizar la calidad de los Trabajos ejecutados y responder por los defectos o vicios ocultos que se presenten. Para tales efectos, las partes acuerdan los siguientes esquemas de garantía:"}, {"t": "p", "h": "<b>(a) Garantía Financiera de Retención:</b> Para respaldar de manera inmediata cualquier reparación, se aplicará una retención del 5% (cinco por ciento) en el último pago o estimación de finiquito a <b>EL CONTRATISTA</b>, o bien, este entregará un cheque de caja que ampare dicho porcentaje a nombre de la razón social de <b>EL GRUPO</b> que conste en el Anverso. Esta retención o cheque tendrá una vigencia obligatoria de 90 (noventa) días naturales contados a partir del día siguiente en que se reciban formalmente los Trabajos."}, {"t": "p", "h": "<b>(b) Garantías de Plazo Extendido por Especialidad:</b> Independientemente de la devolución de la garantía financiera antes mencionada, <b>EL CONTRATISTA</b> responderá directamente a su entera costa por la reparación de fallas, defectos o vicios ocultos bajo los siguientes plazos obligatorios, cuando así corresponda, dependiendo del tipo de trabajos contratados:"}, {"t": "li", "h": "<b>Tres (3) años</b> para fallas o defectos estructurales del inmueble intervenido."}, {"t": "li", "h": "<b>Dos (2) años</b> para trabajos de impermeabilización, aislamiento hídrico y techumbres."}, {"t": "li", "h": "<b>Un (1) año</b> para cualquier otro trabajo, instalación, acabado, cancelería o accesorio objeto de los Trabajos."}, {"t": "p", "h": "Esto, contando a partir del día siguiente en que se reciban formalmente los Trabajos."}, {"t": "p", "h": "Durante la vigencia de estas garantías, <b>EL CONTRATISTA</b> reparará a su costa cualquier defecto detectado dentro de las 48 (cuarenta y ocho) horas siguientes a su notificación. El tiempo que duren las reparaciones no se computará dentro del plazo de la garantía."}, {"t": "p", "h": "<b>DECIMOSEGUNDA. VICIOS OCULTOS.</b> La firma del Acta de Entrega-Recepción o la realización de los pagos por parte de <b>EL GRUPO</b> no liberan a <b>EL CONTRATISTA</b> de responder civil, penal y administrativamente por los vicios ocultos o defectos de construcción que se presenten con posterioridad a la entrega de la obra, obligándose a indemnizar a <b>EL GRUPO</b> por cualquier pérdida o menoscabo patrimonial derivado de los mismos."}, {"t": "p", "h": "<b>DECIMOTERCERA. CORRECCIÓN DE DEFECTOS Y TIEMPOS DE RESPUESTA.</b> En caso de presentarse defectos de calidad, vicios ocultos o fallas durante la vigencia de la obra o de su periodo de garantía, <b>EL CONTRATISTA</b> se obliga a iniciar los trabajos de corrección y reparación dentro de un plazo máximo de 48 (cuarenta y ocho) horas contadas a partir de la notificación por escrito enviada por <b>EL GRUPO</b>, debiendo concluir la reparación definitiva en un plazo máximo de 15 (quince) días naturales posteriores, salvo que por la complejidad técnica justificada del daño se acuerde por escrito un plazo mayor."}, {"t": "p", "h": "<b>DECIMOCUARTA. PENALIZACIONES Y SANCIONES CONTRACTUALES.</b> Se pactan de mutuo acuerdo las siguientes penas convencionales aplicables a <b>EL CONTRATISTA</b>:"}, {"t": "p", "h": "<b>(a) Retraso en la entrega:</b> Equivalente al 0.5% (cero punto cinco) del valor neto total de los trabajos por cada día de retraso en la fecha de terminación señalada en el Anverso, hasta un límite acumulado del 10%."}, {"t": "p", "h": "<b>(b) Abandono o Incumplimiento general:</b> Equivalente al 10% (diez por ciento) del monto total contratado en caso de rescisión por causas imputables a <b>EL CONTRATISTA</b>."}, {"t": "p", "h": "<b>(c) Defectos e instalación de material no autorizado:</b> Equivalente al 5% (cinco por ciento) del valor de la partida afectada por cada evento, independientemente de la obligación de retirar e instalar el material especificado sin costo adicional."}, {"t": "p", "h": "<b>(d) No entregar documentación obligatoria o incumplir REPSE/IMSS/Seguridad:</b> Penalización de $10,000.00 M.N. (Diez mil pesos 00/100 Moneda Nacional) por cada requerimiento omitido, mensualidad vencida o falta a las normas de seguridad del sitio, facultando a <b>EL GRUPO</b> a deducir administrativamente dichas cantidades de las estimaciones pendientes de pago."}, {"t": "p", "h": "<b>DECIMOQUINTA. PENA CONVENCIONAL POR CANCELACIÓN UNILATERAL.</b> Si <b>EL CONTRATISTA</b> cancela de forma unilateral, injustificada o anticipada la ejecución de los trabajos descritos en la OT, una vez que esta haya sido aceptada, pagará a <b>EL GRUPO</b> una pena convencional equivalente al 20% (veinte por ciento) del importe total contratado de la obra, sin perjuicio del derecho de <b>EL GRUPO</b> de exigir la devolución íntegra de los anticipos no amortizados y reclamar judicialmente la indemnización correspondiente por daños y perjuicios."}, {"t": "p", "h": "<b>DECIMOSEXTA. CAUSAS DE RESCISIÓN DIRECTA SIN RESPONSABILIDAD PARA EL GRUPO.</b> <b>EL GRUPO</b> podrá rescindir administrativamente y de pleno derecho la presente OT, sin necesidad de declaración judicial, mediante simple notificación por escrito a <b>EL CONTRATISTA</b>, si este incurre en cualquiera de los siguientes supuestos: (1) Proporcionar información fiscal, técnica o legal falsa; (2) Incurrir en fraude, alteración de estimaciones o cobros indebidos; (3) Retrasos persistentes en el programa de obra; (4) Negarse a corregir trabajos rechazados o defectuosos; (5) No contar con el personal calificado suficiente; (6) Perder el registro REPSE o suspender su vigencia; (7) Incumplir con las obligaciones de registro ante el IMSS; (8) Ser objeto de embargos o huelgas que afecten el desarrollo de los trabajos; (9) Ser declarado en concurso mercantil, quiebra o insolvencia; (10) Ceder, subcontratar o transferir total o parcialmente los derechos de esta OT sin autorización escrita; (11) Abandonar los trabajos por más de 3 días consecutivos; (12) Negarse a reparar fallas o vicios en periodo de garantía; (13) Instalar materiales de inferior calidad o distintos a los autorizados; (14) Ocasionar accidentes o siniestros graves por negligencia técnica o incumplimiento de medidas de seguridad. Por lo que <b>AMBAS PARTES</b> acuerdan que en el supuesto que <b>EL CONTRATISTA</b> incumpla o sea acreedor a una sanción de cualquier índole o bien alguna acción en contra de este, derivado de algún incumplimiento de los anteriormente mencionados, se compromete a sacar a salvo al <b>EL GRUPO</b>, indemnizando de reclamaciones, demandas, citatorios, embargos, créditos fiscales o laudos, reembolsando de inmediato los gastos de defensa legal y representación que <b>EL GRUPO</b> hubiere tenido que realizar."}, {"t": "p", "h": "<b>DECIMOSEPTIMA. EXCLUSIÓN DE RELACIÓN LABORAL Y OBLIGACIONES LABORALES.</b> Las partes manifiestan expresamente que <b>EL CONTRATISTA</b> es uno de carácter independiente a <b>EL GRUPO</b>, por lo que cuenta con personal propio, contratado de forma directa y subordinada bajo su exclusiva cuenta. Por ende, no existe ni existirá vínculo laboral, de subordinación, de seguridad social o de patrón sustituto entre el personal empleado por <b>EL CONTRATISTA</b> y <b>EL GRUPO</b>, ni sus sociedades afiliadas. <b>EL CONTRATISTA</b> se obliga de forma exclusiva a cubrir oportunamente: (1) Salarios y sueldos integrales; (2) Aguinaldos, vacaciones, prima vacacional y dominical; (3) Participación de los Trabajadores en las Utilidades (PTU); (4) Horas extraordinarias laboradas; (5) Finiquitos, indemnizaciones y liquidaciones de su personal; (6) El cumplimiento de todas las obligaciones derivadas de la Ley del Seguro Social y demás disposiciones aplicables, incluyendo el pago de cuotas obrero-patronales al IMSS, aportaciones al INFONAVIT, SAR, impuestos que correspondan y, cuando resulte legalmente aplicable, el registro y cumplimiento de las obligaciones derivadas del SIROC. <b>EL CONTRATISTA</b> asume la total responsabilidad civil, penal, fiscal o administrativa de cualquier conflicto obrero-patronal, debiendo sacar a <b>EL GRUPO</b> en paz y a salvo indemnizando de reclamaciones, demandas, citatorios, embargos, créditos fiscales o laudos, reembolsando de inmediato los gastos de defensa legal y representación que <b>EL GRUPO</b> hubiere tenido que realizar."}, {"t": "p", "h": "<b>DECIMONOVENA. SEGURIDAD, SALUD E HIGIENE.</b> <b>EL CONTRATISTA</b> se obliga a instruir y vigilar que su personal observe estrictamente las políticas internas de seguridad e higiene de <b>EL GRUPO</b>, las Normas Oficiales Mexicanas de la STPS (especialmente NOM-031-STPS sobre construcción) y las directrices de Protección Civil aplicables. Es obligación estricta de <b>EL CONTRATISTA</b> suministrar a su personal todo el Equipo de Protección Personal (EPP) homologado (casco, botas con casquillo, chaleco reflejante, arneses de seguridad, lentes y guantes), prohibiendo el acceso al sitio de obra a cualquier trabajador que carezca de dicho equipo."}, {"t": "p", "h": "<b>VIGESIMA. RESPONSABILIDAD CIVIL Y DAÑOS.</b> <b>EL CONTRATISTA</b> se compromete a sacar a salvo a <b>EL GRUPO</b> de cualquier daño, a los bienes de la propiedad de sus trabajadores, de <b>EL GRUPO</b> o de terceras personas que resulten afectadas por el desarrollo de la obra."}, {"t": "p", "h": "<b>VIGÉSIMOPRIMERA. RESPONSABILIDAD POR DAÑOS A INMUEBLES Y TERCEROS.</b> Todo daño mecánico, hídrico, eléctrico, estructural o estético causado a las instalaciones, áreas comunes, vialidades, colindancias o bienes de <b>EL GRUPO</b>, de sus clientes, arrendatarios o de terceros, que sea originado por negligencia, dolo, impericia o falta de supervisión de <b>EL CONTRATISTA</b> o de sus dependientes, será pagado, reparado y subsanado íntegramente por <b>EL CONTRATISTA</b> a su entera costa, de forma inmediata y a entera satisfacción de <b>EL GRUPO</b>."}, {"t": "p", "h": "<b>VIGÉSIMOQUINTA. PROHIBICIÓN DE CESIÓN.</b> <b>EL CONTRATISTA</b> no podrá ceder, transferir, gravar o disponer en favor de ninguna otra persona física o moral, de forma parcial o total, los derechos y obligaciones derivados de esta OT, ni los derechos de cobro de las facturas o estimaciones devengadas, sin contar previamente con el consentimiento expreso y por escrito emitido por el representante legal de <b>EL GRUPO</b>."}, {"t": "p", "h": "<b>VIGÉSIMOSEXTA. SUBCONTRATACIÓN LIMITADA.</b> Queda estrictamente prohibida la subcontratación de los trabajos contratados, salvo autorización expresa, por <b>EL GRUPO</b>. En caso de autorizarse la subcontratación, <b>EL CONTRATISTA</b> asumirá la total responsabilidad técnica y legal de los trabajos realizados por el subcontratista, siendo el único interlocutor frente a <b>EL GRUPO</b>."}, {"t": "p", "h": "<b>VIGÉSIMOSEPTIMA. SUPERVISIÓN E INSPECCIÓN DE TRABAJOS.</b> <b>EL GRUPO</b>, a través de sus ingenieros, arquitectos o residentes de obra designados, tendrá en todo momento el derecho de ingresar libremente a los frentes de obra, inspeccionar los procesos constructivos, auditar la procedencia de los materiales y revisar el avance de los Trabajos, pudiendo rechazar y ordenar la demolición o reconstrucción de aquellas partes de la obra que no cumplan con las especificaciones técnicas contratadas."}, {"t": "p", "h": "<b>VIGÉSIMO OCTAVA. RECEPCIÓN DE LOS TRABAJOS Y CIERRE.</b> Una vez concluidos físicamente los Trabajos, su cierre y recepción formal se sujetará a las siguientes reglas según su presupuesto antes de IVA: (a) Si el presupuesto de contratación supera los $999,000.00 M.N. (Novecientos noventa y nueve mil pesos 00/100 Moneda Nacional): Se deberá formalizar obligatoriamente un Acta de Entrega-Recepción (Anexo 4 de las Políticas para la contratación de obras, construcciones y mantenimientos de El GRUPO) en la que participen <b>EL CONTRATISTA</b> y la Gerencia de Obras y Mantenimiento, dejando constancia de los trabajos realizados y el finiquito. (b) Si el presupuesto de contratación es igual o menor a dicho monto: Bastará con el llenado del formato de recepción y aceptación de los trabajos que establezca la Gerencia de Obras y Mantenimiento, gestionando la conformidad del Área Usuaria. El documento que corresponda según el monto será requisito indispensable para que la Gerencia de Obras y Mantenimiento gestione el pago final o finiquito en el Portal de Proveedores."}, {"t": "p", "h": "<b>VIGÉSIMONOVENA. TERMINACIÓN ANTICIPADA POR CONVENIENCIA.</b> <b>EL GRUPO</b> se reserva el derecho de dar por terminado de forma anticipada el presente contrato en cualquier momento y por razones de conveniencia comercial o presupuestal, mediante notificación por escrito entregada a <b>EL CONTRATISTA</b> con 15 (quince) días naturales de anticipación. En tal supuesto, <b>EL GRUPO</b> pagará únicamente a <b>EL CONTRATISTA</b> los conceptos de obra efectivamente ejecutados y aprobados por la supervisión a la fecha de la notificación, sin que proceda reclamación alguna por utilidad esperada o indemnización adicional."}, {"t": "p", "h": "<b>TRIGÉSIMA. JURISDICCIÓN Y LEGISLACIÓN APLICABLE.</b> Para todo lo relativo a la interpretación, cumplimiento, rescisión o controversia derivada de la presente Orden de Trabajo, las partes se someten expresamente a la aplicación de las leyes civiles y comerciales vigentes en el Estado de Aguascalientes y a la competencia de los tribunales correspondientes de la Ciudad de Aguascalientes, Aguascalientes, renunciando expresamente a cualquier otro fuero o jurisdicción que por razón de sus domicilios presentes o futuros pudiera corresponderles."}];
+const $=id=>document.getElementById(id);
+const KEY='cge_orden_trabajo_actual',SEQ='cge_ot_seq',KCON='cge_ot_contratistas',KRAZ='cge_ot_razones';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fFecha=v=>{if(!v)return '';const[a,m,d]=v.split('-');return `${d}/${m}/${a}`};
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const mon=n=>'$ '+n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const CONF=['contratista','repse','persona','rep','regpat','rfc','domfis','repsefolio','repseact','escritura','volumen','escfecha','notario','notaria','notciudad','idtipo','idnum','acta','firmaCon'];
+function sigNum(){const y=new Date().getFullYear(),s=lj(SEQ,{});s[y]=(s[y]||0)+1;localStorage.setItem(SEQ,JSON.stringify(s));return `OT-${y}-${String(s[y]).padStart(3,'0')}`}
+function blanco(){return{num:sigNum(),fecha:hoy(),razon:'',area:'Gerencia de Obras y Mantenimiento',contratista:'',repse:'',lugar:'',rows:[{ref:'1',desc:'',cant:'',uni:'',pu:''}],iva:16,inicio:'',fin:'',antT:'No aplica',antV:'',cond:'',firmaGrupo:'',cargoGrupo:'',firmaCon:'',persona:'moral',rep:'',regpat:'',rfc:'',domfis:'',repsefolio:'',repseact:'',escritura:'',volumen:'',escfecha:'',notario:'',notaria:'',notciudad:'',idtipo:'',idnum:'',acta:'',rub:true}}
+let S=lj(KEY,null);if(!S||!S.rows){S=blanco();guardar()}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let mT;function msg(t,ms){$('msg').textContent=t;clearTimeout(mT);if(ms!==0)mT=setTimeout(()=>$('msg').textContent='',ms||3500)}
+
+/* ---- cálculos ---- */
+const imp=r=>num(r.cant)*num(r.pu);
+const sub=()=>S.rows.reduce((a,r)=>a+imp(r),0);
+const ivaM=()=>sub()*num(S.iva)/100, tot=()=>sub()+ivaM();
+function plazo(){if(!S.inicio||!S.fin)return '';const d=Math.round((new Date(S.fin)-new Date(S.inicio))/864e5)+1;return d>0?d:''}
+function antTxt(){if(S.antT==='No aplica')return 'No aplica';if(S.antT==='Porcentaje'){const p=num(S.antV);return p?`${p}% del monto total (${mon(tot()*p/100)})`:''}const m=num(S.antV);return m?mon(m):''}
+
+/* ---- campos ---- */
+const F=(k,ph,cls)=>`<span class="f${cls?' '+cls:''}" contenteditable="true" spellcheck="false" data-k="${k}" data-ph="${esc(ph)}">${esc(S[k]||'')}</span>`;
+function claus(h){return h.replace(/\{\{(\w+)\|([^}]*)\}\}/g,(m,k,ph)=>F(k,ph)).replace('{{porrep}}',S.persona==='fisica'?', por su propio derecho':', por conducto de su representante legal')}
+const pie=(n,t,rev)=>`<div class="pie"><span>Orden de Trabajo ${esc(S.num||'')} · ${rev?'Reverso':'Anverso'}</span>${rev&&S.rub?'<span class="rb"><span>Rúbrica EL GRUPO</span><span>Rúbrica EL CONTRATISTA</span></span>':''}<span>Página ${n} de ${t}</span></div>`;
+
+function anverso(){
+ const rows=S.rows.map((r,i)=>`<tr><td class="c">${F2(i,'ref','#')}</td><td class="rel">${F2(i,'desc','Descripción del trabajo, servicio o material')}${S.rows.length>1?`<button class="xbtn np del" data-del="${i}" title="Quitar renglón">×</button>`:''}</td><td class="c">${F2(i,'cant','0')}</td><td class="c">${F2(i,'uni','Unidad')}</td><td class="n">${F2(i,'pu','0.00')}</td><td class="n" data-imp="${i}">${imp(r)?mon(imp(r)):'—'}</td></tr>`).join('');
+ return `<div class="ct" id="anv">
+ <div class="hd"><img src="${LOGO}" alt="Grupo CGE"><div class="tt"><b>GRUPO CGE</b><strong>ORDEN DE TRABAJO</strong><small>ANVERSO</small></div><div></div></div>
+ <table class="dt"><tr><td class="l">Núm. de Orden:</td><td>${F('num','OT-AAAA-000')}</td><td class="l">Fecha de Emisión:</td><td><input type="date" class="in" data-k="fecha" value="${esc(S.fecha)}"></td></tr>
+ <tr><td class="l">Razón Social Contratante:</td><td>${F('razon','Razón social de Grupo CGE')}</td><td class="l">Área Solicitante:</td><td>${F('area','Área')}</td></tr>
+ <tr><td class="l">Contratista:</td><td>${F('contratista','Razón social o nombre del proveedor')}</td><td class="l">Registro REPSE Núm:</td><td>${F('repse','Número STPS o N/A')}</td></tr>
+ <tr><td class="l">Lugar de realización de los Trabajos:</td><td colspan="3">${F('lugar','Dirección completa / datos de escrituración del inmueble')}</td></tr></table>
+ <div class="sec">DESCRIPCIÓN DE LOS TRABAJOS Y ESPECIFICACIONES</div>
+ <p class="intro">Con base en la propuesta técnica y cotización presentada por EL CONTRATISTA, se solicita la ejecución de los siguientes conceptos de obra o mantenimiento. Se anexa según corresponda: catálogo de conceptos, planos, proyecto arquitectónico, proyecto ejecutivo y/o cotización, mismos que se tienen por reproducidos como si a la letra se insertasen en el presente instrumento.</p>
+ <table class="cx" id="cx"><colgroup><col style="width:38px"><col><col style="width:52px"><col style="width:58px"><col style="width:96px"><col style="width:104px"></colgroup>
+ <tr><th>Ref.</th><th>Descripción detallada del trabajo, servicios y materiales específicos</th><th>Cant.</th><th>Unidad</th><th>P. Unitario</th><th>Importe</th></tr>${rows}
+ <tr class="tt"><td colspan="5" class="lb">Subtotal:</td><td class="n" id="tS">${mon(sub())}</td></tr>
+ <tr class="tt"><td colspan="5" class="lb">I.V.A. (<span class="f" contenteditable="true" data-k="iva" data-ph="16">${esc(S.iva)}</span>%):</td><td class="n" id="tI">${mon(ivaM())}</td></tr>
+ <tr class="tt tn"><td colspan="5" class="lb">Monto Total Neto:</td><td class="n" id="tT">${mon(tot())}</td></tr></table>
+ <button class="add np" id="addr">＋ Agregar concepto</button>
+ <table class="dt" style="margin-top:10px"><tr><td class="l">Fecha de Inicio:</td><td><input type="date" class="in" data-k="inicio" value="${esc(S.inicio)}"></td><td class="l">Fecha de Conclusión:</td><td><input type="date" class="in" data-k="fin" value="${esc(S.fin)}"></td></tr>
+ <tr><td class="l">Plazo de Ejecución:</td><td colspan="3" id="plz">${plazo()?plazo()+' días naturales':'<span style="color:#B45309">[ se calcula con las fechas ]</span>'}</td></tr>
+ <tr><td class="l">Anticipo Pactado:</td><td colspan="3"><select class="in np" data-k="antT" style="width:auto;margin-right:8px;color:#1E3A8A">${['No aplica','Porcentaje','Monto'].map(o=>`<option${S.antT===o?' selected':''}>${o}</option>`).join('')}</select>${S.antT==='No aplica'?'':F('antV',S.antT==='Porcentaje'?'%':'$ monto')+(S.antT==='Porcentaje'?'%':'')} <span id="antx">${S.antT==='No aplica'?'No aplica':(S.antT==='Porcentaje'&&num(S.antV)?' → '+mon(tot()*num(S.antV)/100):'')}</span></td></tr>
+ <tr><td class="l">Condiciones de Pago:</td><td colspan="3">${F('cond','Detallar contra estimaciones aprobadas, facturación y retención aplicable','b')}</td></tr></table>
+ <div class="sec" style="margin-top:12px">DECLARACIÓN DE ADHESIÓN Y FIRMA DE CONFORMIDAD</div>
+ <div class="decl">"EL PROVEEDOR" manifiesta bajo protesta de decir verdad que conoce, comprende, acepta de absoluta conformidad y se obliga a cumplir en su integridad con las Declaraciones y el Clausulado General de Contratación impresos al reverso de esta Orden de Trabajo, firmando el anverso y reverso del documento en señal de plena vinculación legal y libre voluntad.</div>
+ <div class="fr"><div><b>Por "EL GRUPO"</b><div class="ln">${F('firmaGrupo','Nombre')}<br>${F('cargoGrupo','Cargo')}</div><small>Nombre, cargo y firma de autorización</small></div>
+ <div><b>Por "EL CONTRATISTA"</b><div class="ln">${F('firmaCon','Nombre')}</div><small>Nombre y firma del representante legal / persona física</small></div></div>
+ </div>`}
+const F2=(i,c,ph)=>`<span class="f${c==='desc'?' b':''}" contenteditable="true" spellcheck="${c==='desc'}" data-r="${i}" data-c="${c}" data-ph="${esc(ph)}">${esc(S.rows[i][c]||'')}</span>`;
+
+function bloques(){const b=[`<p class="rt">TÉRMINOS Y CONDICIONES GENERALES DE CONTRATACIÓN (REVERSO)</p>`,`<p class="rs">ORDEN DE TRABAJO - CONTRATO DE ADHESIÓN DE OBRA, CONSTRUCCIÓN Y SERVICIOS ESPECIALIZADOS</p>`];
+ CLAUS.forEach(c=>{if(c.c&&c.c!==S.persona)return;const h=claus(c.h);b.push(c.t==='h'?`<p class="rh">${h}</p>`:c.t==='sh'?`<p class="rsh">${h}</p>`:c.t==='li'?`<p class="rli">${h}</p>`:`<p>${h}</p>`)});
+ b.push(`<div class="fr" style="margin-top:18px"><div><b>Por "EL GRUPO"</b><div class="ln">${esc(S.firmaGrupo||'')}${S.cargoGrupo?'<br>'+esc(S.cargoGrupo):''}&nbsp;</div><small>Nombre, cargo y firma</small></div><div><b>Por "EL CONTRATISTA"</b><div class="ln">${esc(S.firmaCon||'')}&nbsp;</div><small>Nombre y firma</small></div></div>`);return b}
+
+function render(){
+ const y=scrollY,w=$('wrap');w.innerHTML='';
+ const p1=document.createElement('div');p1.className='pg';p1.innerHTML=anverso();w.appendChild(p1);
+ // reverso: reparte los bloques en hojas carta
+ const pags=[];let pg=null,ct=null;const nueva=()=>{pg=document.createElement('div');pg.className='pg';ct=document.createElement('div');ct.className='ct';pg.appendChild(ct);w.appendChild(pg);pags.push(pg)};nueva();
+ const lim=1056-46-64-(S.rub?14:0);
+ bloques().forEach(h=>{const t=document.createElement('template');t.innerHTML=h;const el=t.content.firstElementChild;ct.appendChild(el);const alto=()=>{const l=ct.lastElementChild;return l.offsetTop-ct.offsetTop+l.offsetHeight};if(alto()>lim-46&&ct.children.length>1){el.remove();nueva();ct.appendChild(el)}});
+ const T=pags.length+1;p1.insertAdjacentHTML('beforeend',pie(1,T,false));pags.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pie(i+2,T,true)));
+ const a=$('anv');if(a.scrollHeight>a.clientHeight+2)msg('El anverso ya no cabe en una hoja: resume la descripción o refiere a la cotización anexa',0);else if($('msg').textContent.startsWith('El anverso'))msg('');
+ scrollTo(0,y)}
+
+/* ---- edición ---- */
+const W=$('wrap');
+W.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.r!=null){const r=S.rows[+t.dataset.r];r[t.dataset.c]=t.textContent;guardar();totales();return}
+ const k=t.dataset.k;if(!k)return;S[k]=t.tagName==='INPUT'||t.tagName==='SELECT'?t.value:t.textContent;guardar();
+ W.querySelectorAll(`[data-k="${k}"]`).forEach(o=>{if(o!==t&&o.classList.contains('f'))o.textContent=S[k]});
+ if(k==='iva'||k==='antV')totales();
+ if(k==='inicio'||k==='fin'){const p=plazo();$('plz').innerHTML=p?p+' días naturales':'<span style="color:#B45309">[ se calcula con las fechas ]</span>'}
+ if(k==='antT')render();
+ if(k==='num')W.querySelectorAll('.pie span:first-child').forEach(s=>s.textContent=s.textContent.replace(/Orden de Trabajo .*? ·/,'Orden de Trabajo '+S.num+' ·'))});
+function revisaHojas(){const lim=1056-46-64-(S.rub?14:0)-46;const sobra=[...W.querySelectorAll('.pg .ct')].slice(1).some(ct=>{const l=ct.lastElementChild;return l&&l.offsetTop-ct.offsetTop+l.offsetHeight>lim});
+ const a=$('anv');if(a&&a.scrollHeight>a.clientHeight+2)msg('El anverso ya no cabe en una hoja: resume la descripción o refiere a la cotización anexa',0);else if($('msg').textContent.startsWith('El anverso'))msg('');
+ if(sobra){const f=document.activeElement,k=f&&f.dataset&&(f.dataset.k?'[data-k="'+f.dataset.k+'"]':f.dataset.r!=null?'[data-r="'+f.dataset.r+'"][data-c="'+f.dataset.c+'"]':'');render();if(k){const n=W.querySelector(k);n&&n.focus()}}}
+W.addEventListener('focusout',e=>{const t=e.target;if(t.classList&&t.classList.contains('f'))setTimeout(revisaHojas,0);
+ if(t.dataset&&(t.dataset.c==='pu'||t.dataset.c==='cant'||t.dataset.k==='antV')&&t.textContent.trim()){const v=num(t.textContent);if(t.dataset.c==='pu'){t.textContent=v.toFixed(2);S.rows[+t.dataset.r].pu=t.textContent;guardar()}}});
+W.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.classList.contains('f')&&!t.classList.contains('b')){e.preventDefault();t.blur()}});
+W.addEventListener('paste',e=>{const t=e.target.closest('.f');if(!t)return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+W.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){S.rows.splice(+d.dataset.del,1);guardar();render();return}
+ if(e.target.id==='addr'){S.rows.push({ref:String(S.rows.length+1),desc:'',cant:'',uni:'',pu:''});guardar();render();const c=W.querySelector(`[data-r="${S.rows.length-1}"][data-c="desc"]`);c&&c.focus()}});
+function totales(){S.rows.forEach((r,i)=>{const c=W.querySelector(`[data-imp="${i}"]`);if(c)c.textContent=imp(r)?mon(imp(r)):'—'});$('tS').textContent=mon(sub());$('tI').textContent=mon(ivaM());$('tT').textContent=mon(tot());const a=$('antx');if(a)a.textContent=S.antT==='Porcentaje'&&num(S.antV)?' → '+mon(tot()*num(S.antV)/100):(S.antT==='No aplica'?'No aplica':'')}
+
+/* ---- barra propia ---- */
+function catCon(){const L=lj(KCON,[]);$('selCon').innerHTML='<option value="">Catálogo de contratistas…</option>'+L.map((c,i)=>`<option value="${i}">${esc(c.contratista)}</option>`).join('')+(L.length?'<option value="__del">🗑 Quitar el contratista actual del catálogo</option>':'')}
+function catRaz(){const L=lj(KRAZ,[]);$('selRaz').innerHTML='<option value="">Razón social de Grupo CGE…</option>'+L.map((r,i)=>`<option value="${i}">${esc(r)}</option>`).join('')+'<option value="__add">＋ Guardar la razón social actual</option>'+(L.length?'<option value="__del">🗑 Quitar la razón social actual</option>':'')}
+$('selCon').onchange=e=>{const v=e.target.value,L=lj(KCON,[]);e.target.value='';if(v==='__del'){const i=L.findIndex(c=>c.contratista.trim().toLowerCase()===S.contratista.trim().toLowerCase());if(i<0)return msg('Ese contratista no está en el catálogo');L.splice(i,1);localStorage.setItem(KCON,JSON.stringify(L));catCon();return msg('Quitado del catálogo')}if(v==='')return;CONF.forEach(k=>{if(L[+v][k]!==undefined)S[k]=L[+v][k]});guardar();$('persona').value=S.persona;render();msg('Datos de «'+S.contratista+'» cargados')};
+$('btnCon').onclick=()=>{if(!S.contratista.trim())return msg('Escribe primero el nombre del contratista');const L=lj(KCON,[]),o={};CONF.forEach(k=>o[k]=S[k]);const i=L.findIndex(c=>c.contratista.trim().toLowerCase()===S.contratista.trim().toLowerCase());if(i>=0)L[i]=o;else L.push(o);L.sort((a,b)=>a.contratista.localeCompare(b.contratista,'es'));localStorage.setItem(KCON,JSON.stringify(L));catCon();msg(i>=0?'Contratista actualizado en el catálogo':'Contratista guardado en el catálogo')};
+$('selRaz').onchange=e=>{const v=e.target.value,L=lj(KRAZ,[]);e.target.value='';if(v==='')return;if(v==='__add'){if(!S.razon.trim())return msg('Escribe primero la razón social en la hoja');if(!L.includes(S.razon.trim()))L.push(S.razon.trim());L.sort();localStorage.setItem(KRAZ,JSON.stringify(L));catRaz();return msg('Razón social guardada')}if(v==='__del'){const i=L.indexOf(S.razon.trim());if(i<0)return msg('Esa razón social no está guardada');L.splice(i,1);localStorage.setItem(KRAZ,JSON.stringify(L));catRaz();return msg('Quitada')}S.razon=L[+v];guardar();render()};
+$('persona').onchange=e=>{S.persona=e.target.value;guardar();render()};
+$('rub').onchange=e=>{S.rub=e.target.checked;guardar();render()};
+$('nv').onclick=()=>{if(!confirm('¿Empezar una orden de trabajo nueva? Se conservan la razón social, el área y quien firma por EL GRUPO.'))return;const k={razon:S.razon,area:S.area,firmaGrupo:S.firmaGrupo,cargoGrupo:S.cargoGrupo,rub:S.rub};S=Object.assign(blanco(),k);guardar();sync();render();msg('Orden nueva: '+S.num)};
+$('gu').onclick=()=>dl(new Blob([JSON.stringify(Object.assign({app:'orden-trabajo',v:1},S),null,1)],{type:'application/json'}),'json');
+$('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(d.app&&d.app!=='orden-trabajo')throw new Error('ese archivo es de otra app');delete d.app;delete d.v;S=Object.assign(blanco(),d);if(d.num)S.num=d.num;guardar();sync();render();msg('Orden abierta')}).catch(err=>alert('No se pudo abrir: '+err.message))};
+$('im').onclick=()=>{document.activeElement&&document.activeElement.blur();setTimeout(()=>print(),60)};
+function nombreArch(){return ('Orden de Trabajo '+(S.num||'')+(S.contratista?' - '+S.contratista:'')).replace(/[\\/:*?"<>|]/g,'').trim()}
+function dl(b,ext){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArch()+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function sync(){$('persona').value=S.persona;$('rub').checked=!!S.rub}
+
+/* ---- copia limpia de cada hoja (para PDF y Word) ---- */
+function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
+ const o=[...p.querySelectorAll('input,select')];c.querySelectorAll('input,select').forEach((i,n)=>{const s=document.createElement('span');s.textContent=i.type==='date'?fFecha(o[n].value):o[n].value;i.replaceWith(s)});
+ c.querySelectorAll('.f').forEach(f=>{f.removeAttribute('contenteditable');if(!f.textContent.trim()){f.textContent='________________';f.classList.add('vac')}});
+ c.querySelectorAll('[data-k="antV"]').forEach(f=>{if(S.antT==='No aplica')f.remove()});return c}
+$('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();await new Promise(r=>setTimeout(r,40));b.disabled=true;const old=b.textContent;b.textContent='Generando…';
+ try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}';const pgs=[...document.querySelectorAll('#wrap .pg')],CW=1632,CH=2112,imgs=[];
+  for(const p of pgs){const c=limpia(p);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1056"><foreignObject width="816" height="1056"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
+   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.drawImage(im,0,0,CW,CH);
+   imgs.push(new Uint8Array(await(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9))).arrayBuffer()))}
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;const push=v=>{if(typeof v=='string')v=enc.encode(v);parts.push(v);len+=v.length},obj=(i,fn)=>{off[i]=len;push(`${i} 0 obj\n`);fn();push('\nendobj\n')};
+  const n=imgs.length,kids=imgs.map((_,i)=>`${3+i*3} 0 R`).join(' ');push('%PDF-1.4\n');obj(1,()=>push('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>push(`<</Type/Pages/Count ${n}/Kids[${kids}]>>`));
+  imgs.forEach((q,i)=>{const P=3+i*3,cs='q 612 0 0 792 0 0 cm /Im0 Do Q';obj(P,()=>push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</Im0 ${P+2} 0 R>>>>/Contents ${P+1} 0 R>>`));obj(P+1,()=>push(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`));obj(P+2,()=>{push(`<</Type/XObject/Subtype/Image/Width ${CW}/Height ${CH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${q.length}>>\nstream\n`);push(q);push('\nendstream')})});
+  const N=3+n*3,xr=len;push(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)push(String(off[i]).padStart(10,'0')+' 00000 n \n');push(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  dl(new Blob(parts,{type:'application/pdf'}),'pdf');msg('PDF descargado ('+n+' páginas)')}catch(e){alert('No se pudo generar el PDF: '+e.message)}b.disabled=false;b.textContent=old};
+$('wd').onclick=()=>{document.activeElement&&document.activeElement.blur();const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.pg{width:auto;height:auto;box-shadow:none;padding:0;overflow:visible}.pie{display:none}.ct{height:auto;overflow:visible}.hd{display:block;text-align:center}.hd img{width:70px;height:70px}';
+ const body=[...document.querySelectorAll('#wrap .pg')].map((p,i)=>`<div class="pg">${limpia(p).innerHTML}</div>${i?'':'<br style="page-break-before:always">'}`).join('');
+ dl(new Blob(['﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(nombreArch())+'</title><style>@page{size:8.5in 11in;margin:.6in}'+css+'</style></head><body>'+body+'</body></html>'],{type:'application/msword'}),'doc');msg('Documento de Word descargado')};
+catCon();catRaz();sync();render();
+</script>
+
+<!-- ===== Estándar UI Grupo CGE ===== -->
+<script id="cge-app">window.CGE_APP={
+ id:'ot', nombre:'Orden de Trabajo', nuevoTit:'Nueva orden de trabajo',
+ slots:{proy:1,nuevo:1,pres:1},
+ nuevo:'#nv',
+ proyectos:{leer:function(){try{return JSON.parse(JSON.stringify(S))}catch(e){return JSON.parse(localStorage.getItem('cge_orden_trabajo_actual')||'null')}},archivo:'#fi',
+   envolver:function(d){return Object.assign({app:'orden-trabajo',v:1},d)}, desenvolver:function(d){var c=Object.assign({},d);delete c.app;delete c.v;return c},
+   nombre:function(d){return d&&[d.num,d.contratista].filter(Boolean).join(' · ')}},
+ exportar:[{h:'PDF'},{t:'Exportar PDF',s:'Anverso y reverso, tamaño carta',i:'pdf',f:'#pr'},{t:'Imprimir',i:'print',f:'#im'},{h:'Documento'},{t:'Word (.doc)',s:'Para ajustar el texto en Word',i:'file',f:'#wd'}],
+ ajustes:[['Abrir archivo (.json)…',function(){document.getElementById('fi').click()},'upload'],['Guardar como archivo (.json)…','#gu','download']],
+ barra:['txt:Contratista:'],
+ row2:{izq:['#selCon','#btnCon','#selRaz'], der:['#msg','#rub']},
+ ocultar:'header.tb'
+};</script>
+<script id="cge-ui">/* ==== Estándar UI Grupo CGE v1 (estandar-ui-cge.json · 2026-12-16) ====
+   Barra estándar, Mis proyectos, ＋ Nuevo, Exportar como, Ajustes, tema, Presentar / Pantalla completa,
+   panel lateral, burbuja de Notas y desenfoque + transición en todas las ventanas.
+   Cada app define window.CGE_APP (adaptador) antes de este bloque. */
+(function () {
+  'use strict';
+  var A = window.CGE_APP; if (!A || window.__cgeUI) return; window.__cgeUI = 1;
+  var ICO = {"apps": "0 0 24 24|<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />", "panel": "0 0 24 24|<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M9 3v18\" />", "folder": "0 0 24 24|<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "plus": "0 0 24 24|<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "undo": "0 0 24 24|<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "redo": "0 0 24 24|<path d=\"m15 14 5-5-5-5\" /> <path d=\"M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13\" />", "play": "0 0 24 24|<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "full": "0 0 24 24|<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" /> <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" /> <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" /> <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />", "settings": "0 0 24 24|<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "moon": "0 0 24 24|<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "0 0 24 24|<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "note": "0 0 24 24|<path d=\"M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z\" /> <path d=\"M15 3v5a1 1 0 0 0 1 1h5\" />", "download": "0 0 24 24|<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "upload": "0 0 24 24|<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "save": "0 0 24 24|<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "print": "0 0 24 24|<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "search": "0 0 24 24|<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "copy": "0 0 24 24|<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "trash": "0 0 24 24|<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "x": "0 0 24 24|<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "file": "0 0 24 24|<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "pdf": "0 0 24 24|<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M11 18h2\" /> <path d=\"M12 12v6\" /> <path d=\"M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5\" />", "sheet": "0 0 24 24|<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\" /> <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\" /> <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\" /> <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\" />", "zip": "0 0 24 24|<path d=\"M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M8 12v-1\" /> <path d=\"M8 18v-2\" /> <path d=\"M8 7V6\" /> <circle cx=\"8\" cy=\"20\" r=\"2\" />", "image": "0 0 24 24|<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "check": "0 0 24 24|<path d=\"M20 6 9 17l-5-5\" />", "edit": "0 0 24 24|<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "more": "0 0 24 24|<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "history": "0 0 24 24|<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" />", "list": "0 0 24 24|<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />", "chart": "0 0 24 24|<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "lock": "0 0 24 24|<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "eye": "0 0 24 24|<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "calendar": "0 0 24 24|<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "mail": "0 0 24 24|<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />", "refresh": "0 0 24 24|<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "palette": "0 0 24 24|<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "help": "0 0 24 24|<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />"};
+  var POS = { apps: 78, panel: 34, nombre: 250, proy: 130, nuevo: 96, undo: 34, redo: 34, full: 34, pres: 34, tema: 34, ajustes: 34, exportar: 170 };
+  var HUB = A.hub || '../menu/index.html';
+  var ID = A.id;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function lj(k, d) { try { var v = JSON.parse(ls(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function ic(k, s) { var v = ICO[k]; if (!v) return ''; var p = v.split('|'); return '<svg viewBox="' + p[0] + '" width="' + (s || 16) + '" height="' + (s || 16) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p.slice(1).join('|') + '</svg>'; }
+  function el(t, a, h) { var e = document.createElement(t); for (var k in (a || {})) e.setAttribute(k, a[k]); if (h != null) e.innerHTML = h; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function clickSel(s) { var e = typeof s === 'function' ? s() : (typeof s === 'string' ? findEl(s) : s); if (e) { e.click(); return true; } toast('Esa opción no está disponible en esta vista'); return false; }
+  /* "#id" | "txt:Texto" | "txt:Texto@scope" */
+  function findEl(s) {
+    if (!s) return null; if (typeof s !== 'string') return s;
+    if (s.indexOf('txt:') === 0) { var p = s.slice(4).split('@'); return $$((p[1] || '') + ' button,' + (p[1] || '') + ' a,' + (p[1] || '') + ' label').filter(function (b) { return !b.classList.contains('cge-b') && !b.closest('.cge-ov,#cge-nb') && !(b.parentNode && proxys.some(function (x) { return x.b === b; })) && b.textContent.trim().indexOf(p[0]) === 0; })[0] || null; }
+    try { return $(s); } catch (e) { return null; }
+  }
+  function act(a) { return function () { if (typeof a === 'function') a(); else clickSel(a); }; }
+  var on = function (k) { var f = A.slots && A.slots[k]; return f !== false && f !== undefined; };
+  function dl(blob, name) { var a = el('a', { href: URL.createObjectURL(blob), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+  function hoy() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fFecha(t) { try { return new Date(t).toLocaleString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+
+  /* ---------------- Estilos ---------------- */
+  var CSS = [
+    ':root{--cge-font:"Barlow","Segoe UI",system-ui,sans-serif;--cge-hfont:"Barlow Condensed","Arial Narrow","Segoe UI",sans-serif;--cge-fs:14px;--cge-bg:#EEF1F4;--cge-sf:#fff;--cge-sf2:#F4F6F8;--cge-ln:#D3DAE1;--cge-tx:#1C232B;--cge-mu:#5E6B78;--cge-acc:#B9800A;--cge-acctx:#1C232B;--cge-pri:var(--cge-acc);--cge-ok:#1E8A55;--cge-danger:#C93C3C;--cge-rad:6px;--cge-mrad:10px;--cge-bh:32px;--cge-barh:56px;--cge-r2h:44px;--cge-stripe:4px;--cge-blur:6px;--cge-dim:rgba(10,14,18,.45);--cge-dur:200ms;--cge-ease:cubic-bezier(.2,.8,.2,1);--cge-sh:0 24px 60px rgba(15,23,42,.28);--cge-top:60px;--cge-barbg:var(--cge-bg);--cge-bartx:var(--cge-tx);--cge-barmu:var(--cge-mu);--cge-barbtn:var(--cge-sf2);--cge-barln:var(--cge-ln);--cge-barhov:var(--cge-ln);--cge-from:scale(.96)}',
+    /* barra */
+    '#cge-bar{position:fixed;left:0;right:0;top:0;height:var(--cge-barh);z-index:9000;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;background:var(--cge-barbg);color:var(--cge-bartx);font:600 var(--cge-fs)/1 var(--cge-font)}',
+    '#cge-stripe{position:fixed;left:0;right:0;top:calc(var(--cge-top) - var(--cge-stripe));height:var(--cge-stripe);z-index:9001;pointer-events:none}',
+    'html[data-cge-franja=rayas] #cge-stripe{background:repeating-linear-gradient(135deg,var(--cge-acc) 0 12px,transparent 12px 24px);opacity:.9}',
+    'html[data-cge-franja=linea] #cge-stripe{background:var(--cge-acc)}html[data-cge-franja=ninguna] #cge-stripe{background:var(--cge-ln);height:1px;top:calc(var(--cge-top) - 1px)}',
+    '#cge-bar *,#cge-row2 *{box-sizing:border-box}',
+    '#cge-bar .cge-slot{flex:none;display:flex;align-items:center;height:var(--cge-bh)}#cge-bar .cge-slot.vac{visibility:hidden}',
+    '#cge-bar .cge-own,#cge-row2 .cge-own{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}',
+    '#cge-bar .cge-own{flex:1;padding-left:8px}',
+    '#cge-bar .cge-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;height:var(--cge-bh);padding:0 10px;border-radius:var(--cge-rad);border:1px solid var(--cge-barln);background:var(--cge-barbtn);color:var(--cge-bartx);font:600 calc(var(--cge-fs) + 2px)/1 var(--cge-hfont);letter-spacing:.01em;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .15s,filter .15s}',
+    '#cge-bar .cge-b:hover{background:var(--cge-barhov)}#cge-bar .cge-b:active{transform:translateY(1px)}',
+    '#cge-bar a.cge-b{padding:0 6px;gap:6px}#cge-bar .cge-b.ib{padding:0}#cge-bar .cge-b.on{background:var(--cge-acc);border-color:var(--cge-acc);color:var(--cge-acctx)}',
+    '#cge-bar .cge-b.pri,#cge-bar .cge-b.nuevo{background:var(--cge-acc);border-color:var(--cge-acc);color:var(--cge-acctx)}#cge-bar .cge-b.pri:hover,#cge-bar .cge-b.nuevo:hover{filter:brightness(1.08)}',
+    'html[data-cge-nuevo=verde] #cge-bar .cge-b.nuevo{background:var(--cge-ok);border-color:var(--cge-ok);color:#fff}',
+    '#cge-bar .cge-b:disabled{opacity:.4;cursor:default}#cge-bar .cge-b .lb{overflow:hidden;text-overflow:ellipsis}',
+    '#cge-bar .cge-nm{width:100%;height:var(--cge-bh);display:flex;flex-direction:column;justify-content:center;min-width:0}',
+    '#cge-bar .cge-nm small{font:600 11px/1.1 var(--cge-font);color:var(--cge-barmu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    'html body #cge-bar .cge-nm input,html body #cge-bar .cge-nm .cge-nmt{all:unset;display:block;width:100%;font:600 calc(var(--cge-fs) + 4px)/1.15 var(--cge-hfont);color:var(--cge-bartx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;cursor:text}',
+    'html body #cge-bar .cge-nm input:focus{outline:1px dashed var(--cge-acc);outline-offset:2px}',
+    /* controles propios de la app dentro de la barra y de la fila 2 */
+    'html body :is(#cge-bar,#cge-row2) .cge-own :is(button,a,select,label){height:var(--cge-bh) !important;margin:0 !important;border-radius:var(--cge-rad) !important;font:600 calc(var(--cge-fs) + 2px)/1 var(--cge-hfont) !important;letter-spacing:.01em;white-space:nowrap;position:static !important;flex:none}',
+    'html body #cge-row2 .cge-own :is(button,a,select,label){height:calc(var(--cge-bh) - 2px) !important}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own :is(button,a){display:inline-flex !important;align-items:center;gap:6px;padding:0 11px !important;border:1px solid transparent !important;background:transparent !important;color:var(--cge-barmu) !important;box-shadow:none !important;text-decoration:none !important;cursor:pointer}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own :is(button,a):hover{color:var(--cge-bartx) !important;background:var(--cge-barbtn) !important}',
+    'html[data-cge-pestana=pastilla] body :is(#cge-bar,#cge-row2) .cge-own :is(button,a):is(.on,.active,[aria-selected=true]){background:var(--cge-acc) !important;color:var(--cge-acctx) !important}',
+    'html[data-cge-pestana=subrayado] body :is(#cge-bar,#cge-row2) .cge-own :is(button,a):is(.on,.active,[aria-selected=true]){color:var(--cge-bartx) !important;box-shadow:inset 0 -3px 0 var(--cge-acc) !important;border-radius:0 !important}',
+    'html[data-cge-pestana=contorno] body :is(#cge-bar,#cge-row2) .cge-own :is(button,a):is(.on,.active,[aria-selected=true]){color:var(--cge-acc) !important;border-color:var(--cge-acc) !important}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own select{padding:0 8px !important;border:1px solid var(--cge-barln) !important;background:var(--cge-barbtn) !important;color:var(--cge-bartx) !important;max-width:240px;font:500 var(--cge-fs) var(--cge-font) !important}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own label{display:inline-flex !important;align-items:center;gap:6px;color:var(--cge-bartx) !important;padding:0 4px !important;background:none !important;border:0 !important;cursor:pointer;font:500 var(--cge-fs) var(--cge-font) !important}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own label select{height:calc(var(--cge-bh) - 2px);border-radius:var(--cge-rad);border:1px solid var(--cge-barln);background:var(--cge-barbtn);color:var(--cge-bartx);padding:0 6px}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own input:not([type=checkbox]):not([type=radio]){height:calc(var(--cge-bh) - 2px);border-radius:var(--cge-rad);border:1px solid var(--cge-barln);background:var(--cge-barbtn);color:var(--cge-bartx);padding:0 8px;max-width:90px}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own :is(nav,div,span){display:flex !important;align-items:center;gap:6px;background:none !important;border:0 !important;padding:0 !important;margin:0 !important;position:static !important;flex:none;color:var(--cge-bartx)}',
+    'html body :is(#cge-bar,#cge-row2) .cge-own [hidden][hidden]{display:none !important}',
+    '#cge-row2{position:fixed;left:0;right:0;top:var(--cge-barh);height:var(--cge-r2h);z-index:8990;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--cge-barbg);color:var(--cge-bartx);border-top:1px solid var(--cge-barln);font:600 var(--cge-fs)/1 var(--cge-font)}',
+    '#cge-row2 .cge-sp{flex:1}',
+    /* desplazar la app */
+    'html.cge-on body{padding-top:var(--cge-top) !important;box-sizing:border-box}',
+    /* ventanas */
+    '.cge-ov{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;background:var(--cge-dim);-webkit-backdrop-filter:blur(var(--cge-blur));backdrop-filter:blur(var(--cge-blur));opacity:0;transition:opacity var(--cge-dur) var(--cge-ease);font:var(--cge-fs)/1.4 var(--cge-font);color:var(--cge-tx)}',
+    '.cge-ov.cge-in{opacity:1}.cge-ov.cge-menu{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:flex-start;justify-content:flex-start}',
+    '.cge-win{background:var(--cge-sf);color:var(--cge-tx);border:1px solid var(--cge-ln);border-radius:var(--cge-mrad);box-shadow:var(--cge-sh);transform:var(--cge-from);transition:transform var(--cge-dur) var(--cge-ease);max-height:calc(100vh - 40px);display:flex;flex-direction:column;overflow:hidden}',
+    '.cge-ov.cge-in .cge-win{transform:none}',
+    '.cge-win .cge-hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--cge-sf);color:var(--cge-tx);border-bottom:1px solid var(--cge-ln);position:relative}.cge-win .cge-hd b{font:600 22px/1.1 var(--cge-hfont);letter-spacing:.01em;flex:1}',
+    '.cge-win .cge-bd{padding:12px 16px;overflow:auto;flex:1}.cge-win .cge-ft{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--cge-ln);background:var(--cge-sf2)}',
+    '.cge-x{border:0;background:none;color:var(--cge-mu);cursor:pointer;padding:4px;border-radius:6px;display:inline-flex}.cge-x:hover{background:var(--cge-sf2)}',
+    '.cge-btn{display:inline-flex;align-items:center;gap:7px;height:var(--cge-bh);padding:0 12px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf2);color:var(--cge-tx);font:600 var(--cge-fs)/1 var(--cge-font);cursor:pointer;white-space:nowrap}',
+    '.cge-btn:hover{border-color:var(--cge-mu)}.cge-btn.cge-pri,.cge-btn.cge-okb{background:var(--cge-acc);border-color:var(--cge-acc);color:var(--cge-acctx)}.cge-btn.cge-save{background:var(--cge-ok);border-color:var(--cge-ok);color:#fff}.cge-btn.cge-dng{color:var(--cge-danger)}',
+    '.cge-btn.cge-sm{height:28px;padding:0 9px;font-size:12.5px}.cge-btn.cge-ib{width:28px;padding:0;justify-content:center}',
+    '.cge-inp{height:var(--cge-bh);border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);padding:0 10px;font:var(--cge-fs) var(--cge-font);min-width:0}',
+    '.cge-dd{position:fixed;min-width:240px;padding:6px;border-radius:var(--cge-mrad)}',
+    '.cge-dd button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:calc(var(--cge-mrad) - 4px);cursor:pointer;text-align:left;color:inherit;font:var(--cge-fs) var(--cge-font)}.cge-dd button:hover{background:var(--cge-sf2)}.cge-dd hr{border:0;border-top:1px solid var(--cge-ln);margin:5px 0}',
+    '.cge-pl{list-style:none;margin:0;padding:0}.cge-pl li{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);margin-bottom:8px;cursor:pointer;background:var(--cge-sf)}',
+    '.cge-pl li:hover{border-color:var(--cge-acc)}.cge-pl li.cge-cur{border-color:var(--cge-acc);box-shadow:inset 4px 0 0 var(--cge-acc)}.cge-pl .cge-t{flex:1;min-width:0}.cge-pl .cge-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cge-pl .cge-t small{color:var(--cge-mu)}',
+    '.cge-pl .cge-ac{display:flex;gap:4px}.cge-empty{color:var(--cge-mu);text-align:center;padding:26px 0}',
+    '.cge-xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:10px}.cge-xh{font:600 15px var(--cge-hfont);letter-spacing:.06em;text-transform:uppercase;color:var(--cge-mu);margin:6px 0 8px}',
+    '.cge-xc{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:11px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);cursor:pointer;font:600 var(--cge-fs)/1.25 var(--cge-font)}',
+    '.cge-xc:hover{border-color:var(--cge-acc);background:color-mix(in srgb,var(--cge-acc) 8%,var(--cge-sf))}.cge-xc small{display:block;font-weight:400;color:var(--cge-mu);font-size:12px;margin-top:3px}.cge-xc svg{flex:none;color:var(--cge-acc);margin-top:1px}',
+    /* ajustes / tema */
+    '.cge-ov.cge-side{justify-content:flex-end;align-items:stretch}.cge-ov.cge-side .cge-win{width:min(470px,100vw);max-height:none;border-radius:var(--cge-mrad) 0 0 var(--cge-mrad);transform:translateX(30px)}.cge-ov.cge-side.cge-in .cge-win{transform:none}',
+    '.cge-tabs{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--cge-ln);background:var(--cge-sf)}.cge-tabs button{border:0;background:none;padding:8px 12px;border-radius:var(--cge-rad) var(--cge-rad) 0 0;font:600 17px var(--cge-hfont);color:var(--cge-mu);cursor:pointer}.cge-tabs button.on{background:var(--cge-acc);color:var(--cge-acctx)}',
+    '.cge-sec{display:none}.cge-sec.on{display:block}',
+    '.cge-gh{font:600 17px var(--cge-hfont);letter-spacing:.02em;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--cge-ln)}.cge-gh:first-child{margin-top:4px}',
+    '.cge-f{margin-bottom:12px}.cge-f>span{display:flex;justify-content:space-between;font:600 12.5px var(--cge-font);color:var(--cge-mu);margin-bottom:6px}.cge-f>span em{font-style:normal;color:var(--cge-tx)}',
+    '.cge-f input[type=range]{width:100%;accent-color:var(--cge-acc)}.cge-f select{width:100%}',
+    '.cge-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);overflow:hidden}.cge-seg button{border:0;border-right:1px solid var(--cge-ln);background:var(--cge-sf);color:var(--cge-tx);padding:6px 10px;cursor:pointer;font:500 13px var(--cge-font)}.cge-seg button:last-child{border-right:0}.cge-seg button.on{background:var(--cge-acc);color:var(--cge-acctx)}',
+    '.cge-sw{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.cge-sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--cge-sf);box-shadow:0 0 0 1px var(--cge-ln);cursor:pointer;padding:0}.cge-sw button.on{box-shadow:0 0 0 2px var(--cge-tx)}.cge-sw input[type=color]{width:34px;height:30px;border:1px solid var(--cge-ln);border-radius:6px;background:none;padding:1px;cursor:pointer}',
+    '.cge-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.cge-pre button{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);padding:7px;background:var(--cge-sf);color:var(--cge-tx);cursor:pointer;font:600 12.5px var(--cge-font)}.cge-pre button:hover{border-color:var(--cge-acc)}.cge-pre i{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}.cge-pre i b{flex:1}',
+    '.cge-chk{display:flex;align-items:center;gap:8px;font:500 13.5px var(--cge-font);cursor:pointer;margin-bottom:8px}.cge-chk input{accent-color:var(--cge-acc);width:16px;height:16px}',
+    '.cge-cb{display:flex;width:100%;align-items:center;gap:9px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);background:var(--cge-sf);color:var(--cge-tx);cursor:pointer;font:600 var(--cge-fs) var(--cge-font);text-align:left}.cge-cb:hover{border-color:var(--cge-acc)}',
+    '.cge-prev{border:1px solid var(--cge-ln);border-radius:var(--cge-mrad);overflow:hidden;margin-bottom:6px;background:var(--cge-bg)}.cge-prev .pb{display:flex;align-items:center;gap:6px;padding:8px;background:var(--cge-barbg);color:var(--cge-bartx)}.cge-prev .pb span{height:22px;border-radius:var(--cge-rad);padding:0 8px;display:inline-flex;align-items:center;font:600 13px var(--cge-hfont);border:1px solid var(--cge-barln);background:var(--cge-barbtn)}.cge-prev .pb .a{background:var(--cge-acc);border-color:var(--cge-acc);color:var(--cge-acctx)}.cge-prev .ps{height:var(--cge-stripe)}.cge-prev .pw{margin:12px;background:var(--cge-sf);border:1px solid var(--cge-ln);border-radius:var(--cge-mrad);box-shadow:var(--cge-sh);overflow:hidden;color:var(--cge-tx)}.cge-prev .pw div{padding:8px 10px;font:13px var(--cge-font)}',
+    'html[data-cge-franja=rayas] .cge-prev .ps{background:repeating-linear-gradient(135deg,var(--cge-acc) 0 8px,transparent 8px 16px)}html[data-cge-franja=linea] .cge-prev .ps{background:var(--cge-acc)}',
+    /* notas */
+    '#cge-nb{position:fixed;left:16px;bottom:16px;width:48px;height:48px;border-radius:50%;z-index:9400;border:0;background:var(--cge-acc);color:var(--cge-acctx);box-shadow:0 8px 24px rgba(0,0,0,.28);cursor:pointer;display:grid;place-items:center;transition:transform .15s}#cge-nb:hover{transform:scale(1.06)}',
+    '#cge-nb i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--cge-danger);color:#fff;font:700 11px/20px var(--cge-font);font-style:normal;text-align:center}',
+    '.cge-ov.cge-notas{align-items:flex-end;justify-content:flex-start;padding:0 0 76px 16px;background:rgba(10,14,18,.18)}.cge-ov.cge-notas .cge-win{width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));transform-origin:0 100%}',
+    '.cge-nl{list-style:none;margin:0;padding:0}.cge-nl li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--cge-ln)}.cge-nl li .cge-t{flex:1;white-space:pre-wrap;word-break:break-word}.cge-nl li small{display:block;color:var(--cge-mu);font-size:11.5px;margin-top:2px}.cge-nl li.cge-ok .cge-t span{text-decoration:line-through;color:var(--cge-mu)}',
+    '.cge-nta{width:100%;min-height:58px;resize:vertical;border:1px solid var(--cge-ln);border-radius:var(--cge-rad);padding:8px 10px;background:var(--cge-sf);color:var(--cge-tx);font:var(--cge-fs)/1.4 var(--cge-font);box-sizing:border-box}',
+    '#cge-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--cge-tx);color:var(--cge-bg);padding:9px 16px;border-radius:8px;font:600 13.5px var(--cge-font);z-index:9990;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}#cge-toast.on{opacity:1;transform:translate(-50%,0)}',
+    /* ventanas propias de cada app */
+    '.cge-natov{-webkit-backdrop-filter:blur(var(--cge-blur)) !important;backdrop-filter:blur(var(--cge-blur)) !important;z-index:9300 !important}',
+    '.cge-natov.cge-dim{background:var(--cge-dim) !important}',
+    '.cge-natov > *{animation:cgeIn var(--cge-dur) var(--cge-ease)}@keyframes cgeIn{from{opacity:0;transform:var(--cge-from)}to{opacity:1;transform:none}}',
+    'dialog::backdrop{background:var(--cge-dim) !important;-webkit-backdrop-filter:blur(var(--cge-blur));backdrop-filter:blur(var(--cge-blur))}',
+    'dialog[open]{animation:cgeIn var(--cge-dur) var(--cge-ease)}',
+    /* presentar */
+    'html.cge-pres #cge-bar,html.cge-pres #cge-row2,html.cge-pres #cge-nb,html.cge-pres #cge-stripe{display:none !important}html.cge-pres body{padding-top:0 !important}',
+    '#cge-px{position:fixed;top:12px;right:12px;z-index:9600;display:none}html.cge-pres #cge-px{display:inline-flex}',
+    /* modo oscuro genérico (apps sin modo oscuro propio): la hoja, fotos y PDF quedan iguales */
+    'html.cge-inv body{background:#0b1220 !important}',
+    'html.cge-inv body > :not([id^=cge-]):not(script):not(style){filter:invert(1) hue-rotate(180deg)}',
+    'html.cge-inv body > :not([id^=cge-]) :is(.pg,.page,img,video,canvas,iframe,input[type=color],.cge-keep){filter:invert(1) hue-rotate(180deg)}',
+    'html.cge-inv body > :not([id^=cge-]) :is(.pg,.page) :is(img,canvas){filter:none}',
+    'html[data-cge-anim=ninguna] *{animation:none !important;transition:none !important}',
+    '@media (prefers-reduced-motion:reduce){.cge-ov,.cge-win,.cge-natov>*{transition:none !important;animation:none !important}}',
+    '@media print{#cge-bar,#cge-row2,#cge-nb,#cge-toast,#cge-px,#cge-stripe{display:none !important}html.cge-on body{padding-top:0 !important}}',
+    /* encabezado de ventanas según el tema */
+    ':root{--cge-whbg:var(--cge-sf);--cge-whtx:var(--cge-tx);--cge-whmu:var(--cge-mu);--cge-whbtn:var(--cge-sf2);--cge-whln:var(--cge-ln)}',
+    'html[data-cge-ventana=oscuro]{--cge-whbg:linear-gradient(90deg,color-mix(in srgb,var(--cge-acc) 30%,#0B1220),color-mix(in srgb,var(--cge-acc) 62%,#0B1220));--cge-whtx:#fff;--cge-whmu:rgba(255,255,255,.75);--cge-whbtn:rgba(255,255,255,.12);--cge-whln:rgba(255,255,255,.28)}',
+    'html[data-cge-ventana=acento]{--cge-whbg:var(--cge-acc);--cge-whtx:var(--cge-acctx);--cge-whmu:var(--cge-acctx);--cge-whbtn:rgba(255,255,255,.18);--cge-whln:rgba(255,255,255,.4)}',
+    'html body .cge-win .cge-hd{background:var(--cge-whbg);color:var(--cge-whtx)}html body .cge-win .cge-hd .cge-x{color:var(--cge-whtx);opacity:.85}',
+    'html[data-cge-ventana=rayas] body :is(.cge-win .cge-hd,.cge-hdr){border-bottom:4px solid transparent !important;border-image:repeating-linear-gradient(135deg,var(--cge-acc) 0 10px,transparent 10px 20px) 4 !important}',
+    'html[data-cge-ventana=oscuro] body .cge-win .cge-hd,html[data-cge-ventana=acento] body .cge-win .cge-hd{border-bottom:0}'
+  ].join('\n');
+
+  /* ---------------- Toast y ventanas ---------------- */
+  var tT;
+  function toast(t) { var e = $('#cge-toast'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { e.classList.remove('on'); }, 1900); }
+  function ventana(cls, html, w) {
+    cerrar();
+    var ov = el('div', { class: 'cge-ov ' + (cls || ''), id: 'cge-ov' });
+    ov.innerHTML = '<div class="cge-win" role="dialog" aria-modal="true"' + (w ? ' style="width:min(' + w + 'px,calc(100vw - 32px))"' : '') + '>' + html + '</div>';
+    ov.addEventListener('mousedown', function (e) { if (e.target === ov) cerrar(); });
+    document.body.appendChild(ov);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ov.classList.add('cge-in'); }); });
+    $$('[data-x]', ov).forEach(function (b) { b.onclick = cerrar; });
+    return ov;
+  }
+  function cerrar() { var o = $('#cge-ov'); if (!o) return; o.id = ''; o.classList.remove('cge-in'); setTimeout(function () { o.remove(); }, 230); }
+  function head(t, icn) { return '<div class="cge-hd">' + (icn ? ic(icn, 18) : '') + '<b>' + t + '</b><button class="cge-x" data-x title="Cerrar (Esc)">' + ic('x', 18) + '</button></div>'; }
+  function menu(anchor, items) {
+    var r = anchor.getBoundingClientRect();
+    var ov = ventana('cge-menu', '', 0); var w = $('.cge-win', ov); w.classList.add('cge-dd');
+    items.forEach(function (it) {
+      if (!it) { w.appendChild(el('hr')); return; }
+      var b = el('button', { type: 'button' }, (it[2] ? ic(it[2]) : '') + '<span>' + esc(it[0]) + '</span>');
+      b.onclick = function () { cerrar(); setTimeout(act(it[1]), 60); }; w.appendChild(b);
+    });
+    var left = Math.min(r.left, innerWidth - 260); w.style.left = left + 'px'; w.style.top = (r.bottom + 6) + 'px';
+  }
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#cge-ov')) { cerrar(); e.stopPropagation(); } }, true);
+
+
+  /* ---------------- Mis proyectos (apps de formato) ---------------- */
+  var G = A.proyectos, PK = 'cge-proy:' + ID, CK = 'cge-proy-cur:' + ID;
+  function plist() { return lj(PK, []); }
+  function psave(a) { try { localStorage.setItem(PK, JSON.stringify(a)); return true; } catch (e) { toast('No hay espacio en el navegador: respalda y elimina proyectos'); return false; } }
+  function estado() { try { return G.leer(); } catch (e) { return null; } }
+  function nombreDe(d) { try { return (G.nombre && G.nombre(d)) || ''; } catch (e) { return ''; } }
+  function curId() { return ls(CK); }
+  function cur() { var id = curId(); return plist().filter(function (p) { return p.id === id; })[0] || null; }
+  function guardarActual(nom) {
+    var d = estado(); if (!d) return null; var a = plist(), id = curId(), p = a.filter(function (x) { return x.id === id; })[0];
+    if (!p) { p = { id: 'p' + Date.now().toString(36), n: nom || nombreDe(d) || 'Sin nombre', c: Date.now() }; a.unshift(p); ls(CK, p.id); }
+    else if (nom) p.n = nom;
+    p.d = d; p.f = Date.now(); psave(a); pintaNombre(); return p;
+  }
+  function cargar(p) {
+    var inp = findEl(G.archivo); if (!inp) return;
+    var f = new File([JSON.stringify(G.envolver ? G.envolver(p.d) : p.d)], (p.n || 'proyecto') + '.json', { type: 'application/json' });
+    var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
+    ls(CK, p.id); pintaNombre();
+  }
+  var ultimo = '';
+  function autoGuardar() { if (!G || !curId()) return; var d = estado(); var s = JSON.stringify(d); if (s && s !== ultimo) { ultimo = s; var a = plist(), p = a.filter(function (x) { return x.id === curId(); })[0]; if (p) { p.d = d; p.f = Date.now(); psave(a); } } }
+  function pintaNombre() { var i = $('#cge-nmi'); if (i && G && document.activeElement !== i) { var p = cur(); i.value = p ? p.n : ''; i.placeholder = 'Sin guardar · escribe un nombre'; } }
+  function abrirProyectos() {
+    var orden = ls('cge-proy-orden') || 'rec';
+    var ov = ventana('', head('Mis proyectos', 'folder') +
+      '<div class="cge-bd" style="padding-bottom:4px"><div style="display:flex;gap:8px;margin-bottom:12px"><input class="cge-inp" id="cge-pq" placeholder="Buscar proyecto…" style="flex:1"><select class="cge-inp" id="cge-po" style="flex:none"><option value="rec">Recientes</option><option value="ant">Más antiguos</option><option value="nom">Nombre (A–Z)</option></select><button class="cge-btn cge-okb" id="cge-pn">' + ic('plus') + 'Nuevo</button></div><ul class="cge-pl" id="cge-pl"></ul></div>' +
+      '<div class="cge-ft"><button class="cge-btn cge-save" id="cge-pg">' + ic('save') + 'Guardar el actual</button><span style="flex:1"></span><button class="cge-btn" id="cge-pt">' + ic('download') + 'Respaldar todos</button><button class="cge-btn" id="cge-pi">' + ic('upload') + 'Abrir respaldo(s)…</button><input type="file" id="cge-pf" accept=".json,application/json" multiple hidden></div>', 640);
+    var q = $('#cge-pq', ov), so = $('#cge-po', ov); so.value = orden;
+    function pinta() {
+      var a = plist(), t = q.value.trim().toLowerCase(), c = curId();
+      a = a.filter(function (p) { return !t || (p.n || '').toLowerCase().indexOf(t) >= 0; });
+      a.sort(function (x, y) { return so.value === 'nom' ? (x.n || '').localeCompare(y.n || '', 'es') : so.value === 'ant' ? x.f - y.f : y.f - x.f; });
+      var ul = $('#cge-pl', ov);
+      ul.innerHTML = a.length ? a.map(function (p) {
+        return '<li data-id="' + p.id + '" class="' + (p.id === c ? 'cge-cur' : '') + '">' + ic('file', 18) + '<div class="cge-t"><b>' + esc(p.n) + '</b><small>' + (p.id === c ? 'Abierto · ' : '') + 'Modificado ' + fFecha(p.f) + '</small></div><div class="cge-ac">' +
+          '<button class="cge-btn cge-sm cge-ib" data-a="ren" title="Renombrar">' + ic('edit', 14) + '</button><button class="cge-btn cge-sm cge-ib" data-a="dup" title="Duplicar">' + ic('copy', 14) + '</button><button class="cge-btn cge-sm cge-ib" data-a="res" title="Respaldar este (.json)">' + ic('download', 14) + '</button><button class="cge-btn cge-sm cge-ib cge-dng" data-a="del" title="Eliminar">' + ic('trash', 14) + '</button></div></li>';
+      }).join('') : '<div class="cge-empty">' + (t ? 'Sin resultados' : 'Aún no hay proyectos guardados.<br>Usa «Guardar el actual» para empezar tu lista.') + '</div>';
+    }
+    q.oninput = pinta; so.onchange = function () { ls('cge-proy-orden', so.value); pinta(); };
+    $('#cge-pl', ov).onclick = function (e) {
+      var li = e.target.closest('li'); if (!li) return; var a = plist(), i = -1; a.forEach(function (p, k) { if (p.id === li.dataset.id) i = k; }); if (i < 0) return; var p = a[i];
+      var b = e.target.closest('[data-a]'), k = b && b.dataset.a;
+      if (!k) { if (curId() && curId() !== p.id) autoGuardar(); cargar(p); cerrar(); toast('Abierto: ' + p.n); return; }
+      if (k === 'ren') { var n = prompt('Nombre del proyecto', p.n); if (n && n.trim()) { p.n = n.trim(); psave(a); pinta(); pintaNombre(); } }
+      if (k === 'dup') { var c = JSON.parse(JSON.stringify(p)); c.id = 'p' + Date.now().toString(36); c.n = p.n + ' (copia)'; c.c = c.f = Date.now(); a.splice(i, 0, c); psave(a); pinta(); }
+      if (k === 'res') dl(new Blob([JSON.stringify({ cge: ID, proyectos: [p] }, null, 1)], { type: 'application/json' }), p.n + '.json');
+      if (k === 'del' && confirm('¿Eliminar «' + p.n + '» de Mis proyectos?')) { a.splice(i, 1); psave(a); if (curId() === p.id) ls(CK, null); pinta(); pintaNombre(); }
+    };
+    $('#cge-pn', ov).onclick = function () { cerrar(); nuevo(); };
+    $('#cge-pg', ov).onclick = function () { var p0 = cur(); var n = p0 ? p0.n : prompt('Nombre del proyecto', nombreDe(estado()) || ''); if (n === null) return; var p = guardarActual(p0 ? null : n.trim()); if (p) { toast('Guardado: ' + p.n); pinta(); } };
+    $('#cge-pt', ov).onclick = function () { dl(new Blob([JSON.stringify({ cge: ID, proyectos: plist() }, null, 1)], { type: 'application/json' }), A.nombre + ' · todos los proyectos ' + hoy() + '.json'); };
+    $('#cge-pi', ov).onclick = function () { $('#cge-pf', ov).click(); };
+    $('#cge-pf', ov).onchange = function (e) { importar([].slice.call(e.target.files), pinta); e.target.value = ''; };
+    pinta(); setTimeout(function () { q.focus(); }, 50);
+  }
+  function importar(files, fin) {
+    var a = plist(), n = 0, malos = [], pend = files.length;
+    files.forEach(function (f) {
+      f.text().then(function (t) {
+        try {
+          var d = JSON.parse(t);
+          if (d && d.cge && Array.isArray(d.proyectos)) d.proyectos.forEach(function (p) { if (!a.some(function (x) { return x.id === p.id; })) { a.push(p); n++; } });
+          else { var p = { id: 'p' + Date.now().toString(36) + n, n: f.name.replace(/\.json$/i, ''), c: Date.now(), f: Date.now(), d: G.desenvolver ? G.desenvolver(d) : d }; a.unshift(p); n++; }
+        } catch (e) { malos.push(f.name); }
+      }).catch(function () { malos.push(f.name); }).then(function () { if (--pend) return; psave(a); if (fin) fin(); toast(n + ' proyecto(s) agregados' + (malos.length ? ' · no se pudieron leer: ' + malos.join(', ') : '')); });
+    });
+  }
+
+  /* ---------------- ＋ Nuevo ---------------- */
+  function nuevo() {
+    if (G) { if (curId()) autoGuardar(); var antes = JSON.stringify(estado()); clickSel(A.nuevo); setTimeout(function () { if (JSON.stringify(estado()) !== antes) { ls(CK, null); ultimo = ''; pintaNombre(); } }, 300); return; }
+    act(A.nuevo)();
+  }
+
+  /* ---------------- Exportar como ---------------- */
+  function exportar() {
+    if (typeof A.exportar === 'function') return A.exportar();
+    var L = (A.exportar || []).slice();
+    if (G) L = L.concat([{ h: 'Proyecto' }, { t: 'Este proyecto (.json)', s: 'Para abrirlo en otra computadora', i: 'download', f: function () { var d = estado(); dl(new Blob([JSON.stringify(G.envolver ? G.envolver(d) : d, null, 1)], { type: 'application/json' }), (cur() ? cur().n : (nombreDe(d) || A.nombre)) + '.json'); } },
+      { t: 'Todos mis proyectos (.json)', s: 'Respaldo general', i: 'zip', f: function () { dl(new Blob([JSON.stringify({ cge: ID, proyectos: plist() }, null, 1)], { type: 'application/json' }), A.nombre + ' · todos los proyectos ' + hoy() + '.json'); } }]);
+    var h = '', g = '';
+    L.forEach(function (x, k) {
+      if (x.h) { if (g) h += g + '</div>'; h += '<div class="cge-xh">' + esc(x.h) + '</div><div class="cge-xg">'; g = ' '; return; }
+      if (!g) { h += '<div class="cge-xg">'; g = ' '; }
+      h += '<button class="cge-xc" data-k="' + k + '">' + ic(x.i || 'file', 20) + '<span>' + esc(x.t) + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></button>';
+    });
+    if (g) h += '</div>';
+    var ov = ventana('', head('Exportar como', 'download') + '<div class="cge-bd">' + h + '</div>', 620);
+    $$('.cge-xc', ov).forEach(function (b) { b.onclick = function () { var x = L[+b.dataset.k]; cerrar(); setTimeout(act(x.f), 80); }; });
+  }
+
+  /* ---------------- Tema (compartido por todas las apps: localStorage «cge-ui-tema») ---------------- */
+  var TDEF = { modo: 'claro', acento: '#B9800A', fondo: 'mant', letra: 'barlow', titulos: 'condensada', fs: 14, dens: 'comoda', rad: 6, mrad: 10, barra: 'app', franja: 'rayas', pestana: 'pastilla', ventana: 'claro', nuevo: 'acento', sombra: 'media', blur: 6, dim: 45, anim: 'escala', dur: 200, contraste: false };
+  var ACENTOS = [['Ámbar CGE', '#B9800A', '#F0B429'], ['Azul', '#1D4ED8', '#60A5FA'], ['Verde', '#15803D', '#4ADE80'], ['Turquesa', '#0F766E', '#2DD4BF'], ['Rojo', '#B91C1C', '#F87171'], ['Naranja', '#C2410C', '#FB923C'], ['Rosa', '#BE185D', '#F472B6'], ['Morado', '#6D28D9', '#A78BFA'], ['Grafito', '#334155', '#CBD5E1']];
+  var FONDOS = {
+    mant: ['Gris (Mantenimientos)', { bg: '#EEF1F4', sf: '#FFFFFF', sf2: '#F4F6F8', ln: '#D3DAE1', tx: '#1C232B', mu: '#5E6B78' }, { bg: '#161B21', sf: '#1E252D', sf2: '#26303A', ln: '#36424F', tx: '#E3E8ED', mu: '#97A4B1' }],
+    pizarra: ['Pizarra azulada', { bg: '#EEF2F7', sf: '#FFFFFF', sf2: '#F1F5F9', ln: '#D6DEE8', tx: '#0F172A', mu: '#64748B' }, { bg: '#0B1220', sf: '#111827', sf2: '#1F2937', ln: '#334155', tx: '#F1F5F9', mu: '#94A3B8' }],
+    blanco: ['Blanco limpio', { bg: '#FFFFFF', sf: '#FFFFFF', sf2: '#F6F7F9', ln: '#E5E7EB', tx: '#111827', mu: '#6B7280' }, { bg: '#0F1115', sf: '#171A20', sf2: '#20242C', ln: '#2E3440', tx: '#F3F4F6', mu: '#9CA3AF' }],
+    calido: ['Cálido', { bg: '#F5F1EA', sf: '#FFFDF9', sf2: '#F2ECE2', ln: '#E0D6C6', tx: '#2B2520', mu: '#7A6E62' }, { bg: '#1A1714', sf: '#231F1B', sf2: '#2D2823', ln: '#3E3730', tx: '#EDE6DC', mu: '#A89C8E' }],
+    verde: ['Verde salvia', { bg: '#EEF3EF', sf: '#FFFFFF', sf2: '#F2F6F3', ln: '#D2DDD5', tx: '#18241C', mu: '#5B6B60' }, { bg: '#121815', sf: '#1A221D', sf2: '#232D27', ln: '#34413A', tx: '#E2EAE4', mu: '#94A59A' }]
+  };
+  var LETRAS = { barlow: ['Barlow (Mantenimientos)', '"Barlow","Segoe UI",system-ui,sans-serif'], segoe: ['Segoe UI', '"Segoe UI",system-ui,sans-serif'], sistema: ['Del sistema', 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'], inter: ['Inter', '"Inter","Segoe UI",system-ui,sans-serif'], montserrat: ['Montserrat', '"Montserrat","Segoe UI",sans-serif'], arial: ['Arial', 'Arial,Helvetica,sans-serif'], georgia: ['Georgia (con remates)', 'Georgia,"Times New Roman",serif'], mono: ['Consolas (monoespaciada)', 'Consolas,"Cascadia Mono","Courier New",monospace'] };
+  var SOMBRAS = { ninguna: 'none', suave: '0 8px 24px rgba(15,23,42,.14)', media: '0 24px 60px rgba(15,23,42,.28)', fuerte: '0 30px 80px rgba(15,23,42,.45)' };
+  var DENS = { compacta: 28, comoda: 32, amplia: 38 };
+  var PRESETS = [
+    ['Mantenimientos', {}],
+    ['Pizarra azul', { acento: '#1D4ED8', fondo: 'pizarra', letra: 'segoe', titulos: 'igual', barra: 'oscura', franja: 'ninguna', ventana: 'oscuro', nuevo: 'verde', rad: 8, mrad: 14, blur: 7, dim: 35 }],
+    ['Blanco limpio', { acento: '#0F766E', fondo: 'blanco', letra: 'inter', titulos: 'igual', barra: 'panel', franja: 'linea', pestana: 'subrayado', ventana: 'claro', rad: 8, mrad: 12, sombra: 'suave', blur: 4, dim: 25 }],
+    ['Cálido', { acento: '#C2410C', fondo: 'calido', letra: 'barlow', barra: 'app', franja: 'linea', pestana: 'pastilla', ventana: 'rayas', rad: 10, mrad: 16 }],
+    ['Acento total', { acento: '#6D28D9', fondo: 'pizarra', barra: 'acento', franja: 'ninguna', pestana: 'contorno', ventana: 'acento', rad: 999, mrad: 18 }],
+    ['Alto contraste', { acento: '#000000', fondo: 'blanco', letra: 'arial', titulos: 'igual', barra: 'oscura', franja: 'linea', ventana: 'oscuro', contraste: true, sombra: 'ninguna', blur: 0, dim: 60, anim: 'ninguna', rad: 2, mrad: 4 }]
+  ];
+  function tema() { var t = lj('cge-ui-tema', null); if (!t) { t = {}; var m = ls('cge-ui-modo'); if (m) t.modo = m; } var r = {}; for (var k in TDEF) r[k] = t[k] === undefined ? TDEF[k] : t[k]; return r; }
+  function guardaTema(T) { ls('cge-ui-tema', JSON.stringify(T)); ls('cge-ui-modo', T.modo === 'oscuro' || (T.modo === 'auto' && osc()) ? 'oscuro' : 'claro'); }
+  function osc() { try { return matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function hex(c) { c = String(c || '').replace('#', ''); if (c.length === 3) c = c.replace(/./g, '$&$&'); var n = parseInt(c, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function lum(c) { var a = hex(c); return (0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]) / 255; }
+  function mezcla(c, d, p) { var a = hex(c), b = hex(d); return '#' + a.map(function (v, i) { return ('0' + Math.round(v + (b[i] - v) * p).toString(16)).slice(-2); }).join(''); }
+  function oscuroActivo() { var T = tema(); return T.modo === 'oscuro' || (T.modo === 'auto' && osc()); }
+  function tokens(T) {
+    var d = T.modo === 'oscuro' || (T.modo === 'auto' && osc()), P = (FONDOS[T.fondo] || FONDOS.mant)[d ? 2 : 1], k = {};
+    var pre = ACENTOS.filter(function (x) { return x[1].toLowerCase() === String(T.acento).toLowerCase(); })[0];
+    var acc = d ? (pre ? pre[2] : (lum(T.acento) < .45 ? mezcla(T.acento, '#FFFFFF', .35) : T.acento)) : T.acento;
+    if (d && T.acento === '#000000') acc = '#FFFFFF';
+    for (var x in P) k[x] = P[x];
+    if (T.contraste) { k.tx = d ? '#FFFFFF' : '#000000'; k.mu = d ? '#D1D5DB' : '#374151'; k.ln = d ? '#6B7280' : '#6B7280'; }
+    k.acc = acc; k.acctx = lum(acc) > .55 ? '#1C232B' : '#FFFFFF';
+    var bar = { app: [k.bg, k.tx, k.mu, k.sf2, k.ln, k.ln], panel: [k.sf, k.tx, k.mu, k.sf2, k.ln, k.ln], oscura: ['linear-gradient(180deg,#1E293B,#0F172A)', '#F8FAFC', '#CBD5E1', 'rgba(248,250,252,.08)', 'rgba(248,250,252,.22)', 'rgba(248,250,252,.16)'], acento: [acc, k.acctx, k.acctx, 'rgba(255,255,255,.16)', 'rgba(255,255,255,.35)', 'rgba(255,255,255,.26)'] }[T.barra] || [];
+    k.barbg = bar[0]; k.bartx = bar[1]; k.barmu = bar[2]; k.barbtn = bar[3]; k.barln = bar[4]; k.barhov = bar[5];
+    return k;
+  }
+  function aplicarTema() {
+    var T = tema(), k = tokens(T), H = document.documentElement, s = H.style, d = T.modo === 'oscuro' || (T.modo === 'auto' && osc());
+    var map = { bg: '--cge-bg', sf: '--cge-sf', sf2: '--cge-sf2', ln: '--cge-ln', tx: '--cge-tx', mu: '--cge-mu', acc: '--cge-acc', acctx: '--cge-acctx', barbg: '--cge-barbg', bartx: '--cge-bartx', barmu: '--cge-barmu', barbtn: '--cge-barbtn', barln: '--cge-barln', barhov: '--cge-barhov' };
+    for (var x in map) if (k[x]) s.setProperty(map[x], k[x]);
+    var f = (LETRAS[T.letra] || LETRAS.barlow)[1];
+    s.setProperty('--cge-font', f); s.setProperty('--cge-hfont', T.titulos === 'condensada' ? '"Barlow Condensed","Arial Narrow",' + f : f);
+    s.setProperty('--cge-fs', T.fs + 'px'); var bh = DENS[T.dens] || 32; s.setProperty('--cge-bh', bh + 'px');
+    var barh = bh + 24, r2 = (A.row2 || A.fila2) ? bh + 12 : 0, st = T.franja === 'ninguna' ? 1 : (T.franja === 'linea' ? 3 : 4);
+    s.setProperty('--cge-barh', barh + 'px'); s.setProperty('--cge-r2h', r2 + 'px'); s.setProperty('--cge-stripe', st + 'px'); s.setProperty('--cge-top', (barh + r2 + st) + 'px');
+    s.setProperty('--cge-rad', T.rad + 'px'); s.setProperty('--cge-mrad', Math.min(T.mrad, 28) + 'px'); s.setProperty('--cge-sh', SOMBRAS[T.sombra] || SOMBRAS.media);
+    s.setProperty('--cge-blur', T.blur + 'px'); s.setProperty('--cge-dim', 'rgba(10,14,18,' + (T.dim / 100) + ')');
+    s.setProperty('--cge-dur', (T.anim === 'ninguna' ? 0 : T.dur) + 'ms'); s.setProperty('--cge-from', { escala: 'scale(.96)', desvanecer: 'none', deslizar: 'translateY(18px)', ninguna: 'none' }[T.anim] || 'scale(.96)');
+    H.setAttribute('data-cge-franja', T.franja); H.setAttribute('data-cge-pestana', T.pestana); H.setAttribute('data-cge-ventana', T.ventana); H.setAttribute('data-cge-nuevo', T.nuevo); H.setAttribute('data-cge-anim', T.anim);
+    if (/barlow/.test(f + T.titulos) && !$('#cge-fonts') && document.head) document.head.appendChild(el('link', { id: 'cge-fonts', rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600&family=Montserrat:wght@400;600&display=swap' }));
+    if (A.temaApp) try { A.temaApp(T, k, d); } catch (e) { }
+    aplicarModo();
+  }
+  function bodyOscuro() { var e = document.body; if (!e) return false; var c = getComputedStyle(e).backgroundColor.match(/\d+(\.\d+)?/g); if (!c) return false; return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) < 110; }
+  function modo() { return oscuroActivo() ? 'oscuro' : 'claro'; }
+  function aplicarModo() {
+    var m = modo(), H = document.documentElement; H.setAttribute('data-cge-modo', m);
+    if (A.temaNativo) { try { if (document.body && (m === 'oscuro') !== bodyOscuro()) A.temaNativo(m === 'oscuro'); } catch (e) { } H.classList.remove('cge-inv'); }
+    else H.classList.toggle('cge-inv', m === 'oscuro');
+    var t = $('#cge-bar [data-k=tema]'); if (t) t.innerHTML = ic(m === 'oscuro' ? 'sun' : 'moon');
+  }
+  function alternarModo() { var T = tema(); T.modo = modo() === 'oscuro' ? 'claro' : 'oscuro'; guardaTema(T); aplicarTema(); }
+  addEventListener('storage', function (e) { if (e.key === 'cge-ui-tema') aplicarTema(); });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (tema().modo === 'auto') aplicarTema(); }); } catch (e) { }
+
+  /* ---------------- Ajustes y Tema ---------------- */
+  function ajustes(pest) {
+    var cfg = (A.ajustes || []).map(function (x, k) { return '<button class="cge-cb" data-c="' + k + '">' + ic(x[2] || 'settings') + esc(x[0]) + '</button>'; }).join('');
+    function seg(k, ops) { return '<div class="cge-seg" data-t="' + k + '">' + ops.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+    function rng(k, min, max, st, u) { return '<input type="range" data-r="' + k + '" min="' + min + '" max="' + max + '" step="' + st + '" data-u="' + u + '">'; }
+    function f(t, inner, k) { return '<div class="cge-f"><span>' + t + (k ? '<em data-val="' + k + '"></em>' : '') + '</span>' + inner + '</div>'; }
+    var pre = PRESETS.map(function (p, i) { var T = {}; for (var x in TDEF) T[x] = p[1][x] === undefined ? TDEF[x] : p[1][x]; T.modo = 'claro'; var k = tokens(T); return '<button type="button" data-p="' + i + '"><i><b style="background:' + k.barbg + '"></b><b style="background:' + k.bg + '"></b><b style="background:' + k.acc + '"></b><b style="background:' + k.sf + '"></b></i>' + esc(p[0]) + '</button>'; }).join('');
+    var tabTema = '<div class="cge-prev"><div class="pb"><span>☰ Apps</span><span class="a">＋ Nuevo</span><span>Pestaña</span><span class="a" style="margin-left:auto">Exportar</span></div><div class="ps"></div><div class="pw"><div class="cge-pwh" style="font:600 18px var(--cge-hfont);border-bottom:1px solid var(--cge-ln)">Ventana de ejemplo</div><div>Texto normal · <span style="color:var(--cge-mu)">texto secundario</span> · <b style="color:var(--cge-acc)">acento</b></div></div></div>' +
+      '<div class="cge-gh">Temas listos</div><div class="cge-pre">' + pre + '</div>' +
+      '<div class="cge-gh">Modo y color</div>' + f('Modo', seg('modo', [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['auto', 'Automático (del sistema)']])) +
+      f('Color de acento', '<div class="cge-sw" data-sw>' + ACENTOS.map(function (a) { return '<button type="button" title="' + a[0] + '" data-a="' + a[1] + '" style="background:' + a[1] + '"></button>'; }).join('') + '<input type="color" data-a="custom" title="Otro color"></div>') +
+      f('Fondo y superficies', '<select class="cge-inp" data-s="fondo">' + Object.keys(FONDOS).map(function (x) { return '<option value="' + x + '">' + FONDOS[x][0] + '</option>'; }).join('') + '</select>') +
+      '<label class="cge-chk"><input type="checkbox" data-c2="contraste"> Contraste alto (texto y líneas más marcados)</label>' +
+      '<div class="cge-gh">Letra</div>' + f('Tipo de letra', '<select class="cge-inp" data-s="letra">' + Object.keys(LETRAS).map(function (x) { return '<option value="' + x + '">' + LETRAS[x][0] + '</option>'; }).join('') + '</select>') +
+      f('Títulos, pestañas y botones', seg('titulos', [['condensada', 'Condensada (Barlow Condensed)'], ['igual', 'Igual que el texto']])) +
+      f('Tamaño de letra', rng('fs', 12, 18, 1, ' px'), 'fs') +
+      '<div class="cge-gh">Barra superior</div>' + f('Fondo de la barra', seg('barra', [['app', 'Como la app'], ['panel', 'Blanca / panel'], ['oscura', 'Oscura'], ['acento', 'Color de acento']])) +
+      f('Franja bajo la barra', seg('franja', [['rayas', 'Rayada'], ['linea', 'Línea de acento'], ['ninguna', 'Solo una línea']])) +
+      f('Pestaña activa', seg('pestana', [['pastilla', 'Pastilla de color'], ['subrayado', 'Subrayado'], ['contorno', 'Contorno']])) +
+      f('Botón ＋ Nuevo', seg('nuevo', [['acento', 'Color de acento'], ['verde', 'Verde']])) +
+      f('Tamaño de botones', seg('dens', [['compacta', 'Compacto'], ['comoda', 'Normal'], ['amplia', 'Grande']])) +
+      '<div class="cge-gh">Ventanas y menús</div>' + f('Encabezado de ventanas', seg('ventana', [['claro', 'Claro'], ['rayas', 'Claro con franja'], ['oscuro', 'Oscuro'], ['acento', 'Color de acento']])) +
+      f('Esquinas de botones', rng('rad', 0, 16, 1, ' px'), 'rad') + f('Esquinas de ventanas', rng('mrad', 0, 24, 1, ' px'), 'mrad') +
+      f('Sombra', seg('sombra', [['ninguna', 'Sin sombra'], ['suave', 'Suave'], ['media', 'Media'], ['fuerte', 'Fuerte']])) +
+      f('Desenfoque del fondo', rng('blur', 0, 16, 1, ' px'), 'blur') + f('Oscurecer el fondo', rng('dim', 0, 80, 5, ' %'), 'dim') +
+      f('Animación al abrir', seg('anim', [['escala', 'Escala'], ['desvanecer', 'Desvanecer'], ['deslizar', 'Deslizar'], ['ninguna', 'Sin animación']])) + f('Velocidad', rng('dur', 80, 500, 20, ' ms'), 'dur') +
+      '<div class="cge-gh">Guardar o compartir</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cge-btn" data-tt="reset">' + ic('refresh') + 'Restablecer (Mantenimientos)</button><button class="cge-btn" data-tt="exp">' + ic('download') + 'Exportar tema</button><button class="cge-btn" data-tt="imp">' + ic('upload') + 'Importar tema</button><input type="file" accept=".json" hidden data-tt="file"></div>' +
+      '<p style="color:var(--cge-mu);font-size:12px;margin-top:14px">El tema se aplica a todas las apps de Grupo CGE abiertas en este navegador.</p>';
+    var tabApp = (cfg ? '<div class="cge-gh">Opciones de esta app</div>' + cfg : '') + '<div class="cge-gh">Notas</div><button class="cge-cb" data-n="copy">' + ic('copy') + 'Copiar notas pendientes</button><button class="cge-cb" data-n="pdf">' + ic('print') + 'Notas en PDF / imprimir</button>' +
+      '<div class="cge-gh">Aplicaciones</div><a class="cge-cb" href="' + HUB + '" style="text-decoration:none">' + ic('apps') + 'Volver al menú de aplicaciones</a><p style="color:var(--cge-mu);font-size:12px">Estándar UI Grupo CGE · v2</p>';
+    var solo = A.soloTema;
+    var ov = ventana('cge-side', head(solo ? 'Tema de las apps' : 'Ajustes · ' + esc(A.nombre), solo ? 'palette' : 'settings') + (solo ? '' : '<div class="cge-tabs"><button data-tb="tema">Tema</button><button data-tb="app">Esta app</button></div>') +
+      '<div class="cge-bd"><div class="cge-sec" data-sc="tema">' + tabTema + '</div>' + (solo ? '' : '<div class="cge-sec" data-sc="app">' + tabApp + '</div>') + '</div>', 0);
+    function tab(t) { $$('[data-tb]', ov).forEach(function (b) { b.classList.toggle('on', b.dataset.tb === t); }); $$('[data-sc]', ov).forEach(function (s) { s.classList.toggle('on', s.dataset.sc === t); }); }
+    tab(solo ? 'tema' : (pest || 'tema'));
+    $$('[data-tb]', ov).forEach(function (b) { b.onclick = function () { tab(b.dataset.tb); }; });
+    function marca() {
+      var T = tema();
+      $$('[data-t]', ov).forEach(function (g) { $$('button', g).forEach(function (b) { b.classList.toggle('on', String(T[g.dataset.t]) === b.dataset.v); }); });
+      $$('[data-s]', ov).forEach(function (s) { s.value = T[s.dataset.s]; });
+      $$('[data-r]', ov).forEach(function (r) { r.value = T[r.dataset.r]; var v = $('[data-val=' + r.dataset.r + ']', ov); if (v) v.textContent = (T[r.dataset.r] >= 999 ? '∞' : T[r.dataset.r]) + r.dataset.u; });
+      $$('[data-a]', ov).forEach(function (b) { if (b.tagName === 'BUTTON') b.classList.toggle('on', b.dataset.a.toLowerCase() === String(T.acento).toLowerCase()); else b.value = T.acento; });
+      $$('[data-c2]', ov).forEach(function (c) { c.checked = !!T[c.dataset.c2]; });
+    }
+    function pon(k, v) { var T = tema(); T[k] = v; guardaTema(T); aplicarTema(); marca(); }
+    $$('[data-t] button', ov).forEach(function (b) { b.onclick = function () { pon(b.parentNode.dataset.t, b.dataset.v); }; });
+    $$('[data-s]', ov).forEach(function (s) { s.onchange = function () { pon(s.dataset.s, s.value); }; });
+    $$('[data-r]', ov).forEach(function (r) { r.oninput = function () { pon(r.dataset.r, +r.value); }; });
+    $$('[data-a]', ov).forEach(function (b) { if (b.tagName === 'BUTTON') b.onclick = function () { pon('acento', b.dataset.a); }; else b.oninput = function () { pon('acento', b.value.toUpperCase()); }; });
+    $$('[data-c2]', ov).forEach(function (c) { c.onchange = function () { pon(c.dataset.c2, c.checked); }; });
+    $$('[data-p]', ov).forEach(function (b) { b.onclick = function () { var p = PRESETS[+b.dataset.p][1], T = { modo: tema().modo }; for (var x in TDEF) if (x !== 'modo') T[x] = p[x] === undefined ? TDEF[x] : p[x]; guardaTema(T); aplicarTema(); marca(); toast('Tema: ' + PRESETS[+b.dataset.p][0]); }; });
+    $('[data-tt=reset]', ov).onclick = function () { var T = {}; for (var x in TDEF) T[x] = TDEF[x]; T.modo = tema().modo; guardaTema(T); aplicarTema(); marca(); toast('Tema restablecido'); };
+    $('[data-tt=exp]', ov).onclick = function () { dl(new Blob([JSON.stringify({ cgeTema: 1, tema: tema() }, null, 1)], { type: 'application/json' }), 'tema-apps-cge.json'); };
+    $('[data-tt=imp]', ov).onclick = function () { $('[data-tt=file]', ov).click(); };
+    $('[data-tt=file]', ov).onchange = function (e) { var fl = e.target.files[0]; e.target.value = ''; if (!fl) return; fl.text().then(function (t) { var d = JSON.parse(t); var T = tema(), src = d.tema || d; for (var x in TDEF) if (src[x] !== undefined) T[x] = src[x]; guardaTema(T); aplicarTema(); marca(); toast('Tema importado'); }).catch(function () { toast('Ese archivo no es un tema'); }); };
+    $$('[data-c]', ov).forEach(function (b) { b.onclick = function () { var x = A.ajustes[+b.dataset.c]; cerrar(); setTimeout(act(x[1]), 80); }; });
+    $$('[data-n]', ov).forEach(function (b) { b.onclick = function () { b.dataset.n === 'copy' ? copiarNotas() : pdfNotas(); }; });
+    marca();
+  }
+  function aplicarZoom() { }
+
+  /* ---------------- Notas (burbuja) ---------------- */
+  var NK = 'cge-notas:' + ID;
+  function notas() { return lj(NK, []); }
+  function gNotas(a) { ls(NK, JSON.stringify(a)); cuenta(); }
+  function cuenta() { var b = $('#cge-nb i'); if (!b) return; var n = A.notasCuenta ? (+A.notasCuenta() || 0) : notas().filter(function (x) { return !x.ok; }).length; b.textContent = n; b.style.display = n ? '' : 'none'; }
+  function pendTxt() { return notas().filter(function (n) { return !n.ok; }).map(function (n) { return '• ' + n.t; }).join('\n'); }
+  function copiarNotas() { var t = pendTxt(); if (!t) return toast('No hay notas pendientes'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Notas pendientes copiadas'); }, function () { prompt('Copia las notas', t); }); }
+  function pdfNotas() {
+    var a = notas(); var w = open('', '_blank'); if (!w) return toast('Permite las ventanas emergentes para el PDF');
+    w.document.write('<!doctype html><meta charset=utf-8><title>Notas · ' + esc(A.nombre) + '</title><style>body{font:14px/1.5 "Segoe UI",Arial;margin:32px;color:#0F172A}h1{font-size:20px;margin:0 0 4px}p{color:#64748B;margin:0 0 18px}li{margin:6px 0}li.ok{color:#94A3B8;text-decoration:line-through}small{color:#64748B}</style><h1>Notas · ' + esc(A.nombre) + '</h1><p>Grupo CGE · ' + fFecha(Date.now()) + '</p><ol>' + a.map(function (n) { return '<li class="' + (n.ok ? 'cge-ok' : '') + '">' + esc(n.t) + ' <small>(' + fFecha(n.f) + ')</small></li>'; }).join('') + '</ol><script>setTimeout(function(){print()},300)<\/script>');
+    w.document.close();
+  }
+  function abrirNotas() {
+    var ver = ls('cge-notas-hechas') === '1';
+    var ov = ventana('cge-notas', head('Notas · cambios sugeridos', 'note') + '<div class="cge-bd"><textarea class="cge-nta" id="cge-nt" placeholder="Escribe una nota y presiona Enter (Shift+Enter: nueva línea)"></textarea><div style="display:flex;align-items:center;gap:8px;margin:8px 0 4px"><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--cge-mu);flex:1;cursor:pointer"><input type="checkbox" id="cge-nv"' + (ver ? ' checked' : '') + '> Mostrar hechas</label><span id="cge-nc" style="font-size:12.5px;color:var(--cge-mu)"></span></div><ul class="cge-nl" id="cge-nl"></ul></div>' +
+      '<div class="cge-ft"><button class="cge-btn cge-sm" id="cge-ncp">' + ic('copy', 14) + 'Copiar pendientes</button><button class="cge-btn cge-sm" id="cge-npd">' + ic('print', 14) + 'PDF</button>' + (A.notasAntes ? '<span style="flex:1"></span><button class="cge-btn cge-sm" id="cge-nan" title="Notas guardadas antes en esta app">' + ic('history', 14) + 'Anteriores</button>' : '') + '</div>', 0);
+    var ta = $('#cge-nt', ov);
+    function pinta() {
+      var a = notas(), v = $('#cge-nv', ov).checked, p = a.filter(function (n) { return !n.ok; }).length;
+      $('#cge-nc', ov).textContent = p + ' pendiente' + (p === 1 ? '' : 's') + ' · ' + (a.length - p) + ' hecha' + (a.length - p === 1 ? '' : 's');
+      $('#cge-nl', ov).innerHTML = a.map(function (n, i) { return (!n.ok || v) ? '<li class="' + (n.ok ? 'cge-ok' : '') + '" data-i="' + i + '"><input type="checkbox"' + (n.ok ? ' checked' : '') + ' title="Marcar como hecha"><div class="cge-t"><span>' + esc(n.t) + '</span><small>' + fFecha(n.f) + '</small></div><button class="cge-x" title="Eliminar">' + ic('trash', 14) + '</button></li>' : ''; }).join('') || '<div class="cge-empty">Sin notas</div>';
+    }
+    ta.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); var t = ta.value.trim(); if (!t) return; var a = notas(); a.unshift({ t: t, ok: false, f: Date.now() }); gNotas(a); ta.value = ''; pinta(); } };
+    $('#cge-nl', ov).onclick = function (e) { var li = e.target.closest('li'); if (!li) return; var a = notas(), i = +li.dataset.i; if (e.target.matches('input')) { a[i].ok = e.target.checked; gNotas(a); pinta(); } else if (e.target.closest('.cge-x')) { a.splice(i, 1); gNotas(a); pinta(); } };
+    $('#cge-nv', ov).onchange = function () { ls('cge-notas-hechas', this.checked ? '1' : '0'); pinta(); };
+    $('#cge-ncp', ov).onclick = copiarNotas; $('#cge-npd', ov).onclick = pdfNotas;
+    if (A.notasAntes) $('#cge-nan', ov).onclick = function () { cerrar(); setTimeout(act(A.notasAntes), 80); };
+    pinta(); setTimeout(function () { ta.focus(); }, 60);
+  }
+  function migrarNotas() {
+    if (!A.notasMigrar || ls(NK + ':mig')) return; ls(NK + ':mig', '1');
+    try { var t = A.notasMigrar(); if (!t) return; var a = notas(); String(t).split(/\n+/).map(function (x) { return x.replace(/^\s*[-•*]\s*/, '').trim(); }).filter(Boolean).forEach(function (x) { a.push({ t: x, ok: false, f: Date.now() }); }); gNotas(a); } catch (e) { }
+  }
+
+  /* ---------------- Presentar / pantalla completa / panel ---------------- */
+  function pantalla() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () { }); else document.exitFullscreen && document.exitFullscreen(); }
+  function presentar() {
+    if (A.presentar) return act(A.presentar)();
+    var H = document.documentElement; if (H.classList.contains('cge-pres')) return salirPres();
+    H.classList.add('cge-pres'); if (A.presOcultar) H.classList.add('cge-nopanel'); if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () { });
+    toast('Presentación · Esc para salir');
+  }
+  function salirPres() { var H = document.documentElement; H.classList.remove('cge-pres'); if (A.presOcultar && ls('cge-nopanel:' + ID) !== '1') H.classList.remove('cge-nopanel'); if (document.fullscreenElement) document.exitFullscreen().catch(function () { }); }
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && document.documentElement.classList.contains('cge-pres')) salirPres(); var b = $('#cge-bar [data-k=full]'); if (b) b.classList.toggle('on', !!document.fullscreenElement); });
+  function panel() {
+    if (A.panel && A.panel.toggle) return act(A.panel.toggle)();
+    var H = document.documentElement, o = !H.classList.contains('cge-nopanel'); H.classList.toggle('cge-nopanel', o); ls('cge-nopanel:' + ID, o ? '1' : '0');
+    var b = $('#cge-bar [data-k=panel]'); if (b) b.classList.toggle('on', !o); dispatchEvent(new Event('resize'));
+  }
+
+  /* ---------------- Ventanas propias de la app: desenfoque + transición ---------------- */
+  var pend = 0;
+  function revisaVentanas() {
+    pend = 0; var W = innerWidth, Hh = innerHeight;
+    $$('body > *:not([id^=cge-]):not(script):not(style), body > * > *:not([id^=cge-])' + (A.ventanas ? ',' + A.ventanas : '')).forEach(function (e) {
+      if (e.closest('#cge-bar,#cge-row2,.cge-ov')) return;
+      var cs = getComputedStyle(e); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') { e.classList.remove('cge-natov'); return; }
+      var r = e.getBoundingClientRect(); var es = r.width >= W * .9 && r.height >= Hh * .85 && +cs.opacity > .05;
+      if (es && !e.classList.contains('cge-natov')) {
+        var bg = cs.backgroundColor; var m = bg.match(/rgba?\(([^)]+)\)/); var al = m ? (m[1].split(',')[3] === undefined ? 1 : +m[1].split(',')[3]) : 0;
+        if (al >= .98 || e.children.length === 0 || e.tagName === 'CANVAS') return;
+        e.classList.add('cge-natov'); e.classList.toggle('cge-dim', al < .2);
+      } else if (!es) e.classList.remove('cge-natov');
+    });
+  }
+  function observa() { new MutationObserver(function () { if (!pend) pend = requestAnimationFrame(function () { revisaVentanas(); sincProxys(); marcaEncabezados(); if (A.notasCuenta) cuenta(); }); colocar(); }).observe(document.body, { attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'], childList: true, subtree: true }); }
+
+
+  /* ---------------- Piel estándar para las ventanas y menús propios de cada app ---------------- */
+  function piel() {
+    var P = ['dialog', '.cge-natov > div:only-child', '.cge-natov > form:only-child'].concat(A.ventanasPiel ? A.ventanasPiel.split(',') : []).map(function (s) { return 'html body ' + s.trim(); }).join(',');
+    var H = 'html body .cge-hdr';
+    var M = (A.menusPiel ? A.menusPiel.split(',') : []).map(function (s) { return 'html body ' + s.trim(); }).join(',') || 'html body .cge-nada';
+    function w(sel, inner) { return sel.split(',').map(function (s) { return s + ' ' + inner; }).join(','); }
+    var inp = ':is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file])';
+    return [
+      P + '{font-family:var(--cge-font) !important;border-radius:var(--cge-mrad) !important;box-shadow:var(--cge-sh) !important;overflow:hidden}',
+      w(P, ':is(h1,h2,h3,h4)') + '{font-family:var(--cge-hfont) !important}',
+      w(P, ':is(button,.btn,label.b,a.btn)') + '{font-family:var(--cge-font) !important;border-radius:var(--cge-rad) !important}',
+      w(P, inp) + '{font-family:var(--cge-font) !important;border-radius:var(--cge-rad) !important}',
+      w(P, ':is(.p,.pri,.primary,.pmn,.go,.btn.primary,button[type=submit][value=ok])') + '{background:var(--cge-acc) !important;border-color:var(--cge-acc) !important;color:var(--cge-acctx) !important}',
+      H + '{background:var(--cge-whbg) !important;color:var(--cge-whtx) !important;border-bottom:1px solid var(--cge-ln)}',
+      w(H, ':is(h1,h2,h3,h4,b,strong,.t,.tt)') + '{color:var(--cge-whtx) !important}',
+      w(H, ':is(h1,h2,h3)') + '{font:600 22px/1.1 var(--cge-hfont) !important;letter-spacing:.01em !important}',
+      w(H, ':is(small,span:not([class]),.sub,p)') + '{color:var(--cge-whmu) !important}',
+      w(H, inp) + '{background:var(--cge-whbtn) !important;border:1px solid var(--cge-whln) !important;color:var(--cge-whtx) !important}',
+      w(H, 'select option') + '{color:#1C232B;background:#fff}',
+      w(H, 'button:not(.p):not(.pri):not(.primary):not(.pmn):not([style*=background]):not(.ok):not(.save)') + '{background:var(--cge-whbtn) !important;border:1px solid var(--cge-whln) !important;color:var(--cge-whtx) !important}',
+      'html.cge-inv:is([data-cge-ventana=oscuro],[data-cge-ventana=acento]) body .cge-hdr{filter:invert(1) hue-rotate(180deg)}',
+      M + '{font-family:var(--cge-font) !important;border-radius:var(--cge-mrad) !important;box-shadow:var(--cge-sh) !important;padding:6px !important}',
+      w(M, ':is(button,label.b,a)') + '{font-family:var(--cge-font) !important;border-radius:calc(var(--cge-mrad) - 6px) !important}',
+      w(M, ':not([hidden])') + '{animation:none}',
+      M.split(',').map(function (s) { return s + ':not([hidden])'; }).join(',') + '{animation:cgeIn var(--cge-dur) var(--cge-ease)}'
+    ].join('\n');
+  }
+
+
+  var HREG = /(^|\s)(h|hd|mh|nh|hdr|head|header|tb|pjh|cat-h|dlg-h|wzh|nth|uih|top|title)(\s|$)/;
+  function marcaEncabezados() {
+    var sel = ['dialog[open]', '.cge-natov > div:only-child', '.cge-natov > form:only-child'].concat(A.ventanasPiel ? A.ventanasPiel.split(',') : []).join(',');
+    var extra = A.encabezados ? $$(A.encabezados) : [];
+    $$(sel).forEach(function (p) {
+      if (p.closest('.cge-ov')) return;
+      var c = p.firstElementChild; if (c && c.tagName === 'FORM' && c.firstElementChild) c = c.firstElementChild;
+      if (!c || c.classList.contains('cge-hdr') || c.tagName === 'ASIDE') return;
+      var cl = typeof c.className === 'string' ? c.className : '';
+      if (c.tagName === 'HEADER' || /^H[1-3]$/.test(c.tagName) || HREG.test(cl)) extra.push(c);
+    });
+    extra.forEach(function (c) {
+      if (c.dataset.cgeH) return; c.dataset.cgeH = '1'; c.classList.add('cge-hdr');
+      var p = c.parentElement; if (p && p.tagName === 'FORM' && p.parentElement && p.parentElement.tagName === 'DIALOG' && !parseFloat(getComputedStyle(p).paddingTop)) p = p.parentElement;
+      var cs = getComputedStyle(p), pt = parseFloat(cs.paddingTop) || 0, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
+      if (c === p.firstElementChild || c === (p.firstElementChild && p.firstElementChild.firstElementChild)) {
+        if (pt || pl || pr) { c.style.setProperty('margin', (-pt) + 'px ' + (-pr) + 'px ' + Math.max(10, pt) + 'px ' + (-pl) + 'px', 'important'); c.style.setProperty('padding', '12px ' + Math.max(pr, 14) + 'px 12px ' + Math.max(pl, 14) + 'px', 'important'); }
+        else if (parseFloat(getComputedStyle(c).paddingTop) < 8) c.style.setProperty('padding', '12px 16px', 'important');
+      }
+    });
+  }
+
+  /* ---------------- Construir barra ---------------- */
+  var pendientes = [];
+  var proxys = [];
+  function sincProxys() { proxys.forEach(function (x) { var e = findEl(x.p); x.b.style.display = (!e || e.closest('[hidden],.hidden') || e.style.display === 'none') ? 'none' : ''; x.b.classList.toggle('on', !!e && (e.classList.contains('on') || e.classList.contains('active') || ['aria-selected', 'aria-current', 'aria-pressed'].some(function (a) { var v = e.getAttribute(a); return v && v !== 'false'; }))); }); }
+  function mover(spec, dest) {
+    if (spec && typeof spec === 'object' && spec.p) { var b = el('button', { type: 'button', title: spec.tit || spec.t }, (spec.i ? ic(spec.i, 15) : '') + esc(spec.t)); b.onclick = function () { clickSel(spec.p); setTimeout(sincProxys, 60); }; dest.appendChild(b); proxys.push({ p: spec.p, b: b }); sincProxys(); return true; }
+    var e = findEl(spec); if (!e) return false; if (dest.contains(e)) return true;
+    if (e.tagName === 'INPUT' && (e.type === 'checkbox' || e.type === 'radio') && e.closest('label')) e = e.closest('label');
+    e.setAttribute('data-cge-mov', '1'); dest.appendChild(e); return true;
+  }
+  function colocar() { if (!pendientes.length) return; pendientes = pendientes.filter(function (p) { return !mover(p[0], p[1]); }); }
+  function slot(k, inner) { var s = el('div', { class: 'cge-slot' + (inner ? '' : ' vac'), style: 'width:' + POS[k] + 'px' }); if (inner) s.appendChild(inner); return s; }
+  function boton(k, html, fn, tit, cls) { var b = el('button', { type: 'button', class: 'cge-b ' + (cls || ''), 'data-k': k, title: tit || '' }, html); b.onclick = function (e) { e.stopPropagation(); fn(b); }; return b; }
+  function construir() {
+    if (A.soloTema) return soloTema();
+    document.head.appendChild(el('style', { id: 'cge-ui-css' }, CSS + '\n' + piel() + '\n' + (A.css || '') + (A.panel && A.panel.sel ? '\nhtml.cge-nopanel ' + A.panel.sel.split(',').join(',html.cge-nopanel ') + '{display:none !important}' + (A.panel.css || '') : '')));
+    var H = document.documentElement; H.classList.add('cge-on');
+    if (A.panel && !A.panel.toggle && ls('cge-nopanel:' + ID) === '1') H.classList.add('cge-nopanel');
+    var bar = el('div', { id: 'cge-bar', role: 'banner' });
+    var a = el('a', { class: 'cge-b', href: HUB, title: 'Menú de aplicaciones Grupo CGE', 'data-k': 'apps' }, ic('apps') + '<span class="lb">Apps</span>');
+    bar.appendChild(slot('apps', a));
+    bar.appendChild(slot('panel', on('panel') ? boton('panel', ic('panel'), panel, 'Mostrar / ocultar panel', A.panel && !A.panel.toggle && ls('cge-nopanel:' + ID) !== '1' ? 'ib on' : 'ib') : null));
+    var nm = el('div', { class: 'cge-nm' }, '<small>' + esc(A.nombre) + '</small>');
+    if (A.nombreEl && findEl(A.nombreEl)) { var ne = findEl(A.nombreEl); ne.classList.add('cge-nmt'); nm.appendChild(ne); }
+    else if (G) { var ni = el('input', { id: 'cge-nmi', title: 'Nombre del proyecto (se guarda en Mis proyectos)', autocomplete: 'off' }); ni.onchange = function () { var v = ni.value.trim(); if (!v) return pintaNombre(); var p = guardarActual(v); if (p) toast('Guardado en Mis proyectos: ' + p.n); }; nm.appendChild(ni); }
+    else nm.appendChild(el('div', { class: 'cge-nmt', style: 'cursor:default' }, esc(A.sub || 'Grupo CGE · Desarrollo de Red')));
+    bar.appendChild(slot('nombre', nm));
+    bar.appendChild(slot('proy', on('proy') ? boton('proy', ic('folder') + '<span class="lb">Proyectos</span>' + ic('down', 13), function (b) { if (G) abrirProyectos(); else if (Array.isArray(A.proy)) menu(b, A.proy); else act(A.proy)(); }, 'Mis proyectos') : null));
+    bar.appendChild(slot('nuevo', on('nuevo') ? boton('nuevo', ic('plus') + '<span class="lb">Nuevo</span>', nuevo, A.nuevoTit || 'Nuevo proyecto', 'nuevo') : null));
+    bar.appendChild(slot('undo', on('undo') ? boton('undo', ic('undo'), act(A.undo), 'Deshacer (Ctrl+Z)', 'ib') : null));
+    bar.appendChild(slot('redo', on('redo') ? boton('redo', ic('redo'), act(A.redo), 'Rehacer (Ctrl+Y)', 'ib') : null));
+    var own = el('div', { class: 'cge-own' }); bar.appendChild(own);
+    bar.appendChild(slot('full', on('full') ? boton('full', ic('full'), pantalla, 'Pantalla completa', 'ib') : null));
+    bar.appendChild(slot('pres', on('pres') ? boton('pres', ic('play'), presentar, 'Presentar', 'ib') : null));
+    bar.appendChild(slot('tema', boton('tema', ic('moon'), alternarModo, 'Tema claro / oscuro', 'ib')));
+    bar.appendChild(slot('ajustes', boton('ajustes', ic('settings'), function () { ajustes('tema'); }, 'Ajustes', 'ib')));
+    bar.appendChild(slot('exportar', boton('exportar', ic('download') + '<span class="lb">' + esc(A.exportarTit || 'Exportar como') + '</span>' + ic('down', 13), exportar, 'Exportar como…', 'pri')));
+    document.body.insertBefore(bar, document.body.firstChild); document.body.insertBefore(el('div', { id: 'cge-stripe', 'aria-hidden': 'true' }), bar.nextSibling);
+    (A.barra || []).forEach(function (s) { if (!mover(s, own)) pendientes.push([s, own]); });
+    if (A.row2) {
+      var r2 = el('div', { id: 'cge-row2' }); var L = el('div', { class: 'cge-own' }), R = el('div', { class: 'cge-own' });
+      r2.appendChild(L); r2.appendChild(el('span', { class: 'cge-sp' })); r2.appendChild(R);
+      document.body.insertBefore(r2, bar.nextSibling);
+      (A.row2.izq || []).forEach(function (s) { if (!mover(s, L)) pendientes.push([s, L]); });
+      (A.row2.der || []).forEach(function (s) { if (!mover(s, R)) pendientes.push([s, R]); });
+    }
+    if (A.ocultar) document.head.appendChild(el('style', { id: 'cge-ui-hide' }, A.ocultar.split(',').map(function (x) { return x.trim() + ':not([id^=cge-])'; }).join(',') + '{display:none !important}'));
+    document.body.appendChild(el('button', { id: 'cge-px', class: 'cge-btn', type: 'button' }, ic('x', 14) + 'Salir (Esc)')).onclick = salirPres;
+    if (!A.sinNotas) { var nb = el('button', { id: 'cge-nb', type: 'button', title: 'Notas / cambios sugeridos', 'aria-label': 'Notas' }, ic('note', 22) + '<i></i>'); nb.onclick = A.notasAbrir ? act(A.notasAbrir) : abrirNotas; document.body.appendChild(nb); }
+    document.body.appendChild(el('div', { id: 'cge-toast', role: 'status' }));
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && H.classList.contains('cge-pres') && !A.presentar) salirPres(); });
+    if (G) { pintaNombre(); setInterval(autoGuardar, 4000); addEventListener('beforeunload', autoGuardar); }
+    migrarNotas(); cuenta(); aplicarTema(); setTimeout(aplicarModo, 900); observa(); revisaVentanas();
+    if (A.listo) try { A.listo({ toast: toast, ventana: ventana, cerrar: cerrar, menu: menu, ic: ic }); } catch (e) { console.warn(e); }
+  }
+
+  /* Apps que conservan su interfaz: solo tema (colores, letra, claro/oscuro), ventanas y menús */
+  function soloTema() {
+    document.head.appendChild(el('style', { id: 'cge-ui-css' }, CSS + '\n' + piel() + '\n' + (A.css || '')));
+    document.body.appendChild(el('div', { id: 'cge-toast', role: 'status' }));
+    aplicarTema(); setTimeout(aplicarModo, 900); setTimeout(aplicarModo, 2000); observa(); revisaVentanas();
+    if (A.temaLeer) setTimeout(function () { new MutationObserver(function () { var d = !!A.temaLeer(); if ((modo() === 'oscuro') !== d) { var T = tema(); T.modo = d ? 'oscuro' : 'claro'; guardaTema(T); aplicarTema(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] }); }, 2500);
+    if (A.listo) try { A.listo({ toast: toast }); } catch (e) { }
+  }
+  window.CGE_UI = { tema: function () { ajustes('tema'); }, toast: toast, exportar: exportar, notas: abrirNotas, proyectos: function () { G ? abrirProyectos() : act(A.proy)(); } };
+  aplicarTema();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(construir, 0); }); else setTimeout(construir, 0);
+})();
+</script>
+</body>
+</html>
