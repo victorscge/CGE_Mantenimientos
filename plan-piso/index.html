@@ -289,12 +289,26 @@ function revisa(avisa){const p=problemas();if(!p.length){if(avisa)msg('Todo en o
  if(avisa){alert('Revisar datos ('+p.length+'):\n\n'+p.slice(0,18).join('\n')+(p.length>18?'\n… y '+(p.length-18)+' más':''));return false}
  return confirm('Faltan o hay por confirmar '+p.length+' dato(s):\n\n'+p.slice(0,10).join('\n')+(p.length>10?'\n…':'')+'\n\n¿Exportar de todos modos?')}
 $('rv').onclick=()=>revisa(true);
+function pregunta(p){return new Promise(ok=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100000;display:flex;align-items:center;justify-content:center;font:14px Arial,sans-serif';
+ o.innerHTML=`<div style="background:#fff;border-radius:10px;padding:20px 22px;max-width:480px;box-shadow:0 10px 40px rgba(0,0,0,.35)"><b style="font-size:16px">Faltan ${p.length} dato(s) por llenar</b><ul style="margin:10px 0 14px;padding-left:18px;color:#444;font-size:13px;max-height:170px;overflow:auto">${p.slice(0,12).map(x=>'<li>'+esc(x)+'</li>').join('')}${p.length>12?'<li>… y '+(p.length-12)+' más</li>':''}</ul>
+ <div style="display:grid;gap:8px"><button data-r="full" style="padding:9px;border:1px solid #94a3b8;background:#fff;border-radius:6px;cursor:pointer;font:inherit"><b>Exportar completo</b><br><small style="color:#555">Deja los espacios en blanco para llenarlos después</small></button>
+ <button data-r="omit" style="padding:9px;border:0;background:#0e7490;color:#fff;border-radius:6px;cursor:pointer;font:inherit"><b>Exportar sin lo que no llené</b><br><small>Quita el título de lo vacío (la tabla se conserva), los conceptos sin datos y el plano si falta</small></button>
+ <button data-r="" style="padding:7px;border:0;background:none;color:#555;cursor:pointer;font:inherit">Cancelar</button></div></div>`;
+ o.onclick=e=>{const b=e.target.closest('button');if(!b)return;o.remove();ok(b.dataset.r||null)};document.body.appendChild(o)})}
 /* ---- exportar PDF ---- */
-function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
+const vacio=e=>!e||!e.textContent.replace(/\u00a0/g,'').trim();
+function omitir(c){
+ c.querySelectorAll('tr').forEach(tr=>{const l=tr.querySelector(':scope>td.lb');if(!l)return;const v=l.nextElementSibling;if(!v)return;const fs=[...v.querySelectorAll('.f')];if(!fs.length)return;
+  if(fs.some(f=>f.dataset.k==='lote')){const P=[['Lote','lote'],['Manzana','manzana'],['Sector','sector']].map(([n,k])=>S[k]?n+' '+S[k]:'').filter(Boolean);v.textContent=P.join(' · ');if(!P.length)l.textContent='';return}
+  if(fs.every(f=>vacio(f)))l.textContent=''});
+ const trs=[...c.querySelectorAll('tr')];trs.forEach((tr,i)=>{const h=[...tr.children].filter(x=>x.matches('th.cl'));const nx=trs[i+1];if(!h.length||!nx)return;const v=[...nx.children].filter(x=>x.matches('td.big'));if(v.length!==h.length)return;v.forEach((cell,j)=>{if(vacio(cell.querySelector('.f')))h[j].textContent=''})});
+ c.querySelectorAll('table.eq').forEach(tb=>{const rows=[...tb.querySelectorAll('tbody tr')];let n=0;rows.forEach(tr=>{const d=tr.querySelector('[data-r$=".d"]'),pu=tr.querySelector('[data-r$=".p"]');if(vacio(d)&&vacio(pu))tr.remove();else tr.querySelector('td.n').lastChild.textContent=++n})})}
+let EXP=null;
+function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np,.sinplano').forEach(e=>e.remove());if(EXP&&EXP.omit)omitir(c);if(EXP){const i=EXP.pgs.indexOf(p);c.querySelectorAll('.pn1').forEach(e=>e.textContent=i+1);c.querySelectorAll('.pn2').forEach(e=>e.textContent=EXP.n)}
  c.querySelectorAll('.fdt').forEach(d=>{const s=document.createElement('span');s.className='dx';s.textContent=d.querySelector('.dv').textContent;d.replaceWith(s)});
  c.querySelectorAll('.f').forEach(f=>{f.removeAttribute('contenteditable');if(!f.textContent.trim())f.textContent='\u00a0';});return c}
-$('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();if(!revisa(false))return;await new Promise(r=>setTimeout(r,60));b.disabled=true;const old=b.textContent;b.textContent='Generando…';
- try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}.f,.fdt,.f:empty{background:none!important;box-shadow:none!important;padding:0!important}.ph0{color:#888}.fm .sm .f{font-size:8.5px}';const pgs=[...document.querySelectorAll('#wrap .pg')],CW=1632,CH=2112,imgs=[];
+$('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();const pr0=problemas();let modo='full';if(pr0.length){modo=await pregunta(pr0);if(!modo)return}await new Promise(r=>setTimeout(r,60));b.disabled=true;const old=b.textContent;b.textContent='Generando…';
+ try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}.f,.fdt,.f:empty{background:none!important;box-shadow:none!important;padding:0!important}.ph0{color:#888}.fm .sm .f{font-size:8.5px}';const pgs=[...document.querySelectorAll('#wrap .pg')].filter((p,i)=>!(modo==='omit'&&i===1&&!S.plano)),CW=1632,CH=2112,imgs=[];EXP={omit:modo==='omit',pgs,n:pgs.length};
   for(const p of pgs){const c=limpia(p);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1056"><foreignObject width="816" height="1056"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,CW,CH);x.drawImage(im,0,0,CW,CH);
    imgs.push(new Uint8Array(await(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9))).arrayBuffer()))}
@@ -302,7 +316,7 @@ $('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activ
   const n=imgs.length,kids=imgs.map((_,i)=>`${3+i*3} 0 R`).join(' ');push('%PDF-1.4\n');obj(1,()=>push('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>push(`<</Type/Pages/Count ${n}/Kids[${kids}]>>`));
   imgs.forEach((q,i)=>{const P=3+i*3,cs='q 612 0 0 792 0 0 cm /Im0 Do Q';obj(P,()=>push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</XObject<</Im0 ${P+2} 0 R>>>>/Contents ${P+1} 0 R>>`));obj(P+1,()=>push(`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`));obj(P+2,()=>{push(`<</Type/XObject/Subtype/Image/Width ${CW}/Height ${CH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${q.length}>>\nstream\n`);push(q);push('\nendstream')})});
   const N=3+n*3,xr=len;push(`xref\n0 ${N}\n0000000000 65535 f \n`);for(let i=1;i<N;i++)push(String(off[i]).padStart(10,'0')+' 00000 n \n');push(`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
-  dl(new Blob(parts,{type:'application/pdf'}),'pdf');msg('PDF descargado ('+n+' páginas)')}catch(e){alert('No se pudo generar el PDF: '+e.message)}b.disabled=false;b.textContent=old};
+  dl(new Blob(parts,{type:'application/pdf'}),'pdf');msg('PDF descargado ('+n+' páginas)')}catch(e){alert('No se pudo generar el PDF: '+e.message)}EXP=null;b.disabled=false;b.textContent=old};
 render();
 </script>
 
