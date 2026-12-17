@@ -1694,7 +1694,7 @@ if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),l
 if(kind=='lis'){const R=solRows(),[w,h]=P.port,pdf=mk(w,h);buildLis(pdf,w,h,R);return{bytes:pdf.output('arraybuffer'),label:(Q.ltit||'').trim()||'Lista de compra'}}
 if(kind=='sol'){const R=solDocRows(),fol=await takeFolio('sol'),[w,h]=P.port,pdf=mk(w,h);buildSol(pdf,w,h,R,fol,!!Q.sprec);return{bytes:pdf.output('arraybuffer'),label:((Q.ltit||'').trim()||(Q.sprec?'Cotización':'Solicitud de cotización'))+' '+fol,R2:Q.sprec||PREVIEW?null:R}}
 if(kind=='req'){const R2=reqRows(),fol=await takeFolio('req'),[w,h]=P.port,pdf=mk(w,h);buildReq(pdf,w,h,R2,fol);return{bytes:pdf.output('arraybuffer'),label:'Requisición '+fol,RQ:PREVIEW?null:{R2,fol}}}
-const byZ=levels.length>1||levels.some(L=>L.items.length&&L.zones.length),o=kind=='planrep'?{plan:X.plan&&levels.some(L=>L.bg),rep:X.rep,sum:!(X.pre||X.cot)||!byZ}:{quote:kind=='pre'?'int':'cli'};
+const byZ=levels.length>1||levels.some(L=>L.items.length&&L.zones.length),o=kind=='planrep'?{plan:X.plan&&levels.some(L=>L.bg),rep:X.rep,minsum:!!(X.plan&&!X.rep&&!X.pre&&!X.cot),sum:!(X.pre||X.cot)||!byZ||!!(X.plan&&!X.rep&&!X.pre&&!X.cot)}:{quote:kind=='pre'?'int':'cli'};
 const fol=o.quote?await takeFolio(kind):'',[w,h]=o.quote?P.port:P.plan;let pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,!!window.PDFLib&&!PREVIEW,o);
 const label=o.quote?(kind=='pre'?'Presupuesto ':'Cotización ')+fol:o.plan?'Plano de mobiliario':'Reporte de mobiliario';
 if(VEC.length){try{return{bytes:await vectorize(pdf.output('arraybuffer'),VEC),label}}catch(err){console.warn(err);RASTER=true;pdf=mk(w,h);VEC=[];await buildReport(pdf,name,w,h,false,o)}}
@@ -1881,7 +1881,7 @@ for(let i=0;i<=n;i++)pdf.text(f2(i*u)+(i==n?' m':''),x+i*u*mmPerM,y0+bh+3.5*k,{a
 function legendBlock(pdf,x,y,wA,hA,k,rows){pdf.setFont('helvetica','bold');pdf.setFontSize(8*k);pdf.setTextColor(30);pdf.text('SIMBOLOGÍA',x,y+3*k);
 const rh=4.6*k,colW=Math.min(wA,62*k),ncol=Math.max(1,Math.floor((wA+4*k)/(colW+4*k))),nrow=Math.max(1,Math.floor((hA-7*k)/rh)),cap=ncol*nrow;let shown=rows.length>cap?rows.slice(0,cap-1):rows;
 shown.forEach((r,i)=>{const cx=x+Math.floor(i/nrow)*(colW+4*k),cy=y+8*k+(i%nrow)*rh,n=parseInt(r.col.slice(1),16);pdf.setFillColor(n>>16,n>>8&255,n&255);pdf.rect(cx,cy-2.6*k,3*k,3*k,'F');
-pdf.setFont('helvetica','bold');pdf.setFontSize(7*k);pdf.setTextColor(20);pdf.text(r.code,cx+4.5*k,cy);const cw2=pdf.getTextWidth(r.code+'  ');pdf.setFont('helvetica','normal');pdf.text(pdf.splitTextToSize(r.name+(r.qty!=null?' ('+r.qty+')':''),colW-4.5*k-cw2)[0],cx+4.5*k+cw2,cy)});
+pdf.setFont('helvetica','bold');pdf.setFontSize(7*k);pdf.setTextColor(20);pdf.text(r.code,cx+4.5*k,cy);const cw2=pdf.getTextWidth(r.code+'  ');pdf.setFont('helvetica','normal');const qt=r.qty!=null?'× '+r.qty:'',qw=qt?pdf.getTextWidth(qt)+3*k:0,nm=pdf.splitTextToSize(r.name,colW-4.5*k-cw2-qw),tx=nm.length>1?nm[0].replace(/[\s,.;]+$/,'')+'…':nm[0];pdf.text(tx,cx+4.5*k+cw2,cy);if(qt){pdf.setFont('helvetica','bold');pdf.text(qt,cx+colW,cy,{align:'right'})}});
 if(shown.length<rows.length){const i=shown.length,cx=x+Math.floor(i/nrow)*(colW+4*k),cy=y+8*k+(i%nrow)*rh;pdf.setFont('helvetica','italic');pdf.setFontSize(7*k);pdf.setTextColor(90);pdf.text('y '+(rows.length-shown.length)+' más (ver reporte)',cx,cy)}}
 let VEC=[];
 async function vectorize(bytes,jobs){const PL=window.PDFLib,{PDFDocument,StandardFonts,rgb,pushGraphicsState,popGraphicsState,rectangle,clip,endPath,concatTransformationMatrix}=PL;
@@ -1925,27 +1925,27 @@ if(o.plan)for(const L of levels.filter(L=>L.bg).map(L=>zoneLevel(L,'mue'))){cons
 const A=fit2(cw-sw-gap,ch),Bb=fit2(cw,ch-bhh-gap),side=A[0]>=Bb[0],[pw,ph]=side?A:Bb;let px,py,bx,by,bw;
 if(side){px=M+(cw-(pw+gap+sw))/2;py=top+(ch-ph)/2;bx=px+pw+gap;by=py;bw=sw}else{px=M+(cw-pw)/2;py=top+(ch-(ph+gap+bhh))/2;bx=px;by=py+ph+gap;bw=Math.min(pw,90*k)}
 const f=Math.min(Math.max(pw,ph)/25.4*300/Math.max(B.width,B.height),Math.sqrt(24e6/(B.width*B.height))),vec=useVec&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
-const saved={bg,items,zones,sc:$('sc').value};let url,job,pp;
+const saved={bg,items,zones,sc:$('sc').value,lab:SHOW.lab};let url,job,pp;if(o.minsum)SHOW.lab=true;
 try{bg=B;items=L.items;zones=L.zones;$('sc').value=L.sc;pp=ppm();const uu=Math.max(1,B.width/1000);
 if(vec){job={L,px,py,pw,ph,bw:.2*k,q:pw/B.width,u:uu,lab:SHOW.lab,zones:SHOW.zon?zones.filter(z=>z.pts.length>2).map(z=>{const l=zoneLab(z,uu);return{pts:z.pts.map(p=>p.slice()),col:z.col,name:z.name,area:(polyArea(z.pts)/(pp*pp)).toFixed(2)+' m²',lx:l.x,ly:l.y,ly2:l.y2}}):[],
 its:items.map(it=>{const fi=inf(it);return{poly:itemPoly(it,pp),col:fi.col,code:it.code,ex:!!it.ex,...labPos(it,pp),fs:lfs(fi,uu,pp)}})}}
 else{const c=document.createElement('canvas');c.width=Math.round(B.width*f);c.height=Math.round(B.height*f);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.scale(f,f);render(g,uu,false,base,true);url=c.toDataURL('image/jpeg',.92);c.width=1}}
-finally{bg=saved.bg;items=saved.items;zones=saved.zones;$('sc').value=saved.sc}if(base)base.width=1;
+finally{bg=saved.bg;items=saved.items;zones=saved.zones;$('sc').value=saved.sc;SHOW.lab=saved.lab}if(base)base.width=1;
 np('Plano de mobiliario',multi?L.nm:'');if(vec){job.page=pdf.getNumberOfPages();VEC.push(job)}else pdf.addImage(url,'JPEG',px,py,pw,ph);pdf.setDrawColor(150);pdf.setLineWidth(.2*k);pdf.rect(px,py,pw,ph);
 scaleBlock(pdf,bx,by,bw,k,pp*pw/B.width);const cnt=new Map();L.items.forEach(it=>{const fi=inf(it),r=cnt.get(it.code)||{code:it.code,name:fi.name,col:fi.col,qty:0};r.qty++;cnt.set(it.code,r)});
 const rows=[...cnt.values()].sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true}));if(L.items.some(it=>it.ex))rows.push({code:'- - -',name:'Contorno punteado: existente',col:'#9ca3af'});if(rows.length){if(side)legendBlock(pdf,bx,by+28*k,bw,py+ph-(by+28*k),k,rows);else{const lx=bx+bw+8*k;legendBlock(pdf,lx,by,M+cw-lx,bhh,k,rows)}}}
 // reporte
 // reporte: solo lo que no repite otra hoja. Por zona/planta si hay zonas o varias plantas; resumen por código solo en "sin precios" (en los demás ya está en el presupuesto)
 {const qd=quoteData(),hasEx=qd.exPcs>0,byZ=multi||levels.some(L=>L.items.length&&L.zones.length),hasN=levels.some(L=>L.items.some(it=>it.note||it.ex)),showSum=!!o.sum;
-if(o.rep&&(byZ||showSum)&&(qd.pcs+qd.exPcs)){np('Reporte de mobiliario');
+if((o.rep||o.minsum)&&(byZ||showSum)&&(qd.pcs+qd.exPcs)){np(o.minsum?'Resumen de mobiliario del plano':'Reporte de mobiliario');
 info([['Proyecto',name],['Fecha',fecha],['Total de piezas',(qd.pcs+qd.exPcs)+(hasEx?'  ('+qd.pcs+' nuevas, '+qd.exPcs+' existentes)':'')]],M,40*k);if(multi)info([['Plantas',levels.map(L=>L.nm).join(', ')]],M,40*k);
-if(byZ){cols=[['Código',M+6*k,'left',24*k],['Descripción',M+32*k,'left',hasN?cw*.42:cw*.5],['Medidas (m)',M+cw*(hasN?.62:.7),'left'],['Cant.',M+cw*(hasN?.76:1)-(hasN?0:2*k),'right'],...(hasN?[['Notas',M+cw*.79,'left',cw*.21]]:[])];
+if(byZ&&!o.minsum){cols=[['Código',M+6*k,'left',24*k],['Descripción',M+32*k,'left',hasN?cw*.42:cw*.5],['Medidas (m)',M+cw*(hasN?.62:.7),'left'],['Cant.',M+cw*(hasN?.76:1)-(hasN?0:2*k),'right'],...(hasN?[['Notas',M+cw*.79,'left',cw*.21]]:[])];
 levels.forEach(L=>{if(!L.items.length)return;const P2=+L.sc||20;heading(multi?L.nm:'Muebles por zona');hdr();
 const groups=new Map();L.items.forEach(it=>{const z=zoneOf(it,L.zones);const key=z?L.zones.indexOf(z):1e9;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(it)});
 [...groups.keys()].sort((a,b)=>a-b).forEach(key=>{const its=groups.get(key),z=key<1e9?L.zones[key]:null;if(L.zones.length)band(z?z.name:'Fuera de zonas',its.length+' pieza'+(its.length==1?'':'s')+(z?'  ·  '+(polyArea(z.pts)/(P2*P2)).toFixed(2)+' m²':''));
 const g=new Map();its.forEach(it=>{const gk=it.code+cusSig(it)+(it.ex?'*':''),r=g.get(gk)||{it,qty:0,notes:new Set(it.ex?['Existente']:[])};r.qty++;if(it.note)r.notes.add(it.note);g.set(gk,r)});
 [...g.values()].sort((a,b)=>a.it.code.localeCompare(b.it.code,'es',{numeric:true})).forEach(r=>{const f=inf(r.it);row([r.it.code,f.name,dims(f),r.qty,...(hasN?[[...r.notes].join('; ')]:[])],{swatch:f.col})})})});cols=null}
-if(showSum){heading(byZ?'Resumen general por código':'Mobiliario');cols=hasEx?[['Código',M+6*k,'left',24*k],['Descripción',M+32*k,'left',cw*.38],['Medidas (m)',M+cw*.58,'left'],['Nuevos',M+cw*.76,'right'],['Existentes',M+cw*.88,'right'],['Total',M+cw-2*k,'right']]
+if(showSum){heading(byZ&&!o.minsum?'Resumen general por código':'Mobiliario sembrado en el plano');cols=hasEx?[['Código',M+6*k,'left',24*k],['Descripción',M+32*k,'left',cw*.38],['Medidas (m)',M+cw*.58,'left'],['Nuevos',M+cw*.76,'right'],['Existentes',M+cw*.88,'right'],['Total',M+cw-2*k,'right']]
 :[['Código',M+6*k,'left',24*k],['Descripción',M+32*k,'left',cw*.5],['Medidas (m)',M+cw*.7,'left'],['Cantidad',M+cw-2*k,'right']];hdr();
 qd.all.forEach(r=>row(hasEx?[r.code,r.name,dims(r),r.nw,r.ex,r.nw+r.ex]:[r.code,r.name,dims(r),r.nw],{swatch:r.col}));row(hasEx?['','Total de piezas','',qd.pcs,qd.exPcs,qd.pcs+qd.exPcs]:['','Total de piezas','',qd.pcs],{bold:true,fill:[244,245,248]});cols=null}}}
 // presupuesto interno / cotización a cliente
