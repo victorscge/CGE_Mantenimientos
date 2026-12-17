@@ -57,7 +57,9 @@ textarea.in{resize:none;overflow:hidden;white-space:pre-wrap;line-height:1.4}
 .dA .fr .ln{border-top:1px solid #000;margin:70px 18px 4px}
 .dA .fr .sig{top:24px}
 .dA .fr .nm{font-weight:bold}
-.dA .pie{font-size:9.5px;margin-top:6px;display:flex;justify-content:space-between}
+.dA .pie{position:absolute;left:52px;right:52px;bottom:30px;border-top:1px solid #000;padding-top:5px;font-size:9.5px;display:flex;justify-content:space-between}
+.dA .wm{position:absolute;left:50%;top:52%;width:430px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none}
+.dA>*:not(.wm):not(.pie){position:relative}
 
 /* ===== B · Corporativo azul ===== */
 .dB{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:13px;padding:56px 72px;line-height:1.2}
@@ -169,6 +171,7 @@ const FIRMA=([r,t],tit=true)=>`<div class="fi">${SIGI(r)}${tit?`<div class="t">$
 /* ===== Diseños ===== */
 const DIS={
 A:{n:'Institucional (tabla clásica)',f(){return `
+<img class="wm" src="data:image/jpeg;base64,${LG.cge}" alt="">
 <table class="hdr"><tr><td class="lg">${LOGOI()}</td><td class="ti"><b>GRUPO CGE</b><strong>FORMATO DE RECEPCIÓN Y<br>ACEPTACIÓN DE LOS TRABAJOS</strong></td>
 <td class="fo"><table class="mini"><tr><td><small>FOLIO</small>${I('folio')}</td></tr><tr><td><small>FECHA</small>${D('fecha')}</td></tr></table></td></tr></table>
 <div class="cap">DATOS GENERALES</div>
@@ -183,7 +186,7 @@ A:{n:'Institucional (tabla clásica)',f(){return `
 <table class="ob"><tr><td><b style="font-size:10.5px">OBSERVACIONES:</b>${T('obs','')}</td></tr></table>
 <div class="cap">FIRMAS DE RECEPCIÓN Y ACEPTACIÓN</div>
 <table class="fr"><tr>${FIRMAS().map(f=>`<td>${FIRMA(f)}</td>`).join('')}</tr></table>
-<div class="pie"><span>Grupo CGE</span><span>Formato de recepción y aceptación de los trabajos</span></div>`}},
+<div class="pie"><span>Grupo CGE · Formato de recepción y aceptación de los trabajos</span><span>Página 1 de 1</span></div>`}},
 
 B:{n:'Corporativo azul',f(){return `
 <div class="hd">${LOGOI(1.1)}<div class="ti">FORMATO DE RECEPCIÓN Y<br>ACEPTACIÓN DE LOS TRABAJOS<div class="fe">Folio: ${I('folio',{st:'display:inline-block;width:90px;text-align:right'})} &nbsp; Fecha: ${D('fecha')}</div></div></div>

@@ -15,36 +15,49 @@ header.tb input[type=number]{width:46px;font:inherit;padding:5px;border-radius:6
 #help{max-width:816px;margin:12px auto 0;font:12px "Segoe UI",system-ui,Arial,sans-serif;color:#374151;padding:0 4px}
 #pages{padding:14px 0 40px}
 /* ===== Hoja carta (816 x 1056 px = 8.5 x 11 in) ===== */
-.pg{position:relative;width:816px;height:1056px;margin:0 auto 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:76.8px 86.4px;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#000;font-size:14.67px;line-height:1.15;overflow:hidden}
+.pg{position:relative;width:816px;height:1056px;margin:0 auto 18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:44px 52px;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;color:#000;font-size:11.5px;line-height:1.3;overflow:hidden}
 p{margin:0}
-.hd{display:flex;height:126px}
-.hd>div{width:50%;position:relative}
-.hd img{position:absolute;left:-14.4px;top:0;width:125.6px;height:125.6px}
-.ti{text-align:right;font-weight:bold;color:#1F3B63;font-size:18.67px;margin-top:2px}
-.fe{text-align:right;font-size:11.33px;margin-top:21px}
-.fe input{font:inherit;border:0;padding:0;background:transparent;width:92px;cursor:pointer;text-align:right;color:inherit}
-.s4{height:24px}
-.h2{text-align:center;font-weight:bold;color:#1F3B63;font-size:16px;margin-bottom:8px}
-.intro{margin-bottom:13.3px}
-.h3{font-weight:bold;color:#1F3B63;font-size:14.67px;margin-bottom:8px}
 table{border-collapse:collapse;width:100%;table-layout:fixed}
-td,th{border:.67px solid #000;padding:0 7.2px;vertical-align:top;text-align:left;word-wrap:break-word;overflow-wrap:anywhere}
-.dt td{font-size:14.67px}
-.dt .lb{background:#EAF0F7;font-weight:bold}
-.eq th{background:#1F3B63;color:#fff;font-weight:bold;font-size:12.67px}
-.eq td{font-size:12.67px;height:19px}
-.eq td.nm{position:relative}
-.cp{margin:0;padding:0 0 0 24px;list-style:none}
-.cp li{position:relative;font-size:13.33px;margin-bottom:4px}
-.cp li::before{content:"•";position:absolute;left:-18px;top:0;font-size:14px}
-.fi{margin-bottom:18.67px}
-.fr{display:flex;width:643.2px;margin:0 auto}
-.fr>div{width:50%;text-align:center;font-size:13.33px}
-.fr .ln{width:215px;margin:31px auto 0;border-top:.67px solid #000;height:1px}
-.fr b{display:block;margin-top:2px}
-.fr .nmf{min-height:17px;margin-top:4px}
-.cont{font-size:11.33px;color:#1F3B63;text-align:right;margin-bottom:6px}
-.pn{position:absolute;bottom:40px;right:86.4px;font-size:11.33px;color:#444}
+td,th{border:1px solid #000;padding:4px 6px;vertical-align:middle;text-align:left;word-wrap:break-word;overflow-wrap:anywhere}
+/* ===== Formato institucional Grupo CGE (mismo que Solicitud de Pago y Acta de Recepción) ===== */
+.wm{position:absolute;left:50%;top:52%;width:430px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0}
+.pg>*:not(.wm):not(.pie){position:relative;z-index:1}
+.hdr td{height:90px}
+.hdr .lg{width:190px;text-align:center}
+.hdr .lg img{width:74px;height:74px;display:block;margin:0 auto}
+.hdr .ti{text-align:center}
+.hdr .ti b{display:block;font-size:11px;letter-spacing:.3em;margin-bottom:6px}
+.hdr .ti strong{display:block;font-size:16px;line-height:1.25}
+.hdr .ti span{display:block;font-size:10px;color:#555;margin-top:5px;letter-spacing:.03em}
+.hdr .fo{width:170px;padding:0;vertical-align:top}
+.mini td{border:0;height:45px;padding:4px 8px;vertical-align:top}
+.mini tr:first-child td{border-bottom:1px solid #000}
+.mini small{display:block;font-size:9px;font-weight:bold;margin-bottom:3px;letter-spacing:.03em}
+.mini div,.mini input{font-size:12px}
+.hdr2 td{height:60px}
+.hdr2 .lg img{width:46px;height:46px}
+.hdr2 .ti strong{font-size:14px}
+.fe input{font:inherit;border:0;padding:0;background:transparent;width:100%;cursor:pointer;color:inherit}
+.cap{background:#d9d9d9;font-weight:bold;text-align:center;font-size:11px;letter-spacing:.05em;border:1px solid #000;border-bottom:0;padding:4px;margin-top:14px}
+.cap.c2{margin-top:0}
+.box{border:1px solid #000;padding:7px 9px}
+.dt td{height:28px}
+.dt .lb{background:#f2f2f2;font-weight:bold;font-size:10.5px}
+.eq th{background:#efefef;font-weight:bold;font-size:10.5px;text-align:center;padding:5px 4px}
+.eq td{font-size:11px;height:24px}
+.eq td.nm{position:relative;text-align:center}
+.cp{margin:0;padding:0 0 0 16px;list-style:none}
+.cp li{position:relative;font-size:11px;margin:3px 0;text-align:justify}
+.cp li::before{content:"•";position:absolute;left:-12px;top:0}
+.fi{font-size:11px;text-align:justify}
+.fr{display:flex}
+.fr>div{width:50%;text-align:center;font-size:11px;padding:0 10px}
+.fr>div+div{border-left:1px solid #000}
+.fr .t{font-weight:bold;letter-spacing:.03em}
+.fr .ln{width:78%;margin:66px auto 0;border-top:1px solid #000;height:1px}
+.fr .nmf{min-height:15px;margin-top:4px;font-weight:bold}
+.frb{padding:9px 0 12px}
+.pie{position:absolute;left:52px;right:52px;bottom:30px;border-top:1px solid #000;padding-top:5px;font-size:9.5px;display:flex;justify-content:space-between}
 /* ===== Sólo en pantalla (se quitan al exportar) ===== */
 [contenteditable]{outline:none;min-height:1em}
 [contenteditable]:hover{background:#fffbea}
@@ -89,7 +102,7 @@ const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()
 const dmy=v=>{if(!v)return '';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`};
 const COLS=[['desc','Descripción del equipo / accesorio'],['marca','Marca / Modelo'],['serie','No. de serie / IMEI'],['cant','Cantidad'],['estado','Estado de entrega']];
 const fila=()=>({desc:'',marca:'',serie:'',cant:'',estado:''});
-const nueva=()=>({fecha:hoy(),nombre:'',puesto:'',agencia:'',extraL:'',extraV:'',entrega:'',recibe:'',filas:[fila(),fila(),fila()]});
+const nueva=()=>({fecha:hoy(),folio:'',nombre:'',puesto:'',agencia:'',extraL:'',extraV:'',entrega:'',recibe:'',filas:[fila(),fila(),fila()]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.filas))S=nueva();
 let tSave;const guardar=()=>{clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));msg('Guardado')}catch(e){msg('No se pudo guardar en el navegador')}},300)};
@@ -97,45 +110,48 @@ let tMsg;const msg=t=>{$('msg').textContent=t;clearTimeout(tMsg);tMsg=setTimeout
 
 /* ---- Piezas del formato ---- */
 const ed=(k,v,ph,tag='div')=>`<${tag} contenteditable="true" spellcheck="true" data-k="${k}" data-ph="${esc(ph)}">${esc(v)}</${tag}>`;
-const bHead=()=>`<div class="hd"><div><img src="${LOGO}" alt="Grupo CGE"></div><div><p class="ti">ACTA DE ENTREGA DE EQUIPOS</p><p class="fe">Fecha: <input type="date" id="fecha" value="${esc(S.fecha)}"></p></div></div><div class="s4"></div>
-<p class="h2">CONSTANCIA DE ENTREGA Y RESPONSABILIDAD</p>
-<p class="intro">Por medio de la presente, la empresa entrega al colaborador los equipos y accesorios descritos, los cuales quedan bajo su custodia, uso y responsabilidad.</p>
-<table class="dt"><colgroup><col style="width:22.9%"><col style="width:29%"><col style="width:23%"><col style="width:25.1%"></colgroup>
-<tr><td class="lb">Nombre del colaborador:</td><td>${ed('nombre',S.nombre,'')}</td><td class="lb">Puesto / Área:</td><td>${ed('puesto',S.puesto,'')}</td></tr>
-<tr><td class="lb">Agencia:</td><td class="agc">${ed('agencia',S.agencia,'Elige o escribe')}<button class="dd np" type="button" data-dd title="Ver agencias">▼</button></td><td class="lb">${ed('extraL',S.extraL,'')}</td><td>${ed('extraV',S.extraV,'')}</td></tr></table>
-<div style="height:17px"></div>`;
-const tHead=()=>`<tr><th>#</th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}</tr>`;
-const tRow=i=>{const r=S.filas[i];return `<tr data-r="${i}"><td class="nm">${i+1}<button class="del np" data-del="${i}" title="Borrar fila ${i+1}">✕</button></td>${COLS.map(c=>`<td>${ed('f.'+i+'.'+c[0],r[c[0]],'')}</td>`).join('')}</tr>`};
-const bComp=()=>`<div style="height:17px"></div><p class="h3">COMPROMISO DE CUIDADO Y RESPONSABILIDAD</p><ul class="cp">
+const mini=()=>`<table class="mini"><tr><td><small>FECHA</small><div class="fe"><input type="date" id="fecha" value="${esc(S.fecha)}"></div></td></tr><tr><td><small>FOLIO</small>${ed('folio',S.folio,'')}</td></tr></table>`;
+const bHead=()=>`<table class="hdr"><tr><td class="lg"><img src="${LOGO}" alt="Grupo CGE"></td><td class="ti"><b>GRUPO CGE</b><strong>ACTA DE ENTREGA DE EQUIPOS</strong><span>CONSTANCIA DE ENTREGA Y RESPONSABILIDAD</span></td><td class="fo">${mini()}</td></tr></table>
+<p class="cap">DATOS DEL COLABORADOR</p>
+<div class="box fi" style="border-bottom:0">Por medio de la presente, la empresa entrega al colaborador los equipos y accesorios descritos, los cuales quedan bajo su custodia, uso y responsabilidad.</div>
+<table class="dt"><colgroup><col style="width:22%"><col style="width:30%"><col style="width:18%"><col style="width:30%"></colgroup>
+<tr><td class="lb">NOMBRE DEL COLABORADOR</td><td>${ed('nombre',S.nombre,'')}</td><td class="lb">PUESTO / ÁREA</td><td>${ed('puesto',S.puesto,'')}</td></tr>
+<tr><td class="lb">AGENCIA</td><td class="agc">${ed('agencia',S.agencia,'Elige o escribe')}<button class="dd np" type="button" data-dd title="Ver agencias">▼</button></td><td class="lb">${ed('extraL',S.extraL,'Otro dato')}</td><td>${ed('extraV',S.extraV,'')}</td></tr></table>`;
+const bHead2=()=>`<table class="hdr hdr2"><tr><td class="lg"><img src="${LOGO}" alt="Grupo CGE"></td><td class="ti"><strong>ACTA DE ENTREGA DE EQUIPOS</strong><span>${esc([S.nombre,S.agencia,dmy(S.fecha)].filter(Boolean).join(' · '))}</span></td></tr></table>`;
+const capEq=c=>`<p class="cap">DETALLE DE LOS EQUIPOS ENTREGADOS${c?' (CONTINUACIÓN)':''}</p>`;
+const tHead=()=>`<tr><th>#</th>${COLS.map(c=>`<th>${c[1].toUpperCase()}</th>`).join('')}</tr>`;
+const tRow=i=>{const r=S.filas[i];return `<tr data-r="${i}"><td class="nm">${i+1}<button class="del np" data-del="${i}" title="Borrar fila ${i+1}">✕</button></td>${COLS.map(c=>`<td${c[0]=='cant'?' style="text-align:center"':''}>${ed('f.'+i+'.'+c[0],r[c[0]],'')}</td>`).join('')}</tr>`};
+const bComp=()=>`<p class="cap">COMPROMISO DE CUIDADO Y RESPONSABILIDAD</p><div class="box"><ul class="cp">
 <li>El colaborador declara recibir los equipos en buen estado de funcionamiento y conforme a las características señaladas en este documento.</li>
 <li>Se compromete a utilizar los equipos exclusivamente para fines laborales autorizados, con diligencia y conforme a las políticas internas de la empresa.</li>
 <li>En caso de daño o pérdida atribuible a negligencia o incumplimiento de las políticas internas, la empresa podrá aplicar las medidas administrativas o de recuperación que correspondan conforme a la legislación aplicable y los reglamentos internos.</li>
-<li>Al término de la relación laboral, o cuando la empresa lo solicite, deberá devolver los equipos y accesorios en las mismas condiciones recibidas, considerando el desgaste normal por uso.</li></ul>`;
-const bFirma=()=>`<div style="height:24px"></div><p class="fi">La firma de este documento implica la conformidad del colaborador con el estado, cantidad y condiciones de los equipos entregados, así como su aceptación de las responsabilidades descritas.</p>
-<div class="fr"><div><div class="ln"></div><b>ENTREGA</b>${ed('entrega',S.entrega,'Nombre (opcional)')}</div><div><div class="ln"></div><b>RECIBE Y ACEPTA RESPONSABILIDAD</b>${ed('recibe',S.recibe,'Nombre (opcional)')}</div></div>`;
+<li>Al término de la relación laboral, o cuando la empresa lo solicite, deberá devolver los equipos y accesorios en las mismas condiciones recibidas, considerando el desgaste normal por uso.</li></ul></div>`;
+const bFirma=()=>`<p class="cap">FIRMAS DE CONFORMIDAD</p><div class="box fi" style="border-bottom:0">La firma de este documento implica la conformidad del colaborador con el estado, cantidad y condiciones de los equipos entregados, así como su aceptación de las responsabilidades descritas.</div>
+<div class="box frb"><div class="fr"><div><div class="t">ENTREGA</div><div class="ln"></div>${ed('entrega',S.entrega,'Nombre (opcional)','div class="nmf"').replace('</div class="nmf">','</div>')}</div><div><div class="t">RECIBE Y ACEPTA RESPONSABILIDAD</div><div class="ln"></div>${ed('recibe',S.recibe,'Nombre (opcional)','div class="nmf"').replace('</div class="nmf">','</div>')}</div></div></div>`;
 
 /* ---- Paginación: se mide cada bloque y se reparte en hojas carta ---- */
-const CONTENT_H=1056-2*76.8-26; // deja espacio para el número de página
+const CONTENT_H=1056-2*44-30; // deja espacio para el pie de página
+const COLG='<colgroup><col style="width:5%"><col style="width:31%"><col style="width:18%"><col style="width:18%"><col style="width:10%"><col style="width:18%"></colgroup>';
 function medir(html){const m=$('meas');m.innerHTML=`<div class="pg" style="height:auto"><div class="bx">${html}</div></div>`;return m.querySelector('.bx').offsetHeight}
 function paginar(){
- const hHead=medir(bHead()),hTitle=medir('<p class="h3">DETALLE DE LOS EQUIPOS ENTREGADOS</p>');
- const hTh=medir(`<table class="eq">${tHead()}</table>`),hCont=medir('<p class="cont">x</p>');
- const hRows=S.filas.map((_,i)=>medir(`<table class="eq">${tHead()}${tRow(i)}</table>`)-hTh);
+ const hHead=medir(bHead()+capEq()),hHead2=medir(bHead2()+capEq(1));
+ const hTh=medir(`<table class="eq">${COLG}${tHead()}</table>`);
+ const hRows=S.filas.map((_,i)=>medir(`<table class="eq">${COLG}${tHead()}${tRow(i)}</table>`)-hTh);
  const hComp=medir(bComp()),hFirma=medir(bFirma());
- const pages=[];let cur={html:bHead()+'<p class="h3">DETALLE DE LOS EQUIPOS ENTREGADOS</p>',rows:[],h:hHead+hTitle+hTh,cont:false};
- const cerrarTabla=p=>{if(p.rows.length||!p.cont)p.html+=`<table class="eq"><colgroup>${'<col>'.repeat(6)}</colgroup>${tHead()}${p.rows.map(tRow).join('')}</table>`;p.rows=[]};
- S.filas.forEach((_,i)=>{if(cur.h+hRows[i]>CONTENT_H&&cur.rows.length){cerrarTabla(cur);pages.push(cur);cur={html:'<p class="cont">DETALLE DE LOS EQUIPOS ENTREGADOS (continuación)</p>',rows:[],h:hCont+hTh,cont:true}}cur.rows.push(i);cur.h+=hRows[i]});
+ const pages=[];let cur={html:bHead()+capEq(),rows:[],h:hHead+hTh,cont:false};
+ const cerrarTabla=p=>{if(p.rows.length||!p.cont)p.html+=`<table class="eq">${COLG}${tHead()}${p.rows.map(tRow).join('')}</table>`;p.rows=[]};
+ S.filas.forEach((_,i)=>{if(cur.h+hRows[i]>CONTENT_H&&cur.rows.length){cerrarTabla(cur);pages.push(cur);cur={html:bHead2()+capEq(1),rows:[],h:hHead2+hTh,cont:true}}cur.rows.push(i);cur.h+=hRows[i]});
  cerrarTabla(cur);
- for(const [h,fn] of [[hComp,bComp],[hFirma,bFirma]]){if(cur.h+h>CONTENT_H){pages.push(cur);cur={html:'',rows:[],h:0}}cur.html+=fn();cur.h+=h}
+ for(const [h,fn] of [[hComp,bComp],[hFirma,bFirma]]){if(cur.h+h>CONTENT_H){pages.push(cur);cur={html:bHead2(),rows:[],h:medir(bHead2())}}cur.html+=fn();cur.h+=h}
  pages.push(cur);$('meas').innerHTML='';return pages.map(p=>p.html)}
 function render(focusK){renderizando=true;try{render_(focusK)}finally{renderizando=false}}
 function render_(focusK){
  const y=scrollY,pages=paginar(),N=pages.length;
- $('pages').innerHTML=pages.map((h,i)=>`<div class="pg">${h}${N>1?`<div class="pn">Página ${i+1} de ${N}</div>`:''}</div>`).join('');
+ $('pages').innerHTML=pages.map((h,i)=>`<div class="pg"><img class="wm" src="${LOGO}" alt="">${h}<div class="pie"><span>Grupo CGE · Acta de entrega de equipos</span><span>Página ${i+1} de ${N}</span></div></div>`).join('');
  // botón "+" junto a la última fila
  const last=[...document.querySelectorAll('.eq tr[data-r]')].pop();
  if(last){const pg=last.closest('.pg'),b=document.createElement('button');b.className='add np';b.title='Agregar fila';b.textContent='+';b.onclick=()=>agregar(1,true);
-  b.style.top=(last.getBoundingClientRect().bottom-pg.getBoundingClientRect().top-11)+'px';b.style.left='56px';pg.appendChild(b)}
+  b.style.top=(last.getBoundingClientRect().bottom-pg.getBoundingClientRect().top-11)+'px';b.style.left='22px';pg.appendChild(b)}
  scrollTo(0,y);
  if(focusK){const e=document.querySelector(`[data-k="${focusK}"]`);if(e){e.focus();const r=document.createRange();r.selectNodeContents(e);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}}}
 function agregar(n,enfocar){const i=S.filas.length;for(let k=0;k<n;k++)S.filas.push(fila());guardar();render(enfocar?'f.'+i+'.desc':null);msg(n==1?'Fila agregada':n+' filas agregadas')}
