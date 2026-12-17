@@ -69,6 +69,33 @@ td,th{border:1px solid #000;padding:4px 6px;vertical-align:middle;text-align:lef
 .add{position:absolute;left:-30px;width:22px;height:22px;border-radius:50%;border:1px solid #1F3B63;background:#fff;color:#1F3B63;font-size:15px;line-height:19px;padding:0;cursor:pointer}
 .add:hover{background:#1F3B63;color:#fff}
 @media print{header.tb,#help{display:none}body{background:#fff}#pages{padding:0}.pg{margin:0;box-shadow:none;page-break-after:always}.np,.del,.add{display:none!important}[contenteditable]:hover,[contenteditable]:focus{background:none;box-shadow:none}[data-ph]:empty::before{content:""}@page{size:letter;margin:0}}
+
+/* ===== Estilo azul (como Orden de Trabajo) — se activa con «Estilo» ===== */
+.pg.eO{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:12.5px;color:#1F1F1F;padding:44px 56px}
+.pg.eO .wm{display:none}
+.pg.eO td,.pg.eO th{border-color:#94A3B8}
+.pg.eO .hdr td{border:0;padding:0}
+.pg.eO .hdr .lg{width:110px;text-align:left}.pg.eO .hdr .lg img{margin:0;width:78px;height:78px}
+.pg.eO .hdr .ti{font-family:Arial,sans-serif}
+.pg.eO .hdr .ti b{font-size:15px;letter-spacing:.14em;color:#1F2937;margin-bottom:3px}
+.pg.eO .hdr .ti strong{font-size:17px;color:#1E3A8A}
+.pg.eO .hdr .ti span{font-size:10.5px;color:#4B5563;letter-spacing:.08em;margin-top:2px}
+.pg.eO .hdr .fo{width:150px;vertical-align:middle}
+.pg.eO .mini td{border:1px solid #94A3B8;height:34px;padding:3px 7px}
+.pg.eO .mini small{font:bold 8.5px Arial,sans-serif;color:#1F2937}
+.pg.eO .hdr2 td{height:56px}.pg.eO .hdr2 .lg img{width:50px;height:50px}.pg.eO .hdr2 .ti strong{font-size:14px}
+.pg.eO .cap{background:none;border:0;color:#1E3A8A;font:bold 12px Arial,sans-serif;letter-spacing:.04em;margin:14px 0 6px;padding:0}
+.pg.eO .box{border-color:#CBD5E1;background:#F8FAFC}
+.pg.eO .fi{font-style:italic;font-size:11.5px;color:#374151;border:0!important;padding:0 0 7px}
+.pg.eO .dt .lb{background:#F1F5F9;font:bold 10.5px Arial,sans-serif;color:#1F2937}
+.pg.eO .eq th{background:#1E3A8A;color:#fff;border-color:#1E3A8A;font:bold 10px Arial,sans-serif}
+.pg.eO .eq td{font-size:12px}
+.pg.eO .cp li{font-size:12px}
+.pg.eO .frb{border:0}
+.pg.eO .fr>div+div{border-left:0}
+.pg.eO .fr .t{font:bold 11px Arial,sans-serif;color:#1F2937}
+.pg.eO .fr .ln{border-color:#1F1F1F}
+.pg.eO .pie{border-top:0;left:56px;right:56px;bottom:22px;font:10.5px Arial,sans-serif;color:#4B5563}
 #meas{position:absolute;left:-9999px;top:0;visibility:hidden}
 td.agc{position:relative;padding-right:20px}
 .dd{position:absolute;right:3px;top:1px;width:15px;height:17px;border:0;padding:0;background:#EAF0F7;color:#1F3B63;border-radius:3px;font-size:10px;cursor:pointer}
@@ -84,6 +111,7 @@ td.agc{position:relative;padding-right:20px}
  <button id="ab" title="Abrir un acta guardada (.json)">Abrir…</button>
  <button id="gu" title="Guardar esta acta como archivo .json para volver a abrirla">Guardar…</button>
  <span class="n"><button id="af" title="Agregar filas al final de la tabla">+ Agregar filas</button><input type="number" id="nf" min="1" max="50" value="1" title="Cuántas filas agregar"></span>
+ <label title="Diseño de la hoja">Estilo <select id="est" style="font:inherit;padding:5px;border-radius:6px"><option value="inst">Institucional (Solicitud de Pago)</option><option value="ot">Azul (Orden de Trabajo)</option></select></label>
  <span class="sp"></span><span id="msg"></span>
  <button id="im" title="Imprimir con el diálogo del navegador">Imprimir</button>
  <button class="p" id="pr">Exportar PDF</button>
@@ -132,7 +160,7 @@ const bFirma=()=>`<p class="cap">FIRMAS DE CONFORMIDAD</p><div class="box fi" st
 /* ---- Paginación: se mide cada bloque y se reparte en hojas carta ---- */
 const CONTENT_H=1056-2*44-30; // deja espacio para el pie de página
 const COLG='<colgroup><col style="width:5%"><col style="width:31%"><col style="width:18%"><col style="width:18%"><col style="width:10%"><col style="width:18%"></colgroup>';
-function medir(html){const m=$('meas');m.innerHTML=`<div class="pg" style="height:auto"><div class="bx">${html}</div></div>`;return m.querySelector('.bx').offsetHeight}
+function medir(html){const m=$('meas');m.innerHTML=`<div class="pg${S.est==='ot'?' eO':''}" style="height:auto"><div class="bx">${html}</div></div>`;return m.querySelector('.bx').offsetHeight}
 function paginar(){
  const hHead=medir(bHead()+capEq()),hHead2=medir(bHead2()+capEq(1));
  const hTh=medir(`<table class="eq">${COLG}${tHead()}</table>`);
@@ -147,7 +175,7 @@ function paginar(){
 function render(focusK){renderizando=true;try{render_(focusK)}finally{renderizando=false}}
 function render_(focusK){
  const y=scrollY,pages=paginar(),N=pages.length;
- $('pages').innerHTML=pages.map((h,i)=>`<div class="pg"><img class="wm" src="${LOGO}" alt="">${h}<div class="pie"><span>Grupo CGE · Acta de entrega de equipos</span><span>Página ${i+1} de ${N}</span></div></div>`).join('');
+ $('pages').innerHTML=pages.map((h,i)=>`<div class="pg${S.est==='ot'?' eO':''}"><img class="wm" src="${LOGO}" alt="">${h}<div class="pie"><span>Grupo CGE · Acta de entrega de equipos</span><span>Página ${i+1} de ${N}</span></div></div>`).join('');
  // botón "+" junto a la última fila
  const last=[...document.querySelectorAll('.eq tr[data-r]')].pop();
  if(last){const pg=last.closest('.pg'),b=document.createElement('button');b.className='add np';b.title='Agregar fila';b.textContent='+';b.onclick=()=>agregar(1,true);
@@ -203,6 +231,7 @@ pages.addEventListener('keydown',e=>{if(!(e.target.dataset&&e.target.dataset.k==
 addEventListener('scroll',()=>{const a=document.activeElement;if($('agl').style.display==='block'&&a&&a.dataset&&a.dataset.k==='agencia')agMostrar(a)},{passive:true});
 
 /* ---- Barra ---- */
+$('est').value=S.est==='ot'?'ot':'inst';$('est').onchange=e=>{S.est=e.target.value;guardar();render()};
 $('af').onclick=()=>agregar(Math.max(1,Math.min(50,+$('nf').value||1)),true);
 $('nv').onclick=()=>{if(!confirm('¿Empezar un acta en blanco? Se perderá lo que no hayas guardado como archivo.'))return;S=nueva();guardar();render()};
 const nombreArchivo=x=>`Acta_Entrega_Equipos_${(S.nombre||'CGE').trim().replace(/[^\wÁÉÍÓÚÜÑáéíóúüñ]+/g,'_').replace(/^_|_$/g,'')||'CGE'}_${dmy(S.fecha).replace(/\//g,'-')||'sin_fecha'}.${x}`;
@@ -239,7 +268,7 @@ render();
  ajustes:[['Abrir archivo (.json)…','#ab','upload']],
  ocultar:'header.tb, #mn',
  exportar:[{h:'PDF'},{t:'Exportar PDF',s:'Tamaño carta',i:'pdf',f:'#pr'},{t:'Imprimir',i:'print',f:'#im'}],
- barra:['#nf','#af']
+ barra:['#est','#nf','#af']
 };</script>
 <script id="cge-ui">/* ==== Estándar UI Grupo CGE v1 (estandar-ui-cge.json · 2026-12-16) ====
    Barra estándar, Mis proyectos, ＋ Nuevo, Exportar como, Ajustes, tema, Presentar / Pantalla completa,

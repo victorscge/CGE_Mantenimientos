@@ -96,6 +96,37 @@ select.cmb{position:absolute;right:2px;top:3px;width:16px;height:18px;opacity:0;
 .osel select.ovl{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .osel .car{position:absolute;right:0;top:50%;transform:translateY(-50%);font:10px Arial;color:#B45309}.fr .osel .car{right:-12px}
 #trato{min-width:110px}
+
+/* ===== Estilo institucional (como Solicitud de Pago) — se activa con «Estilo» ===== */
+.hdx,.wm{display:none}
+.pg.eS{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:11.5px;color:#000}
+.pg.eS .wm{display:block;position:absolute;left:50%;top:50%;width:430px;transform:translate(-50%,-50%);opacity:.07;pointer-events:none;z-index:0}
+.pg.eS .ct{position:relative;z-index:1}
+.pg.eS .hd{grid-template-columns:150px 1fr 160px;border:1px solid #000;margin-bottom:0;align-items:stretch;min-height:92px}
+.pg.eS .hd img{align-self:center;justify-self:center;width:70px;height:70px}
+.pg.eS .hd .tt{border-left:1px solid #000;border-right:1px solid #000;display:flex;flex-direction:column;justify-content:center}
+.pg.eS .hd .tt b{font-size:10.5px;letter-spacing:.3em;color:#000}
+.pg.eS .hd .tt strong{font-size:16px;color:#000}
+.pg.eS .hd .tt small{color:#555;font-size:9.5px}
+.pg.eS .hdx{display:flex;flex-direction:column;font:11.5px Arial,sans-serif}
+.pg.eS .hdx>div{flex:1;padding:4px 8px}.pg.eS .hdx>div+div{border-top:1px solid #000}
+.pg.eS .hdx small{display:block;font-size:8.5px;font-weight:bold;letter-spacing:.03em;margin-bottom:3px}
+.pg.eS .sec{background:#d9d9d9;color:#000;font:bold 10.5px Arial,sans-serif;letter-spacing:.05em;border:1px solid #000;border-bottom:0;padding:4px;margin:14px 0 0}
+.pg.eS .intro{font-style:normal;color:#000;border:1px solid #000;border-bottom:0;padding:6px 8px;margin:0;font-size:10.5px}
+.pg.eS .dt td{border-color:#000;font-size:11.5px}
+.pg.eS .dt td.l{background:#f2f2f2;color:#000;font-size:10px;text-transform:uppercase}
+.pg.eS .cx th{background:#efefef;color:#000;border-color:#000;font-size:9.5px}
+.pg.eS .cx td{border-color:#000;font-size:11px}
+.pg.eS .cx tr.tt td{background:#fff}.pg.eS .cx tr.tt td.lb{color:#000}
+.pg.eS .cx tr.tn td{background:#f2f2f2;color:#000;font-size:12px}
+.pg.eS .decl{border-color:#000;background:#fff;color:#000;margin-top:0;font-size:10.5px}
+.pg.eS .fr{border:1px solid #000;border-top:0;margin-top:0!important;padding:10px 14px 12px;gap:30px}
+.pg.eS .fr b{color:#000}.pg.eS .fr .ln{margin-top:52px}
+.pg.eS .rt{color:#000;border:1px solid #000;background:#d9d9d9;padding:5px;font-size:12px}
+.pg.eS .rs{color:#000;border:1px solid #000;border-top:0;padding:4px;font-size:10.5px}
+.pg.eS .rh{background:#d9d9d9;color:#000;border:1px solid #000;padding:3px;font-size:11px;letter-spacing:.05em}
+.pg.eS .hd{margin-bottom:14px}.pg.eS .fr .ln .nm,.pg.eS .fr .ln small{font-family:Arial,sans-serif}
+.pg.eS .pie{border-top:1px solid #000;padding-top:5px;bottom:24px;color:#000;font-size:9.5px}
 @media print{.pr-only{display:inline!important}.fdt,.osel,.osel.il{padding-right:0!important;min-width:0!important}.cbo{padding-right:7px!important}}
 @media print{
  body{background:#fff}header.tb,#help,#cge-bar,#cge-row2,.np{display:none!important}
@@ -115,6 +146,7 @@ select.cmb{position:absolute;right:2px;top:3px;width:16px;height:18px;opacity:0;
   <select id="selCon" title="Llenar con un contratista del catálogo"><option value="">Catálogo de contratistas…</option></select>
   <button id="btnCon" title="Revisa el formato y guarda los datos del contratista (anverso y reverso) en el catálogo">Guardar contratista</button>
   <select id="selLug" title="Lugar de realización de los trabajos"><option value="">Lugares…</option></select>
+  <label title="Diseño de la hoja: azul (Orden de Trabajo) o institucional (como Solicitud de Pago)">Estilo: <select id="est"><option value="ot">Azul (Orden de Trabajo)</option><option value="inst">Institucional (Solicitud de Pago)</option></select></label>
   <label title="Línea de rúbricas al pie de cada página del reverso"><input type="checkbox" id="rub"> Rúbricas en el reverso</label>
  </span>
  <span id="msg"></span>
@@ -273,7 +305,7 @@ function firmas(ed){const g=`<b class="nm">`+LOSEL('firmaGrupo','firmaGrupo','RE
 function anverso(){
  const rows=S.rows.map((r,i)=>`<tr><td class="c" style="position:relative">${S.rows.length>1?`<button class="xbtn np del" data-del="${i}" title="Quitar renglón" style="position:absolute;left:-30px;top:3px;right:auto">×</button>`:''}${F2(i,'ref','#')}</td><td class="rel cbo">${CMB('desc',` data-ri="${i}"`,i)}${F2(i,'desc','Trabajos de … en agencia … (alcance general; el detalle va en la cotización anexa)')}</td><td class="c">${F2(i,'cant','1')}</td><td class="n">${F2(i,'pu','0.00')}</td><td class="n">${TOT('imp'+i,imp(r))}</td></tr>`).join('');
  return `<div class="ct" id="anv">
- <div class="hd"><img src="${LOGO}" alt="Grupo CGE"><div class="tt"><b>GRUPO CGE</b><strong>ORDEN DE TRABAJO</strong><small>ANVERSO</small></div><div></div></div>
+ <div class="hd"><img src="${LOGO}" alt="Grupo CGE"><div class="tt"><b>GRUPO CGE</b><strong>ORDEN DE TRABAJO</strong><small>ANVERSO</small></div><div class="hdx"><div><small>NÚM. DE ORDEN</small>${MIR('num','CGE-OT-0000')}</div><div><small>FECHA DE EMISIÓN</small><span class="mir" data-m="fecha">${esc(S.fecha?fFecha(S.fecha):'')}</span></div></div></div>
  <table class="dt"><tr><td class="l">Núm. de Orden:</td><td>${F('num','CGE-OT-0000')}</td><td class="l">Fecha de Emisión:</td><td>${DT('fecha','DD/MM/AAAA')}</td></tr>
  <tr><td class="l">Razón Social Contratante:</td><td>${LOSEL('razon','razon','Elige la razón social')}</td><td class="l">Área Solicitante:</td><td>${LOSEL('area','area','Área')}</td></tr>
  <tr><td class="l">Contratista:</td><td class="cbo">${CMB('con')}${F('contratista',S.persona==='fisica'?'NOMBRE COMPLETO DE LA PERSONA FÍSICA':'RAZÓN SOCIAL COMPLETA (… S.A. DE C.V.)')}</td><td class="l">Registro REPSE Núm:</td><td>${F('repse','AR000000/AAAA o N/A')}</td></tr>
@@ -304,8 +336,8 @@ function bloques(){const b=[`<p class="rt">TÉRMINOS Y CONDICIONES GENERALES DE 
 function noCabe(){const p=$('anv')&&$('anv').closest('.pg');if(!p)return false;const c=limpia(p);c.style.cssText+=';position:absolute;left:-9999px;top:0';document.body.appendChild(c);const a=c.querySelector('#anv'),r=a.scrollHeight>a.clientHeight+2;c.remove();return r}
 function render(){
  const y=scrollY,w=$('wrap');w.innerHTML='';
- const p1=document.createElement('div');p1.className='pg';p1.innerHTML=anverso();w.appendChild(p1);
- const pags=[];let pg=null,ct=null;const nueva=()=>{pg=document.createElement('div');pg.className='pg';ct=document.createElement('div');ct.className='ct rev';pg.appendChild(ct);w.appendChild(pg);pags.push(pg)};nueva();
+ const ES=S.est==='inst'?' eS':'',WMI=`<img class="wm" src="${LOGO}" alt="">`;const p1=document.createElement('div');p1.className='pg'+ES;p1.innerHTML=WMI+anverso();w.appendChild(p1);
+ const pags=[];let pg=null,ct=null;const nueva=()=>{pg=document.createElement('div');pg.className='pg'+ES;pg.innerHTML=WMI;ct=document.createElement('div');ct.className='ct rev';pg.appendChild(ct);w.appendChild(pg);pags.push(pg)};nueva();
  const lim=1056-46-64-(S.rub?14:0);
  bloques().forEach(h=>{const t=document.createElement('template');t.innerHTML=h;const el=t.content.firstElementChild;ct.appendChild(el);const alto=()=>{const l=ct.lastElementChild;return l.offsetTop-ct.offsetTop+l.offsetHeight};if(alto()>lim-46&&ct.children.length>1){el.remove();nueva();ct.appendChild(el)}});
  const T=pags.length+1;p1.insertAdjacentHTML('beforeend',pie(1,T,false));pags.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pie(i+2,T,true)));
@@ -416,13 +448,14 @@ function elegirDesc(i,v){if(v==='')return;const L=lista('desc'),r=S.rows[i];if(!
 $('persona').onchange=e=>{S.persona=e.target.value;if(S.persona==='fisica'&&!S.ocupacion)S.ocupacion='Contratista';S.contratista=NORM.contratista(S.contratista);guardar();render()};
 $('trato').onchange=e=>{const v=listaAccion('trato','trato',e.target.value);if(v!=null&&v!=='')S.trato=v;guardar();sync();render()};
 $('rub').onchange=e=>{S.rub=e.target.checked;guardar();render()};
+$('est').onchange=e=>{S.est=e.target.value;guardar();render()};
 $('nv').onclick=()=>{if(!confirm('¿Empezar una orden de trabajo nueva? Se conservan la razón social, el área y quien firma por EL GRUPO.'))return;const k={razon:S.razon,area:S.area,firmaGrupo:S.firmaGrupo,rub:S.rub};S=Object.assign(blanco(),k);guardar();sync();render();msg('Orden nueva: '+S.num)};
 $('gu').onclick=()=>dl(new Blob([JSON.stringify(Object.assign({app:'orden-trabajo',v:2},S),null,1)],{type:'application/json'}),'json');
 $('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(d.app&&d.app!=='orden-trabajo')throw new Error('ese archivo es de otra app');delete d.app;delete d.v;S=Object.assign(base(),d);if(!PLZ.includes(S.plzRef))S.plzRef=PLZ[0];guardar();sync();render();msg('Orden abierta')}).catch(err=>alert('No se pudo abrir: '+err.message))};
 $('im').onclick=()=>{document.activeElement&&document.activeElement.blur();if(!confirmaFormato())return;setTimeout(()=>print(),60)};
 function nombreArch(){return ('Orden de Trabajo '+(S.num||'')+(S.contratista?' - '+S.contratista:'')).replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').replace(/[.\s]+$/,'').trim()}
 function dl(b,ext){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombreArch()+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function sync(){$('persona').value=S.persona;$('trato').innerHTML=LOPS('trato',S.trato).slice(1).map(([v,t])=>`<option value="${esc(v)}"${v===S.trato?' selected':''}>${esc(t)}</option>`).join('');$('rub').checked=!!S.rub}
+function sync(){$('persona').value=S.persona;$('trato').innerHTML=LOPS('trato',S.trato).slice(1).map(([v,t])=>`<option value="${esc(v)}"${v===S.trato?' selected':''}>${esc(t)}</option>`).join('');$('rub').checked=!!S.rub;$('est').value=S.est==='inst'?'inst':'ot'}
 
 /* ---- copia limpia de cada hoja (para PDF y Word) ---- */
 function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
@@ -467,7 +500,7 @@ catCon();catRaz();sync();render();
  exportar:[{h:'PDF'},{t:'Exportar PDF',s:'Anverso y reverso, tamaño carta',i:'pdf',f:'#pr'},{t:'Imprimir',i:'print',f:'#im'},{h:'Documento'},{t:'Word (.doc)',s:'Para ajustar el texto en Word',i:'file',f:'#wd'}],
  ajustes:[['Abrir archivo (.json)…',function(){document.getElementById('fi').click()},'upload'],['Guardar como archivo (.json)…','#gu','download'],['Importar catálogo de contratistas…',function(){document.getElementById('fic').click()},'upload'],['Exportar catálogo de contratistas…','#xc','download']],
  barra:['txt:Contratista:','txt:Trato:'],
- row2:{izq:['#selCon','#btnCon','#selLug'], der:['#msg','#rv','#rub']},
+ row2:{izq:['#selCon','#btnCon','#selLug'], der:['#msg','#est','#rv','#rub']},
  ocultar:'header.tb'
 };</script>
 <script id="cge-ui">/* ==== Estándar UI Grupo CGE v1 (estandar-ui-cge.json · 2026-12-16) ====
