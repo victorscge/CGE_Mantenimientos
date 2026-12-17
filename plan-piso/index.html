@@ -49,7 +49,7 @@ table.hdr td.fo{width:25.5%;padding:0}
 .pc{background:#FFF2CC}
 /* plano */
 .plano{display:flex;border:1px solid #000;border-top:0}
-.plano .im{flex:1;height:808px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.plano .im{flex:1;height:830px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .plano .im img{max-width:100%;max-height:100%;object-fit:contain}
 .plano .pn{width:164px;border-left:1px solid #000;display:flex;flex-direction:column}
 .plano .pn .ph2{background:#D9D9D9;text-align:center;font-weight:bold;font-size:9.5px;letter-spacing:.08em;padding:5px;border-bottom:1px solid #000;border-top:1px solid #000}
@@ -150,9 +150,9 @@ function guardaLi(){sj(KLI,LI)}
 function base(){return{folio:'',fecha:hoy(),logo:'auto',agencia:'CAR4U Galerías',tipo:'Plan piso',asegurado:'CAR4U de México, S.A. de C.V.',propietario:'Gerardo Enrique Marchand Reskala y condueños',giro:'Exhibición y venta de automóviles seminuevos',
  ubicacion:SEED.ubicacion[0],predial:'U140178',catastral:'01001200132104000',lote:'000',manzana:'015',sector:'U',uso:'Por confirmar',
  sup:'268.05',hdoble:'5',hbaja:'2.7',norte:'16.11',oriente:'16.82',sur:'16.11',poniente:'16.82',constr:SEED.constr[0],
- planoTit:'Planta baja · Local sur, edificio Celta',plano:PLANO0,iva:'16',secs:mkSecs(EQ0),eNom:'',rNom:''}}
-function blanco(k){const b=base();Object.assign(b,{folio:'',agencia:'',ubicacion:'',predial:'',catastral:'',lote:'',manzana:'',sector:'',uso:'',sup:'',hdoble:'',hbaja:'',norte:'',oriente:'',sur:'',poniente:'',constr:'',planoTit:'Planta baja',plano:'',propietario:'',eNom:'',rNom:'',
- secs:[{t:'Equipo nuevo (seguridad y señalización)',rows:[{c:'1',d:'',p:''}]},{t:'Inventario de equipo (mobiliario y cómputo)',rows:[{c:'1',d:'',p:''}]}]});if(k){['tipo','asegurado','giro','iva','logo','eNom','rNom'].forEach(x=>b[x]=k[x])}return b}
+ planoTit:'Planta baja · Local sur, edificio Celta',plano:PLANO0,iva:'16',secs:mkSecs(EQ0)}}
+function blanco(k){const b=base();Object.assign(b,{folio:'',agencia:'',ubicacion:'',predial:'',catastral:'',lote:'',manzana:'',sector:'',uso:'',sup:'',hdoble:'',hbaja:'',norte:'',oriente:'',sur:'',poniente:'',constr:'',planoTit:'Planta baja',plano:'',propietario:'',
+ secs:[{t:'Equipo nuevo (seguridad y señalización)',rows:[{c:'1',d:'',p:''}]},{t:'Inventario de equipo (mobiliario y cómputo)',rows:[{c:'1',d:'',p:''}]}]});if(k){['tipo','asegurado','giro','iva','logo'].forEach(x=>b[x]=k[x])}return b}
 let tG,mT;let S=lj(KEY,null);if(!S||!S.secs){S=base();guardar()}else S=Object.assign(base(),S);
 function guardar(){clearTimeout(tG);tG=setTimeout(()=>{if(!sj(KEY,S))msg('No se pudo guardar en el navegador (¿plano muy pesado?)',6000)},250)}
 function msg(t,ms){$('msg').textContent=t;clearTimeout(mT);if(ms!==0)mT=setTimeout(()=>$('msg').textContent='',ms||3500)}
@@ -191,24 +191,20 @@ function p1(){return`<table class="st"><tr><th class="h" colspan="2">Datos del s
 <tr><th class="cl" colspan="3">Norte</th><th class="cl" colspan="3">Oriente</th><th class="cl" colspan="3">Sur</th><th class="cl" colspan="3">Poniente</th></tr>
 <tr><td class="big" colspan="3">${F('norte','0.00')}</td><td class="big" colspan="3">${F('oriente','0.00')}</td><td class="big" colspan="3">${F('sur','0.00')}</td><td class="big" colspan="3">${F('poniente','0.00')}</td></tr>
 <tr><td class="lb" colspan="3" style="width:auto">Construcción</td><td colspan="9">${F('constr','Descripción de la construcción',{l:'constr'})}</td></tr></table>`+resumen()}
-const PLB=(l,k)=>`<div class="bl">${l}<span class="v">${F(k,'0.00')}</span></div>`;
-function p2(){return`<div class="tt2">${F('planoTit','Título del plano')}</div><div class="plano"><div class="im">${S.plano?`<img src="${S.plano}" alt="Plano">`:'<div class="sinplano">Sin plano: usa «Plano…» en la barra para cargar una imagen.</div>'}</div>
-<div class="pn"><div class="ph2">MEDIDAS POR LINDERO</div>${PLB('Norte','norte')}${PLB('Oriente','oriente')}${PLB('Sur','sur')}${PLB('Poniente','poniente')}<div class="ph2">ALTURA</div><div class="tx" data-alt></div><div class="ph2">SUPERFICIE</div>${PLB('','sup').replace('class="bl"','class="bl" style="padding-top:2px"')}<div class="ph2">USO DE SUELO</div><div class="tx${PLC()}" data-pc2>${F('uso','Uso de suelo',{l:'uso'})}</div><div class="fin"></div></div></div>`}
+function p2(){return`<div class="tt2">${F('planoTit','Título del plano')}</div><div class="plano"><div class="im">${S.plano?`<img src="${S.plano}" alt="Plano">`:'<div class="sinplano">Sin plano: usa «Plano…» en la barra para cargar una imagen.</div>'}</div></div>`}
 /* ---- equipo ---- */
 function tabla(si,cont){const s=S.secs[si];const t=document.createElement('table');t.className='st eq';t.dataset.si=si;
  t.innerHTML=`<colgroup><col style="width:34px"><col style="width:52px"><col><col style="width:104px"><col style="width:104px"></colgroup><thead><tr><th class="h" colspan="5">${F2(si,s.t)}${S.secs.length>1?`<button class="xs np" data-delsec="${si}" title="Quitar esta sección">✕</button>`:''}${cont?' <span style="font-weight:normal">(continuación)</span>':''}</th></tr><tr><th class="cl">#</th><th class="cl">Cant.</th><th class="cl">Concepto</th><th class="cl">P. unitario</th><th class="cl">Importe</th></tr></thead><tbody></tbody>`;return t}
 const F2=(si,t)=>`<span class="f up" contenteditable="true" spellcheck="false" data-st="${si}" data-ph="Título de la sección">${esc(t)}</span>`;
 function fila(si,ri){const tr=document.createElement('tr');tr.innerHTML=`<td class="n"><button class="del np" data-del="${si}.${ri}" title="Quitar este concepto">×</button>${ri+1}</td><td class="q">${FR(si,ri,'c','0')}</td><td>${FR(si,ri,'d','Concepto','desc')}</td><td class="p">${FR(si,ri,'p','$0.00')}</td><td class="im" data-i="${si}.${ri}"></td>`;return tr}
 function pie2(si){const f=document.createElement('tfoot');f.innerHTML=`<tr><td class="nota" colspan="3" rowspan="3">Importes en pesos mexicanos (MXN). Precios unitarios sin IVA; el IVA del ${F('iva','16')} % se suma al final.<div class="np" style="margin-top:6px"><button class="mini" data-add="${si}">＋ Agregar concepto</button></div></td><td class="tl">Subtotal</td><td class="im" data-ss="${si}"></td></tr><tr><td class="tl">IVA <span data-m="iva">${esc(S.iva)}</span> %</td><td class="im" data-si2="${si}"></td></tr><tr class="gt"><td class="tl">Total</td><td class="im" data-st2="${si}"></td></tr>`;return f}
-function firmas(){const d=document.createElement('div');d.innerHTML=`<table class="st fm"><tr><th class="h" colspan="2">Firmas</th></tr><tr><td><div class="ln"><b>Elaboró</b><span class="sm">${F('eNom','Nombre y firma',{opt:1})}</span></div></td><td><div class="ln"><b>Revisó y autoriza</b><span class="sm">${F('rNom','Nombre y firma',{opt:1})}</span></div></td></tr></table>`;return d.firstChild}
 const over=p=>p.bd.scrollHeight>p.bd.clientHeight+1;
 function equipo(){let cur=newPage();const pgs=[cur];const nueva=()=>{cur=newPage();pgs.push(cur);return cur};
  S.secs.forEach((sec,si)=>{let tb=tabla(si,0),tbody=tb.querySelector('tbody');cur.bd.appendChild(tb);
   sec.rows.forEach((r,ri)=>{const tr=fila(si,ri);tbody.appendChild(tr);if(over(cur)){tr.remove();if(!tbody.children.length){tb.remove();nueva();cur.bd.appendChild(tb)}else{nueva();tb=tabla(si,1);tbody=tb.querySelector('tbody');cur.bd.appendChild(tb)}tbody.appendChild(tr)}});
   const tf=pie2(si);tb.appendChild(tf);
   if(over(cur)){tf.remove();const last=tbody.lastElementChild;if(tbody.children.length>1){last.remove();nueva();tb=tabla(si,1);tbody=tb.querySelector('tbody');tbody.appendChild(last);cur.bd.appendChild(tb);tb.appendChild(tf)}else{tb.remove();nueva();cur.bd.appendChild(tb);tb.appendChild(tf)}}});
- const fm=firmas();cur.bd.appendChild(fm);if(over(cur)){fm.remove();nueva();cur.bd.appendChild(fm)}
- const as=document.createElement('div');as.className='np addsec';as.innerHTML='<button class="mini" data-addsec="1">＋ Agregar sección</button>';cur.pg.appendChild(as)}
+  const as=document.createElement('div');as.className='np addsec';as.innerHTML='<button class="mini" data-addsec="1">＋ Agregar sección</button>';cur.pg.appendChild(as)}
 function render(){const y=window.scrollY;$('wrap').innerHTML='';newPage(p1());newPage(p2());equipo();
  const t=$('wrap').querySelectorAll('.pg').length;$('wrap').querySelectorAll('.pn1').forEach((e,i)=>e.textContent=i+1);$('wrap').querySelectorAll('.pn2').forEach(e=>e.textContent=t);refresh();window.scrollTo(0,y)}
 /* ---- cálculos ---- */
@@ -220,8 +216,7 @@ function refresh(){const iv=num(S.iva)/100;let gs=0,gi=0,gt=0;
   const q=(a,v)=>document.querySelectorAll(a).forEach(e=>e.textContent=mon(v));q(`[data-ss="${si}"]`,sb);q(`[data-si2="${si}"]`,ia);q(`[data-st2="${si}"]`,tt);
   const rs=(k,v)=>document.querySelectorAll(`[data-rs="${si}.${k}"]`).forEach(e=>e.textContent=mon(v));rs('s',sb);rs('i',ia);rs('t',tt)});
  [['s',gs],['i',gi],['t',gt]].forEach(([k,v])=>document.querySelectorAll(`[data-gs="${k}"]`).forEach(e=>e.textContent=mon(r2(v))));
- document.querySelectorAll('[data-alt]').forEach(e=>e.textContent=S.hdoble||S.hbaja?`${S.hdoble?trim0(num(S.hdoble)):'__'} m libre de piso a losa en doble altura; ${S.hbaja?trim0(num(S.hbaja)):'__'} m en la parte baja.`:'');
- document.querySelectorAll('[data-pc],[data-pc2]').forEach(e=>e.classList.toggle('pc',S.uso.trim().toLowerCase()==='por confirmar'))}
+  document.querySelectorAll('[data-pc]').forEach(e=>e.classList.toggle('pc',S.uso.trim().toLowerCase()==='por confirmar'))}
 function espejo(k,src){document.querySelectorAll(`[data-k="${k}"]`).forEach(e=>{if(e!==src&&e!==document.activeElement)e.textContent=fmtV(k,S[k])});
  document.querySelectorAll(`[data-m="${k}"]`).forEach(e=>e.textContent=S[k]);if(k==='tipo')document.querySelectorAll('[data-m="tipol"]').forEach(e=>e.textContent=S.tipo.toLowerCase());
  if(k==='agencia'||k==='asegurado'){document.querySelectorAll('table.hdr td.lg').forEach(e=>e.innerHTML=logoH());if(k==='agencia')document.querySelectorAll('[data-m="agencia"]').forEach(e=>e.textContent=S.agencia)}}
@@ -276,7 +271,7 @@ wrap.addEventListener('change',e=>{if(e.target.classList.contains('dpk')){const 
 /* ---- barra ---- */
 $('lo').innerHTML=Object.entries(LOGON).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 $('lo').value=S.logo;$('lo').onchange=e=>{S.logo=e.target.value;guardar();document.querySelectorAll('table.hdr td.lg').forEach(x=>x.innerHTML=logoH())};
-$('nv').onclick=()=>{if(!confirm('¿Empezar un inventario nuevo? Se conservan tipo de seguro, asegurado, giro, IVA, logo y firmantes.'))return;S=blanco(S);guardar();render();msg('Inventario nuevo')};
+$('nv').onclick=()=>{if(!confirm('¿Empezar un inventario nuevo? Se conservan tipo de seguro, asegurado, giro, IVA, logo.'))return;S=blanco(S);guardar();render();msg('Inventario nuevo')};
 $('pl').onclick=()=>$('fp').click();
 $('fp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=1800,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.plano=c.toDataURL('image/jpeg',.88);guardar();render();msg('Plano cargado')};im.onerror=()=>alert('No se pudo leer la imagen');im.src=r.result};r.readAsDataURL(f)};
 $('qp').onclick=()=>{if(!S.plano||!confirm('¿Quitar la imagen del plano?'))return;S.plano='';guardar();render()};
@@ -297,7 +292,7 @@ $('rv').onclick=()=>revisa(true);
 /* ---- exportar PDF ---- */
 function limpia(p){const c=p.cloneNode(true);c.style.boxShadow='none';c.querySelectorAll('.np').forEach(e=>e.remove());
  c.querySelectorAll('.fdt').forEach(d=>{const s=document.createElement('span');s.className='dx';s.textContent=d.querySelector('.dv').textContent;d.replaceWith(s)});
- c.querySelectorAll('.f').forEach(f=>{f.removeAttribute('contenteditable');if(!f.textContent.trim())f.textContent='\u00a0';if(f.dataset.k==='eNom'||f.dataset.k==='rNom'){if(f.textContent.trim()==='')f.textContent='Nombre y firma';f.classList.add('ph0')}});return c}
+ c.querySelectorAll('.f').forEach(f=>{f.removeAttribute('contenteditable');if(!f.textContent.trim())f.textContent='\u00a0';});return c}
 $('pr').onclick=async()=>{const b=$('pr');document.activeElement&&document.activeElement.blur();if(!revisa(false))return;await new Promise(r=>setTimeout(r,60));b.disabled=true;const old=b.textContent;b.textContent='Generando…';
  try{const css=document.querySelector('style').textContent.replace(/@media print\{[\s\S]*$/,'')+'.f:empty:before{content:none}.f,.fdt,.f:empty{background:none!important;box-shadow:none!important;padding:0!important}.ph0{color:#888}.fm .sm .f{font-size:8.5px}';const pgs=[...document.querySelectorAll('#wrap .pg')],CW=1632,CH=2112,imgs=[];
   for(const p of pgs){const c=limpia(p);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="816" height="1056"><foreignObject width="816" height="1056"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
