@@ -2744,14 +2744,14 @@ async function fcPush(){
     fcSaveBase()
   }while(FC.again);
   FC.first=false;FC.retry=false;FC.last=Date.now();fcState('Guardado en la nube')}
-  catch(e){console.warn('nube',e);FC.retry=true;fcState('Sin conexión con la nube: guardado en este navegador, se enviará al reconectar')}
+  catch(e){console.warn('nube',e);FC.err=(e&&(e.message||e.code))||'';FC.retry=true;fcState('Sin conexión con la nube: guardado en este navegador, se enviará al reconectar')}
   finally{FC.pushing=false}}
 async function fcEnable(){if(!FC.on||!FC.editor||!P)return;
   if(FC.known.has(P.id)){toast('Este proyecto ya está en la nube');return}
   if(saveT)await flushSave();
   FC.known.add(P.id);FC.pid=P.id;FC.base=fcEmpty();FC.stamps={};FC.basePid=P.id;FC.first=true;
   toast('Subiendo el proyecto a la nube…');await fcPush();
-  if(FC.retry){FC.known.delete(P.id);FC.pid=null;toast('No se pudo subir ahora. Reintenta con conexión.');return}
+  if(FC.retry){FC.known.delete(P.id);FC.pid=null;toast('No se pudo subir ahora'+(FC.err?' ('+FC.err+')':'')+'. Reintenta en un momento.');return}
   fcSubscribe(P.id);if(curView==='conf')renderConf();toast('Proyecto en la nube: ya lo ve todo el equipo')}
 
 // ---- cambios en vivo ----
