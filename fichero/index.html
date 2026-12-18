@@ -694,7 +694,7 @@ function defaultSettings(){return {
     acento:'#1DB43C',franja:'#252525',fondoDefault:'',marcaAgua:true,numerar:true,logos:{},plantillas:{},acentos:{},
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
-  comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
+  comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',filtroNegocio:'Agencia',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
     tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},revisadas:{},extras:[],
     portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
@@ -711,13 +711,29 @@ function ensureCompFields(s){ // dos imágenes por registro para la comparativa 
   if(!s.secciones.some(x=>x.id==='comparativa')){const i=s.secciones.findIndex(x=>isFija(x.id));s.secciones.splice(i<0?s.secciones.length:i,0,{id:'comparativa',nombre:'Comparativa: actual y propuesta'})}
   [['cmpPropuesta','Render propuesto']].forEach(([id,et])=>{if(!s.campos.some(f=>f.id===id))s.campos.push(F(id,et,'imagen','comparativa'))});
   return s}
+let MIGRATED=false;
+// «Tipo de negocio» (Agencia / Plaza Sendero): separa lo que va en la comparativa de otros negocios de la misma marca
+function ensureNegocio(s,R0){if(!s.campos.length||s.campos.some(f=>f.id==='negocio'))return;
+  const mf=s.campos.find(f=>f.id==='formato')||s.campos.find(f=>f.id==='marca')||s.campos[s.campos.length-1];
+  const f=F('negocio','Tipo de negocio','lista',mf.seccion||(s.secciones[0]&&s.secciones[0].id),{opciones:O('Agencia','Plaza Sendero')});
+  s.campos.splice(s.campos.indexOf(mf)+1,0,f);R0.forEach(r=>{if(!r.negocio)r.negocio='Agencia'});MIGRATED=true}
+// las entradas que se habían agregado solo a la comparativa pasan a ser registros reales de la base
+function migrateExtras(st,s,R0){const K=st.comparativa;const ex=(K&&K.extras)||[];if(!ex.length||!s.campos.length)return;
+  const has=id=>s.campos.some(f=>f.id===id);
+  ex.forEach(x=>{if(R0.some(r=>r.id===x.id))return;const r={id:x.id};s.campos.forEach(f=>r[f.id]=defaultValue(f));
+    Object.assign(r,{_cat:false,_vinc:'',_orden:-1,_fondo:'',_ajuste:{modo:'cubrir',escala:100,x:50,y:50,sombra:false}});
+    const nom=String(x.nombre||'').trim()||'Nueva agencia';if(s.roles.titulo&&has(s.roles.titulo))r[s.roles.titulo]=nom;
+    if(has('marca'))r.marca=x.marca||'CAR4U';if(has('grupo'))r.grupo='CAR4U';
+    if(has('negocio'))r.negocio=/plaza\s*sendero/i.test(nom)?'Plaza Sendero':'Agencia';
+    [K.campoActual,K.campoPropuesta].forEach(c=>{if(c&&x[c])r[c]=x[c]});R0.push(r)});
+  K.extras=[];MIGRATED=true}
 function hydrate(o){
   const s=ensureCompFields(ensureFixedSecs(mergeDefaults(defaultSchema(),o.S||{})));s.campos=(s.campos||[]).map(f=>{const n=newField(f.etiqueta||f.id,f.tipo||'texto');return {...n,...f}});
   s.roles=mergeDefaults(defaultSchema().roles,s.roles);
-  const st=mergeDefaults(defaultSettings(),o.ST||{});
+  const st=mergeDefaults(defaultSettings(),o.ST||{});const R0=Array.isArray(o.R)?o.R:[];ensureNegocio(s,R0);migrateExtras(st,s,R0);
   if(st.comparativa&&st.comparativa.campoActual==='cmpActual')st.comparativa.campoActual='fotoFachada';
   if(!Array.isArray(st.marcadores))st.marcadores=DEF_MARCAS();
-  return {P:o.P,S:s,R:Array.isArray(o.R)?o.R:[],ST:st}}
+  return {P:o.P,S:s,R:R0,ST:st}}
 
 // ---------- almacenamiento local (IndexedDB) ----------
 const DB={db:null,ok:true,
@@ -1677,6 +1693,7 @@ const C_=()=>{if(DOC!=='comp')return ST.catalogo;const K=ST.comparativa;
   return Object.assign({},ST.catalogo,{etiqueta:K.etiqueta,mayusculas:K.mayusculas!==false,numerar:K.numerar!==false,portada:K.portada,indice:K.indice,campoImagen:'',campoDescripcion:'',columnas:[],acento:K.acento||ST.catalogo.acento})};
 function compMatch(r){const K=ST.comparativa;const fid=K.filtroCampo&&FD(K.filtroCampo)?K.filtroCampo:'';const nz=v=>String(v||'').trim().toUpperCase().replace(/\./g,'');
   if(K.filtroValor){const k=fid?nz(txt(r,fid)):logoKey(r);if(k!==nz(K.filtroValor))return false}
+  if(K.filtroNegocio&&FD('negocio')&&String(r.negocio||'Agencia')!==K.filtroNegocio)return false;
   if((K.excluidos||[]).includes(r.id))return false;
   if(K.soloConImagen&&!(imgUrl(r[K.campoActual])||imgUrl(r[K.campoPropuesta])))return false;return true}
 const CMP_EST=[['','Sin definir','#c3cbc9'],['activa','Activa','#1DB43C'],['inactiva','Inactiva','#d64545'],['apertura','En proceso de apertura','#2b7de0'],['cierre','En proceso de cierre','#e0a020']]; // solo de consulta: no se imprime
@@ -1790,11 +1807,13 @@ function cmpSelect(id){curPage=id;$$('.ix-row.sel').forEach(x=>x.classList.remov
   renderCatalog({noPages:true});renderMarkbar(plan().pages)}
 function cmpStep(d){const L=catRecords();if(!L.length)return;let i=L.findIndex(r=>r.id===curPage);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;cmpSelect(L[i].id);$(`.ix-row[data-crow="${L[i].id}"]`)?.scrollIntoView({block:'nearest'})}
 function setCompName(id,v){const K=ST.comparativa;v=String(v||'').trim();const x=(K.extras||[]).find(e=>e.id===id);
-  if(x){x.nombre=v||'Nueva agencia';return}const n=(K.nombres=K.nombres||{});if(v)n[id]=v;else delete n[id]}
+  if(x){x.nombre=v||'Nueva agencia';return}
+  const rr=R.find(r=>r.id===id);if(rr&&rr._ncmp){const tf=S.roles.titulo;if(tf&&FD(tf))rr[tf]=v||'Nueva agencia';delete (K.nombres||{})[id];return}
+  const n=(K.nombres=K.nombres||{});if(v)n[id]=v;else delete n[id]}
 function indexPage(p,pn,total,pv){const C=C_(),I=C.indice,M=ixMetrics();const ed=!!pv&&DOC==='comp'&&ACC.edit;const K=ST.comparativa;const acc=I.acento||C.acento||'#1DB43C';
   const ex=I.campoExtra&&FD(I.campoExtra)?I.campoExtra:'';
   const rows=p.items.map(({r,h1,h2,l1})=>(h1!=null?`<div class="ix-cat" style="height:${M.h1-7}px;margin-bottom:7px;font-size:${M.f}px">${esc(h1)}</div>`:'')+(h2!=null?(l1?`<div class="ix-sub" style="height:${M.h2}px;font-size:${M.f}px">${esc(h2)}</div>`:`<div class="ix-grp" style="height:${M.h2}px">${esc(h2)}</div>`):'')+
-    `<div class="ix-row ${ed&&curPage===r.id?'sel':''}" ${ed?`data-crow="${r.id}"`:''} style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2 ${ed?'ixn'+((imgUrl(r[K.campoActual])?1:0)+(imgUrl(r[K.campoPropuesta])?1:0)):''}" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?(()=>{const es=ed?(CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0]):null;return es&&es[0]?`<span class="pg ixp" style="background:linear-gradient(transparent 14%,${es[2]}80 14%,${es[2]}80 90%,transparent 90%)" title="Estado: ${esc(es[1])}">${pn[r.id]}</span>`:`<span class="pg">${pn[r.id]}</span>`})():''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
+    `<div class="ix-row ${ed&&curPage===r.id?'sel':''}" ${ed?`data-crow="${r.id}"`:''} style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2 ${ed?'ixn'+((imgUrl(r[K.campoActual])?1:0)+(imgUrl(r[K.campoPropuesta])?1:0)):''}" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?(()=>{const es=ed?(CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0]):null;return es&&es[0]?`<span class="pg ixp" style="background:linear-gradient(transparent 14%,${es[2]}80 14%,${es[2]}80 90%,transparent 90%)" title="Estado: ${esc(es[1])}">${pn[r.id]}</span>`:`<span class="pg">${pn[r.id]}</span>`})():''}${ed&&(r._x||r._ncmp)?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
   const t=I.titulo+(total>1?` (${p.part+1}/${total})`:'');const bg=imgUrl(I.fondo);
   const head=I.encabezado?headHTML(C.etiqueta,t,null,acc):`<div class="pg-bar" style="left:38px;top:36px;width:84px"></div><div class="pg-kicker">${esc(C.etiqueta)}</div><div class="pg-title ${C.mayusculas?'up':''}">${esc(t)}</div>`;
   return `<div class="page" style="--acc:${esc(acc)}"><div class="in">
@@ -1988,15 +2007,16 @@ function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fi
       <div class="fld" style="margin-bottom:8px"><label>Nombre en la comparativa</label><input data-cnom="${sel.id}" value="${esc(K.nombres?.[sel.id]||(sel._x?sel.nombre:'')||'')}" placeholder="${esc(orig)}"></div>
       <div class="fld" style="margin-bottom:10px"><label>Estado (no se imprime)</label><select data-cest="${sel.id}">${CMP_EST.map(x=>`<option value="${x[0]}" ${est===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
       ${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
-      <div class="imgacts">${sel._x?`<button class="btn sm ghost danger" data-cdelx="${sel.id}">Quitar de la lista</button>`:`<button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button>`}<button class="btn sm" data-unsel>← Ajustes del proyecto</button></div></div>`}
+      <div class="imgacts">${(sel._x||sel._ncmp)?`<button class="btn sm ghost danger" data-cdelx="${sel.id}">Quitar de la lista</button>`:`<button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button>`}<button class="btn sm" data-unsel>← Ajustes del proyecto</button></div></div>`}
   const filtroOpts=[['','Marca del logo (CAR4U, AVIS…)'],...fields(x=>['texto','lista'].includes(x.tipo)).map(x=>[x.id,x.etiqueta])];
   return `<details data-s="comp" open><summary>Comparativa (${list.length} ${esc(list.length===1?word():word(true))})</summary><div class="pc">
     <p class="hint" style="margin:0">En la lista puedes cambiar el nombre que sale en la comparativa (la base y el catálogo no cambian) y marcar el estado de cada agencia; el estado es solo para ti y no se imprime.</p>
     <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> (es la foto de fachada del catálogo) y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
     ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4>${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
-      <div class="imgacts">${sel._x?'':`<button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button>`}<button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
+      <div class="imgacts">${(sel._x||sel._ncmp)?'':`<button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button>`}<button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
     <div class="fld"><label>Incluir solo</label><input data-s="filtroValor" value="${esc(K.filtroValor||'')}" placeholder="Ej. CAR4U (vacío = todas)"></div>
     ${opt('filtroCampo','Según el campo',filtroOpts)}
+    ${FD('negocio')?opt('filtroNegocio','Tipo de negocio',[['','Todos'],...((FD('negocio').opciones||[]).map(o=>[o.v,o.v]))]):''}
     <label class="chk"><input type="checkbox" data-s="soloConImagen" ${K.soloConImagen?'checked':''}> Solo las que ya tienen imagen o render</label>
     <ul class="cmp-list" id="cmpList">${list.map(r=>`<li data-cpick="${r.id}" class="${sel&&sel.id===r.id?'cur':''}"><span class="cmp-dot ${has(r,K.campoActual)?'on':''}" title="Imagen actual"></span><span class="cmp-dot ${has(r,K.campoPropuesta)?'on':''}" title="Render"></span><input class="cmp-nm" data-cnom="${r.id}" value="${esc(ST.comparativa.nombres?.[r.id]||'')}" placeholder="${esc((()=>{const o=ST.comparativa.nombres;ST.comparativa.nombres={};const t=catTitle(r);ST.comparativa.nombres=o;return t})())}" title="Nombre en la comparativa (no cambia la base ni el catálogo)"><select class="cmp-est" data-cest="${r.id}" title="Estado (no se imprime)" style="border-left:4px solid ${(CMP_EST.find(x=>x[0]===(ST.comparativa.estados?.[r.id]||''))||CMP_EST[0])[2]}">${CMP_EST.map(x=>`<option value="${x[0]}" ${(ST.comparativa.estados?.[r.id]||'')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><button class="icon-btn" data-cex="${r.id}" title="Quitar de la comparativa">✕</button></li>`).join('')||'<li>Ninguna coincide con el filtro.</li>'}</ul>
     ${(K.excluidos||[]).length?`<button class="btn sm" data-cexreset>Volver a incluir ${(K.excluidos||[]).length} quitadas</button>`:''}
@@ -2029,9 +2049,11 @@ function initCatalogEvents(){const v=$('#view-cat');
     const cv=t.closest('[data-crv]');if(cv){const id=cv.dataset.crv||curPage;if(!id||String(id).startsWith('_'))return;const K=ST.comparativa;(K.revisadas=K.revisadas||{});if(K.revisadas[id])delete K.revisadas[id];else K.revisadas[id]=1;save();renderCatalog();return}
     const cd=t.closest('[data-cdot]');if(cd){const K=ST.comparativa;const id=cd.dataset.cdot;const i=CMP_EST.findIndex(x=>x[0]===(K.estados?.[id]||''));const nx=CMP_EST[(i+1)%CMP_EST.length][0];(K.estados=K.estados||{});if(nx)K.estados[id]=nx;else delete K.estados[id];save();renderCatalog();return}
     const crw=t.closest("[data-crow]");if(crw&&DOC==="comp"&&!t.closest("[data-cdelx]")){if(curPage!==crw.dataset.crow)cmpSelect(crw.dataset.crow);return}
-    if(t.closest('[data-cnew]')){const K=ST.comparativa;const id='x-'+uid();K.extras=K.extras||[];K.extras.push({id,_x:true,nombre:'Nueva agencia',marca:K.filtroValor||''});save();renderCatalog();
+    if(t.closest('[data-cnew]')){const K=ST.comparativa;const nr=newRecord({_ncmp:true});const tf=S.roles.titulo;if(tf&&FD(tf))nr[tf]='Nueva agencia';
+      if(FD('marca'))nr.marca=K.filtroValor||'';if(FD('grupo')&&K.filtroValor&&optOf(FD('grupo'),K.filtroValor))nr.grupo=K.filtroValor;if(FD('negocio'))nr.negocio=K.filtroNegocio||'Agencia';
+      R.push(nr);const id=nr.id;save();renderCatalog();
       setTimeout(()=>{const el=$(`.nm2[data-cnom="${id}"]`);if(el){el.scrollIntoView({block:'center'});el.focus();const g=getSelection(),r=document.createRange();r.selectNodeContents(el);g.removeAllRanges();g.addRange(r)}},80);return}
-    const dx=t.closest('[data-cdelx]');if(dx){const id=dx.dataset.cdelx;if(!await askYes('¿Quitar esta entrada de la comparativa? Se pierden sus imágenes cargadas aquí.','Quitar',true))return;ST.comparativa.extras=(ST.comparativa.extras||[]).filter(x=>x.id!==id);delete ST.comparativa.nombres[id];delete ST.comparativa.estados[id];if(curPage===id)curPage=null;save();renderCatalog();return}
+    const dx=t.closest('[data-cdelx]');if(dx){const id=dx.dataset.cdelx;if(!await askYes('¿Quitar esta entrada nueva? Se borra de la base con sus imágenes.','Quitar',true))return;ST.comparativa.extras=(ST.comparativa.extras||[]).filter(x=>x.id!==id);const nrx=R.find(r=>r.id===id&&r._ncmp);if(nrx)R=R.filter(r=>r!==nrx);delete (ST.comparativa.revisadas||{})[id];delete ST.comparativa.nombres[id];delete ST.comparativa.estados[id];if(curPage===id)curPage=null;save();renderCatalog();return}
     const dc=t.closest('[data-doc]');if(dc){DOC=dc.dataset.doc;curPage=null;renderCatalog();return}
     const cp=t.closest('[data-cpick]');if(cp&&!t.closest('[data-cex],input,select')){curPage=cp.dataset.cpick;renderCatalog();$(`.pwrap[data-pid="${curPage}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}
     const cx=t.closest('[data-cex]');if(cx){(ST.comparativa.excluidos=ST.comparativa.excluidos||[]).push(cx.dataset.cex);if(curPage===cx.dataset.cex)curPage=null;save();renderCatalog();return}
@@ -2564,7 +2586,7 @@ function upgradeDirectorioLayout(){
   S.secciones=[...S.secciones.filter(s=>!tail.includes(s)),...tail];
   S._layoutDir2=true;reindex();return true}
 async function openProject(pid){if(saveT)await flushSave();if(FC.on)await fcAttach(pid);const d=await DB.get('p:'+pid);if(!d){toast('No se encontró ese proyecto');return}
-  const o=hydrate(d);P=o.P;S=o.S;R=o.R;ST=o.ST;reindex();normalizeRecords();clearImgs();
+  const o=hydrate(d);P=o.P;S=o.S;R=o.R;ST=o.ST;reindex();normalizeRecords();clearImgs();if(MIGRATED){MIGRATED=false;save()}
   for(const [k,v] of Object.entries(await projectImgs(pid)))putImg(k,v,false);
   gcImages();resetFilters();curPage=null;mkFilter='';editChart=null;Object.keys(GF).forEach(k=>delete GF[k]);
   await DB.set('meta:last',pid);accValidForProject();applyUI();resetHistory();flagSave(DB.ok);
