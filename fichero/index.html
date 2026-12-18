@@ -374,6 +374,15 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .cmp-list li:hover,.cmp-list li.cur{background:var(--field)}
 .cmp-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp-list li{flex-wrap:nowrap}.cmp-nm{flex:1 1 90px;min-width:0;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:13px;color:var(--ink)}.cmp-est{flex:0 0 auto;max-width:112px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:12px;color:var(--ink)}
+.ix-row{position:relative}
+.ix-ed{position:absolute;left:-44px;top:50%;transform:translateY(-50%);display:flex;gap:4px;align-items:center}
+.ix-st,.ix-im{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c3cbc9;cursor:default}
+.ix-st{cursor:pointer;box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
+.ix-im{border-radius:2px;background:#e1e4e3}.ix-im.on{background:#1DB43C}.ix-im.r.on{background:#2b7de0}
+.ix-leg{position:absolute;left:60px;top:170px;z-index:3;font:300 12px "Outfit",sans-serif;color:#777;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ix-add{position:absolute;left:60px;top:930px;z-index:3;padding:6px 14px;border:1.5px dashed #1DB43C;color:#1a8a33;font:400 14px "Outfit",sans-serif;border-radius:6px;cursor:pointer;background:#fff}
+.ix-x{color:#c33;cursor:pointer;font:400 12px sans-serif;margin-left:6px}
+.ix-row [data-cnom]{cursor:text;outline:none;border-radius:3px}.ix-row [data-cnom]:hover{background:#1DB43C22}.ix-row [data-cnom]:focus{background:#fff8c8;box-shadow:0 0 0 2px #e0a020}
 .cmp-dot{width:9px;height:9px;border-radius:50%;background:#cfd6d4}.cmp-dot.on{background:var(--ok,#1DB43C)}
 .pg-num{z-index:3;position:absolute;right:26px;bottom:14px;font:400 12px/1 "Outfit",sans-serif;color:#9a9a9a}
 .ix-body{position:absolute;left:60px;right:60px;top:205px;z-index:2;overflow:hidden}
@@ -618,7 +627,7 @@ let FM=new Map(); // id -> campo
 function reindex(){FM=new Map((S?.campos||[]).map(f=>[f.id,f]))}
 const FD=id=>FM.get(id);
 const fields=(pred=()=>true)=>(S?.campos||[]).filter(pred);
-const byId=id=>R.find(r=>r.id===id);
+const byId=id=>R.find(r=>r.id===id)||(ST&&ST.comparativa&&ST.comparativa.extras||[]).find(r=>r.id===id);
 const word=(pl)=>pl?(S?.nombres?.plural||'registros'):(S?.nombres?.singular||'registro');
 const cap=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
 
@@ -663,7 +672,7 @@ function defaultSettings(){return {
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
   comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
-    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},
+    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},extras:[],
     portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
 }}
@@ -1649,8 +1658,8 @@ const CMP_EST=[['','Sin definir','#c3cbc9'],['activa','Activa','#1DB43C'],['inac
 const catTitle=r=>{if(DOC==='comp'){const n=String(ST.comparativa.nombres?.[r.id]||'').trim();if(n)return n}const f=C_().campoTitulo;const v=f&&FD(f)?txt(r,f).trim():'';return v||titleOf(r)};
 function catKey(r,fid){return fid&&FD(fid)?valOf(r,fid):''}
 function catOrderIdx(fid,v){const o=orderOf(fid);if(!o)return null;const i=o.indexOf(v);return i<0?999:i}
-function catRecords(){const C=C_(),I=C.indice;const comp=DOC==='comp';const inc=comp?R.filter(compMatch):R.filter(r=>r._cat);
-  if(!comp)inc.forEach(r=>{if(!ST.orden.includes(r.id))ST.orden.push(r.id)});const rix=comp?new Map(R.map((r,i)=>[r.id,i])):null;const pos=id=>comp?rix.get(id):ST.orden.indexOf(id);
+function catRecords(){const C=C_(),I=C.indice;const comp=DOC==='comp';const inc=comp?R.filter(compMatch).concat((ST.comparativa.extras||[]).filter(x=>!(ST.comparativa.excluidos||[]).includes(x.id))):R.filter(r=>r._cat);
+  if(!comp)inc.forEach(r=>{if(!ST.orden.includes(r.id))ST.orden.push(r.id)});const rix=comp?new Map(R.map((r,i)=>[r.id,i])):null;const pos=id=>comp?(rix.get(id)??1e9):ST.orden.indexOf(id);
   const c1=I.categoria&&FD(I.categoria)?I.categoria:'',c2=I.agrupar&&FD(I.agrupar)?I.agrupar:'';
   const cmpF=(a,b,fid)=>{if(!fid)return 0;const va=catKey(a,fid),vb=catKey(b,fid);const ia=catOrderIdx(fid,va),ib=catOrderIdx(fid,vb);
     if(ia!==null&&ib!==null&&ia!==ib)return ia-ib;return va.localeCompare(vb,'es')};
@@ -1746,16 +1755,22 @@ function compPage(r,n){const C=C_(),K=ST.comparativa;const acc=accentFor(r);cons
     ${headHTML(kick,title,r,acc)}${box}
     <div class="cp-foot" style="background:${band}"><i style="background:${acc}"></i><span>${esc(K.pie||'')}</span></div>
     ${C.numerar?`<div class="pg-num" style="color:#e4e4e4;bottom:12px">${n}</div>`:''}</div></div>`}
-function indexPage(p,pn,total){const C=C_(),I=C.indice,M=ixMetrics();const acc=I.acento||C.acento||'#1DB43C';
+function ixTools(r){const K=ST.comparativa;const e=CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0];const a=!!imgUrl(r[K.campoActual]),b=!!imgUrl(r[K.campoPropuesta]);
+  return `<span class="ix-ed"><i class="ix-st" data-cdot="${r.id}" style="background:${e[2]}" title="Estado: ${esc(e[1])} (clic para cambiar)"></i><i class="ix-im ${a?'on':''}" title="${a?'Tiene imagen actual':'Falta la imagen actual'}"></i><i class="ix-im r ${b?'on':''}" title="${b?'Tiene render':'Falta el render'}"></i></span>`}
+function setCompName(id,v){const K=ST.comparativa;v=String(v||'').trim();const x=(K.extras||[]).find(e=>e.id===id);
+  if(x){x.nombre=v||'Nueva agencia';return}const n=(K.nombres=K.nombres||{});if(v)n[id]=v;else delete n[id]}
+function indexPage(p,pn,total,pv){const C=C_(),I=C.indice,M=ixMetrics();const ed=!!pv&&DOC==='comp'&&ACC.edit;const K=ST.comparativa;const acc=I.acento||C.acento||'#1DB43C';
   const ex=I.campoExtra&&FD(I.campoExtra)?I.campoExtra:'';
   const rows=p.items.map(({r,h1,h2,l1})=>(h1!=null?`<div class="ix-cat" style="height:${M.h1-7}px;margin-bottom:7px;font-size:${M.f}px">${esc(h1)}</div>`:'')+(h2!=null?(l1?`<div class="ix-sub" style="height:${M.h2}px;font-size:${M.f}px">${esc(h2)}</div>`:`<div class="ix-grp" style="height:${M.h2}px">${esc(h2)}</div>`):'')+
-    `<div class="ix-row" style="height:${M.row}px;font-size:${M.f}px"><span class="nm2">${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?`<span class="pg">${pn[r.id]}</span>`:''}</div>`).join('');
+    `<div class="ix-row" style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?`<span class="pg">${pn[r.id]}</span>`:''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
   const t=I.titulo+(total>1?` (${p.part+1}/${total})`:'');const bg=imgUrl(I.fondo);
   const head=I.encabezado?headHTML(C.etiqueta,t,null,acc):`<div class="pg-bar" style="left:38px;top:36px;width:84px"></div><div class="pg-kicker">${esc(C.etiqueta)}</div><div class="pg-title ${C.mayusculas?'up':''}">${esc(t)}</div>`;
   return `<div class="page" style="--acc:${esc(acc)}"><div class="in">
     ${bg?`<div class="cv-bg" style="background-image:url('${bg}')"></div><div class="cv-bg" style="background:rgba(255,255,255,${(+I.aclarar||0)/100})"></div>`:''}
     ${head}${I.encabezado?footArt(acc,C.franja||'#252525'):''}
-    <div class="ix-body" style="top:${IX_TOP}px;height:${IX_BOTTOM-IX_TOP+20}px">
+    ${ed?`<div class="ix-leg">Solo en pantalla, no se imprime: <i class="ix-st" style="background:#1DB43C"></i>estado (clic para cambiar) · <i class="ix-im on"></i>imagen actual · <i class="ix-im on r"></i>render · clic en un nombre para editarlo</div>`:''}
+    ${ed&&p.part===total-1?`<div class="ix-add" data-cnew>＋ Agregar a la lista</div>`:''}
+    <div class="ix-body" style="top:${IX_TOP}px;height:${IX_BOTTOM-IX_TOP+20}px;${ed?'overflow:visible':''}">
       ${I.subtitulo?`<p class="ix-intro">${esc(I.subtitulo)}</p>`:''}
       <div style="${M.cols===2?`column-count:2;column-gap:44px;column-fill:auto;height:${IX_BOTTOM-M.top}px`:''}">${rows||`<p style="color:#888;font:16px Outfit">Aún no hay ${esc(word(true))} en el catálogo.</p>`}</div></div>
     ${C.numerar?`<div class="pg-num">${p.n}</div>`:''}</div></div>`}
@@ -1777,7 +1792,7 @@ function coverPage(){const C=C_(),Pt=C.portada;const bg=imgUrl(Pt.fondo);const l
       ${Pt.subtitulo?`<div style="font:300 28px/1.25 Outfit,sans-serif;color:${sc};margin-top:22px">${esc(Pt.subtitulo)}</div>`:''}
     </div>
     <div class="cv-foot" style="color:${fc};left:${center?(deco?30:0):62}px;${center?(deco?`width:${w}px;`:'right:0;')+'text-align:center':''}">${esc(Pt.pie)}</div></div></div>`}
-function pageHTML(p,ctx){if(p.t==='cover')return coverPage();if(p.t==='index')return indexPage(p,ctx.pn,ctx.idxTotal);return DOC==='comp'?compPage(p.r,p.n):recordPage(p.r,p.n)}
+function pageHTML(p,ctx){if(p.t==='cover')return coverPage();if(p.t==='index')return indexPage(p,ctx.pn,ctx.idxTotal,ctx.pv);return DOC==='comp'?compPage(p.r,p.n):recordPage(p.r,p.n)}
 function fitTitles(root){$$('.cv-t',root).forEach(t=>{let s=+t.dataset.fs;t.style.fontSize=s+'px';while(t.scrollWidth>t.clientWidth+1&&s>24){s-=2;t.style.fontSize=s+'px'}});
   $$('.pg-title',root).forEach(t=>{let s=40;t.style.fontSize=s+'px';while(t.scrollWidth>t.clientWidth&&s>18){s-=1;t.style.fontSize=s+'px'}});
   $$('.ix-row',root).forEach(row=>{let s=parseFloat(row.style.fontSize)||15.5;while(row.scrollWidth>row.clientWidth+1&&s>10){s-=.5;row.style.fontSize=s+'px'}})}
@@ -1799,7 +1814,7 @@ function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filt
   const vis=pages.filter(p=>{const k=ST.marcas[pidOf(p)]||'';return !mkFilter||(mkFilter==='_none'?!k:k===mkFilter)});
   $('#pages').innerHTML=vis.map(p=>{const pid=pidOf(p);const lbl=p.t==='cover'?'Portada':p.t==='index'?'Índice':esc(catTitle(p.r));const m=mkOf(pid);const note=ST.marcaNotas[pid];
     return `<div class="pwrap ${pid===curPage?'cur':''}" data-pid="${pid}" ${m?`data-mk style="--mk:${m.color};width:${816*z}px"`:`style="width:${816*z}px"`}><div class="pbox" style="width:${816*z}px;height:${1056*z}px">
-      <div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,ctx)}</div>${m&&note?`<div class="mk-note">${esc(note)}</div>`:''}</div>
+      <div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,{...ctx,pv:true})}</div>${m&&note?`<div class="mk-note">${esc(note)}</div>`:''}</div>
       <div class="lbl"><span>${m?`<span class="mk-tag"><i></i>${esc(m.nombre)}</span> `:''}${lbl}</span><span>${p.n}</span></div></div>`}).join('')||'<p class="empty">Ninguna hoja con esa marca.</p>';
   requestAnimationFrame(()=>fitTitles($('#pages')))}
 function setMark(id){if(!curPage||roBlock())return;if(id)ST.marcas[curPage]=id;else{delete ST.marcas[curPage];delete ST.marcaNotas[curPage]}save();renderCatalog()}
@@ -1925,7 +1940,7 @@ function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fi
     <p class="hint" style="margin:0">En la lista puedes cambiar el nombre que sale en la comparativa (la base y el catálogo no cambian) y marcar el estado de cada agencia; el estado es solo para ti y no se imprime.</p>
     <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> (es la foto de fachada del catálogo) y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
     ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4>${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
-      <div class="imgacts"><button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button><button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
+      <div class="imgacts">${sel._x?'':`<button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button>`}<button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
     <div class="fld"><label>Incluir solo</label><input data-s="filtroValor" value="${esc(K.filtroValor||'')}" placeholder="Ej. CAR4U (vacío = todas)"></div>
     ${opt('filtroCampo','Según el campo',filtroOpts)}
     <label class="chk"><input type="checkbox" data-s="soloConImagen" ${K.soloConImagen?'checked':''}> Solo las que ya tienen imagen o render</label>
@@ -1952,6 +1967,11 @@ async function delMarker(i){const m=ST.marcadores[i];const n=Object.values(ST.ma
   ST.marcadores.splice(i,1);for(const k in ST.marcas)if(ST.marcas[k]===m.id)delete ST.marcas[k];ST.ocultar.marcas=(ST.ocultar.marcas||[]).filter(x=>x!==m.id);return true}
 function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('click',async e=>{const t=e.target;
+    if(t.closest('[data-cnom]'))return;
+    const cd=t.closest('[data-cdot]');if(cd){const K=ST.comparativa;const id=cd.dataset.cdot;const i=CMP_EST.findIndex(x=>x[0]===(K.estados?.[id]||''));const nx=CMP_EST[(i+1)%CMP_EST.length][0];(K.estados=K.estados||{});if(nx)K.estados[id]=nx;else delete K.estados[id];save();renderCatalog();return}
+    if(t.closest('[data-cnew]')){const K=ST.comparativa;const id='x-'+uid();K.extras=K.extras||[];K.extras.push({id,_x:true,nombre:'Nueva agencia',marca:K.filtroValor||''});save();renderCatalog();
+      setTimeout(()=>{const el=$(`.nm2[data-cnom="${id}"]`);if(el){el.scrollIntoView({block:'center'});el.focus();const g=getSelection(),r=document.createRange();r.selectNodeContents(el);g.removeAllRanges();g.addRange(r)}},80);return}
+    const dx=t.closest('[data-cdelx]');if(dx){const id=dx.dataset.cdelx;if(!await askYes('¿Quitar esta entrada de la comparativa? Se pierden sus imágenes cargadas aquí.','Quitar',true))return;ST.comparativa.extras=(ST.comparativa.extras||[]).filter(x=>x.id!==id);delete ST.comparativa.nombres[id];delete ST.comparativa.estados[id];if(curPage===id)curPage=null;save();renderCatalog();return}
     const dc=t.closest('[data-doc]');if(dc){DOC=dc.dataset.doc;curPage=null;renderCatalog();return}
     const cp=t.closest('[data-cpick]');if(cp&&!t.closest('[data-cex],input,select')){curPage=cp.dataset.cpick;renderCatalog();$(`.pwrap[data-pid="${curPage}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}
     const cx=t.closest('[data-cex]');if(cx){(ST.comparativa.excluidos=ST.comparativa.excluidos||[]).push(cx.dataset.cex);if(curPage===cx.dataset.cex)curPage=null;save();renderCatalog();return}
@@ -1986,7 +2006,7 @@ function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('input',e=>{const t=e.target;
     if(t.matches('[data-mknote]')){ST.marcaNotas[curPage]=t.value;save();clearTimeout(rpT);rpT=setTimeout(()=>{const w=$(`.pwrap[data-pid="${curPage}"] .pbox`);if(!w)return;let n=$('.mk-note',w);if(!t.value){n?.remove();return}if(!n){n=document.createElement('div');n.className='mk-note';w.appendChild(n)}n.textContent=t.value},150);return}
     if(!t.closest('#catPanel'))return;
-    if(t.dataset.cnom){const n=(ST.comparativa.nombres=ST.comparativa.nombres||{});const v=t.value.trim();if(v)n[t.dataset.cnom]=v;else delete n[t.dataset.cnom];save();refreshPagesOnly();return}
+    if(t.dataset.cnom&&t.tagName==='INPUT'){setCompName(t.dataset.cnom,t.value);save();refreshPagesOnly();return}
     if(t.dataset.acc){C_().acentos=C_().acentos||{};C_().acentos[t.dataset.acc]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.mked!==undefined){ST.marcadores[+t.dataset.mked][t.dataset.k2]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.cc==='etiqueta'){C_().columnas[+t.closest('.colrow').dataset.col].etiqueta=t.value;save();refreshPagesOnly();return}
@@ -2002,6 +2022,8 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.dataset.cc&&t.dataset.cc!=='etiqueta'){const c=C_().columnas[+t.closest('.colrow').dataset.col];c[t.dataset.cc]=t.dataset.cc==='peso'?+t.value:t.value;
       if(t.dataset.cc==='campo'&&!c.etiqueta)c.etiqueta='';save();renderCatalog();return}
     if(t.dataset.s&&(t.tagName==='SELECT'||t.type==='checkbox')){let val=t.type==='checkbox'?t.checked:t.value;if(t.dataset.s==='indice.columnas')val=+val;sk(CFG(),t.dataset.s,val);save();renderCatalog()}});
+  v.addEventListener('focusout',e=>{const t=e.target;if(!t.dataset||t.dataset.cnom===undefined||t.tagName==='INPUT')return;setCompName(t.dataset.cnom,t.textContent);save();renderCatalog()});
+  v.addEventListener('keydown',e=>{const t=e.target;if(t.dataset&&t.dataset.cnom!==undefined&&t.tagName!=='INPUT'&&e.key==='Enter'){e.preventDefault();t.blur()}},true);
   v.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;if(d.open)openSecs.add(d.dataset.s);else openSecs.delete(d.dataset.s)},true);
   let dragId=null;
   v.addEventListener('dragstart',e=>{const li=e.target.closest?.('#plist li[data-id]');if(!li)return;dragId=li.dataset.id;li.classList.add('drag');e.dataTransfer.effectAllowed='move'});
