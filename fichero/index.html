@@ -259,8 +259,8 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .charts.novals .hb .val{display:none}
 
 /* ---------- catalog editor ---------- */
-.cat{display:grid;grid-template-columns:360px minmax(0,1fr) 220px;gap:20px;align-items:start}
-.cat.nl{grid-template-columns:minmax(0,1fr) 220px}.cat.nr{grid-template-columns:360px minmax(0,1fr)}.cat.nl.nr{grid-template-columns:minmax(0,1fr)}
+.cat{display:grid;grid-template-columns:360px minmax(0,1fr) 230px;gap:20px;align-items:start}
+.cat.nl{grid-template-columns:minmax(0,1fr) 230px}.cat.nr{grid-template-columns:360px minmax(0,1fr)}.cat.nl.nr{grid-template-columns:minmax(0,1fr)}
 .cat.nl>.panel,.cat.nr>.markbar{display:none}
 .sidetg button[aria-pressed=true]{background:var(--field);box-shadow:inset 0 0 0 1.5px var(--brand)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
@@ -478,6 +478,16 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 
 @media (max-width:1500px){.save-state{display:none}}
 @media (max-width:1350px){.cat{grid-template-columns:320px minmax(0,1fr) 190px}}
+/* barra de marcas compacta: dos columnas, sin barra de desplazamiento */
+.markbar{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px;font-size:12px;align-content:start;overflow:visible;max-height:none}
+.markbar>h4,.markbar>.who,.markbar>hr,.markbar>select,.markbar>textarea,.markbar>.btn{grid-column:1/-1}
+.markbar h4{font-size:13px}.markbar .who{margin:-3px 0 2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.markbar hr{margin:3px 0}
+.markbar .sw{padding:4px 7px;gap:5px;font-size:12px;line-height:1.15;border-radius:6px;min-width:0}
+.markbar .sw i{width:10px;height:10px;flex:none}.markbar .sw kbd{display:none}
+.markbar .sumrow{font-size:11.5px;gap:4px;min-width:0}.markbar .sumrow i{width:8px;height:8px;flex:none}
+.markbar textarea{min-height:36px;padding:4px 6px}.markbar select{padding:4px 6px;font-size:12px}
+.markbar .btn.sm{padding:4px 8px;font-size:12px}
 @media (max-width:1100px){.cat{grid-template-columns:1fr}.panel,.markbar{position:static;max-height:none}}
 @media (max-width:860px){.top{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}.tabs{order:5;width:100%;height:40px}.save-state{display:none}}
 @media (max-width:640px){
@@ -1828,10 +1838,9 @@ function renderMarkbar(pages){const cur=curPage;const has=!!cur;const m=cur&&mkO
     <select data-mkfilter aria-label="Filtrar hojas por marca"><option value="">Ver todas las hojas</option>${ST.marcadores.map(x=>`<option value="${x.id}" ${mkFilter===x.id?'selected':''}>Solo: ${esc(x.nombre)}</option>`).join('')}<option value="_none" ${mkFilter==='_none'?'selected':''}>Solo sin marca</option></select>${DOC==='comp'?compEstHTML(cur):''}`}
 function compEstHTML(cur){const K=ST.comparativa;const rec=cur&&!cur.startsWith('_')?byId(cur):null;const e=rec?(K.estados?.[rec.id]||''):null;
   const cnt={};catRecords().forEach(r=>{const k=K.estados?.[r.id]||'';cnt[k]=(cnt[k]||0)+1});
-  return `<hr><h4>Estado de la agencia</h4><p class="who">${rec?esc(catTitle(rec)):'Selecciona una agencia en el índice.'}</p>
-    ${CMP_EST.map(x=>`<button class="sw" style="--mk:${x[2]}" data-cestset="${x[0]}" aria-pressed="${rec&&e===x[0]}" ${rec?'':'disabled'}><i></i>${x[1]}</button>`).join('')}
-    <p class="who" style="margin-top:6px">Se ve en el índice; no se imprime.</p>
-    ${CMP_EST.map(x=>`<div class="sumrow" style="--mk:${x[2]}"><i></i>${x[1]}<b>${cnt[x[0]]||0}</b></div>`).join('')}`}
+  return `<hr><h4 title="Se ve en el índice; no se imprime">Estado de la agencia</h4><p class="who">${rec?esc(catTitle(rec)):'Selecciona una agencia en el índice.'}</p>
+    ${CMP_EST.map(x=>`<button class="sw" style="--mk:${x[2]}" data-cestset="${x[0]}" title="${x[1]}: ${cnt[x[0]]||0} agencias" aria-pressed="${rec&&e===x[0]}" ${rec?'':'disabled'}><i></i>${x[1]}</button>`).join('')}
+`}
 function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filter(p=>p.t==='index').length};const z0=+($('#zoomSel')?.value||.42);
   $('#pgCount').textContent=`${pages.length} páginas`;renderMarkbar(pages);
   const comp=DOC==='comp',split=comp&&!cmpAll;const z=split?Math.min(z0,((($('#pages').clientWidth)||1100)-22)/2/816):z0;$('#pages').classList.toggle('split',split);
