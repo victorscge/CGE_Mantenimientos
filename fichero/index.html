@@ -382,7 +382,11 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .cmp-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp-list li{flex-wrap:nowrap}.cmp-nm{flex:1 1 90px;min-width:0;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:13px;color:var(--ink)}.cmp-est{flex:0 0 auto;max-width:112px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:12px;color:var(--ink)}
 .ix-row{position:relative}
-.ix-ed{position:absolute;left:-44px;top:50%;transform:translateY(-50%);display:flex;gap:4px;align-items:center}
+.ix-ed{position:absolute;right:100%;margin-right:5px;top:50%;transform:translateY(-50%);display:flex;gap:3px;align-items:center}
+.ix-rv{font:700 10px/1 "Outfit",sans-serif;color:#cdd4d2;cursor:pointer;user-select:none;padding:1px 1px}.ix-rv:hover{color:#7a8683}.ix-rv.on,.ix-rv.on:hover{color:#1DB43C}
+.ix-row .nm2.ixn2{color:#168a2f}.ix-row .nm2.ixn1{color:#d97706}.ix-row .nm2.ixn0{color:#d33a3a}
+.ix-row .pg.ixp{padding:0 3px 0 4px;border-radius:2px}
+.ix-leg b{font-weight:500}
 .ix-st,.ix-im{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c3cbc9;cursor:default}
 .ix-mk{display:inline-block;width:9px;height:9px;transform:rotate(45deg) scale(.85);background:#999}
 .ix-st{cursor:pointer;box-shadow:0 0 0 2px #fff,0 0 0 3px #0002}
@@ -691,7 +695,7 @@ function defaultSettings(){return {
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
   comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
-    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},extras:[],
+    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},revisadas:{},extras:[],
     portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
 }}
@@ -1776,8 +1780,8 @@ function compPage(r,n){const C=C_(),K=ST.comparativa;const acc=accentFor(r);cons
     ${headHTML(kick,title,r,acc)}${box}
     <div class="cp-foot" style="background:${band}"><i style="background:${acc}"></i><span>${esc(K.pie||'')}</span></div>
     ${C.numerar?`<div class="pg-num" style="color:#e4e4e4;bottom:12px">${n}</div>`:''}</div></div>`}
-function ixTools(r){const K=ST.comparativa;const e=CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0];const a=!!imgUrl(r[K.campoActual]),b=!!imgUrl(r[K.campoPropuesta]);
-  return `<span class="ix-ed"><i class="ix-st" data-cdot="${r.id}" style="background:${e[2]}" title="Estado: ${esc(e[1])} (clic para cambiar)"></i><i class="ix-im ${a?'on':''}" title="${a?'Tiene imagen actual':'Falta la imagen actual'}"></i><i class="ix-im r ${b?'on':''}" title="${b?'Tiene render':'Falta el render'}"></i>${(()=>{const m=mkOf(r.id);return m?`<i class="ix-mk" style="background:${m.color}" title="Marca: ${esc(m.nombre)}"></i>`:''})()}</span>`}
+function ixTools(r){const K=ST.comparativa;const m=mkOf(r.id);const rv=!!(K.revisadas&&K.revisadas[r.id]);
+  return `<span class="ix-ed">${m?`<i class="ix-mk" style="background:${m.color}" title="Marca: ${esc(m.nombre)}"></i>`:''}<b class="ix-rv ${rv?'on':''}" data-crv="${r.id}" title="${rv?'Revisada (clic para quitar)':'Marcar como revisada'}">✓</b></span>`}
 function cmpSelect(id){curPage=id;$$('.ix-row.sel').forEach(x=>x.classList.remove('sel'));$$(`.ix-row[data-crow="${id}"]`).forEach(x=>x.classList.add('sel'));
   if(!cmpAll){const {pages,pn}=plan();const p=pages.find(q=>q.t==='rec'&&q.r.id===id);const old=$('#cmpDet');if(p&&old){const z=Math.min(+($('#zoomSel')?.value||.42),((($('#pages').clientWidth)||1100)-22)/2/816);const ctx={pn,idxTotal:pages.filter(q=>q.t==='index').length};
     const tmp=document.createElement('div');tmp.innerHTML=`<div class="pbox" style="width:${816*z}px;height:${1056*z}px"><div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,{...ctx,pv:true})}</div></div>`;
@@ -1790,13 +1794,13 @@ function setCompName(id,v){const K=ST.comparativa;v=String(v||'').trim();const x
 function indexPage(p,pn,total,pv){const C=C_(),I=C.indice,M=ixMetrics();const ed=!!pv&&DOC==='comp'&&ACC.edit;const K=ST.comparativa;const acc=I.acento||C.acento||'#1DB43C';
   const ex=I.campoExtra&&FD(I.campoExtra)?I.campoExtra:'';
   const rows=p.items.map(({r,h1,h2,l1})=>(h1!=null?`<div class="ix-cat" style="height:${M.h1-7}px;margin-bottom:7px;font-size:${M.f}px">${esc(h1)}</div>`:'')+(h2!=null?(l1?`<div class="ix-sub" style="height:${M.h2}px;font-size:${M.f}px">${esc(h2)}</div>`:`<div class="ix-grp" style="height:${M.h2}px">${esc(h2)}</div>`):'')+
-    `<div class="ix-row ${ed&&curPage===r.id?'sel':''}" ${ed?`data-crow="${r.id}"`:''} style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?`<span class="pg">${pn[r.id]}</span>`:''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
+    `<div class="ix-row ${ed&&curPage===r.id?'sel':''}" ${ed?`data-crow="${r.id}"`:''} style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2 ${ed?'ixn'+((imgUrl(r[K.campoActual])?1:0)+(imgUrl(r[K.campoPropuesta])?1:0)):''}" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?(()=>{const es=ed?(CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0]):null;return es&&es[0]?`<span class="pg ixp" style="background:linear-gradient(transparent 14%,${es[2]}80 14%,${es[2]}80 90%,transparent 90%)" title="Estado: ${esc(es[1])}">${pn[r.id]}</span>`:`<span class="pg">${pn[r.id]}</span>`})():''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
   const t=I.titulo+(total>1?` (${p.part+1}/${total})`:'');const bg=imgUrl(I.fondo);
   const head=I.encabezado?headHTML(C.etiqueta,t,null,acc):`<div class="pg-bar" style="left:38px;top:36px;width:84px"></div><div class="pg-kicker">${esc(C.etiqueta)}</div><div class="pg-title ${C.mayusculas?'up':''}">${esc(t)}</div>`;
   return `<div class="page" style="--acc:${esc(acc)}"><div class="in">
     ${bg?`<div class="cv-bg" style="background-image:url('${bg}')"></div><div class="cv-bg" style="background:rgba(255,255,255,${(+I.aclarar||0)/100})"></div>`:''}
     ${head}${I.encabezado?footArt(acc,C.franja||'#252525'):''}
-    ${ed?`<div class="ix-leg">Solo en pantalla, no se imprime: <i class="ix-st" style="background:#1DB43C"></i>estado (clic para cambiar) · <i class="ix-im on"></i>imagen actual · <i class="ix-im on r"></i>render · <i class="ix-mk"></i>marca de revisión · clic en un nombre para editarlo</div>`:''}
+    ${ed?`<div class="ix-leg">Solo en pantalla, no se imprime · número: <b style="background:#1DB43C80;padding:0 3px">estado</b> · nombre: <b style="color:#168a2f">2 imágenes</b> <b style="color:#d97706">1</b> <b style="color:#d33a3a">0</b> · ✓ revisada (clic) · ◆ marca</div>`:''}
     ${ed&&p.part===total-1?`<div class="ix-add" data-cnew>＋ Agregar a la lista</div>`:''}
     <div class="ix-body" style="top:${IX_TOP}px;height:${IX_BOTTOM-IX_TOP+20}px;${ed?'overflow:visible':''}">
       ${I.subtitulo?`<p class="ix-intro">${esc(I.subtitulo)}</p>`:''}
@@ -1841,6 +1845,7 @@ function compEstHTML(cur){const K=ST.comparativa;const rec=cur&&!cur.startsWith(
   const cnt={};catRecords().forEach(r=>{const k=K.estados?.[r.id]||'';cnt[k]=(cnt[k]||0)+1});
   return `<hr><h4 title="Se ve en el índice; no se imprime">Estado de la agencia</h4><p class="who">${rec?esc(catTitle(rec)):'Selecciona una agencia en el índice.'}</p>
     ${CMP_EST.map(x=>`<button class="sw" style="--mk:${x[2]}" data-cestset="${x[0]}" title="${x[1]}: ${cnt[x[0]]||0} agencias" aria-pressed="${rec&&e===x[0]}" ${rec?'':'disabled'}><i></i>${x[1]}</button>`).join('')}
+    <button class="sw" style="grid-column:1/-1;--mk:#1DB43C" data-crv="" title="Revisada: se ve en el índice, no se imprime" aria-pressed="${!!(rec&&K.revisadas&&K.revisadas[rec.id])}" ${rec?'':'disabled'}><i></i>✓ Revisada</button>
 `}
 function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filter(p=>p.t==='index').length};const z0=+($('#zoomSel')?.value||.42);
   $('#pgCount').textContent=`${pages.length} páginas`;renderMarkbar(pages);
@@ -2021,6 +2026,7 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.closest('input[data-cnom]'))return;
     const ce=t.closest('[data-cestset]');if(ce){if(ce.disabled||!curPage||curPage.startsWith('_'))return;const K=ST.comparativa;(K.estados=K.estados||{});if(ce.dataset.cestset)K.estados[curPage]=ce.dataset.cestset;else delete K.estados[curPage];save();renderCatalog();return}
     const cs=t.closest('[data-cstep]');if(cs){cmpStep(+cs.dataset.cstep);return}
+    const cv=t.closest('[data-crv]');if(cv){const id=cv.dataset.crv||curPage;if(!id||String(id).startsWith('_'))return;const K=ST.comparativa;(K.revisadas=K.revisadas||{});if(K.revisadas[id])delete K.revisadas[id];else K.revisadas[id]=1;save();renderCatalog();return}
     const cd=t.closest('[data-cdot]');if(cd){const K=ST.comparativa;const id=cd.dataset.cdot;const i=CMP_EST.findIndex(x=>x[0]===(K.estados?.[id]||''));const nx=CMP_EST[(i+1)%CMP_EST.length][0];(K.estados=K.estados||{});if(nx)K.estados[id]=nx;else delete K.estados[id];save();renderCatalog();return}
     const crw=t.closest("[data-crow]");if(crw&&DOC==="comp"&&!t.closest("[data-cdelx]")){if(curPage!==crw.dataset.crow)cmpSelect(crw.dataset.crow);return}
     if(t.closest('[data-cnew]')){const K=ST.comparativa;const id='x-'+uid();K.extras=K.extras||[];K.extras.push({id,_x:true,nombre:'Nueva agencia',marca:K.filtroValor||''});save();renderCatalog();
