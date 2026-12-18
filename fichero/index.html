@@ -369,10 +369,11 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .docseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .docseg button{border:0;background:var(--field);color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer}
 .docseg button[aria-pressed=true]{background:var(--brand);color:#fff}
-.cmp-list{list-style:none;margin:0;padding:0;display:grid;gap:3px;max-height:240px;overflow:auto}
+.cmp-list{list-style:none;margin:0;padding:0;display:grid;gap:3px;max-height:360px;overflow:auto}
 .cmp-list li{display:flex;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
 .cmp-list li:hover,.cmp-list li.cur{background:var(--field)}
 .cmp-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-list li{flex-wrap:nowrap}.cmp-nm{flex:1 1 90px;min-width:0;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:13px;color:var(--ink)}.cmp-est{flex:0 0 auto;max-width:112px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--field);font:inherit;font-size:12px;color:var(--ink)}
 .cmp-dot{width:9px;height:9px;border-radius:50%;background:#cfd6d4}.cmp-dot.on{background:var(--ok,#1DB43C)}
 .pg-num{z-index:3;position:absolute;right:26px;bottom:14px;font:400 12px/1 "Outfit",sans-serif;color:#9a9a9a}
 .ix-body{position:absolute;left:60px;right:60px;top:205px;z-index:2;overflow:hidden}
@@ -662,7 +663,7 @@ function defaultSettings(){return {
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
   comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
-    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],
+    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],nombres:{},estados:{},
     portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
 }}
@@ -1644,7 +1645,8 @@ function compMatch(r){const K=ST.comparativa;const fid=K.filtroCampo&&FD(K.filtr
   if(K.filtroValor){const k=fid?nz(txt(r,fid)):logoKey(r);if(k!==nz(K.filtroValor))return false}
   if((K.excluidos||[]).includes(r.id))return false;
   if(K.soloConImagen&&!(imgUrl(r[K.campoActual])||imgUrl(r[K.campoPropuesta])))return false;return true}
-const catTitle=r=>{const f=C_().campoTitulo;const v=f&&FD(f)?txt(r,f).trim():'';return v||titleOf(r)};
+const CMP_EST=[['','Sin definir','#c3cbc9'],['activa','Activa','#1DB43C'],['inactiva','Inactiva','#d64545'],['apertura','En proceso de apertura','#2b7de0'],['cierre','En proceso de cierre','#e0a020']]; // solo de consulta: no se imprime
+const catTitle=r=>{if(DOC==='comp'){const n=String(ST.comparativa.nombres?.[r.id]||'').trim();if(n)return n}const f=C_().campoTitulo;const v=f&&FD(f)?txt(r,f).trim():'';return v||titleOf(r)};
 function catKey(r,fid){return fid&&FD(fid)?valOf(r,fid):''}
 function catOrderIdx(fid,v){const o=orderOf(fid);if(!o)return null;const i=o.indexOf(v);return i<0?999:i}
 function catRecords(){const C=C_(),I=C.indice;const comp=DOC==='comp';const inc=comp?R.filter(compMatch):R.filter(r=>r._cat);
@@ -1920,13 +1922,14 @@ function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fi
     <div class="imgacts"><button class="btn sm" data-up="${fid}" data-id="${r.id}">${u?'Cambiar':'Subir'}</button>${u?`<button class="btn sm ghost danger" data-rm="${fid}" data-id="${r.id}">Quitar</button>`:''}</div></div>`};
   const filtroOpts=[['','Marca del logo (CAR4U, AVIS…)'],...fields(x=>['texto','lista'].includes(x.tipo)).map(x=>[x.id,x.etiqueta])];
   return `<details data-s="comp" open><summary>Comparativa (${list.length} ${esc(list.length===1?word():word(true))})</summary><div class="pc">
+    <p class="hint" style="margin:0">En la lista puedes cambiar el nombre que sale en la comparativa (la base y el catálogo no cambian) y marcar el estado de cada agencia; el estado es solo para ti y no se imprime.</p>
     <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> (es la foto de fachada del catálogo) y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
     ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4>${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
       <div class="imgacts"><button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button><button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
     <div class="fld"><label>Incluir solo</label><input data-s="filtroValor" value="${esc(K.filtroValor||'')}" placeholder="Ej. CAR4U (vacío = todas)"></div>
     ${opt('filtroCampo','Según el campo',filtroOpts)}
     <label class="chk"><input type="checkbox" data-s="soloConImagen" ${K.soloConImagen?'checked':''}> Solo las que ya tienen imagen o render</label>
-    <ul class="cmp-list" id="cmpList">${list.map(r=>`<li data-cpick="${r.id}" class="${sel&&sel.id===r.id?'cur':''}"><span class="cmp-dot ${has(r,K.campoActual)?'on':''}" title="Imagen actual"></span><span class="cmp-dot ${has(r,K.campoPropuesta)?'on':''}" title="Render"></span><span class="nm">${esc(catTitle(r))}</span><button class="icon-btn" data-cex="${r.id}" title="Quitar de la comparativa">✕</button></li>`).join('')||'<li>Ninguna coincide con el filtro.</li>'}</ul>
+    <ul class="cmp-list" id="cmpList">${list.map(r=>`<li data-cpick="${r.id}" class="${sel&&sel.id===r.id?'cur':''}"><span class="cmp-dot ${has(r,K.campoActual)?'on':''}" title="Imagen actual"></span><span class="cmp-dot ${has(r,K.campoPropuesta)?'on':''}" title="Render"></span><input class="cmp-nm" data-cnom="${r.id}" value="${esc(ST.comparativa.nombres?.[r.id]||'')}" placeholder="${esc((()=>{const o=ST.comparativa.nombres;ST.comparativa.nombres={};const t=catTitle(r);ST.comparativa.nombres=o;return t})())}" title="Nombre en la comparativa (no cambia la base ni el catálogo)"><select class="cmp-est" data-cest="${r.id}" title="Estado (no se imprime)" style="border-left:4px solid ${(CMP_EST.find(x=>x[0]===(ST.comparativa.estados?.[r.id]||''))||CMP_EST[0])[2]}">${CMP_EST.map(x=>`<option value="${x[0]}" ${(ST.comparativa.estados?.[r.id]||'')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><button class="icon-btn" data-cex="${r.id}" title="Quitar de la comparativa">✕</button></li>`).join('')||'<li>Ninguna coincide con el filtro.</li>'}</ul>
     ${(K.excluidos||[]).length?`<button class="btn sm" data-cexreset>Volver a incluir ${(K.excluidos||[]).length} quitadas</button>`:''}
     <div class="sub-h">Orden e índice</div>
     ${opt('indice.orden','Ordenar',[['alfa','Alfabético'],['manual','Como en la base']])}
@@ -1950,7 +1953,7 @@ async function delMarker(i){const m=ST.marcadores[i];const n=Object.values(ST.ma
 function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('click',async e=>{const t=e.target;
     const dc=t.closest('[data-doc]');if(dc){DOC=dc.dataset.doc;curPage=null;renderCatalog();return}
-    const cp=t.closest('[data-cpick]');if(cp&&!t.closest('[data-cex]')){curPage=cp.dataset.cpick;renderCatalog();$(`.pwrap[data-pid="${curPage}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}
+    const cp=t.closest('[data-cpick]');if(cp&&!t.closest('[data-cex],input,select')){curPage=cp.dataset.cpick;renderCatalog();$(`.pwrap[data-pid="${curPage}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}
     const cx=t.closest('[data-cex]');if(cx){(ST.comparativa.excluidos=ST.comparativa.excluidos||[]).push(cx.dataset.cex);if(curPage===cx.dataset.cex)curPage=null;save();renderCatalog();return}
     if(t.closest('[data-cexreset]')){ST.comparativa.excluidos=[];save();renderCatalog();return}
     if(t.closest('#pdfBtn'))return exportPDF();
@@ -1983,6 +1986,7 @@ function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('input',e=>{const t=e.target;
     if(t.matches('[data-mknote]')){ST.marcaNotas[curPage]=t.value;save();clearTimeout(rpT);rpT=setTimeout(()=>{const w=$(`.pwrap[data-pid="${curPage}"] .pbox`);if(!w)return;let n=$('.mk-note',w);if(!t.value){n?.remove();return}if(!n){n=document.createElement('div');n.className='mk-note';w.appendChild(n)}n.textContent=t.value},150);return}
     if(!t.closest('#catPanel'))return;
+    if(t.dataset.cnom){const n=(ST.comparativa.nombres=ST.comparativa.nombres||{});const v=t.value.trim();if(v)n[t.dataset.cnom]=v;else delete n[t.dataset.cnom];save();refreshPagesOnly();return}
     if(t.dataset.acc){C_().acentos=C_().acentos||{};C_().acentos[t.dataset.acc]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.mked!==undefined){ST.marcadores[+t.dataset.mked][t.dataset.k2]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.cc==='etiqueta'){C_().columnas[+t.closest('.colrow').dataset.col].etiqueta=t.value;save();refreshPagesOnly();return}
@@ -1991,6 +1995,7 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.dataset.ck){const r=byId(t.dataset.id);r[t.dataset.ck]=t.value;if(FD(t.dataset.ck)?.compartido)propagate(r);save();refreshPagesOnly()}});
   v.addEventListener('change',e=>{const t=e.target;
     if(t.dataset.diseno){const r=byId(t.dataset.diseno);r._diseno=t.value;save();renderCatalog();toast(t.value?`La hoja usa el diseño de ${t.value}`:'La hoja usa el diseño de su marca');return}
+    if(t.dataset.cest!==undefined){const e=(ST.comparativa.estados=ST.comparativa.estados||{});if(t.value)e[t.dataset.cest]=t.value;else delete e[t.dataset.cest];save();renderCatalog();return}
     if(t.id==='zoomSel'){ST.ui.zoomCat=t.value;save();renderPages();return}
     if(t.matches('[data-mkfilter]')){mkFilter=t.value;renderPages();return}
     if(t.id==='addSel'&&t.value){const r=byId(t.value);r._cat=true;ST.orden=ST.orden.filter(x=>x!==r.id);ST.orden.push(r.id);curPage=r.id;save();renderCatalog();return}
