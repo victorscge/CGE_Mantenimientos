@@ -130,7 +130,7 @@ select.cmb{position:absolute;right:2px;top:3px;width:16px;height:18px;opacity:0;
 @media print{.pr-only{display:inline!important}.fdt,.osel,.osel.il{padding-right:0!important;min-width:0!important}.cbo{padding-right:7px!important}}
 @media print{
  body{background:#fff}header.tb,#help,#cge-bar,#cge-row2,.np{display:none!important}
- #wrap{padding:0;gap:0}.pg{box-shadow:none;page-break-after:always}
+ html,body{margin:0;padding:0}#wrap{padding:0;margin:0;gap:0;display:block}.pg{box-shadow:none;margin:0;height:1054px;break-inside:avoid;page-break-inside:avoid;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}
  .f:empty:before{content:"________________";color:#1F1F1F}.f:hover,.f:focus,input.in:hover,select.in:hover{background:none;box-shadow:none}.f,.osel,.fdt,.osel:has(.ph),.fdt:has(.ph),.f:empty{background:none!important;box-shadow:none!important;padding:0!important}.rev .f:empty:before{content:"[ " attr(data-ph) " ]";color:#B91C1C;font-weight:bold}td:focus-within{background:none!important}
  @page{size:letter;margin:0}
 }
@@ -339,7 +339,11 @@ function render(){
  const ES=S.est==='inst'?' eS':'',WMI=`<img class="wm" src="${LOGO}" alt="">`;const p1=document.createElement('div');p1.className='pg'+ES;p1.innerHTML=WMI+anverso();w.appendChild(p1);
  const pags=[];let pg=null,ct=null;const nueva=()=>{pg=document.createElement('div');pg.className='pg'+ES;pg.innerHTML=WMI;ct=document.createElement('div');ct.className='ct rev';pg.appendChild(ct);w.appendChild(pg);pags.push(pg)};nueva();
  const lim=1056-46-64-(S.rub?14:0);
- bloques().forEach(h=>{const t=document.createElement('template');t.innerHTML=h;const el=t.content.firstElementChild;ct.appendChild(el);const alto=()=>{const l=ct.lastElementChild;return l.offsetTop-ct.offsetTop+l.offsetHeight};if(alto()>lim-46&&ct.children.length>1){el.remove();nueva();ct.appendChild(el)}});
+ const els=bloques().map(h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild}),gr=[];
+ /* grupos que no se separan: un título con lo que sigue, y los últimos párrafos con las firmas (nunca firmas solas en una hoja) */
+ for(let i=0;i<els.length;i++){const c=els[i].classList,g=[els[i]];if((c.contains('rt')||c.contains('rs')||c.contains('rh')||c.contains('rsh'))&&els[i+1]){let j=i+1;g.push(els[j]);while((els[j].classList.contains('rt')||els[j].classList.contains('rs')||els[j].classList.contains('rh')||els[j].classList.contains('rsh'))&&els[j+1]){j++;g.push(els[j])}i=j}gr.push(g)}
+ {const u=gr[gr.length-1];if(u&&u.length==1&&u[0].classList.contains('fr')){const a=gr.pop(),b=gr.pop();gr.push([...(b||[]),...a]);if(gr.length&&b&&b.length==1&&!b[0].classList.contains('fr')){const c0=gr.pop(),pr=gr.pop();gr.push([...(pr||[]),...c0])}}}
+ gr.forEach(g=>{g.forEach(el=>ct.appendChild(el));const alto=()=>{const l=ct.lastElementChild;return l.offsetTop-ct.offsetTop+l.offsetHeight};if(alto()>lim-46&&ct.children.length>g.length){g.forEach(el=>el.remove());nueva();g.forEach(el=>ct.appendChild(el))}});
  const T=pags.length+1;p1.insertAdjacentHTML('beforeend',pie(1,T,false));pags.forEach((p,i)=>p.insertAdjacentHTML('beforeend',pie(i+2,T,true)));
  const a=$('anv');if(noCabe())msg('El anverso ya no cabe en una hoja: resume la descripción o refiere a la cotización anexa',0);else if($('msg').textContent.startsWith('El anverso'))msg('');
  scrollTo(0,y)}
@@ -508,7 +512,7 @@ async function otDocx(){
  /* párrafos: interlineado exacto = tamaño × 1.32 (igual que la hoja en pantalla) */
  const LN=items=>{if(typeof items==='string')return'w:line="276" w:lineRule="auto"';const z=(Array.isArray(items)?items:[]).filter(i=>i.s).map(i=>i.s.sz);return `w:line="${Math.round((z.length?Math.max(...z):HP(SB))*13.2)}" w:lineRule="exact"`};
  const P=(items,o={})=>`<w:p><w:pPr>${o.kn?'<w:keepNext/>':''}${o.bd?`<w:pBdr><w:top w:val="single" w:sz="6" w:space="4" w:color="${o.bdc||'1F1F1F'}"/></w:pBdr>`:''}${o.tab?`<w:tabs><w:tab w:val="left" w:pos="${o.tab}"/></w:tabs>`:o.rtab?`<w:tabs><w:tab w:val="right" w:pos="${o.rtab}"/></w:tabs>`:''}<w:spacing w:before="${o.bef||0}" w:after="${o.aft||0}" ${LN(items)}/>${o.ind?`<w:ind w:left="${o.ind[0]}" w:hanging="${o.ind[1]}"/>`:''}<w:jc w:val="${o.al||'left'}"/></w:pPr>${typeof items==='string'?items:runs(items)}</w:p>`;
- const SPC=h=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="${Math.max(20,h)}" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`;
+ const SPC=(h,kn)=>`<w:p><w:pPr>${kn?'<w:keepNext/>':''}<w:spacing w:before="0" w:after="0" w:line="${Math.max(20,h)}" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`;
  const mt=e=>e&&e.style&&parseFloat(e.style.marginTop)||0;
  /* tablas */
  const BD=c=>['top','left','bottom','right'].map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="${c}"/>`).join('');
@@ -585,12 +589,12 @@ async function otDocx(){
    if(k.contains('hd'))x+=await encabezado(e);
    else if(INS&&(k.contains('sec')||k.contains('rt')||k.contains('rs')||k.contains('decl'))){const [t,j]=pila(ch,i);x+=t;i=j-1;const n=ch[j];x+=SPC(n&&(n.tagName==='TABLE'||n.classList.contains('fr'))?PX(mt(n)):PX(7))}
    else if(INS&&k.contains('rh')){x+=TB(fit([AW]),TR(TC(fit([AW])[0],P([{t:e.textContent.replace(/\s+/g,' ').trim(),s:{f:FA,sz:HP(11),b:1,c:BLK,ls:8}}],{al:'center'}),{bc:BLK,fill:'D9D9D9',pt:PX(3),pl:PX(3)})))+SPC(PX(7))}
-   else if(INS&&k.contains('fr')){const [t]=pila([e],0);x+=SPC(PX(mt(e)||10))+t}
+   else if(INS&&k.contains('fr')){const [t]=pila([e],0);x+=SPC(PX(mt(e)||10),1)+t}
    else if(e.tagName==='TABLE'){x+=tabla(e);if(nx&&(nx.tagName==='TABLE'||k.contains('decl')||nx.classList.contains('fr')||nx.classList.contains('decl')))x+=SPC(PX(mt(nx)))}
    else if(k.contains('sec'))x+=seccion(e);
    else if(k.contains('decl')){x+=declOT(e);if(nx)x+=SPC(PX(mt(nx)))}
-   else if(k.contains('fr')){x+=SPC(PX(mt(e)||10))+firmasOT(e)}
-   else x+=parrafo(e,rev)}
+   else if(k.contains('fr')){x+=SPC(PX(mt(e)||10),1)+firmasOT(e)}
+   else{let q=parrafo(e,rev);if(rev&&(nx&&nx.classList.contains('fr')||ch[i+2]&&ch[i+2].classList.contains('fr')||ch[i+3]&&ch[i+3].classList.contains('fr'))&&q.indexOf('<w:keepNext/>')<0)q=q.replace('<w:pPr>','<w:pPr><w:keepNext/>');x+=q}}
   return x}
  /* pies de hoja: se repiten con número de página real */
  const FC=INS?BLK:'4B5563',FZ=INS?9.5:10.5;
