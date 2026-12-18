@@ -300,6 +300,10 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .pwrap .lbl{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:6px}
 .pwrap.cur .pbox{outline:3px solid var(--ink);outline-offset:5px}
 .pwrap .pbox{position:relative}
+.pwrap.det{position:sticky;top:8px;align-self:flex-start}
+.pages.split{display:grid;grid-template-columns:max-content max-content;justify-content:start;column-gap:22px;row-gap:22px}
+.pages.split .pwrap{grid-column:1}.pages.split .pwrap.det{grid-column:2;grid-row:1/span 4}
+.ix-row.sel{background:#1DB43C26;box-shadow:-6px 0 0 #1DB43C26,6px 0 0 #1DB43C26;border-radius:3px}
 .pwrap[data-mk] .pbox{box-shadow:0 0 0 5px var(--mk),0 8px 24px rgba(20,30,28,.10)}
 .mk-tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink)}
 .mk-tag i{width:10px;height:10px;border-radius:50%;background:var(--mk);display:inline-block}
@@ -1643,7 +1647,7 @@ function geoCamposHTML(){const g=geoRoles();const on=ST.geo?.activo!==false;cons
 /* ============================================================
    CATÁLOGO: portada, índice y una hoja por registro (carta)
    ============================================================ */
-let curPage=null,mkFilter='';
+let curPage=null,mkFilter='',cmpAll=false;
 const mkOf=pid=>ST.marcadores.find(m=>m.id===ST.marcas[pid]);
 const pidOf=p=>p.t==='rec'?p.r.id:'_'+p.t;
 let DOC='cat'; // 'cat' = catálogo · 'comp' = comparativa actual / propuesta
@@ -1757,12 +1761,19 @@ function compPage(r,n){const C=C_(),K=ST.comparativa;const acc=accentFor(r);cons
     ${C.numerar?`<div class="pg-num" style="color:#e4e4e4;bottom:12px">${n}</div>`:''}</div></div>`}
 function ixTools(r){const K=ST.comparativa;const e=CMP_EST.find(x=>x[0]===(K.estados?.[r.id]||''))||CMP_EST[0];const a=!!imgUrl(r[K.campoActual]),b=!!imgUrl(r[K.campoPropuesta]);
   return `<span class="ix-ed"><i class="ix-st" data-cdot="${r.id}" style="background:${e[2]}" title="Estado: ${esc(e[1])} (clic para cambiar)"></i><i class="ix-im ${a?'on':''}" title="${a?'Tiene imagen actual':'Falta la imagen actual'}"></i><i class="ix-im r ${b?'on':''}" title="${b?'Tiene render':'Falta el render'}"></i></span>`}
+function cmpSelect(id){curPage=id;$$('.ix-row.sel').forEach(x=>x.classList.remove('sel'));$$(`.ix-row[data-crow="${id}"]`).forEach(x=>x.classList.add('sel'));
+  if(!cmpAll){const {pages,pn}=plan();const p=pages.find(q=>q.t==='rec'&&q.r.id===id);const old=$('#cmpDet');if(p&&old){const z=Math.min(+($('#zoomSel')?.value||.42),((($('#pages').clientWidth)||1100)-22)/2/816);const ctx={pn,idxTotal:pages.filter(q=>q.t==='index').length};
+    const tmp=document.createElement('div');tmp.innerHTML=`<div class="pbox" style="width:${816*z}px;height:${1056*z}px"><div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,{...ctx,pv:true})}</div></div>`;
+    old.dataset.pid=id;old.querySelector('.pbox').replaceWith(tmp.firstChild);const lb=old.querySelector('.lbl');lb.lastElementChild.textContent=p.n;
+    const sp=lb.firstElementChild;[...sp.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&n.tagName!=='BUTTON')).forEach(n=>n.remove());sp.append(' '+catTitle(p.r));fitTitles(old)}}
+  renderCatalog({noPages:true})}
+function cmpStep(d){const L=catRecords();if(!L.length)return;let i=L.findIndex(r=>r.id===curPage);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;cmpSelect(L[i].id);$(`.ix-row[data-crow="${L[i].id}"]`)?.scrollIntoView({block:'nearest'})}
 function setCompName(id,v){const K=ST.comparativa;v=String(v||'').trim();const x=(K.extras||[]).find(e=>e.id===id);
   if(x){x.nombre=v||'Nueva agencia';return}const n=(K.nombres=K.nombres||{});if(v)n[id]=v;else delete n[id]}
 function indexPage(p,pn,total,pv){const C=C_(),I=C.indice,M=ixMetrics();const ed=!!pv&&DOC==='comp'&&ACC.edit;const K=ST.comparativa;const acc=I.acento||C.acento||'#1DB43C';
   const ex=I.campoExtra&&FD(I.campoExtra)?I.campoExtra:'';
   const rows=p.items.map(({r,h1,h2,l1})=>(h1!=null?`<div class="ix-cat" style="height:${M.h1-7}px;margin-bottom:7px;font-size:${M.f}px">${esc(h1)}</div>`:'')+(h2!=null?(l1?`<div class="ix-sub" style="height:${M.h2}px;font-size:${M.f}px">${esc(h2)}</div>`:`<div class="ix-grp" style="height:${M.h2}px">${esc(h2)}</div>`):'')+
-    `<div class="ix-row" style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?`<span class="pg">${pn[r.id]}</span>`:''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
+    `<div class="ix-row ${ed&&curPage===r.id?'sel':''}" ${ed?`data-crow="${r.id}"`:''} style="height:${M.row}px;font-size:${M.f}px">${ed?ixTools(r):''}<span class="nm2" ${ed?`contenteditable="plaintext-only" spellcheck="false" data-cnom="${r.id}" title="Clic para cambiar el nombre (solo en la comparativa)"`:''}>${esc(catTitle(r))}</span>${ex&&txt(r,ex)?`<span class="ci">${esc(txt(r,ex))}</span>`:''}<span class="ld"></span>${I.numeros?`<span class="pg">${pn[r.id]}</span>`:''}${ed&&r._x?`<b class="ix-x" data-cdelx="${r.id}" title="Quitar de la lista">✕</b>`:''}</div>`).join('');
   const t=I.titulo+(total>1?` (${p.part+1}/${total})`:'');const bg=imgUrl(I.fondo);
   const head=I.encabezado?headHTML(C.etiqueta,t,null,acc):`<div class="pg-bar" style="left:38px;top:36px;width:84px"></div><div class="pg-kicker">${esc(C.etiqueta)}</div><div class="pg-title ${C.mayusculas?'up':''}">${esc(t)}</div>`;
   return `<div class="page" style="--acc:${esc(acc)}"><div class="in">
@@ -1809,13 +1820,16 @@ function renderMarkbar(pages){const cur=curPage;const has=!!cur;const m=cur&&mkO
     ${ST.marcadores.map(x=>`<div class="sumrow" style="--mk:${x.color}"><i></i>${esc(x.nombre)}<b>${counts[x.id]||0}</b></div>`).join('')}
     <div class="sumrow" style="--mk:#C3CBC9"><i></i>Sin marca<b>${counts['']||0}</b></div>
     <select data-mkfilter aria-label="Filtrar hojas por marca"><option value="">Ver todas las hojas</option>${ST.marcadores.map(x=>`<option value="${x.id}" ${mkFilter===x.id?'selected':''}>Solo: ${esc(x.nombre)}</option>`).join('')}<option value="_none" ${mkFilter==='_none'?'selected':''}>Solo sin marca</option></select>`}
-function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filter(p=>p.t==='index').length};const z=+($('#zoomSel')?.value||.42);
+function renderPages(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filter(p=>p.t==='index').length};const z0=+($('#zoomSel')?.value||.42);
   $('#pgCount').textContent=`${pages.length} páginas`;renderMarkbar(pages);
-  const vis=pages.filter(p=>{const k=ST.marcas[pidOf(p)]||'';return !mkFilter||(mkFilter==='_none'?!k:k===mkFilter)});
+  const comp=DOC==='comp',split=comp&&!cmpAll;const z=split?Math.min(z0,((($('#pages').clientWidth)||1100)-22)/2/816):z0;$('#pages').classList.toggle('split',split);
+  const vis=pages.filter(p=>{const k=ST.marcas[pidOf(p)]||'';if(split&&(p.t==='rec'||p.t==='cover'))return false;return !mkFilter||(mkFilter==='_none'?!k:k===mkFilter)});
+  const recs=pages.filter(p=>p.t==='rec');const dsel=split?(recs.find(p=>p.r.id===curPage)||recs[0]):null;
+  if(dsel)vis.push(Object.assign({},dsel,{det:true}));
   $('#pages').innerHTML=vis.map(p=>{const pid=pidOf(p);const lbl=p.t==='cover'?'Portada':p.t==='index'?'Índice':esc(catTitle(p.r));const m=mkOf(pid);const note=ST.marcaNotas[pid];
-    return `<div class="pwrap ${pid===curPage?'cur':''}" data-pid="${pid}" ${m?`data-mk style="--mk:${m.color};width:${816*z}px"`:`style="width:${816*z}px"`}><div class="pbox" style="width:${816*z}px;height:${1056*z}px">
+    return `<div class="pwrap ${pid===curPage?'cur':''} ${p.det?'det':''}" ${p.det?'id="cmpDet"':''} data-pid="${pid}" ${m?`data-mk style="--mk:${m.color};width:${816*z}px"`:`style="width:${816*z}px"`}><div class="pbox" style="width:${816*z}px;height:${1056*z}px">
       <div style="transform:scale(${z});transform-origin:0 0;width:816px;height:1056px">${pageHTML(p,{...ctx,pv:true})}</div>${m&&note?`<div class="mk-note">${esc(note)}</div>`:''}</div>
-      <div class="lbl"><span>${m?`<span class="mk-tag"><i></i>${esc(m.nombre)}</span> `:''}${lbl}</span><span>${p.n}</span></div></div>`}).join('')||'<p class="empty">Ninguna hoja con esa marca.</p>';
+      <div class="lbl"><span>${p.det?`<button class="btn sm" data-cstep="-1" title="Agencia anterior">‹</button> <button class="btn sm" data-cstep="1" title="Agencia siguiente">›</button> `:''}${m?`<span class="mk-tag"><i></i>${esc(m.nombre)}</span> `:''}${lbl}</span><span>${p.n}</span></div></div>`}).join('')||'<p class="empty">Ninguna hoja con esa marca.</p>';
   requestAnimationFrame(()=>fitTitles($('#pages')))}
 function setMark(id){if(!curPage||roBlock())return;if(id)ST.marcas[curPage]=id;else{delete ST.marcas[curPage];delete ST.marcaNotas[curPage]}save();renderCatalog()}
 let rpT=null;function refreshPagesOnly(){clearTimeout(rpT);rpT=setTimeout(()=>{if(curView==='cat')renderPages()},60)}
@@ -1826,13 +1840,13 @@ function rng(path,label,min,max,step,unit){const v=gk(CFG(),path);return `<div c
 function opt(path,label,opts){const v=gk(CFG(),path);return `<div class="fld"><label>${label}</label><select data-s="${path}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`}
 function fopt(path,label,pred,emptyLabel='— Ninguno —'){return opt(path,label,[['',emptyLabel],...fields(pred).map(f=>[f.id,f.etiqueta])])}
 function slot(path,url,ph,ratio,maxw){return `<div class="imgslot ${url?'has':''}" data-drop="${path}" data-id="_set" style="aspect-ratio:${ratio};max-width:${maxw}px;${url?`background-image:url('${url}')`:''}"><span>${ph}</span></div>`}
-function renderCatalog(){const el=$('#view-cat');if(!el)return;
+function renderCatalog(o){const el=$('#view-cat');if(!el)return;
   if(!$('#catPanel'))el.innerHTML=`<div class="cat"><aside class="panel" id="catPanel"></aside><div>
       <div class="preview-bar"><span class="docseg" role="group" aria-label="Tipo de documento"><button data-doc="cat">Catálogo</button><button data-doc="comp">Comparativa actual / propuesta</button></span><strong id="pgCount"></strong><span class="count">Clic en una hoja para seleccionarla y marcarla. Arrastra una imagen sobre la foto para cambiarla, o sobre el resto de la hoja para cambiar el fondo.</span><span class="sp"></span>
-        <label class="chk">Tamaño <select id="zoomSel"><option value=".28">Pequeño</option><option value=".42">Mediano</option><option value=".7">Grande</option></select></label>
+        <label class="chk" id="allLbl" style="display:none"><input type="checkbox" id="cmpAll"> Todas las hojas</label><label class="chk">Tamaño <select id="zoomSel"><option value=".28">Pequeño</option><option value=".42">Mediano</option><option value=".7">Grande</option></select></label>
         <button class="btn primary" id="pdfBtn">Exportar PDF</button><button class="btn" id="printBtn">Imprimir</button></div>
       <div class="pages" id="pages"></div></div><aside class="markbar" id="markbar" aria-label="Marcas de revisión"></aside></div>`;
-  $('#zoomSel').value=ST.ui.zoomCat||'.42';$$('[data-doc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.doc===DOC));
+  $('#zoomSel').value=ST.ui.zoomCat||'.42';$$('[data-doc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.doc===DOC));$('#allLbl').style.display=DOC==='comp'?'':'none';$('#cmpAll').checked=cmpAll;
   const {list,pn}=plan();const C=C_(),Pt=C.portada,I=C.indice;
   const sel=curPage&&!curPage.startsWith('_')&&byId(curPage)&&byId(curPage)._cat?byId(curPage):null;
   const notIn=R.filter(r=>!r._cat).sort((a,b)=>titleOf(a).localeCompare(titleOf(b),'es'));
@@ -1928,8 +1942,8 @@ function renderCatalog(){const el=$('#view-cat');if(!el)return;
      <button class="btn sm" data-mkadd>Agregar marca</button>
    </div></details>`;
   if(DOC==='comp'){const tmp=document.createElement('div');tmp.innerHTML=PH;PH=compSection(list,pn)+['portada','indice','marcas'].map(k=>tmp.querySelector(`details[data-s="${k}"]`)?.outerHTML||'').join('')}
-  $('#catPanel').innerHTML=PH;
-  renderPages()}
+  const pTop=$('#catPanel').scrollTop;$('#catPanel').innerHTML=PH;$('#catPanel').scrollTop=pTop;
+  if(!(o&&o.noPages))renderPages()}
 function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fid=>fid&&FD(fid)?fid:'';const cur=curPage&&!curPage.startsWith('_')?byId(curPage):null;const sel=cur&&list.includes(cur)?cur:null;
   const has=(r,fid)=>!!imgUrl(r[fid]);const nAct=list.filter(r=>has(r,K.campoActual)).length,nPro=list.filter(r=>has(r,K.campoPropuesta)).length;
   const slotR=(r,fid,lab,ph)=>{const u=imgUrl(r[fid]);return `<div style="margin-bottom:10px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(lab)}</div>
@@ -1967,8 +1981,10 @@ async function delMarker(i){const m=ST.marcadores[i];const n=Object.values(ST.ma
   ST.marcadores.splice(i,1);for(const k in ST.marcas)if(ST.marcas[k]===m.id)delete ST.marcas[k];ST.ocultar.marcas=(ST.ocultar.marcas||[]).filter(x=>x!==m.id);return true}
 function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('click',async e=>{const t=e.target;
-    if(t.closest('[data-cnom]'))return;
+    if(t.closest('input[data-cnom]'))return;
+    const cs=t.closest('[data-cstep]');if(cs){cmpStep(+cs.dataset.cstep);return}
     const cd=t.closest('[data-cdot]');if(cd){const K=ST.comparativa;const id=cd.dataset.cdot;const i=CMP_EST.findIndex(x=>x[0]===(K.estados?.[id]||''));const nx=CMP_EST[(i+1)%CMP_EST.length][0];(K.estados=K.estados||{});if(nx)K.estados[id]=nx;else delete K.estados[id];save();renderCatalog();return}
+    const crw=t.closest("[data-crow]");if(crw&&DOC==="comp"&&!t.closest("[data-cdelx]")){if(curPage!==crw.dataset.crow)cmpSelect(crw.dataset.crow);return}
     if(t.closest('[data-cnew]')){const K=ST.comparativa;const id='x-'+uid();K.extras=K.extras||[];K.extras.push({id,_x:true,nombre:'Nueva agencia',marca:K.filtroValor||''});save();renderCatalog();
       setTimeout(()=>{const el=$(`.nm2[data-cnom="${id}"]`);if(el){el.scrollIntoView({block:'center'});el.focus();const g=getSelection(),r=document.createRange();r.selectNodeContents(el);g.removeAllRanges();g.addRange(r)}},80);return}
     const dx=t.closest('[data-cdelx]');if(dx){const id=dx.dataset.cdelx;if(!await askYes('¿Quitar esta entrada de la comparativa? Se pierden sus imágenes cargadas aquí.','Quitar',true))return;ST.comparativa.extras=(ST.comparativa.extras||[]).filter(x=>x.id!==id);delete ST.comparativa.nombres[id];delete ST.comparativa.estados[id];if(curPage===id)curPage=null;save();renderCatalog();return}
@@ -1979,7 +1995,7 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.closest('#pdfBtn'))return exportPDF();
     if(t.closest('#printBtn'))return doPrint();
     const mb=t.closest('#markbar [data-mark]');if(mb){if(mb.disabled)return;const id=mb.dataset.mark;setMark(id&&ST.marcas[curPage]===id?'':id);return}
-    const w=t.closest('#pages .pwrap');if(w){const id=w.dataset.pid;curPage=id;
+    const w=t.closest('#pages .pwrap');if(w){const id=w.dataset.pid;if(DOC==='comp'&&id==='_index'){openSecs.add('indice');renderCatalog({noPages:true});return}curPage=id;
       if(id.startsWith('_')){const sec=id==='_cover'?'portada':'indice';openSecs.add(sec);renderCatalog();$(`#catPanel details[data-s="${sec}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});return}
       renderCatalog();$('#catPanel').scrollTop=0;return}
     const li=t.closest('#plist li[data-id]');
@@ -2016,6 +2032,7 @@ function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('change',e=>{const t=e.target;
     if(t.dataset.diseno){const r=byId(t.dataset.diseno);r._diseno=t.value;save();renderCatalog();toast(t.value?`La hoja usa el diseño de ${t.value}`:'La hoja usa el diseño de su marca');return}
     if(t.dataset.cest!==undefined){const e=(ST.comparativa.estados=ST.comparativa.estados||{});if(t.value)e[t.dataset.cest]=t.value;else delete e[t.dataset.cest];save();renderCatalog();return}
+    if(t.id==='cmpAll'){cmpAll=t.checked;renderPages();return}
     if(t.id==='zoomSel'){ST.ui.zoomCat=t.value;save();renderPages();return}
     if(t.matches('[data-mkfilter]')){mkFilter=t.value;renderPages();return}
     if(t.id==='addSel'&&t.value){const r=byId(t.value);r._cat=true;ST.orden=ST.orden.filter(x=>x!==r.id);ST.orden.push(r.id);curPage=r.id;save();renderCatalog();return}
