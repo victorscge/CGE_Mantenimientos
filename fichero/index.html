@@ -360,6 +360,20 @@ table.db{border-collapse:separate;border-spacing:0;width:100%}
 .pg-sep{position:absolute;top:0;height:170px;border-left:2px dashed #b3b3b3}
 .pg-foot-art{position:absolute;left:0;top:600px;width:835px;height:480px;pointer-events:none}
 .pg-wm{position:absolute;left:470px;top:880px;width:340px;height:132px;background:center/contain no-repeat;filter:grayscale(1) brightness(1.2);opacity:.18}
+.cp-lab{position:absolute;height:34px;line-height:34px;padding:0 16px;font:400 16px/34px "Arvo",serif;letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.cp-img{position:absolute;overflow:hidden;background:#ececec}
+.cp-img img{position:absolute;inset:0;width:100%;height:100%}
+.cp-img.ph{display:flex;align-items:center;justify-content:center;border:2px dashed #c9c9c9;color:#9a9a9a;font:300 20px "Outfit",sans-serif;background:#f6f6f6}
+.cp-foot{position:absolute;left:0;top:1038px;width:835px;height:42px;color:#e8e8e8;font:300 13px/42px "Outfit",sans-serif;padding-left:38px}
+.cp-foot i{position:absolute;left:0;top:-4px;width:835px;height:4px}
+.docseg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.docseg button{border:0;background:var(--field);color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer}
+.docseg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.cmp-list{list-style:none;margin:0;padding:0;display:grid;gap:3px;max-height:240px;overflow:auto}
+.cmp-list li{display:flex;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.cmp-list li:hover,.cmp-list li.cur{background:var(--field)}
+.cmp-list .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-dot{width:9px;height:9px;border-radius:50%;background:#cfd6d4}.cmp-dot.on{background:var(--ok,#1DB43C)}
 .pg-num{z-index:3;position:absolute;right:26px;bottom:14px;font:400 12px/1 "Outfit",sans-serif;color:#9a9a9a}
 .ix-body{position:absolute;left:60px;right:60px;top:205px;z-index:2;overflow:hidden}
 .ix-cat{font:700 1.3em/1.2 "Arvo",serif;color:#151515;margin:0;padding-bottom:5px;border-bottom:2px solid var(--acc,#1DB43C);break-after:avoid;break-inside:avoid;box-sizing:border-box;display:flex;align-items:flex-end}
@@ -646,7 +660,11 @@ function defaultSettings(){return {
   catalogo:{etiqueta:'CATÁLOGO',mayusculas:true,campoTitulo:'',campoImagen:'',campoDescripcion:'',campoLogo:'',sinLogo:'principal',columnas:[],
     acento:'#1DB43C',franja:'#252525',fondoDefault:'',marcaAgua:true,numerar:true,logos:{},plantillas:{},acentos:{},
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
-    indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
+    indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
+  comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'cmpActual',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
+    tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],
+    portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
+    indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
 }}
 function defaultSchema(){return {campos:[],secciones:[{id:'general',nombre:'General'}],
   roles:{titulo:'',subtitulo:[],imagen:'',grupo:'',filtros:[],vinculo:''},avance:['_rev','_mk'],nombres:{singular:'registro',plural:'registros'}}}
@@ -655,8 +673,13 @@ function defaultSchema(){return {campos:[],secciones:[{id:'general',nombre:'Gene
 const SEC_FIJAS=[{id:'_vinc',nombre:'Vínculos'},{id:'_catalogo',nombre:'Catálogo: hoja y marca'}];
 const isFija=id=>String(id).startsWith('_');
 function ensureFixedSecs(s){s.secciones=(s.secciones||[]).filter(x=>x&&x.id);SEC_FIJAS.forEach(f=>{if(!s.secciones.some(x=>x.id===f.id))s.secciones.push({...f})});return s}
+function ensureCompFields(s){ // dos imágenes por registro para la comparativa «actual / propuesta»
+  if(!s.campos.length)return s;
+  if(!s.secciones.some(x=>x.id==='comparativa')){const i=s.secciones.findIndex(x=>isFija(x.id));s.secciones.splice(i<0?s.secciones.length:i,0,{id:'comparativa',nombre:'Comparativa: actual y propuesta'})}
+  [['cmpActual','Imagen actual'],['cmpPropuesta','Render propuesto']].forEach(([id,et])=>{if(!s.campos.some(f=>f.id===id))s.campos.push(F(id,et,'imagen','comparativa'))});
+  return s}
 function hydrate(o){
-  const s=ensureFixedSecs(mergeDefaults(defaultSchema(),o.S||{}));s.campos=(s.campos||[]).map(f=>{const n=newField(f.etiqueta||f.id,f.tipo||'texto');return {...n,...f}});
+  const s=ensureCompFields(ensureFixedSecs(mergeDefaults(defaultSchema(),o.S||{})));s.campos=(s.campos||[]).map(f=>{const n=newField(f.etiqueta||f.id,f.tipo||'texto');return {...n,...f}});
   s.roles=mergeDefaults(defaultSchema().roles,s.roles);
   const st=mergeDefaults(defaultSettings(),o.ST||{});
   if(!Array.isArray(st.marcadores))st.marcadores=DEF_MARCAS();
@@ -1128,7 +1151,7 @@ function initDrawerEvents(){const root=$('#drawerRoot');
 // ---------- imágenes: subir, arrastrar, ajustar (ficha y catálogo) ----------
 let upTarget=null;
 function setImgTarget(t,val){ // t={id:'_set'|recordId, field}
-  if(t.id==='_set'){sk(ST.catalogo,t.field,val)}else{const r=byId(t.id);if(!r)return;r[t.field]=val;if(t.field!=='_fondo'&&FD(t.field)?.compartido)propagate(r)}}
+  if(t.id==='_set'){sk(CFG(),t.field,val)}else{const r=byId(t.id);if(!r)return;r[t.field]=val;if(t.field!=='_fondo'&&FD(t.field)?.compartido)propagate(r)}}
 async function applyImage(t,f){if(roBlock())return;if(!f||!/^image\//.test(f.type)){toast('Ese archivo no es una imagen');return}
   const isLogo=/^(logos\.|portada\.logo2)/.test(t.field);
   const data=await readImage(f,isLogo?900:2000);const nid='u-'+uid();putImg(nid,data);setImgTarget(t,nid);save();refreshImgUI();toast('Imagen guardada')}
@@ -1159,11 +1182,15 @@ function initImageEvents(){
 function pageDropTarget(w,e){const pid=w.dataset.pid;
   if(pid==='_cover')return {id:'_set',field:'portada.fondo',zone:'all',label:'Imagen de portada'};
   if(pid==='_index')return {id:'_set',field:'indice.fondo',zone:'all',label:'Fondo del índice'};
+  if(DOC==='comp'){const K=ST.comparativa,b=$('.pbox',w).getBoundingClientRect();const y=(e.clientY-b.top)/b.height,x=(e.clientX-b.left)/b.width;const second=K.disposicion==='lado'?x>=.5:y>=.56;
+    return {id:pid,field:second?K.campoPropuesta:K.campoActual,zone:second?'p':'a',label:second?(K.tituloPropuesta||'Propuesta'):(K.tituloActual||'Actualmente')}}
   const fid=ST.catalogo.campoImagen;const box=$('.pbox',w).getBoundingClientRect();const y=(e.clientY-box.top)/box.height;
   if(fid&&y>=.15&&y<=.61)return {id:pid,field:fid,zone:'hero',label:FD(fid)?.etiqueta||'Imagen'};
   return {id:pid,field:'_fondo',zone:'rest',label:'Fondo de la foto'}}
 function showZones(w,t){const b=$('.pbox',w);if(!$('.dz',b)){
-    b.insertAdjacentHTML('beforeend',w.dataset.pid.startsWith('_')?`<div class="dz" data-z="all" style="top:0;bottom:0">${esc(t.label)}</div>`
+    if(DOC==='comp'&&!w.dataset.pid.startsWith('_')){const K=ST.comparativa,sd=K.disposicion==='lado';
+      b.insertAdjacentHTML('beforeend',`<div class="dz" data-z="a" style="${sd?'top:16%;bottom:2%;left:0;width:50%':'top:16%;height:40%'}">${esc(K.tituloActual||'Actualmente')}</div><div class="dz" data-z="p" style="${sd?'top:16%;bottom:2%;left:50%;right:0':'top:57%;height:40%'}">${esc(K.tituloPropuesta||'Propuesta')}</div>`)}
+    else b.insertAdjacentHTML('beforeend',w.dataset.pid.startsWith('_')?`<div class="dz" data-z="all" style="top:0;bottom:0">${esc(t.label)}</div>`
       :`<div class="dz" data-z="rest" style="top:0;height:15%">Fondo de la foto</div><div class="dz" data-z="hero" style="top:15%;height:46%">${esc(FD(ST.catalogo.campoImagen)?.etiqueta||'Imagen')}</div><div class="dz" data-z="rest" style="top:61%;bottom:0">Fondo de la foto</div>`)}
   $$('.dz',b).forEach(z=>z.classList.toggle('on',z.dataset.z===t.zone))}
 function clearZones(){$$('.dz').forEach(z=>z.remove());$$('.dropping').forEach(x=>x.classList.remove('dropping'))}
@@ -1608,12 +1635,19 @@ function geoCamposHTML(){const g=geoRoles();const on=ST.geo?.activo!==false;cons
 let curPage=null,mkFilter='';
 const mkOf=pid=>ST.marcadores.find(m=>m.id===ST.marcas[pid]);
 const pidOf=p=>p.t==='rec'?p.r.id:'_'+p.t;
-const C_=()=>ST.catalogo;
+let DOC='cat'; // 'cat' = catálogo · 'comp' = comparativa actual / propuesta
+const CFG=()=>DOC==='comp'?ST.comparativa:ST.catalogo;
+const C_=()=>{if(DOC!=='comp')return ST.catalogo;const K=ST.comparativa;
+  return Object.assign({},ST.catalogo,{etiqueta:K.etiqueta,mayusculas:K.mayusculas!==false,numerar:K.numerar!==false,portada:K.portada,indice:K.indice,campoImagen:'',campoDescripcion:'',columnas:[],acento:K.acento||ST.catalogo.acento})};
+function compMatch(r){const K=ST.comparativa;const fid=K.filtroCampo&&FD(K.filtroCampo)?K.filtroCampo:'';const nz=v=>String(v||'').trim().toUpperCase().replace(/\./g,'');
+  if(K.filtroValor){const k=fid?nz(txt(r,fid)):logoKey(r);if(k!==nz(K.filtroValor))return false}
+  if((K.excluidos||[]).includes(r.id))return false;
+  if(K.soloConImagen&&!(imgUrl(r[K.campoActual])||imgUrl(r[K.campoPropuesta])))return false;return true}
 const catTitle=r=>{const f=C_().campoTitulo;const v=f&&FD(f)?txt(r,f).trim():'';return v||titleOf(r)};
 function catKey(r,fid){return fid&&FD(fid)?valOf(r,fid):''}
 function catOrderIdx(fid,v){const o=orderOf(fid);if(!o)return null;const i=o.indexOf(v);return i<0?999:i}
-function catRecords(){const C=C_(),I=C.indice;const inc=R.filter(r=>r._cat);
-  inc.forEach(r=>{if(!ST.orden.includes(r.id))ST.orden.push(r.id)});const pos=id=>ST.orden.indexOf(id);
+function catRecords(){const C=C_(),I=C.indice;const comp=DOC==='comp';const inc=comp?R.filter(compMatch):R.filter(r=>r._cat);
+  if(!comp)inc.forEach(r=>{if(!ST.orden.includes(r.id))ST.orden.push(r.id)});const rix=comp?new Map(R.map((r,i)=>[r.id,i])):null;const pos=id=>comp?rix.get(id):ST.orden.indexOf(id);
   const c1=I.categoria&&FD(I.categoria)?I.categoria:'',c2=I.agrupar&&FD(I.agrupar)?I.agrupar:'';
   const cmpF=(a,b,fid)=>{if(!fid)return 0;const va=catKey(a,fid),vb=catKey(b,fid);const ia=catOrderIdx(fid,va),ib=catOrderIdx(fid,vb);
     if(ia!==null&&ib!==null&&ia!==ib)return ia-ib;return va.localeCompare(vb,'es')};
@@ -1697,6 +1731,18 @@ function recordPage(r,n){const C=C_();const aj=r._ajuste||{modo:'cubrir',escala:
     ${desc||C.campoDescripcion?`<div class="pg-bar" style="left:38px;top:681px;width:58px"></div><div class="pg-desc">${esc(desc)}</div>`:''}
     <div class="pg-cols">${colsH}</div>
     ${C.numerar?`<div class="pg-num">${n}</div>`:''}</div></div>`}
+function compPage(r,n){const C=C_(),K=ST.comparativa;const acc=accentFor(r);const band=C.franja||'#252525';const title=catTitle(r);
+  const sub=K.campoSub&&FD(K.campoSub)?txt(r,K.campoSub).trim():'';const kick=[K.etiqueta,sub].filter(Boolean).join('  ·  ');
+  const side=K.disposicion==='lado',fitc=K.ajuste==='encajar'?'contain':'cover';const X=38,W=759,T=172,B=1016,GAP=side?20:22;
+  const defs=[[K.campoActual,K.tituloActual||'Actualmente',band,'#fff','Imagen actual por agregar'],[K.campoPropuesta,K.tituloPropuesta||'Propuesta',acc,inkFor(acc),'Render por agregar']];
+  const bw=side?(W-GAP)/2:W,bh=side?B-T:(B-T-GAP)/2;
+  const box=defs.map(([fid,lab,bg,ink,ph],i)=>{const x=side?X+i*(bw+GAP):X,y=side?T:T+i*(bh+GAP);const u=fid?imgUrl(r[fid]):'';
+    return `<div class="cp-lab" style="left:${x}px;top:${y}px;width:${bw}px;background:${bg};color:${ink}">${esc(lab)}</div>
+      <div class="cp-img ${u?'':'ph'}" style="left:${x}px;top:${y+34}px;width:${bw}px;height:${bh-34}px">${u?`<img src="${u}" alt="" style="object-fit:${fitc}">`:`<span>${esc(ph)}</span>`}</div>`}).join('');
+  return `<div class="page" style="--acc:${acc};--acc-ink:${inkFor(acc)}"><div class="in">
+    ${headHTML(kick,title,r,acc)}${box}
+    <div class="cp-foot" style="background:${band}"><i style="background:${acc}"></i><span>${esc(K.pie||'')}</span></div>
+    ${C.numerar?`<div class="pg-num" style="color:#e4e4e4;bottom:12px">${n}</div>`:''}</div></div>`}
 function indexPage(p,pn,total){const C=C_(),I=C.indice,M=ixMetrics();const acc=I.acento||C.acento||'#1DB43C';
   const ex=I.campoExtra&&FD(I.campoExtra)?I.campoExtra:'';
   const rows=p.items.map(({r,h1,h2,l1})=>(h1!=null?`<div class="ix-cat" style="height:${M.h1-7}px;margin-bottom:7px;font-size:${M.f}px">${esc(h1)}</div>`:'')+(h2!=null?(l1?`<div class="ix-sub" style="height:${M.h2}px;font-size:${M.f}px">${esc(h2)}</div>`:`<div class="ix-grp" style="height:${M.h2}px">${esc(h2)}</div>`):'')+
@@ -1728,7 +1774,7 @@ function coverPage(){const C=C_(),Pt=C.portada;const bg=imgUrl(Pt.fondo);const l
       ${Pt.subtitulo?`<div style="font:300 28px/1.25 Outfit,sans-serif;color:${sc};margin-top:22px">${esc(Pt.subtitulo)}</div>`:''}
     </div>
     <div class="cv-foot" style="color:${fc};left:${center?(deco?30:0):62}px;${center?(deco?`width:${w}px;`:'right:0;')+'text-align:center':''}">${esc(Pt.pie)}</div></div></div>`}
-function pageHTML(p,ctx){if(p.t==='cover')return coverPage();if(p.t==='index')return indexPage(p,ctx.pn,ctx.idxTotal);return recordPage(p.r,p.n)}
+function pageHTML(p,ctx){if(p.t==='cover')return coverPage();if(p.t==='index')return indexPage(p,ctx.pn,ctx.idxTotal);return DOC==='comp'?compPage(p.r,p.n):recordPage(p.r,p.n)}
 function fitTitles(root){$$('.cv-t',root).forEach(t=>{let s=+t.dataset.fs;t.style.fontSize=s+'px';while(t.scrollWidth>t.clientWidth+1&&s>24){s-=2;t.style.fontSize=s+'px'}});
   $$('.pg-title',root).forEach(t=>{let s=40;t.style.fontSize=s+'px';while(t.scrollWidth>t.clientWidth&&s>18){s-=1;t.style.fontSize=s+'px'}});
   $$('.ix-row',root).forEach(row=>{let s=parseFloat(row.style.fontSize)||15.5;while(row.scrollWidth>row.clientWidth+1&&s>10){s-=.5;row.style.fontSize=s+'px'}})}
@@ -1758,17 +1804,17 @@ let rpT=null;function refreshPagesOnly(){clearTimeout(rpT);rpT=setTimeout(()=>{i
 
 // ---------- panel izquierdo ----------
 let openSecs=new Set(['paginas']);const dOpen=k=>openSecs.has(k)?'open':'';
-function rng(path,label,min,max,step,unit){const v=gk(ST.catalogo,path);return `<div class="rng"><span>${label}</span><input type="range" min="${min}" max="${max}" step="${step||1}" value="${v}" data-s="${path}" data-num><output>${v}${unit||''}</output></div>`}
-function opt(path,label,opts){const v=gk(ST.catalogo,path);return `<div class="fld"><label>${label}</label><select data-s="${path}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`}
+function rng(path,label,min,max,step,unit){const v=gk(CFG(),path);return `<div class="rng"><span>${label}</span><input type="range" min="${min}" max="${max}" step="${step||1}" value="${v}" data-s="${path}" data-num><output>${v}${unit||''}</output></div>`}
+function opt(path,label,opts){const v=gk(CFG(),path);return `<div class="fld"><label>${label}</label><select data-s="${path}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`}
 function fopt(path,label,pred,emptyLabel='— Ninguno —'){return opt(path,label,[['',emptyLabel],...fields(pred).map(f=>[f.id,f.etiqueta])])}
 function slot(path,url,ph,ratio,maxw){return `<div class="imgslot ${url?'has':''}" data-drop="${path}" data-id="_set" style="aspect-ratio:${ratio};max-width:${maxw}px;${url?`background-image:url('${url}')`:''}"><span>${ph}</span></div>`}
 function renderCatalog(){const el=$('#view-cat');if(!el)return;
   if(!$('#catPanel'))el.innerHTML=`<div class="cat"><aside class="panel" id="catPanel"></aside><div>
-      <div class="preview-bar"><strong id="pgCount"></strong><span class="count">Clic en una hoja para seleccionarla y marcarla. Arrastra una imagen sobre la foto para cambiarla, o sobre el resto de la hoja para cambiar el fondo.</span><span class="sp"></span>
+      <div class="preview-bar"><span class="docseg" role="group" aria-label="Tipo de documento"><button data-doc="cat">Catálogo</button><button data-doc="comp">Comparativa actual / propuesta</button></span><strong id="pgCount"></strong><span class="count">Clic en una hoja para seleccionarla y marcarla. Arrastra una imagen sobre la foto para cambiarla, o sobre el resto de la hoja para cambiar el fondo.</span><span class="sp"></span>
         <label class="chk">Tamaño <select id="zoomSel"><option value=".28">Pequeño</option><option value=".42">Mediano</option><option value=".7">Grande</option></select></label>
         <button class="btn primary" id="pdfBtn">Exportar PDF</button><button class="btn" id="printBtn">Imprimir</button></div>
       <div class="pages" id="pages"></div></div><aside class="markbar" id="markbar" aria-label="Marcas de revisión"></aside></div>`;
-  $('#zoomSel').value=ST.ui.zoomCat||'.42';
+  $('#zoomSel').value=ST.ui.zoomCat||'.42';$$('[data-doc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.doc===DOC));
   const {list,pn}=plan();const C=C_(),Pt=C.portada,I=C.indice;
   const sel=curPage&&!curPage.startsWith('_')&&byId(curPage)&&byId(curPage)._cat?byId(curPage):null;
   const notIn=R.filter(r=>!r._cat).sort((a,b)=>titleOf(a).localeCompare(titleOf(b),'es'));
@@ -1778,7 +1824,7 @@ function renderCatalog(){const el=$('#view-cat');if(!el)return;
   const sp=imgUrl(Pt.fondo),fd=imgUrl(C.fondoDefault);
   const colF=fields(f=>!['imagen'].includes(f.tipo));
   const descF=C.campoDescripcion&&FD(C.campoDescripcion);
-  $('#catPanel').innerHTML=`
+  let PH=`
    ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4><p class="hint" style="margin:0 0 10px">Página ${pn[sel.id]}.</p>
       ${descF?`<div class="fld" style="margin-bottom:10px"><label>${esc(descF.etiqueta)}</label><textarea data-ck="${descF.id}" data-id="${sel.id}" rows="2" style="width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field)">${esc(txt(sel,descF.id))}</textarea></div>`:''}
       <div style="margin-bottom:10px">${designSelect(sel)}</div><div>${imgControls(sel)}</div>
@@ -1863,13 +1909,49 @@ function renderCatalog(){const el=$('#view-cat');if(!el)return;
      ${ST.marcadores.map((m,i)=>`<div class="mk-ed"><input type="color" value="${m.color}" data-mked="${i}" data-k2="color"><input type="text" value="${esc(m.nombre)}" data-mked="${i}" data-k2="nombre"><button class="icon-btn" data-mkdel="${i}" title="Borrar">✕</button></div>`).join('')}
      <button class="btn sm" data-mkadd>Agregar marca</button>
    </div></details>`;
+  if(DOC==='comp'){const tmp=document.createElement('div');tmp.innerHTML=PH;PH=compSection(list,pn)+['portada','indice','marcas'].map(k=>tmp.querySelector(`details[data-s="${k}"]`)?.outerHTML||'').join('')}
+  $('#catPanel').innerHTML=PH;
   renderPages()}
+function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fid=>fid&&FD(fid)?fid:'';const cur=curPage&&!curPage.startsWith('_')?byId(curPage):null;const sel=cur&&list.includes(cur)?cur:null;
+  const has=(r,fid)=>!!imgUrl(r[fid]);const nAct=list.filter(r=>has(r,K.campoActual)).length,nPro=list.filter(r=>has(r,K.campoPropuesta)).length;
+  const slotR=(r,fid,lab,ph)=>{const u=imgUrl(r[fid]);return `<div style="margin-bottom:10px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(lab)}</div>
+    <div class="imgslot ${u?'has':''}" data-drop="${fid}" data-id="${r.id}" style="aspect-ratio:16/9;${u?`background-image:url('${u}')`:''}"><span>${esc(ph)}</span></div>
+    <div class="imgacts"><button class="btn sm" data-up="${fid}" data-id="${r.id}">${u?'Cambiar':'Subir'}</button>${u?`<button class="btn sm ghost danger" data-rm="${fid}" data-id="${r.id}">Quitar</button>`:''}</div></div>`};
+  const filtroOpts=[['','Marca del logo (CAR4U, AVIS…)'],...fields(x=>['texto','lista'].includes(x.tipo)).map(x=>[x.id,x.etiqueta])];
+  return `<details data-s="comp" open><summary>Comparativa (${list.length} ${esc(list.length===1?word():word(true))})</summary><div class="pc">
+    <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
+    ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4>${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
+      <div class="imgacts"><button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button><button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
+    <div class="fld"><label>Incluir solo</label><input data-s="filtroValor" value="${esc(K.filtroValor||'')}" placeholder="Ej. CAR4U (vacío = todas)"></div>
+    ${opt('filtroCampo','Según el campo',filtroOpts)}
+    <label class="chk"><input type="checkbox" data-s="soloConImagen" ${K.soloConImagen?'checked':''}> Solo las que ya tienen imagen o render</label>
+    <ul class="cmp-list" id="cmpList">${list.map(r=>`<li data-cpick="${r.id}" class="${sel&&sel.id===r.id?'cur':''}"><span class="cmp-dot ${has(r,K.campoActual)?'on':''}" title="Imagen actual"></span><span class="cmp-dot ${has(r,K.campoPropuesta)?'on':''}" title="Render"></span><span class="nm">${esc(catTitle(r))}</span><button class="icon-btn" data-cex="${r.id}" title="Quitar de la comparativa">✕</button></li>`).join('')||'<li>Ninguna coincide con el filtro.</li>'}</ul>
+    ${(K.excluidos||[]).length?`<button class="btn sm" data-cexreset>Volver a incluir ${(K.excluidos||[]).length} quitadas</button>`:''}
+    <div class="sub-h">Orden e índice</div>
+    ${opt('indice.orden','Ordenar',[['alfa','Alfabético'],['manual','Como en la base']])}
+    ${fopt('indice.categoria','Primero por categoría',x=>['lista','texto','casilla'].includes(x.tipo),'Sin categoría')}
+    ${fopt('indice.agrupar','Luego agrupar por',x=>['lista','texto','casilla'].includes(x.tipo),'Sin agrupar')}
+    <div class="sub-h">Hoja</div>
+    <div class="fld"><label>Texto sobre el título</label><input data-s="etiqueta" value="${esc(K.etiqueta)}"></div>
+    ${fopt('campoSub','Dato junto al texto (ciudad…)',x=>['texto','lista'].includes(x.tipo),'Ninguno')}
+    <div class="grid"><div class="fld"><label>Rótulo de la 1.ª imagen</label><input data-s="tituloActual" value="${esc(K.tituloActual)}"></div><div class="fld"><label>Rótulo de la 2.ª imagen</label><input data-s="tituloPropuesta" value="${esc(K.tituloPropuesta)}"></div></div>
+    ${opt('disposicion','Disposición',[['vertical','Una arriba de la otra'],['lado','Lado a lado']])}
+    ${opt('ajuste','Ajuste de las imágenes',[['cubrir','Llenar el recuadro (recorta)'],['encajar','Mostrar completa']])}
+    <div class="fld"><label>Texto al pie de la hoja</label><input data-s="pie" value="${esc(K.pie||'')}" placeholder="Opcional"></div>
+    <label class="chk"><input type="checkbox" data-s="mayusculas" ${K.mayusculas!==false?'checked':''}> Título en mayúsculas</label>
+    <label class="chk"><input type="checkbox" data-s="numerar" ${K.numerar!==false?'checked':''}> Numerar páginas</label>
+    <div class="grid"><div class="fld"><label>Color de acento</label><input type="color" data-s="acento" value="${esc(K.acento||C.acento||'#1DB43C')}" style="height:34px;padding:2px"></div></div>
+  </div></details>`}
 function moveBefore(id,beforeId){ST.orden=ST.orden.filter(x=>x!==id);const k=beforeId?ST.orden.indexOf(beforeId):-1;if(k<0)ST.orden.push(id);else ST.orden.splice(k,0,id)}
 async function delMarker(i){const m=ST.marcadores[i];const n=Object.values(ST.marcas).filter(x=>x===m.id).length;
   if(n&&!await askYes(`“${m.nombre}” está en ${n} hojas. ¿Borrarla y quitarla de esas hojas?`,'Borrar',true))return false;
   ST.marcadores.splice(i,1);for(const k in ST.marcas)if(ST.marcas[k]===m.id)delete ST.marcas[k];ST.ocultar.marcas=(ST.ocultar.marcas||[]).filter(x=>x!==m.id);return true}
 function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('click',async e=>{const t=e.target;
+    const dc=t.closest('[data-doc]');if(dc){DOC=dc.dataset.doc;curPage=null;renderCatalog();return}
+    const cp=t.closest('[data-cpick]');if(cp&&!t.closest('[data-cex]')){curPage=cp.dataset.cpick;renderCatalog();$(`.pwrap[data-pid="${curPage}"]`)?.scrollIntoView({behavior:'smooth',block:'center'});return}
+    const cx=t.closest('[data-cex]');if(cx){(ST.comparativa.excluidos=ST.comparativa.excluidos||[]).push(cx.dataset.cex);if(curPage===cx.dataset.cex)curPage=null;save();renderCatalog();return}
+    if(t.closest('[data-cexreset]')){ST.comparativa.excluidos=[];save();renderCatalog();return}
     if(t.closest('#pdfBtn'))return exportPDF();
     if(t.closest('#printBtn'))return doPrint();
     const mb=t.closest('#markbar [data-mark]');if(mb){if(mb.disabled)return;const id=mb.dataset.mark;setMark(id&&ST.marcas[curPage]===id?'':id);return}
@@ -1903,7 +1985,7 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.dataset.acc){C_().acentos=C_().acentos||{};C_().acentos[t.dataset.acc]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.mked!==undefined){ST.marcadores[+t.dataset.mked][t.dataset.k2]=t.value;save();refreshPagesOnly();return}
     if(t.dataset.cc==='etiqueta'){C_().columnas[+t.closest('.colrow').dataset.col].etiqueta=t.value;save();refreshPagesOnly();return}
-    if(t.dataset.s&&t.tagName!=='SELECT'&&t.type!=='checkbox'){let val=t.value;if(t.dataset.num)val=+val;sk(ST.catalogo,t.dataset.s,val);save();
+    if(t.dataset.s&&t.tagName!=='SELECT'&&t.type!=='checkbox'){let val=t.value;if(t.dataset.num)val=+val;sk(CFG(),t.dataset.s,val);save();
       if(t.type==='range'){const o=t.nextElementSibling;if(o)o.textContent=t.value+(o.textContent.replace(/[\d.]/g,''))}refreshPagesOnly();return}
     if(t.dataset.ck){const r=byId(t.dataset.id);r[t.dataset.ck]=t.value;if(FD(t.dataset.ck)?.compartido)propagate(r);save();refreshPagesOnly()}});
   v.addEventListener('change',e=>{const t=e.target;
@@ -1913,7 +1995,7 @@ function initCatalogEvents(){const v=$('#view-cat');
     if(t.id==='addSel'&&t.value){const r=byId(t.value);r._cat=true;ST.orden=ST.orden.filter(x=>x!==r.id);ST.orden.push(r.id);curPage=r.id;save();renderCatalog();return}
     if(t.dataset.cc&&t.dataset.cc!=='etiqueta'){const c=C_().columnas[+t.closest('.colrow').dataset.col];c[t.dataset.cc]=t.dataset.cc==='peso'?+t.value:t.value;
       if(t.dataset.cc==='campo'&&!c.etiqueta)c.etiqueta='';save();renderCatalog();return}
-    if(t.dataset.s&&(t.tagName==='SELECT'||t.type==='checkbox')){let val=t.type==='checkbox'?t.checked:t.value;if(t.dataset.s==='indice.columnas')val=+val;sk(ST.catalogo,t.dataset.s,val);save();renderCatalog()}});
+    if(t.dataset.s&&(t.tagName==='SELECT'||t.type==='checkbox')){let val=t.type==='checkbox'?t.checked:t.value;if(t.dataset.s==='indice.columnas')val=+val;sk(CFG(),t.dataset.s,val);save();renderCatalog()}});
   v.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;if(d.open)openSecs.add(d.dataset.s);else openSecs.delete(d.dataset.s)},true);
   let dragId=null;
   v.addEventListener('dragstart',e=>{const li=e.target.closest?.('#plist li[data-id]');if(!li)return;dragId=li.dataset.id;li.classList.add('drag');e.dataTransfer.effectAllowed='move'});
@@ -1949,11 +2031,12 @@ async function exportPDF(){if(pdfBusy)return;if(!window.htmlToImage){say('No se 
     for(let i=0;i<els.length;i++){btn.textContent=`Generando ${i+1} de ${els.length}…`;
       const d=await htmlToImage.toJpeg(els[i],{quality:.9,pixelRatio:pr,width:816,height:1056,backgroundColor:'#ffffff',fontEmbedCSS:fontCSS||undefined,skipFonts:!fontCSS,cacheBust:false});
       out.push({bytes:dataUrlBytes(d),w:Math.round(816*pr),h:Math.round(1056*pr)})}
-    const name=fileName(ST.ui.pdfNombre||C_().portada.titulo||P.nombre);download(`${name}_${today()}.pdf`,jpegsToPdf(out),'application/pdf');toast(`PDF descargado (${out.length} páginas)`)}
+    const name=fileName((DOC==='comp'?'':ST.ui.pdfNombre)||C_().portada.titulo||P.nombre);download(`${name}_${today()}.pdf`,jpegsToPdf(out),'application/pdf');toast(`PDF descargado (${out.length} páginas)`)}
   catch(err){console.error(err);say('No se pudo generar el PDF ('+(err&&err.message||err)+'). Usa “Imprimir” y elige “Guardar como PDF”.')}
   finally{stage.remove();btn.textContent=lbl;btn.disabled=false;pdfBusy=false}}
 function buildPrint(){const {pages,pn}=plan();const ctx={pn,idxTotal:pages.filter(p=>p.t==='index').length};$('#print').innerHTML=pages.map(p=>pageHTML(p,ctx)).join('');$('#print').style.display='block';fitTitles($('#print'));$('#print').style.display=''}
 async function doPrint(){buildPrint();try{await document.fonts.ready}catch(e){}await Promise.all($$('#print img').map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));setTimeout(()=>window.print(),120)}
+window.fichGo=function(doc,btn){const tab=document.querySelector('#tabs .tab[data-tab=cat]');if(tab)tab.click();setTimeout(()=>{if(DOC!==doc){DOC=doc;curPage=null;renderCatalog()}setTimeout(()=>document.getElementById(btn)?.click(),150)},450)};
 window.addEventListener('beforeprint',()=>{if(P&&!$('#print').innerHTML)buildPrint()});
 window.addEventListener('afterprint',()=>{$('#print').innerHTML=''});
 
@@ -2230,7 +2313,7 @@ function renderAccBtn(){const el=$('#accBtn');if(!el)return;
   el.title=ACC.edit?'Volver a modo consulta':'Escribe la contraseña para editar'}
 // en modo consulta: se desactivan los controles de edición y se ocultan los botones que cambian datos
 const RO_INPUT_OK='#q,[data-fv],#fPend,#fMark,#zoomSel,[data-mkfilter],[data-gf],#hideOn';
-const RO_BTN_OK='[data-close],#pdfBtn,#printBtn,#grpSeg button,[data-gtab],.tab,[data-open-p],[data-openrec],[data-unsel],[data-ok-ro]';
+const RO_BTN_OK='[data-close],#pdfBtn,#printBtn,[data-doc],[data-cpick],#grpSeg button,[data-gtab],.tab,[data-open-p],[data-openrec],[data-unsel],[data-ok-ro]';
 function roLock(root){if(ACC.edit||!root||!root.querySelectorAll)return;
   root.querySelectorAll('input,select,textarea').forEach(i=>{if(!i.matches(RO_INPUT_OK)&&!i.closest('#dlgRoot'))i.disabled=true});
   root.querySelectorAll('button').forEach(b=>{if(b.matches(RO_BTN_OK)||b.closest('#dlgRoot'))return;if(b.matches('.st[data-set]'))b.disabled=true;else b.style.display='none'})}
@@ -2465,7 +2548,7 @@ boot();
  proy:'#projBtn',
  nuevo:function(){var b=document.querySelector('[data-act=new]');if(b)return b.click();var h=[].slice.call(document.querySelectorAll('#menuPop button')).filter(function(x){return x.dataset.act==='home'})[0];if(h){h.click();setTimeout(function(){var n=document.querySelector('[data-act=new]');if(n)n.click()},300)}},
  nuevoTit:'Proyecto nuevo',
- exportar:[{h:'PDF'},{t:'Catálogo en PDF',i:'pdf',f:function(){function cat(){var b=document.querySelector('#tabs .tab[data-tab=cat]');if(b)b.click()}var p=document.getElementById('pdfBtn');if(p&&p.offsetParent)return p.click();cat();setTimeout(function(){var x=document.getElementById('pdfBtn');if(x)x.click()},450)}},{t:'Imprimir catálogo',i:'print',f:function(){var b=document.querySelector('#tabs .tab[data-tab=cat]');if(b)b.click();setTimeout(function(){var x=document.getElementById('printBtn');if(x)x.click()},450)}},
+ exportar:[{h:'PDF'},{t:'Catálogo en PDF',i:'pdf',f:function(){fichGo('cat','pdfBtn')}},{t:'Comparativa actual / propuesta en PDF',i:'pdf',f:function(){fichGo('comp','pdfBtn')}},{t:'Imprimir catálogo',i:'print',f:function(){fichGo('cat','printBtn')}},{t:'Imprimir comparativa',i:'print',f:function(){fichGo('comp','printBtn')}},
    {h:'Datos'},{t:'Exportar a Excel (.csv)',i:'sheet',f:'[data-act=export-csv]'},{t:'Descargar proyecto (.json)',i:'download',f:'[data-act=export-json]'}],
  ajustes:[['Abrir archivo de proyecto (.json)…','[data-act=import-json]','upload'],['Configuración del proyecto…','txt:Configuración@#tabs','settings'],['Ver todos los proyectos','[data-act=home]','folder']],
  temaNativo:function(){document.getElementById('themeBtn').click()},
