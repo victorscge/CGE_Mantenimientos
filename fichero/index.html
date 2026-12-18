@@ -2067,7 +2067,7 @@ function initCatalogEvents(){const v=$('#view-cat');
   v.addEventListener('dragover',e=>{const li=e.target.closest?.('#plist li[data-id]');if(!li||!dragId)return;e.preventDefault();$$('#plist .over').forEach(x=>x.classList.remove('over'));li.classList.add('over')});
   v.addEventListener('drop',e=>{const li=e.target.closest?.('#plist li[data-id]');if(!li||!dragId)return;e.preventDefault();if(li.dataset.id!==dragId){moveBefore(dragId,li.dataset.id);save()}dragId=null;renderCatalog()});
   v.addEventListener('dragend',()=>{dragId=null;$$('#plist .drag,#plist .over').forEach(x=>x.classList.remove('drag','over'))});
-  document.addEventListener('keydown',e=>{if(curView!=='cat'||!curPage||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#drawerRoot').innerHTML)return;
+  document.addEventListener('keydown',e=>{if(curView!=='cat'||!curPage||document.activeElement.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||$('#drawerRoot').innerHTML)return;
     const n=+e.key;if(n>=1&&n<=ST.marcadores.length)setMark(ST.marcadores[n-1].id);else if(e.key==='0'||e.key==='Backspace')setMark('')})}
 
 // ---------- PDF (cada hoja como imagen, armado con un escritor mínimo de PDF) ----------
