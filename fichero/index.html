@@ -661,7 +661,7 @@ function defaultSettings(){return {
     acento:'#1DB43C',franja:'#252525',fondoDefault:'',marcaAgua:true,numerar:true,logos:{},plantillas:{},acentos:{},
     portada:{mostrar:true,titulo:'Catálogo',subtitulo:'',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'manual',campoExtra:'',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}},
-  comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'cmpActual',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
+  comparativa:{etiqueta:'COMPARATIVA',mayusculas:true,numerar:true,filtroCampo:'',filtroValor:'CAR4U',soloConImagen:false,campoActual:'fotoFachada',campoPropuesta:'cmpPropuesta',campoSub:'ciudad',
     tituloActual:'Actualmente',tituloPropuesta:'Propuesta',disposicion:'vertical',ajuste:'cubrir',pie:'',excluidos:[],
     portada:{mostrar:true,titulo:'Comparativa de agencias',subtitulo:'Situación actual y propuesta',pie:'',fondo:'',logo:true,logo2:'',posicion:'centro',alinear:'izq',tamTitulo:62,colorTexto:'auto',oscurecer:45,acento:'',barra:true,decoracion:true},
     indice:{mostrar:true,titulo:'Índice',subtitulo:'',categoria:'',agrupar:'',orden:'alfa',campoExtra:'ciudad',fondo:'',aclarar:80,encabezado:true,columnas:1,letra:15.5,numeros:true,acento:''}}
@@ -676,12 +676,13 @@ function ensureFixedSecs(s){s.secciones=(s.secciones||[]).filter(x=>x&&x.id);SEC
 function ensureCompFields(s){ // dos imágenes por registro para la comparativa «actual / propuesta»
   if(!s.campos.length)return s;
   if(!s.secciones.some(x=>x.id==='comparativa')){const i=s.secciones.findIndex(x=>isFija(x.id));s.secciones.splice(i<0?s.secciones.length:i,0,{id:'comparativa',nombre:'Comparativa: actual y propuesta'})}
-  [['cmpActual','Imagen actual'],['cmpPropuesta','Render propuesto']].forEach(([id,et])=>{if(!s.campos.some(f=>f.id===id))s.campos.push(F(id,et,'imagen','comparativa'))});
+  [['cmpPropuesta','Render propuesto']].forEach(([id,et])=>{if(!s.campos.some(f=>f.id===id))s.campos.push(F(id,et,'imagen','comparativa'))});
   return s}
 function hydrate(o){
   const s=ensureCompFields(ensureFixedSecs(mergeDefaults(defaultSchema(),o.S||{})));s.campos=(s.campos||[]).map(f=>{const n=newField(f.etiqueta||f.id,f.tipo||'texto');return {...n,...f}});
   s.roles=mergeDefaults(defaultSchema().roles,s.roles);
   const st=mergeDefaults(defaultSettings(),o.ST||{});
+  if(st.comparativa&&st.comparativa.campoActual==='cmpActual')st.comparativa.campoActual='fotoFachada';
   if(!Array.isArray(st.marcadores))st.marcadores=DEF_MARCAS();
   return {P:o.P,S:s,R:Array.isArray(o.R)?o.R:[],ST:st}}
 
@@ -1919,7 +1920,7 @@ function compSection(list){const K=ST.comparativa;const C=ST.catalogo;const f=fi
     <div class="imgacts"><button class="btn sm" data-up="${fid}" data-id="${r.id}">${u?'Cambiar':'Subir'}</button>${u?`<button class="btn sm ghost danger" data-rm="${fid}" data-id="${r.id}">Quitar</button>`:''}</div></div>`};
   const filtroOpts=[['','Marca del logo (CAR4U, AVIS…)'],...fields(x=>['texto','lista'].includes(x.tipo)).map(x=>[x.id,x.etiqueta])];
   return `<details data-s="comp" open><summary>Comparativa (${list.length} ${esc(list.length===1?word():word(true))})</summary><div class="pc">
-    <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
+    <p class="hint" style="margin:0">Cada hoja lleva la imagen <b>actual</b> (es la foto de fachada del catálogo) y el <b>render propuesto</b>. ${nAct} con imagen actual · ${nPro} con render.</p>
     ${sel?`<div class="selpage"><h4>${esc(catTitle(sel))}</h4>${slotR(sel,K.campoActual,K.tituloActual||'Actualmente','Arrastra o sube la imagen actual')}${slotR(sel,K.campoPropuesta,K.tituloPropuesta||'Propuesta','Arrastra o sube el render')}
       <div class="imgacts"><button class="btn sm" data-openrec="${sel.id}">Abrir ficha completa</button><button class="btn sm ghost" data-unsel>Cerrar</button></div></div>`:''}
     <div class="fld"><label>Incluir solo</label><input data-s="filtroValor" value="${esc(K.filtroValor||'')}" placeholder="Ej. CAR4U (vacío = todas)"></div>
