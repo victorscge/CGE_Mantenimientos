@@ -201,7 +201,7 @@ const FIRMA=([r,t],tit=true)=>`<div class="fi">${SIGI(r)}${tit?`<div class="t">$
 
 /* ===== Diseños ===== */
 const DIS={
-A:{n:'Institucional (tabla clásica)',f(){return `
+A:{n:'Formal (gris)',f(){return `
 <img class="wm" src="data:image/jpeg;base64,${LG.cge}" alt="">
 <table class="hdr"><tr><td class="lg">${LOGOI()}</td><td class="ti"><b>GRUPO CGE</b><strong>FORMATO DE RECEPCIÓN Y<br>ACEPTACIÓN DE LOS TRABAJOS</strong></td>
 <td class="fo"><table class="mini"><tr><td><small>FOLIO</small>${I('folio')}</td></tr><tr><td><small>FECHA</small>${D('fecha')}</td></tr></table></td></tr></table>
@@ -219,7 +219,7 @@ A:{n:'Institucional (tabla clásica)',f(){return `
 <table class="fr"><tr>${FIRMAS().map(f=>`<td>${FIRMA(f)}</td>`).join('')}</tr></table>
 <div class="pie"><span>Grupo CGE · Formato de recepción y aceptación de los trabajos</span><span>Página 1 de 1</span></div>`}},
 
-O:{n:'Azul (como Orden de Trabajo)',f(){return DIS.A.f()}},
+O:{n:'Corporativo (azul)',f(){return DIS.A.f()}},
 B:{n:'Corporativo azul',f(){return `
 <div class="hd">${LOGOI(1.1)}<div class="ti">FORMATO DE RECEPCIÓN Y<br>ACEPTACIÓN DE LOS TRABAJOS<div class="fe">Folio: ${I('folio',{st:'display:inline-block;width:90px;text-align:right'})} &nbsp; Fecha: ${D('fecha')}</div></div></div>
 <h3>Datos generales</h3>

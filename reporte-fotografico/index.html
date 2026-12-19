@@ -188,8 +188,8 @@ const LOGOS={cge:LOGO,car4u:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 const brandOf=ag=>{const a=String(ag||'').trim().toUpperCase(),m=AGB.find(x=>x[0].toUpperCase()==a)||AGB.find(x=>a&&x[0].toUpperCase().startsWith(a));const b=m?m[1]:/^CAR4U/.test(a)?'CAR4U':/AVIS|BUDGET/.test(a)?'AB':'CGE';return{CGE:'cge',CAR4U:'car4u',AB:'ab'}[b]||'cge'};
 const logoKey=R=>R.logo&&R.logo!='auto'?R.logo:brandOf(R.ag),logoOf=R=>LOGOS[logoKey(R)]||LOGO;
 const TPL=[
-['institucional','Institucional CGE (como Solicitud de Pago)',{a:'#3a3a3a'}],
-['azulot','Azul CGE (como Orden de Trabajo)',{a:'#1E3A8A'}],
+['institucional','Formal (gris)',{a:'#3a3a3a'}],
+['azulot','Corporativo (azul)',{a:'#1E3A8A'}],
 ['clasico','Clásico CGE (original)',{}],
 ['moderno','CGE Moderno · banda superior',{h:'band',i:'block',f:'card',ft:'line',a:'#0b1f3a'}],
 ['azul','Azul corporativo',{h:'band',i:'table',f:'card',ft:'band',a:'#0b3d91'}],
@@ -233,10 +233,10 @@ const cap=(t,Y)=>{if(O){F(9.5,1);SP(.4);txt(t,W/2,Y+.13,'center',NV);SP(0);retur
 const lg=await getImg(logoOf(R)),wmk=await getImg(LOGO),first=k==0,AGT=(R.ag||'').toUpperCase(),DT=fd(R.fecha),SUBT=R.sub||'';
 const logo=(m,X,Y,w,h)=>{if(!m)return;const s=Math.min(I(w)/m.width,I(h)/m.height),ww=m.width*s,hh=m.height*s;x.drawImage(m,I(X)+(I(w)-ww)/2,I(Y)+(I(h)-hh)/2,ww,hh)};
 /* marca de agua */
-if(wmk&&!O){x.save();x.globalAlpha=.07;logo(wmk,W/2-2.4,H/2-2.1,4.8,4.8);x.restore()}
+if(wmk&&!O){x.save();x.globalAlpha=.07;logo(wmk,W/2-2.24,.52*H-2.24,4.48,4.48);x.restore()}
 /* encabezado */
 let y=.5;
-if(O){const hh=first?1.0:.72,fw=1.6,cx=W/2;logo(lg,Lm,y,first?1.0:.7,hh);F(first?11.5:10,1);SP(1.6);txt('GRUPO CGE',cx,y+(first?.25:.18),'center','#1F2937');SP(0);F(first?13.5:12,1);txt('REPORTE FOTOGRÁFICO',cx,y+(first?.5:.4),'center',NV);F(8);SP(.6);txt((first?(AGT||'DE ACTIVIDADES'):[AGT,SUBT].filter(Boolean).join(' · ')).slice(0,80),cx,y+(first?.72:.6),'center','#4B5563');SP(0);
+if(O){const hh=first?1.0:.72,fw=1.6,cx=W/2;logo(lg,Lm,y+(first?.09:.05),first?.8125:.6,first?.8125:.6);F(first?11.5:10,1);SP(1.6);txt('GRUPO CGE',cx,y+(first?.25:.18),'center','#1F2937');SP(0);F(first?13.5:12,1);txt('REPORTE FOTOGRÁFICO',cx,y+(first?.5:.4),'center',NV);F(8);SP(.6);txt((first?(AGT||'DE ACTIVIDADES'):[AGT,SUBT].filter(Boolean).join(' · ')).slice(0,80),cx,y+(first?.72:.6),'center','#4B5563');SP(0);
  if(first){const by=y+.12,bh=.76;rect(Rm-fw,by,fw,bh);ln(Rm-fw,by+bh/2,Rm,by+bh/2);F(6.8,1);txt('FECHA',Rm-fw+.08,by+.09,'left','#1F2937');txt('CONCEPTO',Rm-fw+.08,by+bh/2+.09,'left','#1F2937');F(9);txt(DT,Rm-fw+.08,by+.26);txt(SUBT.slice(0,26),Rm-fw+.08,by+bh/2+.26)}y+=hh+.12}
 else if(first){const hh=1.0,lw=1.95,fw=1.8;rect(Lm,y,CW,hh);ln(Lm+lw,y,Lm+lw,y+hh);ln(Rm-fw,y,Rm-fw,y+hh);logo(lg,Lm+.15,y+.1,lw-.3,hh-.2);
  const cx=Lm+lw+(CW-lw-fw)/2;F(8.5,1);SP(3);txt('GRUPO CGE',cx,y+.27,'center');SP(0);F(15,1);txt('REPORTE FOTOGRÁFICO',cx,y+.53,'center');F(8);x.fillStyle='#555';
