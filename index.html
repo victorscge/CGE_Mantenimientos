@@ -2808,5 +2808,105 @@ setTimeout(()=>{const d=+PREFS.respaldoDias;if(!d||(CLOUD.on&&!CLOUD.backend))re
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(construir, 0); }); else setTimeout(construir, 0);
 })();
 </script>
+<script>
+/* Icono de la pestaña del navegador: galería, color e imagen propia (se guarda en este navegador) */
+(function(){
+  var KEY='cge_favicon',D=document;
+  var ICONS={
+    llave:['Llave','M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'],
+    engrane:['Engrane','M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z'],
+    casa:['Casa','M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'],
+    edificio:['Edificio','M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z'],
+    auto:['Auto','M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z'],
+    camion:['Camión','M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'],
+    rayo:['Rayo','M7 2v11h3v9l7-12h-4l4-8z'],
+    red:['Red','M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z'],
+    nube:['Nube','M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'],
+    escudo:['Escudo','M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z'],
+    candado:['Candado','M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z'],
+    check:['Listo','M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'],
+    bandera:['Bandera','M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z'],
+    estrella:['Estrella','M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'],
+    corazon:['Corazón','M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z']
+  };
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+  function put(c){try{c?localStorage.setItem(KEY,JSON.stringify(c)):localStorage.removeItem(KEY)}catch(e){}}
+  function rr(x,s,r){x.beginPath();x.moveTo(r,0);x.arcTo(s,0,s,s,r);x.arcTo(s,s,0,s,r);x.arcTo(0,s,0,0,r);x.arcTo(0,0,s,0,r);x.closePath()}
+  /* dibuja el icono en un canvas cuadrado y devuelve su dataURL */
+  function render(c,size){
+    var cv=D.createElement('canvas');cv.width=cv.height=size;var x=cv.getContext('2d');
+    if(c.mode==='img'&&c._im){rr(x,size,size*.2);x.save();x.clip();
+      var im=c._im,m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,size,size);x.restore()}
+    else{rr(x,size,size*.22);x.fillStyle=c.bg||'#B9800A';x.fill();
+      var ic=ICONS[c.icon]||ICONS.llave,k=size*.64/24,o=size*.18;x.save();x.translate(o,o);x.scale(k,k);x.fillStyle=c.fg||'#FFFFFF';x.fill(new Path2D(ic[1]));x.restore()}
+    return cv.toDataURL('image/png');
+  }
+  function setLink(url){
+    D.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(function(l){l.parentNode.removeChild(l)});
+    var a=D.createElement('link');a.rel='icon';a.type='image/png';a.href=url;D.head.appendChild(a);
+  }
+  function withImg(c,cb){
+    if(c.mode!=='img'||!c.img){cb(c);return}
+    var im=new Image();im.onload=function(){c._im=im;cb(c)};im.onerror=function(){cb(c)};im.src=c.img;
+  }
+  function apply(c){if(!c)return;withImg(c,function(c){setLink(render(c,64))})}
+  var orig=null;D.querySelectorAll('link[rel~="icon"]').forEach(function(l){orig=orig||l.cloneNode()});
+  function restoreOrig(){
+    D.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.parentNode.removeChild(l)});
+    if(orig)D.head.appendChild(orig.cloneNode());
+  }
+  apply(load());
+
+  /* estilos del selector */
+  var st=D.createElement('style');st.textContent=
+   '.fv-g{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0 12px}'+
+   '.fv-g button{aspect-ratio:1;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px;cursor:pointer;color:var(--text)}'+
+   '.fv-g button svg{width:100%;height:100%;fill:currentColor;display:block}'+
+   '.fv-g button[aria-pressed="true"]{outline:2px solid var(--accent);background:var(--accent-soft)}'+
+   '.fv-r{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0}'+
+   '.fv-r label{display:flex;gap:6px;align-items:center;font-size:14px}'+
+   '.fv-r input[type=color]{width:44px;height:32px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer}'+
+   '.fv-pv{display:flex;align-items:center;gap:10px;margin-bottom:6px}.fv-pv img{width:48px;height:48px;border-radius:8px;border:1px solid var(--line)}'+
+   '.fv-h{font-size:13px;color:var(--muted);margin:10px 0 2px}';
+  D.head.appendChild(st);
+
+  var btn=D.createElement('button');btn.className='icon-btn';btn.id='favBtn';btn.title='Cambiar el icono de la pestaña del navegador';btn.setAttribute('aria-label','Icono de la pestaña');btn.textContent='◧';
+  var tb=D.getElementById('themeBtn');if(tb)tb.parentNode.insertBefore(btn,tb);
+
+  btn.onclick=function(){
+    var saved=load(),cur=Object.assign({mode:'icon',icon:'llave',bg:'#B9800A',fg:'#FFFFFF'},saved||{});
+    delete cur._im;
+    var h='<h3>Icono de la pestaña</h3><div class="fv-pv"><img id="fvPv" alt="Vista previa"><span class="muted" style="font-size:13px">Así se verá en la pestaña del navegador.</span></div>'+
+      '<div class="fv-h">1. Elige un icono de la galería</div><div class="fv-g" id="fvG">'+
+      Object.keys(ICONS).map(function(k){return '<button type="button" data-ic="'+k+'" title="'+ICONS[k][0]+'" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="'+ICONS[k][1]+'"/></svg></button>'}).join('')+'</div>'+
+      '<div class="fv-h">2. Elige los colores</div><div class="fv-r"><label>Fondo <input type="color" id="fvBg"></label><label>Icono <input type="color" id="fvFg"></label></div>'+
+      '<div class="fv-h">3. O sube tu propia imagen</div><div class="fv-r"><input type="file" id="fvF" accept="image/*"><button type="button" class="btn small" id="fvNoImg">Quitar imagen</button></div>';
+    var P=modal(h,[{t:'Restablecer'},{t:'Cancelar'},{t:'Guardar',cls:'primary'}]);
+    var box=D.getElementById('modalBox'),pv=box.querySelector('#fvPv');
+    function upd(){
+      box.querySelectorAll('[data-ic]').forEach(function(b){b.setAttribute('aria-pressed',String(cur.mode==='icon'&&b.dataset.ic===cur.icon))});
+      box.querySelector('#fvBg').value=cur.bg;box.querySelector('#fvFg').value=cur.fg;
+      withImg(Object.assign({},cur),function(c){var u=render(c,64);pv.src=u;setLink(u)});
+    }
+    box.querySelector('#fvG').onclick=function(e){var b=e.target.closest('[data-ic]');if(!b)return;cur.mode='icon';cur.icon=b.dataset.ic;upd()};
+    box.querySelector('#fvBg').oninput=function(e){cur.bg=e.target.value;cur.mode='icon';upd()};
+    box.querySelector('#fvFg').oninput=function(e){cur.fg=e.target.value;cur.mode='icon';upd()};
+    box.querySelector('#fvNoImg').onclick=function(){cur.mode='icon';delete cur.img;upd()};
+    box.querySelector('#fvF').onchange=function(e){
+      var f=e.target.files&&e.target.files[0];if(!f)return;
+      var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+        var m=Math.min(im.width,im.height),cv=D.createElement('canvas');cv.width=cv.height=96;
+        cv.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);
+        cur.mode='img';cur.img=cv.toDataURL('image/png');upd()};
+        im.onerror=function(){toast('No se pudo leer esa imagen')};im.src=r.result};r.readAsDataURL(f)};
+    upd();
+    P.then(function(r){
+      if(r.i===2){var o=Object.assign({},cur);delete o._im;put(o);apply(o);toast('Icono guardado')}
+      else if(r.i===0){put(null);restoreOrig();toast('Icono original restablecido')}
+      else{saved?apply(saved):restoreOrig()}
+    });
+  };
+})();
+</script>
 </body>
 </html>
