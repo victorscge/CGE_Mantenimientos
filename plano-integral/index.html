@@ -512,6 +512,7 @@ body.present #laybar{display:none!important}
 <span class="rgt"></span><span class="dd" id="pdd"><button id="pddb" title="Importar, cambiar, escalar, recortar o girar el plano, y zonas de impresión">🗺 Plano ▾</button><div class="ddm" id="pddm" hidden>
 <label class="b">Importar plano nuevo (PDF / imagen)<small>empieza la planta desde cero</small><input id="file" type="file" accept=".pdf,image/*" hidden></label>
 <label class="b">Cambiar plano<small>conserva muebles y zonas</small><input id="file2" type="file" accept=".pdf,image/*" hidden></label>
+<button id="pfbtn" title="Ver el plano en gris, blanco y negro o de un solo color">◐ Filtro del plano (monocromático)…</button>
 <hr><button data-t="scale">Calibrar escala con una cota</button><button data-t="crop">Recortar plano</button><button id="rotl">⟲ Girar a la izquierda</button><button id="rotr">Girar a la derecha ⟳</button><button data-t="shift">Alinear muebles con el plano</button>
 <hr><div class="ddh">Zona de impresión (el plano se importa completo; cada documento imprime solo su zona)</div><button data-pz="mue">▭ Zona del mobiliario</button><button data-pz="cam">▭ Zona de cámaras (CCTV)</button><button data-pz="fire">▭ Zona de protección contra incendio</button><button data-pz="net">▭ Zona de red (Wi-Fi y datos)</button><button id="pzclr">Quitar zonas de impresión de esta planta</button>
 </div></span>
@@ -1061,13 +1062,13 @@ const ar=B.width/B.height,gap=5*k,sw=52*k,bhh=26*k,fit2=(aw,ah)=>{let pw=aw,ph=a
 const A=fit2(cw-sw-gap,ch),Bb=fit2(cw,ch-bhh-gap),side=A[0]>=Bb[0],[pw,ph]=side?A:Bb;let px,py,bx,by,bw;
 if(side){px=M+(cw-(pw+gap+sw))/2;py=top+(ch-ph)/2;bx=px+pw+gap;by=py;bw=sw}else{px=M+(cw-pw)/2;py=top+(ch-(ph+gap+bhh))/2;bx=px;by=py+ph+gap;bw=Math.min(pw,100*k)}
 const f=Math.min(Math.max(pw,ph)/25.4*300/Math.max(B.width,B.height),Math.sqrt(24e6/(B.width*B.height)));
-const vec=useVec&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
+const vec=useVec&&!pfOn()&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
 const saved={bg,cams,walls,items,zones,sc:$('sc').value};let url,pp,ad,job,its;
 try{bg=B;cams=its=(L.cams||[]).filter(inF);walls=VIS&&SHOW.wall===false?[]:L.walls||[];items=FUR?L.items||[]:[];zones=FUR?L.zones||[]:[];$('sc').value=L.sc;pp=ppm();SEGC={k:null,s:[]};
 if(vec){const SG=segs();job={sec:true,L,px,py,pw,ph,bw:.2*k,q:pw/B.width,u:Math.max(1,B.width/1000),polys:cams.map(c=>camPoly(c,SG)),labels:cams.map(c=>labC(c,NUMS)),types:cams.map(typ),cams:cams.map(c=>({x:c.x,y:c.y,ang:c.ang,col:c.col,op:c.op,t:c.t,sym:c.sym,np:c.np,kind:c.kind,txt:c.txt})),walls:walls.map(x=>x.slice())};
 if(FUR){const uu=job.u;job.lab=SHOW.lab&&SHOW.mue!==false;job.zones=SHOW.zon!==false?zones.filter(z=>z.pts.length>2).map(z=>{const l=zoneLab(z,uu);return{pts:z.pts.map(p=>p.slice()),col:z.col,name:z.name,area:(polyArea(z.pts)/(pp*pp)).toFixed(2)+' m²',lx:l.x,ly:l.y,ly2:l.y2}}):[];job.its=SHOW.mue!==false?items.map(it=>{const fi=inf(it);return{poly:itemPoly(it,pp),col:fi.col,code:it.code,ex:!!it.ex,...labPos(it,pp),fs:lfs(fi,uu,pp)}}):[]}}
 else{const c=document.createElement('canvas');c.width=Math.round(B.width*f);c.height=Math.round(B.height*f);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.scale(f,f);
-if(FUR)render(g,Math.max(1,B.width/1000),false,base,true);else g.drawImage(base||B,0,0,B.width,B.height);renderSec(g,Math.max(1,B.width/1000),false,F);url=c.toDataURL('image/jpeg',.92);c.width=1}
+if(FUR)render(g,Math.max(1,B.width/1000),false,base,true);else g.drawImage(monoOf(base||B),0,0,B.width,B.height);renderSec(g,Math.max(1,B.width/1000),false,F);url=c.toDataURL('image/jpeg',.92);c.width=1}
 ad=areaData(pp)}
 finally{bg=saved.bg;cams=saved.cams;walls=saved.walls;items=saved.items;zones=saved.zones;$('sc').value=saved.sc;SEGC={k:null,s:[]}}
 if(base)base.width=1;
@@ -1211,8 +1212,38 @@ function resize(){const r=cv.getBoundingClientRect();DPR=window.devicePixelRatio
 addEventListener('resize',resize);
 
 // ---------- dibujo ----------
+/* ---- Filtro monocromático del plano importado (no destructivo: el plano original no se modifica) ---- */
+const PFM=new WeakMap(),pfOn=()=>{const P=NUMC.pf;return!!(P&&P.m&&P.m!='none')};
+function monoOf(img){const P=NUMC.pf;if(!img||!P||!P.m||P.m=='none')return img;
+const sig=P.m+'|'+P.n+'|'+P.c;let e=PFM.get(img);if(e&&e.s===sig)return e.c;
+const w=img.width,h=img.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+let d;try{d=x.getImageData(0,0,w,h)}catch(er){return img}const a=d.data,n=Math.max(0,Math.min(100,+P.n||0))/100,f=1-n*.85,t=n*255,hx=(P.c||'#1e3a8a').replace('#',''),cr=parseInt(hx.slice(0,2),16)||0,cg=parseInt(hx.slice(2,4),16)||0,cb=parseInt(hx.slice(4,6),16)||0;
+for(let i=0;i<a.length;i+=4){let g=.299*a[i]+.587*a[i+1]+.114*a[i+2];
+if(P.m=='bw'){g=g<t?0:255;a[i]=a[i+1]=a[i+2]=g}
+else if(P.m=='soft'){g=255-(255-g)*f;a[i]=a[i+1]=a[i+2]=g}
+else if(P.m=='color'){const k=(255-(255-g)*f)/255;a[i]=cr+(255-cr)*k;a[i+1]=cg+(255-cg)*k;a[i+2]=cb+(255-cb)*k}
+else{a[i]=a[i+1]=a[i+2]=g}}
+x.putImageData(d,0,0);PFM.set(img,{s:sig,c});return c}
+(function(){const PF_DEF={gray:{n:0},soft:{n:50},bw:{n:75},color:{n:0}};
+const st=document.createElement('style');st.textContent='#pfd{position:fixed;inset:0;z-index:210;background:rgba(15,23,42,.35);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px}#pfd[hidden]{display:none}#pfd .pfb{background:#fff;border-radius:14px;padding:18px 20px;width:min(430px,100%);box-shadow:0 20px 50px #0f172a40;font-size:14px;color:#1f2937}#pfd h3{margin:0 0 4px;font-size:18px}#pfd p{margin:0 0 10px;color:#64748b;font-size:12.5px}#pfd .pfo{display:flex;flex-direction:column;gap:6px}#pfd .pfo label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #d5dbe4;border-radius:8px;cursor:pointer}#pfd .pfo label:has(input:checked){border-color:#2563eb;background:#eff6ff}#pfd .pfo small{color:#64748b;display:block}#pfd .pfr{display:flex;align-items:center;gap:10px;margin-top:12px}#pfd .pfr[hidden]{display:none}#pfd .pfr input[type=range]{flex:1}#pfd .pfr input[type=color]{width:44px;height:30px;padding:0;border:1px solid #d5dbe4;border-radius:6px}#pfd .pfa{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}#pfd .pfa button{padding:8px 14px;border-radius:8px;border:1px solid #d5dbe4;background:#fff;color:#1f2937;font:inherit;cursor:pointer}#pfd .pfa .ok{background:#2563eb;color:#fff;border-color:#2563eb}';document.head.appendChild(st);
+const el=document.createElement('div');el.id='pfd';el.hidden=true;
+el.innerHTML='<div class="pfb"><h3>Filtro del plano</h3><p>Cambia solo cómo se ve el plano importado; los muebles, zonas y equipos conservan sus colores. Se aplica también al exportar. El archivo original no se modifica.</p><div class="pfo">'+
+[['none','Original','Con sus colores'],['gray','Escala de grises','Monocromático gris'],['soft','Gris suave','Gris atenuado para que resalte lo que dibujas'],['bw','Blanco y negro','Solo líneas negras sobre blanco'],['color','Un solo color','Tonos de un color elegido']].map(a=>'<label><input type="radio" name="pfm" value="'+a[0]+'"><span><b>'+a[1]+'</b><small>'+a[2]+'</small></span></label>').join('')+
+'</div><div class="pfr" id="pfn"><span id="pfnl">Atenuar</span><input type="range" id="pfnr" min="0" max="100"></div><div class="pfr" id="pfc"><span>Color</span><input type="color" id="pfcc" value="#1e3a8a"></div><div class="pfa"><button id="pfcancel">Cancelar</button><button class="ok" id="pfok">Listo</button></div></div>';
+document.body.appendChild(el);
+const Q=s=>el.querySelector(s);let prev=null;
+function cur(){return NUMC.pf||{m:'none',n:0,c:'#1e3a8a'}}
+function ui(){const P=cur();el.querySelectorAll('[name=pfm]').forEach(r=>r.checked=r.value==P.m);Q('#pfn').hidden=P.m=='none'||P.m=='gray';Q('#pfc').hidden=P.m!='color';Q('#pfnl').textContent=P.m=='bw'?'Umbral (más alto = más negro)':'Atenuar';Q('#pfnr').value=P.n;Q('#pfcc').value=P.c||'#1e3a8a'}
+function set(p){const P={...cur(),...p};if(P.m=='none')delete NUMC.pf;else NUMC.pf=P;ui();draw()}
+el.querySelectorAll('[name=pfm]').forEach(r=>r.onchange=()=>{const m=r.value;set({m,n:(PF_DEF[m]||{n:0}).n})});
+Q('#pfnr').oninput=e=>set({n:+e.target.value});Q('#pfcc').oninput=e=>set({c:e.target.value});
+function close(){el.hidden=true}
+Q('#pfok').onclick=close;Q('#pfcancel').onclick=()=>{if(prev)NUMC.pf=prev;else delete NUMC.pf;close();draw()};
+el.addEventListener('mousedown',e=>{if(e.target===el)Q('#pfcancel').onclick()});
+const b=document.getElementById('pfbtn');if(b)b.onclick=()=>{document.getElementById('pddm').hidden=true;if(!bg&&!levels.some(L=>L.bg))return alert('Primero importa un plano.');prev=NUMC.pf?{...NUMC.pf}:null;ui();el.hidden=false};
+})();
 function render(g,u,ui,base,F0){
-if(bg){g.drawImage(base||bg,0,0,bg.width,bg.height);g.shadowBlur=0;if(ui&&hi&&hi.bg===bg)g.drawImage(hi.c,hi.x,hi.y,hi.w,hi.h)}
+if(bg){g.drawImage(monoOf(base||bg),0,0,bg.width,bg.height);g.shadowBlur=0;if(ui&&hi&&hi.bg===bg)g.drawImage(monoOf(hi.c),hi.x,hi.y,hi.w,hi.h)}
 const P=ppm();g.textAlign='left';g.textBaseline='alphabetic';
 if(SHOW.zon)zones.forEach((z,i)=>{if(z.pts.length<3)return;const s=ui&&sel&&sel.t=='z'&&sel.i==i;pathPts(g,z.pts);g.closePath();g.fillStyle=rgba(z.col,s?.12:.06);g.fill();g.setLineDash([8*u,5*u]);g.strokeStyle=s?'#f59e0b':rgba(z.col,.9);g.lineWidth=(s?3:1.6)*u;g.stroke();g.setLineDash([]);
 const L=zoneLab(z,u);g.font=`bold ${12*u}px system-ui`;g.fillStyle=z.col;g.fillText(z.name||'Zona',L.x,L.y);g.font=`${10*u}px system-ui`;g.fillText((polyArea(z.pts)/(P*P)).toFixed(2)+' m²',L.x,L.y2)});
@@ -1994,7 +2025,7 @@ const dims=f=>hasDims(f)&&!f.nos?fm(f.w)+' × '+fm(f.d):'—';
 if(o.plan)for(const L of levels.filter(L=>L.bg).map(L=>zoneLevel(L,'mue'))){const B=L.bg,ar=B.width/B.height,gap=5*k,sw=60*k,bhh=30*k,fit2=(aw,ah)=>{let pw=aw,ph=aw/ar;if(ph>ah){ph=ah;pw=ah*ar}return[pw,ph]};
 const A=fit2(cw-sw-gap,ch),Bb=fit2(cw,ch-bhh-gap),side=A[0]>=Bb[0],[pw,ph]=side?A:Bb;let px,py,bx,by,bw;
 if(side){px=M+(cw-(pw+gap+sw))/2;py=top+(ch-ph)/2;bx=px+pw+gap;by=py;bw=sw}else{px=M+(cw-pw)/2;py=top+(ch-(ph+gap+bhh))/2;bx=px;by=py+ph+gap;bw=Math.min(pw,90*k)}
-const f=Math.min(Math.max(pw,ph)/25.4*300/Math.max(B.width,B.height),Math.sqrt(24e6/(B.width*B.height))),vec=useVec&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
+const f=Math.min(Math.max(pw,ph)/25.4*300/Math.max(B.width,B.height),Math.sqrt(24e6/(B.width*B.height))),vec=useVec&&!pfOn()&&L.src&&L.src.kind=='pdf',base=(!vec&&L.src)?await renderWin(L,L.src.S*f,L.src.win):null;
 const saved={bg,items,zones,sc:$('sc').value,lab:SHOW.lab};let url,job,pp;if(o.minsum)SHOW.lab=true;
 try{bg=B;items=L.items;zones=L.zones;$('sc').value=L.sc;pp=ppm();const uu=Math.max(1,B.width/1000);
 if(vec){job={L,px,py,pw,ph,bw:.2*k,q:pw/B.width,u:uu,lab:SHOW.lab,zones:SHOW.zon?zones.filter(z=>z.pts.length>2).map(z=>{const l=zoneLab(z,uu);return{pts:z.pts.map(p=>p.slice()),col:z.col,name:z.name,area:(polyArea(z.pts)/(pp*pp)).toFixed(2)+' m²',lx:l.x,ly:l.y,ly2:l.y2}}):[],
