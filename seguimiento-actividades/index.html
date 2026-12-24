@@ -3898,12 +3898,13 @@ function statusPDFHTML(){
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Estatus de actividades</title><style>${css}</style></head><body>
 <h1>Estatus de actividades</h1><p class="sub">Generado ${isoLocal(now.toISOString())}</p>
 <div class="stats"><div class="stat"><b>${items.length}</b><span>actividades abiertas</span></div><div class="stat"><b>${dated.length}</b><span>con fecha</span></div><div class="stat"><b>${late}</b><span>por revisar</span></div><div class="stat"><b>${nNotes}</b><span>notas registradas</span></div></div>
-${dated.length?`<h2 class="t">Próximas fechas</h2><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Obra o agencia</th><th>Persona</th><th>Estado</th></tr></thead><tbody>${dated.map(({x,i})=>`<tr><td>${esc(shortDay(i.compromiso))}</td><td>${esc(i.text)}</td><td>${esc(lab(key({i})))}</td><td>${esc(x.nombre)}</td><td>${esc(i.estado)}</td></tr>`).join("")}</tbody></table>`:""}
+${dated.length?`<h2 class="t">Próximas fechas</h2><table><thead><tr><th>Fecha</th><th>Obra o agencia</th><th>Persona</th><th>Último comentario</th><th>Estado</th></tr></thead><tbody>${dated.map(({x,i})=>`<tr><td>${esc(shortDay(i.compromiso))}</td><td>${esc(lab(key({i})))}</td><td>${esc(x.nombre)}</td><td>${esc(lastNoteTxt(i)||"—")}</td><td>${esc(i.estado)}</td></tr>`).join("")}</tbody></table>`:""}
 <h2 class="t">Detalle por obra o agencia <small style="font-weight:400;color:#666;font-size:10px">· ${UI.notasModo==="ultima"?"solo la última nota de cada actividad":"historial completo de notas"}</small></h2>${blocks||"<p>No hay actividades abiertas.</p>"}
 <p class="foot">Seguimiento de actividades</p></body></html>`;
 }
 /* ---------- Estatus: vista en pantalla y PDF descargable (sin ventana de impresión) ---------- */
 const EST_HEX={"Pendiente":"#d98e04","En curso":"#2f6fed","Esperando":"#0f9fd1","Hecho":"#2e9d52"};
+const lastNoteTxt=i=>{const nl=[...(i.notas||[])].sort((a,b)=>a.at.localeCompare(b.at));return nl.length?noteTxt(nl[nl.length-1]):""};
 function statusModel(){
   const items=[]; S.people.forEach(x=>(x.items||[]).forEach(i=>{ if(i.estado!=="Hecho") items.push({x,i}); }));
   const key=i=>i.obra&&S.obras.has(i.obra)?"o:"+i.obra:i.ag&&AG.has(i.ag)?"a:"+i.ag:"";
@@ -3915,7 +3916,7 @@ function statusModel(){
     const meta=[x.nombre,i.estado,i.partida,i.compromiso?"Fecha: "+shortDay(i.compromiso):"",k[0]==="o"&&i.ag&&AG.get(i.ag)?AG.get(i.ag).nombre:""].filter(Boolean).join(" · ");
     let nl=[...(i.notas||[])].sort((a,b)=>a.at.localeCompare(b.at)), prev=0; if(ultima&&nl.length>1){ prev=nl.length-1; nl=nl.slice(-1); }
     return {x,i,meta,prev,notes:nl.map(n=>({ts:fmtShort(n.at),tx:noteTxt(n)}))}; })}));
-  const dated=items.filter(r=>r.i.compromiso).sort((a,b)=>a.i.compromiso.localeCompare(b.i.compromiso)).map(({x,i})=>({pid:x.id,iid:i.id,f:shortDay(i.compromiso),t:i.text,o:lab(key(i)),p:x.nombre,e:i.estado}));
+  const dated=items.filter(r=>r.i.compromiso).sort((a,b)=>a.i.compromiso.localeCompare(b.i.compromiso)).map(({x,i})=>({pid:x.id,iid:i.id,f:shortDay(i.compromiso),t:i.text,o:lab(key(i)),p:x.nombre,c:lastNoteTxt(i),e:i.estado}));
   return {now:new Date(),n:items.length,dated,groups,nNotes:items.reduce((n,r)=>n+(r.i.notas||[]).length,0),late:items.filter(r=>itemSem(r.i)==="late").length,ultima};
 }
 function renderEstatus(){
@@ -3923,7 +3924,7 @@ function renderEstatus(){
   if(!M.n) return `<div class="es"><div class="es-top"><div><h2>Estatus de actividades</h2><p>No hay actividades abiertas.</p></div></div></div>`;
   return `<div class="es"><div class="es-top"><div><h2>Estatus de actividades</h2><p>Generado ${esc(isoLocal(M.now.toISOString()))} · ${M.ultima?"solo la última nota de cada actividad":"historial completo de notas"}</p></div><button class="btn primary" type="button" data-pact="per-pdf">⬇ Descargar PDF</button></div>
   <div class="es-stats"><div class="es-stat"><b>${M.n}</b><span>actividades abiertas</span></div><div class="es-stat"><b>${M.dated.length}</b><span>con fecha</span></div><div class="es-stat"><b>${M.late}</b><span>por revisar</span></div><div class="es-stat"><b>${M.nNotes}</b><span>notas registradas</span></div></div>
-  ${M.dated.length?`<section class="es-sec"><h3>Próximas fechas</h3><div class="es-tw"><table><thead><tr><th>Fecha</th><th>Actividad</th><th>Obra o agencia</th><th>Persona</th><th>Estado</th></tr></thead><tbody>${M.dated.map(r=>`<tr class="es-go" data-perid="${esc(r.pid)}" data-iid="${esc(r.iid)}" title="Clic para editar"><td>${esc(r.f)}</td><td>${esc(r.t)}</td><td>${esc(r.o)}</td><td>${esc(r.p)}</td><td><i style="background:${EST_HEX[r.e]||"#888"}"></i> ${esc(r.e)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+  ${M.dated.length?`<section class="es-sec"><h3>Próximas fechas</h3><div class="es-tw"><table><thead><tr><th>Fecha</th><th>Obra o agencia</th><th>Persona</th><th>Último comentario</th><th>Estado</th></tr></thead><tbody>${M.dated.map(r=>`<tr class="es-go" data-perid="${esc(r.pid)}" data-iid="${esc(r.iid)}" title="Clic para editar"><td>${esc(r.f)}</td><td>${esc(r.o)}</td><td>${esc(r.p)}</td><td>${esc(r.c||"—")}</td><td><i style="background:${EST_HEX[r.e]||"#888"}"></i> ${esc(r.e)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   ${M.groups.map(g=>`<section class="es-sec"><h3><span class="es-gl">${esc(g.label)}</span> <span>${g.rows.length} actividad${g.rows.length>1?"es":""}${g.obra?` · <button type="button" class="linkbtn es-add" data-pact="es-add" data-obra="${esc(g.obra)}">+ Asignar</button>`:""}</span></h3>${g.rows.map(r=>`<article class="es-it" data-perid="${esc(r.x.id)}" data-iid="${esc(r.i.id)}" title="Doble clic: marcar como revisada"><div class="es-h"><h4><i style="background:${EST_HEX[r.i.estado]||"#888"}"></i>${esc(r.i.text)}</h4><button type="button" class="mxgear es-gear" data-pact="mx-note" title="Configurar: editar la actividad y sus notas" aria-label="Configurar actividad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><p class="es-mt">${esc(r.meta)}</p><div class="es-chips" role="group" aria-label="Estado">${PEST.map(([e,c])=>`<button type="button" class="es-chip${r.i.estado===e?" on":""}" data-pact="es-est" data-e="${esc(e)}" style="--ec:${c}" aria-pressed="${r.i.estado===e}">${esc(e)}</button>`).join("")}</div>${r.notes.length?`<ul>${r.notes.map(n=>`<li><span class="ts">${esc(n.ts)}</span><span>${esc(n.tx)}</span></li>`).join("")}</ul>${r.prev?`<p class="es-mt">+ ${r.prev} nota${r.prev>1?"s":""} anterior${r.prev>1?"es":""} (historial)</p>`:""}`:`<p class="es-mt">Sin notas.</p>`}<input class="es-ni" autocomplete="off" maxlength="1000" placeholder="Agregar nota y presionar Enter" aria-label="Nueva nota"></article>`).join("")}</section>`).join("")}</div>`;
 }
 document.addEventListener("keydown",e=>{ if(e.key!=="Enter"||!e.target.classList||!e.target.classList.contains("es-ni")) return; e.preventDefault();
@@ -3952,10 +3953,10 @@ function buildStatusPDF(M){
   const st=[[M.n,"actividades abiertas"],[M.dated.length,"con fecha"],[M.late,"por revisar"],[M.nNotes,"notas registradas"]], sw=(CW-3*8)/4;
   st.forEach(([n,l],k)=>{ const x=MX+k*(sw+8); R(x,y,sw,40,"#f6f8fa","#d5dbe3"); T(x+9,y+20,String(n),17,true); T(x+9,y+33,l,8,false,"#666666"); }); y+=54;
   if(M.dated.length){ T(MX,y+11,"Próximas fechas",13,true); y+=20;
-    const cw=[46,168,150,98,0]; cw[4]=CW-cw[0]-cw[1]-cw[2]-cw[3]; const hd=["Fecha","Actividad","Obra o agencia","Persona","Estado"], px=cw.map((_,k)=>MX+cw.slice(0,k).reduce((a,b)=>a+b,0));
+    const cw=[44,118,84,0,74]; cw[3]=CW-cw[0]-cw[1]-cw[2]-cw[4]; const hd=["Fecha","Obra o agencia","Persona","Último comentario","Estado"], px=cw.map((_,k)=>MX+cw.slice(0,k).reduce((a,b)=>a+b,0));
     const head=()=>{ R(MX,y,CW,17,"#eef1f5"); hd.forEach((h,k)=>T(px[k]+4,y+12,h,8.5,true,"#333333")); y+=17; };
     ens(60); head();
-    M.dated.forEach(r=>{ const c=[r.f,r.t,r.o,r.p,r.e].map((t,k)=>wrap(t,cw[k]-8-(k===4?9:0),8.5,false)), n=Math.max(...c.map(a=>a.length)), h=n*11+6;
+    M.dated.forEach(r=>{ const c=[r.f,r.o,r.p,r.c||"—",r.e].map((t,k)=>wrap(t,cw[k]-8-(k===4?9:0),8.5,false)), n=Math.max(...c.map(a=>a.length)), h=n*11+6;
       if(y+h>H-MB){ np(); head(); }
       c.forEach((ls,k)=>ls.forEach((t,j)=>T(px[k]+4+(k===4?9:0),y+12+j*11,t,8.5,false)));
       R(px[4]+4,y+4.5,6,6,EST_HEX[r.e]||"#888888"); y+=h; L(MX,y,MX+CW,"#dde2e8"); }); y+=16; }
