@@ -131,6 +131,7 @@ const nueva=(b={})=>{const s={folio:'',fecha:iso(new Date()),agencia:'',lugar:'A
  FIJ.forEach(k=>{if(b[k]!=null&&b[k]!=='')s[k]=b[k]});return s};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S={...nueva(),...(S&&typeof S==='object'?S:{})};
+S.diseno='A'; /* al abrir la app, siempre Formal (gris); el diseño elegido vale mientras se trabaja */
 let SIG={};try{SIG=JSON.parse(localStorage.getItem(KSIG))||{}}catch(e){}
 let tS;const guardar=()=>{clearTimeout(tS);tS=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));msg('Guardado')}catch(e){msg('No se pudo guardar en el navegador')}},300)};
 let tM;const msg=t=>{$('msg').textContent=t;clearTimeout(tM);tM=setTimeout(()=>$('msg').textContent='',1800)};
