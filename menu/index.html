@@ -183,16 +183,12 @@ const APPS=[
   ic:SV('<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/>')},
  {id:'acta-recepcion',cat:'obra',n:'Acta de Recepción de Trabajos',d:'Formato de recepción y aceptación de trabajos o mantenimiento: agencia, lugar, proveedor, descripción, conformidad y firmas de Usuario y Gerencia de Obras y Mantenimiento. Logo automático según la agencia (Grupo CGE, CAR4U, AVIS, Budget), 3 diseños y exportación directa a PDF.',url:'../acta-recepcion/',c:'#374151',on:true,
   ic:SV('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 14l2.5 2.5L16 12"/>')},
- {id:'orden-trabajo',cat:'obra',n:'Orden de Trabajo',d:'Orden de trabajo (Anexo 2): datos de la contratación, conceptos con importes, IVA y total automáticos, plazo, anticipo, condiciones de pago y firmas; reverso con declaraciones y cláusulas que se llenan con los datos del contratista. Catálogo de contratistas, folio automático y exportación a PDF o Word.',url:'../orden-trabajo/',c:'#1E3A8A',on:true,
-  ic:SV('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 12h6"/><path d="M9 16h6"/><path d="M9 8h2"/>')},
  {id:'levantamiento-equipos',cat:'obra',n:'Levantamiento de Equipos',d:'Formato unificado de levantamiento de equipos por agencia (rampas, compresores, extintores, aires, etc.): captura en sitio desde el celular con fotos de evidencia, importa los Excel del formato anterior, estadísticas por agencia y generales, y exporta PDF (formato, resumen y evidencia) o Excel consolidado.',url:'../levantamiento-equipos/',c:'#1F3B63',on:true,
   ic:SV('<path d="M9 3h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 12l2 2 4-4"/><path d="M9 17h6"/>')},
  {id:'plan-piso',cat:'obra',n:'Inventario Plan Piso',d:'Inventario del inmueble y equipo para el seguro de plan piso (Galerías, Arboledas…): datos del seguro y del inmueble, plano con medidas por lindero, equipo nuevo e inventario con IVA y totales automáticos, resumen de valores y firmas. Logo automático según la agencia, listas que aprenden lo nuevo y exportación directa a PDF.',url:'../plan-piso/',c:'#0e7490',on:true,
   ic:SV('<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/>')},
- {id:'respaldo',cat:'obra',n:'Respaldo: apps anteriores',d:'Cámaras en Plano y Muebles en Plano tal como estaban, con sus datos. Pide contraseña.',url:'../respaldo/',c:'#6b7280',on:true,
+ {id:'respaldo',cat:'obra',n:'Respaldo: apps anteriores',d:'Cámaras en Plano, Muebles en Plano y Orden de Trabajo tal como estaban, con sus datos. Pide contraseña.',url:'../respaldo/',c:'#6b7280',on:true,
   ic:SV('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/>')},
- {id:'solicitud-mobiliario',cat:'obra',n:'Solicitud de Mobiliario',d:'Formato de mobiliario con imágenes y ligas, en carta vertical u horizontal.',url:'',c:'#be123c',on:false,
-  ic:SV('<path d="M7 3h10v8H7z"/><path d="M5 11h14v3H5z"/><path d="M7 14v7"/><path d="M17 14v7"/>')},
  {id:'viaticos',cat:'admin',n:'Viáticos',d:'Solicitud y comprobación de viáticos editando directo sobre la hoja, con totales automáticos y exportación directa a PDF.',url:'../viaticos/',c:'#b45309',on:true,
   ic:SV('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h4"/>')},
  {id:'seguimiento-actividades',cat:'admin',n:'Seguimiento de actividades',d:'Notas rápidas con avisos, pedidos con temporizador por fase, cotizaciones a proveedores con semáforo de seguimiento y reportes en PDF. Pide contraseña.',url:'../seguimiento-actividades/',c:'#0f766e',on:true,
@@ -529,7 +525,7 @@ async function rbListarRepo(){
  // Respaldo: lista fija
  const l=['index.html','menu/index.html',...RB_LOGOS];
  APPS.filter(a=>a.on&&a.url&&a.url!=='../').forEach(a=>{const d=a.url.replace(/^\.\.\//,'').replace(/\/?$/,'/');l.push(d+'index.html');(RB_EXTRA[d.replace(/\/$/,'')]||[]).forEach(f=>l.push(d+f))});
- l.push('recortador-circulo/index.html','respaldo/camaras-plano/index.html','respaldo/muebles-plano/index.html','respaldo/muebles-plano/catalogo.json');
+ l.push('recortador-circulo/index.html','respaldo/camaras-plano/index.html','respaldo/muebles-plano/index.html','respaldo/muebles-plano/catalogo.json','respaldo/orden-trabajo/index.html');
  try{const m=JSON.parse(new TextDecoder().decode(await rbTraer('fichero/publicado/manifiesto.json')));l.push('fichero/publicado/manifiesto.json');(m.archivos||[]).forEach(f=>l.push('fichero/publicado/'+f))}catch(e){}
  return [...new Set(l)]}
 /* Carpetas (apps) que hay en el repositorio */

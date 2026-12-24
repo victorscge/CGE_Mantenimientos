@@ -55,16 +55,16 @@ label.b{display:inline-block;margin:0;padding:7px 12px;border-radius:6px;border:
 <main>
 
 <aside id="f">
-<section class="card"><h3><i>1</i>Encabezado</h3><div class="g"><div class="fl"><label>Fecha</label><input id="fecha" type="date"></div><div class="fl"><label>Subtítulo</label><input id="sub" list="dsub"></div></div>
+<section class="card"><h3><i>1</i>Formato y distribución</h3><div class="fl"><label>Formato del reporte</label><select id="tpl"></select></div>
+<div class="g"><div class="fl"><label>Color del formato</label><div style="display:flex;gap:6px"><input type="color" id="acc" style="width:44px;padding:0;height:32px"><button id="accr" type="button" title="Volver al color del formato">↺</button></div></div><div class="fl"><label>Logo</label><select id="logo"><option value="auto">Automático según la agencia</option><option value="cge">Grupo CGE</option><option value="car4u">CAR4U</option><option value="ab">AVIS · BUDGET</option><option value="avis">AVIS</option><option value="budget">BUDGET</option></select></div></div>
+<div class="g"><div class="fl"><label>Filas en la 1ª hoja</label><select id="r1"><option>1</option><option>2</option><option>3</option></select></div><div class="fl"><label>Filas en las demás</label><select id="r2"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div><p class="hint" id="tph">Las columnas dependen del formato. La altura de las filas se ajusta sola al espacio libre de la hoja. Los pies de foto se escriben en el editor de cada foto (✎).</p></section>
+<section class="card"><h3><i>2</i>Encabezado</h3><div class="g"><div class="fl"><label>Fecha</label><input id="fecha" type="date"></div><div class="fl"><label>Subtítulo</label><input id="sub" list="dsub"></div></div>
 <div class="fl"><label>Agencia</label><input id="ag" list="dag" placeholder="Elige o escribe"></div><datalist id="dag"></datalist><datalist id="dsub"></datalist></section>
-<section class="card"><h3><i>2</i>Trabajos</h3><div class="fl"><label>Partida (opcional, sale en negritas)</label><input id="par" placeholder="Ej. SHOWROOM"></div>
+<section class="card"><h3><i>3</i>Trabajos</h3><div class="fl"><label>Partida (opcional, sale en negritas)</label><input id="par" placeholder="Ej. SHOWROOM"></div>
 <div class="fl"><label>Descripción · una actividad por línea</label><textarea id="desc" rows="6"></textarea></div>
 <div class="fl"><label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="num" style="width:auto"> Numerar automáticamente (1 – , 2 – …)</label></div>
 <div class="fl"><label>Nota (opcional)</label><textarea id="nota" rows="3"></textarea></div></section>
-<section class="card"><h3><i>3</i>Fotografías</h3><div id="dz">Arrastra aquí las fotos o haz clic para elegirlas<br><small>Se numeran solas · arrastra una miniatura para reordenar · ✎ o doble clic para anotar</small></div><input type="file" id="ph" hidden multiple accept="image/*"><div id="th"></div><p class="hint" id="cnt"></p></section>
-<section class="card"><h3><i>4</i>Formato y distribución</h3><div class="fl"><label>Formato del reporte</label><select id="tpl"></select></div>
-<div class="g"><div class="fl"><label>Color del formato</label><div style="display:flex;gap:6px"><input type="color" id="acc" style="width:44px;padding:0;height:32px"><button id="accr" type="button" title="Volver al color del formato">↺</button></div></div><div class="fl"><label>Logo</label><select id="logo"><option value="auto">Automático según la agencia</option><option value="cge">Grupo CGE</option><option value="car4u">CAR4U</option><option value="ab">AVIS · BUDGET</option><option value="avis">AVIS</option><option value="budget">BUDGET</option></select></div></div>
-<div class="g"><div class="fl"><label>Filas en la 1ª hoja</label><select id="r1"><option>1</option><option>2</option><option>3</option></select></div><div class="fl"><label>Filas en las demás</label><select id="r2"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div><p class="hint" id="tph">Las columnas dependen del formato. La altura de las filas se ajusta sola al espacio libre de la hoja. Los pies de foto se escriben en el editor de cada foto (✎).</p></section>
+<section class="card"><h3><i>4</i>Fotografías</h3><div id="dz">Arrastra aquí las fotos o haz clic para elegirlas<br><small>Se numeran solas · arrastra una miniatura para reordenar · ✎ o doble clic para anotar</small></div><input type="file" id="ph" hidden multiple accept="image/*"><div id="th"></div><p class="hint" id="cnt"></p></section>
 </aside><div id="pv"><div id="pages"></div></div></main>
 
 <div id="md" class="ov" hidden><div class="mb"><div class="tb" id="tl"><button data-k="s" class="on">⬚ Seleccionar</button><button data-k="c">○ Círculo</button><button data-k="a">➚ Flecha</button><button data-k="n">① Número</button><button data-k="t">T Texto</button><button data-k="l1">▭➚ Cuadro + flecha</button><button data-k="l0">T➚ Texto + flecha</button>
@@ -128,7 +128,7 @@ function renderPM(){const q=$('pq').value.trim().toLowerCase(),all=REPS.slice().
   L.append(d)})}
 function selCount(){$('selcount').textContent=`${PMSEL.size} de ${REPS.length} seleccionado${PMSEL.size==1?'':'s'}`;$('selgo').disabled=$('seluni').disabled=!PMSEL.size}
 function selMode(on){PMSEL=on?new Set():null;$('pzip').hidden=$('pnew').hidden=!!on;$('selbar').hidden=!on;renderPM()}
-function open(id){S=REPS.find(r=>r.id==id)||REPS[0];TX.forEach(k=>$(k).value=S[k]);$('pname').value=S.nm||'';$('pname').placeholder=dname({...S,nm:''});accUI();$('num').checked=S.num;renderThumbs();upTitle();schedule();try{localStorage.rfcge_cur=S.id}catch(e){}}
+function open(id){S=REPS.find(r=>r.id==id)||REPS[0];if(!TPL.some(t=>t.id==S.tpl))S.tpl='institucional';TX.forEach(k=>$(k).value=S[k]);$('pname').value=S.nm||'';$('pname').placeholder=dname({...S,nm:''});accUI();$('num').checked=S.num;renderThumbs();upTitle();schedule();try{localStorage.rfcge_cur=S.id}catch(e){}}
 function upTitle(){document.title=dname(S)+' - Reporte Fotográfico'}
 function renderList(){$('pname').placeholder=dname({...S,nm:''});upTitle();if(!PM.hidden)renderPM()}
 function newRep(){const r=blank();REPS.push(r);put(r);open(r.id);closePM();$('ag').focus()}
@@ -189,32 +189,7 @@ const brandOf=ag=>{const a=String(ag||'').trim().toUpperCase(),m=AGB.find(x=>x[0
 const logoKey=R=>R.logo&&R.logo!='auto'?R.logo:brandOf(R.ag),logoOf=R=>LOGOS[logoKey(R)]||LOGO;
 const TPL=[
 ['institucional','Formal (gris)',{a:'#3a3a3a'}],
-['azulot','Corporativo (azul)',{a:'#1E3A8A'}],
-['clasico','Clásico CGE (original)',{}],
-['moderno','CGE Moderno · banda superior',{h:'band',i:'block',f:'card',ft:'line',a:'#0b1f3a'}],
-['azul','Azul corporativo',{h:'band',i:'table',f:'card',ft:'band',a:'#0b3d91'}],
-['portada','Con portada',{h:'line',i:'cover',f:'card',ft:'line',a:'#1d4ed8'}],
-['centrado','Centrado con paneles',{h:'center',i:'center',f:'panel',ft:'center',a:'#4472c4'}],
-['minimal','Minimalista',{h:'line',i:'plain',f:'plain',ft:'center',a:'#111827'}],
-['ejecutivo','Ejecutivo grafito',{h:'grey',i:'table',f:'card',ft:'line',a:'#374151'}],
-['obra','Verde obra',{h:'band',i:'block',f:'cap',ft:'band',a:'#047857'}],
-['rojo','Rojo institucional',{h:'side',i:'block',f:'card',ft:'line',a:'#b91c1c'}],
-['naranja','Naranja seguridad',{h:'band',i:'table',f:'cap',ft:'line',a:'#c2410c'}],
-['arena','Arena / sepia',{h:'line',i:'block',f:'panel',ft:'center',a:'#92400e'}],
-['lateral','Barra lateral',{h:'side',i:'plain',f:'plain',ft:'center',a:'#0b3d91'}],
-['pies','Bitácora con pies de foto',{h:'line',i:'table',f:'cap',ft:'line',a:'#1d4ed8'}],
-['tabla','Tabla: foto + descripción',{h:'line',i:'table',f:'tab',ft:'line',a:'#0b1f3a',c:1}],
-['comenta','Foto + comentario al lado',{h:'band',i:'block',f:'side',ft:'line',a:'#0b3d91',c:1}],
-['grande','Una foto por fila',{h:'line',i:'block',f:'card',ft:'line',a:'#1d4ed8',c:1}],
-['tres','3 columnas compacto',{h:'grey',i:'table',f:'card',ft:'line',a:'#374151',c:3}],
-['antes','Antes / Después',{h:'band',i:'block',f:'card',ft:'line',a:'#0b1f3a',ba:1}],
-['h2','Horizontal 2 columnas',{o:'L',h:'band',i:'block',f:'card',ft:'line',a:'#0b1f3a'}],
-['h3','Horizontal 3 columnas',{o:'L',h:'band',i:'block',f:'cap',ft:'line',a:'#0b3d91',c:3}],
-['h4','Horizontal 4 columnas compacto',{o:'L',h:'grey',i:'plain',f:'plain',ft:'center',a:'#374151',c:4}],
-['hba','Horizontal Antes / Después',{o:'L',h:'band',i:'plain',f:'card',ft:'line',a:'#047857',ba:1}],
-['diapo','Diapositiva (1 foto por hoja)',{o:'L',h:'band',i:'cover',f:'side',ft:'band',a:'#0b1f3a',c:1,rows:1}],
-['hcomenta','Horizontal foto + comentario',{o:'L',h:'line',i:'plain',f:'side',ft:'line',a:'#b91c1c',c:2,rows:2}],
-['car4u','CAR4U',{h:'band',i:'block',f:'card',ft:'band',a:'#111111',logo:'car4u'}]
+['azulot','Corporativo (azul)',{a:'#1E3A8A'}]
 ].map(([id,n,o])=>({id,n,o:'P',c:2,...o}));
 const tplOf=R=>TPL.find(t=>t.id==R.tpl)||TPL[0];
 const accOf=R=>R.acc||tplOf(R).a||'#1d4ed8';
